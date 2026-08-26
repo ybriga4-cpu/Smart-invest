@@ -1,0 +1,555 @@
+﻿{
+  "_meta": {
+    "titre": "Smart-Invest.ia — Base de Connaissance Fiscale",
+    "version": "1.0",
+    "sources": ["CGI 2024", "Guide AMDIE 2020", "LF 2020", "Note Circulaire 730 DGI"],
+    "derniere_mise_a_jour": "2024",
+    "usage": "Injection RAG dans system prompt InvestBot — NE PAS modifier sans vérification source officielle",
+    "contact_verification": "Direction Générale des Impôts — www.tax.gov.ma"
+  },
+
+  "impot_sur_les_societes": {
+    "_description": "IS — Impôt sur les Sociétés. Source: Art. 19 CGI 2024",
+    "_champ_application": "Sociétés marocaines et étrangères ayant des revenus de source marocaine. Principe de territorialité.",
+
+    "bareme_standard": {
+      "_label": "Barème progressif de droit commun",
+      "_source": "Art. 19-I-A CGI",
+      "tranches": [
+        {
+          "de": 0,
+          "a": 300000,
+          "taux": 0.10,
+          "taux_pct": "10%",
+          "note": "Première tranche — IS minimum 10%"
+        },
+        {
+          "de": 300001,
+          "a": 1000000,
+          "taux": 0.20,
+          "taux_pct": "20%",
+          "note": "Deuxième tranche"
+        },
+        {
+          "de": 1000001,
+          "a": null,
+          "taux": 0.31,
+          "taux_pct": "31%",
+          "note": "Tranche supérieure — au-delà de 1 000 000 MAD"
+        }
+      ],
+      "exemple_calcul": {
+        "benefice": 850000,
+        "detail": "300 000 × 10% = 30 000 | 550 000 × 20% = 110 000",
+        "total_is": 140000,
+        "taux_effectif": "16.47%"
+      }
+    },
+
+    "taux_speciaux": {
+      "_label": "Taux préférentiels et exonérations par statut",
+
+      "exportateurs": {
+        "taux_pct": "20%",
+        "taux": 0.20,
+        "condition": "Taux plafonné à 20% même si bénéfice > 1 000 000 MAD",
+        "beneficiaires": [
+          "Entreprises exportatrices de produits",
+          "Entreprises exportatrices de services",
+          "Entreprises hôtelières (sur CA en devises)",
+          "Entreprises minières",
+          "Entreprises artisanales",
+          "Établissements privés d'enseignement ou de formation professionnelle",
+          "Promoteurs immobiliers",
+          "Exploitations agricoles",
+          "Sociétés sportives",
+          "Services d'externalisation dans plateformes industrielles intégrées"
+        ],
+        "_source": "Art. 19-II CGI"
+      },
+
+      "industriels": {
+        "taux_pct": "28%",
+        "taux": 0.28,
+        "condition": "Bénéfice net < 100 000 000 MAD (100M MAD). Au-delà: barème standard 31%",
+        "_source": "Art. 19-I-B CGI — LF 2020"
+      },
+
+      "banques_assurances": {
+        "taux_pct": "37%",
+        "taux": 0.37,
+        "beneficiaires": [
+          "Établissements de crédit et organismes assimilés",
+          "Bank Al-Maghrib",
+          "Caisse de dépôt et de gestion",
+          "Entreprises d'assurance et de réassurance"
+        ],
+        "_source": "Art. 19-I-C CGI"
+      },
+
+      "zai_zone_acceleration_industrielle": {
+        "label": "Zone d'Accélération Industrielle",
+        "regime": "Exonération totale IS pendant 5 exercices, puis taux réduit",
+        "phases": [
+          {
+            "phase": "Exonération",
+            "duree_exercices": 5,
+            "taux_pct": "0%",
+            "taux": 0.00,
+            "debut": "Premier exercice d'exploitation"
+          },
+          {
+            "phase": "Taux réduit permanent",
+            "duree_exercices": null,
+            "taux_pct": "15%",
+            "taux": 0.15,
+            "debut": "À partir du 6ème exercice"
+          }
+        ],
+        "avantages_complementaires": [
+          "Exonération Taxe Professionnelle (15 premières années)",
+          "Exonération droits d'importation sur matériels et marchandises",
+          "Exonération TVA sur biens d'investissement",
+          "Régime ATPA applicable"
+        ],
+        "zones_actuelles": [
+          "Tanger Free Zone",
+          "Kenitra Atlantic Free Zone",
+          "Casablanca Midparc",
+          "Zone Franche d'Agadir",
+          "Oujda"
+        ],
+        "_source": "Loi 19-94, Art. 223 CGI — Guide AMDIE 2020 p.63"
+      },
+
+      "casablanca_finance_city": {
+        "label": "Casablanca Finance City (CFC)",
+        "regime": "Zone offshore services financiers et non-financiers",
+        "phases": [
+          {
+            "phase": "Exonération",
+            "duree_exercices": 5,
+            "taux_pct": "0%",
+            "taux": 0.00
+          },
+          {
+            "phase": "Taux fixe permanent",
+            "duree_exercices": null,
+            "taux_pct": "15%",
+            "taux": 0.15
+          }
+        ],
+        "avantages_personnel_etranger": {
+          "ir_taux": "20% forfaitaire pendant 10 ans",
+          "dividendes": "Exonération de retenue à la source"
+        },
+        "conditions_eligibilite": [
+          "Activité de services à caractère international",
+          "Minimum 50% du CA réalisé hors Maroc",
+          "Obtention du statut CFC auprès de l'autorité compétente"
+        ],
+        "_source": "Art. 6-I-B-7 CGI — Guide AMDIE 2020 p.66"
+      }
+    },
+
+    "cotisation_minimale": {
+      "_label": "Cotisation minimale — IS minimum dû même en cas de déficit",
+      "_source": "Art. 144 CGI",
+      "taux": 0.005,
+      "taux_pct": "0.5%",
+      "assiette": "Chiffre d'affaires HT + autres produits d'exploitation",
+      "minimum_absolu_mad": 3000,
+      "exoneration_premiere_annee": true,
+      "calcul": "IS dû = MAX(IS calculé sur barème, Cotisation minimale)",
+      "exemple": {
+        "ca_ht": 2000000,
+        "cm": 10000,
+        "is_bareme": 140000,
+        "is_du": 140000,
+        "note": "CM < IS barème → IS barème s'applique"
+      }
+    },
+
+    "retenue_a_la_source": {
+      "_label": "Retenues à la source IS",
+      "dividendes_residents": {
+        "taux_pct": "15%",
+        "taux": 0.15,
+        "assiette": "Dividendes distribués à associés résidents",
+        "_source": "Art. 13 CGI"
+      },
+      "dividendes_non_residents": {
+        "taux_pct": "15%",
+        "taux": 0.15,
+        "exception": "Convertibilité totale garantie par IGOC 2020 — rapatriement libre",
+        "_source": "Art. 13 CGI + IGOC 2020"
+      },
+      "honoraires_non_residents": {
+        "taux_pct": "10%",
+        "taux": 0.10,
+        "_source": "Art. 15 CGI"
+      }
+    }
+  },
+
+  "impot_sur_le_revenu": {
+    "_description": "IR — Impôt sur le Revenu (personnes physiques et morales non-IS). Source: Art. 73 CGI",
+    "_champ_application": "Revenus professionnels, salariaux, fonciers, capitaux mobiliers. Personnes physiques résidentes et non-résidentes (revenus source marocaine).",
+
+    "bareme_progressif": {
+      "_label": "Barème IR — revenus professionnels et salariaux",
+      "_source": "Art. 73 CGI 2024",
+      "tranches": [
+        { "de": 0,      "a": 30000,  "taux_pct": "0%",  "taux": 0.00 },
+        { "de": 30001,  "a": 50000,  "taux_pct": "10%", "taux": 0.10 },
+        { "de": 50001,  "a": 60000,  "taux_pct": "20%", "taux": 0.20 },
+        { "de": 60001,  "a": 80000,  "taux_pct": "30%", "taux": 0.30 },
+        { "de": 80001,  "a": 180000, "taux_pct": "34%", "taux": 0.34 },
+        { "de": 180001, "a": null,   "taux_pct": "38%", "taux": 0.38 }
+      ]
+    },
+
+    "regimes_professionnels": {
+      "resultat_net_reel": {
+        "label": "Résultat Net Réel (RNR)",
+        "description": "Régime comptable complet. Obligation de tenir une comptabilité",
+        "applicable": "Toute société ou personne physique professionnelle"
+      },
+      "resultat_net_simplifie": {
+        "label": "Résultat Net Simplifié (RNS)",
+        "description": "Comptabilité allégée. CA ≤ 2M MAD (services) ou 5M MAD (commerce)"
+      },
+      "benefice_forfaitaire": {
+        "label": "Bénéfice Forfaitaire",
+        "description": "Taux appliqué sur le CA selon un coefficient par secteur. Option irréversible"
+      }
+    },
+
+    "auto_entrepreneur": {
+      "_label": "Régime auto-entrepreneur",
+      "_source": "Loi 114-13 + Art. 73-II-G CGI",
+      "taux_commerce_artisanat": {
+        "taux_pct": "0.5%",
+        "taux": 0.005,
+        "plafond_ca_mad": 500000,
+        "assiette": "Chiffre d'affaires brut"
+      },
+      "taux_services": {
+        "taux_pct": "1%",
+        "taux": 0.01,
+        "plafond_ca_mad": 200000,
+        "assiette": "Chiffre d'affaires brut"
+      },
+      "avantages": [
+        "Régime libératoire — dispense de déclaration IR normale",
+        "Cotisation sociale intégrée (CNSS)",
+        "Création en ligne — PortailAutoEntrepreneur.ma",
+        "Dispense de TVA",
+        "Comptabilité ultra-simplifiée (registre recettes)"
+      ],
+      "limites": [
+        "Plafond CA strict — dépassement = sortie automatique du régime",
+        "Ne peut employer des salariés permanents",
+        "Pas de déductibilité de charges"
+      ]
+    },
+
+    "retenues_a_la_source_ir": {
+      "salaires": { "regime": "Barème progressif mensuel", "abattement_frais_pro": "20% plafonné 30 000 MAD/an" },
+      "revenus_capitaux_mobiliers": { "taux_pct": "20%", "taux": 0.20, "_source": "Art. 73-II-B" },
+      "revenus_fonciers_plus_120k": { "taux_pct": "17%", "taux": 0.17, "_source": "Art. 73" },
+      "profits_cession_immobilier": { "taux_pct": "20%", "taux": 0.20 },
+      "profits_cession_valeurs_mob": { "taux_pct": "20%", "taux": 0.20 },
+      "cfc_personnel_etranger": { "taux_pct": "20%", "duree_ans": 10, "note": "Forfaitaire — 10 ans à compter prise de fonction", "_source": "Art. 73-II-B-4" }
+    }
+  },
+
+  "tva": {
+    "_description": "TVA — Taxe sur la Valeur Ajoutée. Source: Art. 87-125 CGI",
+    "_champ_application": "Opérations industrielles, artisanales, commerciales, professions libérales, immobilier, importation",
+
+    "taux": {
+      "normal": {
+        "taux_pct": "20%",
+        "taux": 0.20,
+        "application": "Taux de droit commun — toutes opérations non visées par taux réduit"
+      },
+      "reduit_14": {
+        "taux_pct": "14%",
+        "taux": 0.14,
+        "avec_droit_deduction": [
+          "Beurre (hors artisanal)",
+          "Transport de voyageurs et marchandises (hors ferroviaire)",
+          "Énergie électrique"
+        ],
+        "sans_droit_deduction": [
+          "Prestations de courtiers et démarcheurs d'assurances"
+        ]
+      },
+      "reduit_10": {
+        "taux_pct": "10%",
+        "taux": 0.10,
+        "operations": [
+          "Hébergement et restauration",
+          "Exploitants de cafés (nouveauté LF 2020)",
+          "Location immeubles à usage touristique (hôtels, motels, villages vacances)",
+          "Vente et livraison d'œuvres et objets d'art",
+          "Billets d'entrée musées, cinéma et théâtre (nouveauté LF 2020)",
+          "Huiles fluides alimentaires (hors huile de palme)",
+          "Sel de cuisine",
+          "Riz usiné",
+          "Pâtes alimentaires",
+          "Chauffe-eaux solaires",
+          "Aliments bétail et animaux basse-cour",
+          "Gaz de pétrole et hydrocarbures gazeux",
+          "Huiles de pétrole ou de schistes",
+          "Opérations de banque et de crédit",
+          "Commissions de change",
+          "Mourabaha, Salam, Istisna'a, Ijara Mountahia Bitamlik (finance participative)"
+        ]
+      },
+      "reduit_7": {
+        "taux_pct": "7%",
+        "taux": 0.07,
+        "operations": [
+          "Eau livrée aux réseaux de distribution publique",
+          "Prestations d'assainissement",
+          "Produits pharmaceutiques et matières premières pharmaceutiques",
+          "Fournitures scolaires",
+          "Sucre raffiné ou aggloméré",
+          "Conserves de sardines",
+          "Lait en poudre",
+          "Savon de ménage",
+          "Voiture économique et composants de fabrication"
+        ]
+      }
+    },
+
+    "exonerations": {
+      "biens_investissement": {
+        "label": "Exonération TVA sur biens d'investissement",
+        "duree_mois": 36,
+        "condition": "36 mois à compter du début d'activité",
+        "portee": "Biens d'équipement, matériel et outillage acquis localement ou importés",
+        "_source": "Art. 92-I-6 CGI"
+      },
+      "exportations": {
+        "label": "Exonération TVA exportations",
+        "type": "Exonération avec droit à déduction",
+        "portee": "Toutes exportations de biens et services"
+      },
+      "petits_fabricants": {
+        "label": "Exonération CA < 500 000 MAD",
+        "seuil_mad": 500000,
+        "condition": "Fabricants et prestataires personnes physiques uniquement",
+        "_source": "Art. 91-II CGI — Nouveauté LF 2020"
+      },
+      "zai_importation": {
+        "label": "Exonération TVA importation en ZAI",
+        "portee": "Marchandises et matériaux destinés à une ZAI"
+      }
+    },
+
+    "seuil_assujettissement": {
+      "ca_minimum_mad": 500000,
+      "note": "En dessous du seuil, exonération de plein droit pour personnes physiques"
+    }
+  },
+
+  "taxe_professionnelle": {
+    "_description": "TP — Taxe Professionnelle (ex-patente). Source: CGI Art. 133-148",
+    "_assiette": "Valeur locative des installations, matériels, outillages et constructions",
+
+    "exonerations_temporaires": {
+      "nouvelle_activite": {
+        "duree_ans": 5,
+        "condition": "Toute activité nouvellement créée",
+        "debut": "Année du début d'activité",
+        "_source": "Art. 143-II CGI"
+      },
+      "zones_franches_export": {
+        "duree_ans": 15,
+        "condition": "Entreprises autorisées dans zones franches d'exportation",
+        "_source": "Art. 143-II CGI"
+      }
+    },
+
+    "exonerations_permanentes": {
+      "investissements_importants": [
+        {
+          "seuil_mad": 100000000,
+          "type_entreprise": "Entreprises de production de biens",
+          "date_effet": "À compter du 1er juillet 1998"
+        },
+        {
+          "seuil_mad": 50000000,
+          "type_entreprise": "Entreprises de production de biens et de services",
+          "date_effet": "À compter du 1er janvier 2001"
+        }
+      ]
+    },
+
+    "taux_coefficient": {
+      "general": "Variable selon nature des biens et leur valeur locative",
+      "hoteliers": "1% à 2% selon prix de revient de l'établissement"
+    }
+  },
+
+  "droits_enregistrement": {
+    "_description": "Droits perçus lors de cessions et actes notariés. Source: CGI Art. 125-135",
+
+    "immobilier": {
+      "local_construit": { "taux_pct": "4%", "taux": 0.04 },
+      "terrain_nu": { "taux_pct": "5%", "taux": 0.05 },
+      "fonds_de_commerce": { "taux_pct": "6%", "taux": 0.06 }
+    },
+
+    "creation_societe": {
+      "augmentation_capital": { "taux_pct": "1%", "taux": 0.01 },
+      "droit_fixe_creation": { "montant_mad": 200 }
+    },
+
+    "reductions_lf_2020": {
+      "logement_social": {
+        "seuil_prix_mad": 250000,
+        "taux_reduction": "100%",
+        "note": "Première vente à titre onéreux de logements sociaux (250 000 MAD)"
+      },
+      "logement_faible_valeur": {
+        "seuil_prix_mad": 140000,
+        "taux_reduction": "100%"
+      }
+    }
+  },
+
+  "retenue_source_ir_is": {
+    "_description": "Taux de retenues à la source consolidés",
+    "_source": "Art. 13-16 CGI",
+    "tableau": [
+      { "type": "Dividendes résidents",            "taux_pct": "15%", "base": "Montant brut distribué" },
+      { "type": "Dividendes non-résidents",         "taux_pct": "15%", "base": "Montant brut", "note": "Convertibilité totale IGOC" },
+      { "type": "Intérêts obligations et bons",     "taux_pct": "30%", "base": "Montant brut" },
+      { "type": "Revenus capitaux mobiliers (IR)",  "taux_pct": "20%", "base": "Montant brut" },
+      { "type": "Revenus fonciers > 120 000 MAD",   "taux_pct": "17%", "base": "Montant brut" },
+      { "type": "Profits immobiliers (cession)",    "taux_pct": "20%", "base": "Plus-value nette" },
+      { "type": "Profits valeurs mobilières",       "taux_pct": "20%", "base": "Plus-value nette" },
+      { "type": "Honoraires non-résidents",         "taux_pct": "10%", "base": "Montant brut" },
+      { "type": "Vacataires enseignement",          "taux_pct": "30%", "base": "Rémunérations et indemnités" },
+      { "type": "CFC — salariés étrangers (10 ans)","taux_pct": "20%", "base": "Salaire brut (forfait 10 ans)" }
+    ]
+  },
+
+  "regime_changes": {
+    "_description": "Régime des changes applicable aux investisseurs. Source: IGOC 2020",
+
+    "investisseurs_etrangers": {
+      "convertibilite_dividendes": "Totale — rapatriement libre sans restriction",
+      "convertibilite_produits_cession": "Totale",
+      "comptes_dirhams_convertibles": "Ouverts auprès de banques agréées — alimentés en devises",
+      "_source": "IGOC 2020 Art. 14"
+    },
+
+    "mre": {
+      "comptes_eligibles": "Comptes en dirhams convertibles MRE",
+      "rapatriement": "Libre pour revenus issus d'investissements réglementaires",
+      "mdm_invest": "Apport minimum 25% en devises du montant total projet"
+    },
+
+    "investissement_etranger_par_maroc": {
+      "afrique": { "plafond_annuel_mad": 100000000 },
+      "autres_continents": { "plafond_annuel_mad": 50000000 }
+    },
+
+    "delais_rapatriement": {
+      "biens_exportes_jours": 150,
+      "services_jours": 90
+    }
+  },
+
+  "regimes_douaniers": {
+    "_description": "Régimes douaniers avantageux pour investisseurs. Source: ADII + Guide AMDIE 2020",
+
+    "atpa": {
+      "label": "Admission Temporaire Pour Perfectionnement Actif",
+      "principe": "Suspension droits et taxes à l'importation pour intrants destinés à transformation + exportation",
+      "avantage": "Zéro droits douane sur matières premières importées si produit fini exporté",
+      "condition": "Engagement d'exportation du produit transformé"
+    },
+
+    "entrepot_industriel_franc": {
+      "label": "Entrepôt Industriel Franc",
+      "investissement_minimum_mad": 50000000,
+      "principe": "Combinaison régimes suspensifs — stockage et transformation avant mise à la consommation",
+      "avantage": "Report des droits jusqu'à mise en consommation locale"
+    },
+
+    "zai_douane": {
+      "label": "ZAI — Avantages douaniers",
+      "exonerations": [
+        "Droits d'importation sur matériels et équipements",
+        "Droits d'importation sur marchandises destinées à la zone",
+        "TVA sur importations à destination de la zone"
+      ]
+    }
+  },
+
+  "charte_investissement": {
+    "_description": "Conventions d'investissement avec l'État. Source: Charte Investissement + AMDIE",
+    "seuil_convention_mad": 100000000,
+    "seuil_emplois": 250,
+    "avantages_convention": [
+      "Prise en charge par l'État d'une partie des dépenses d'infrastructure",
+      "Contribution aux frais de formation professionnelle",
+      "Contribution partielle aux dépenses d'acquisition du terrain",
+      "Possibilité de négocier des avantages fiscaux complémentaires"
+    ],
+    "organisme": "AMDIE — Agence Marocaine de Développement des Investissements et des Exportations",
+    "contact": "www.amdie.gov.ma"
+  },
+
+  "index_requetes_frequentes": {
+    "_usage": "Mapping rapide questions courantes → données",
+    "questions": [
+      {
+        "question": "Quel est le taux IS pour une société normale avec bénéfice de X MAD ?",
+        "pointer": "impot_sur_les_societes.bareme_standard",
+        "calcul": "Appliquer barème progressif sur tranches cumulatives"
+      },
+      {
+        "question": "Quel est le taux IS en ZAI ?",
+        "pointer": "impot_sur_les_societes.taux_speciaux.zai_zone_acceleration_industrielle",
+        "reponse_rapide": "0% pendant 5 exercices, puis 15% à partir du 6ème exercice"
+      },
+      {
+        "question": "Quel est le taux IS au CFC ?",
+        "pointer": "impot_sur_les_societes.taux_speciaux.casablanca_finance_city",
+        "reponse_rapide": "0% pendant 5 exercices, puis 15% permanent"
+      },
+      {
+        "question": "Comment fonctionne l'auto-entrepreneur fiscalement ?",
+        "pointer": "impot_sur_le_revenu.auto_entrepreneur",
+        "reponse_rapide": "0.5% sur CA commerce/artisanat (≤ 500k MAD), 1% sur CA services (≤ 200k MAD)"
+      },
+      {
+        "question": "Puis-je rapatrier mes dividendes en tant qu'étranger ?",
+        "pointer": "regime_changes.investisseurs_etrangers",
+        "reponse_rapide": "Oui — convertibilité totale garantie par IGOC 2020. Retenue à la source 15%."
+      },
+      {
+        "question": "Quels droits d'enregistrement pour acheter un local ?",
+        "pointer": "droits_enregistrement.immobilier",
+        "reponse_rapide": "4% local construit, 5% terrain nu, 6% fonds de commerce"
+      },
+      {
+        "question": "Exonération TVA sur les équipements d'investissement ?",
+        "pointer": "tva.exonerations.biens_investissement",
+        "reponse_rapide": "Oui — exonération TVA sur biens d'équipement pendant 36 mois à compter du début d'activité"
+      },
+      {
+        "question": "Taxe Professionnelle pour une nouvelle activité ?",
+        "pointer": "taxe_professionnelle.exonerations_temporaires.nouvelle_activite",
+        "reponse_rapide": "Exonération totale pendant 5 ans pour toute activité nouvellement créée"
+      }
+    ]
+  }
+}

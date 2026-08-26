@@ -1,0 +1,610 @@
+# ============================================================
+# InvestMaroc.ia — Conversation Flows (YAML)
+# Version: 1.0
+# Usage: Routing RAG + arbres de conversation par profil
+# Injecter comme contexte de routing dans le layer RAG
+#   avant l'appel au system prompt InvestBot
+# ============================================================
+
+meta:
+  titre: "InvestMaroc.ia — Flows Conversationnels par Profil"
+  version: "1.0"
+  profils_couverts: [IDE, MRE, PME_marocaine, TPE_startup, Conseil_expert]
+  langues: [FR, EN, AR]
+  nb_intents: 24
+  nb_flows: 5
+
+# ============================================================
+# SECTION 1 — DÉTECTION DE PROFIL
+# ============================================================
+detection_profil:
+  _description: >
+    Règles de classification automatique du profil utilisateur
+    basées sur les signaux linguistiques de sa première question.
+    Le profil détecté détermine le flow activé et les chunks KB prioritaires.
+
+  regles:
+    IDE:
+      label: "Investisseur Direct Étranger"
+      signaux_fr: ["étranger", "multinationale", "filiale", "joint venture", "implanter", "investissement étranger", "succursale", "holding"]
+      signaux_en: ["foreign", "international", "subsidiary", "expand", "set up in Morocco", "incorporate", "joint venture"]
+      signaux_ar: ["مستثمر أجنبي", "شركة أجنبية"]
+      kb_prioritaire: [kb_fiscal, kb_juridique, kb_aides]
+      chunks_prioritaires:
+        - formes_juridiques.sa
+        - formes_juridiques.sarl.etrangers
+        - formes_juridiques.succursale
+        - regime_changes.investisseurs_etrangers
+        - taux_speciaux.zai_zone_acceleration_industrielle
+        - taux_speciaux.casablanca_finance_city
+        - fonds_hassan_ii_industriel
+        - charte_investissement
+
+    MRE:
+      label: "Marocain Résidant à l'Étranger"
+      signaux_fr: ["MRE", "je vis en France", "je suis à l'étranger", "marocain résidant", "MDM Invest", "investir au pays", "transfert devises", "compte devises"]
+      signaux_en: ["moroccan living abroad", "diaspora", "MDM invest"]
+      signaux_ar: ["مغربي مقيم بالخارج", "المهاجرين", "MDM"]
+      kb_prioritaire: [kb_aides, kb_fiscal, kb_juridique]
+      chunks_prioritaires:
+        - mdm_invest
+        - regime_changes.mre
+        - formes_juridiques.sarl
+        - retenue_source_ir_is.dividendes_non_residents
+        - taux_speciaux.zai_zone_acceleration_industrielle
+
+    PME_marocaine:
+      label: "PME / Entrepreneur marocain"
+      signaux_fr: ["mon entreprise", "ma SARL", "PME", "CA de", "chiffre d'affaires", "Intelaka", "Imtiaz", "croissance", "financement", "transformation digitale"]
+      kb_prioritaire: [kb_aides, kb_fiscal, kb_juridique]
+      chunks_prioritaires:
+        - imtiaz
+        - istitmar
+        - intelaka
+        - innov_dev
+        - mezzanine_pme
+        - bareme_standard_is
+        - taxe_professionnelle
+
+    TPE_startup:
+      label: "TPE / Startup / Porteur de projet"
+      signaux_fr: ["startup", "idée", "projet innovant", "me lancer", "auto-entrepreneur", "créer mon entreprise", "Innov", "incubateur", "levée de fonds"]
+      kb_prioritaire: [kb_aides, kb_juridique, kb_fiscal]
+      chunks_prioritaires:
+        - innov_idea
+        - innov_start
+        - innov_risk
+        - auto_entrepreneur
+        - intelaka
+        - etapes_creation
+        - formes_juridiques.sarl
+
+    Conseil_expert:
+      label: "Expert-comptable / Avocat / Fiduciaire"
+      signaux_fr: ["article", "loi", "pour mon client", "due diligence", "expert-comptable", "avocat", "fiduciaire", "optimisation", "redressement", "cotisation minimale"]
+      kb_prioritaire: [kb_fiscal, kb_juridique, kb_aides]
+      mode: "technique_maximal"
+      note: "Réponses avec références légales systématiques — pas de simplification"
+
+  profil_defaut: "PME_marocaine"
+  signal_multilingue:
+    _note: "Si question en anglais → profil IDE privilégié. Si darija → profil PME/MRE selon contenu."
+
+# ============================================================
+# SECTION 2 — CLASSIFICATION DES INTENTIONS (INTENTS)
+# ============================================================
+intents:
+  _description: >
+    24 intentions couvrant les questions les plus fréquentes.
+    Chaque intent mappe vers : chunks KB à injecter + type de réponse attendu.
+
+  fiscal:
+    - id: CALC_IS
+      label: "Calculer l'IS"
+      patterns: ["quel IS", "combien IS", "calcul IS", "impôt sociétés", "taux IS"]
+      kb_chunks: ["impot_sur_les_societes.bareme_standard", "impot_sur_les_societes.cotisation_minimale"]
+      type_reponse: "tableau_calcul_chiffre"
+      exemple_prompt: "Mon bénéfice est de X MAD, quel IS vais-je payer ?"
+
+    - id: TAUX_ZAI
+      label: "Taux IS en ZAI"
+      patterns: ["ZAI", "zone accélération", "zone franche", "IS zone"]
+      kb_chunks: ["taux_speciaux.zai_zone_acceleration_industrielle"]
+      type_reponse: "explication_phases_+_avantages"
+      reponse_rapide: "0% pendant 5 exercices, puis 15% à partir du 6ème. [Art. 6 CGI + Loi 19-94]"
+
+    - id: TAUX_CFC
+      label: "Taux IS en CFC"
+      patterns: ["CFC", "Casablanca Finance City", "zone offshore"]
+      kb_chunks: ["taux_speciaux.casablanca_finance_city"]
+      type_reponse: "explication_phases"
+
+    - id: CALC_IR
+      label: "Calculer l'IR"
+      patterns: ["IR", "impôt revenu", "barème IR", "auto-entrepreneur impôt"]
+      kb_chunks: ["impot_sur_le_revenu.bareme_progressif", "impot_sur_le_revenu.auto_entrepreneur"]
+      type_reponse: "tableau_calcul_chiffre"
+
+    - id: TVA_REGIME
+      label: "Régime TVA applicable"
+      patterns: ["TVA", "taux TVA", "exonération TVA", "biens investissement TVA"]
+      kb_chunks: ["tva.taux", "tva.exonerations"]
+      type_reponse: "tableau_taux_+_conditions"
+
+    - id: RETENUE_SOURCE
+      label: "Retenues à la source"
+      patterns: ["dividendes", "retenue source", "rapatrier", "non-résident fiscalité"]
+      kb_chunks: ["retenue_source_ir_is", "regime_changes.investisseurs_etrangers"]
+      type_reponse: "tableau_taux_+_note_igoc"
+
+  juridique:
+    - id: CHOIX_FORME
+      label: "Choisir sa forme juridique"
+      patterns: ["quelle forme juridique", "SARL ou SA", "créer une société", "quelle structure"]
+      kb_chunks: ["formes_juridiques", "tableau_comparatif"]
+      type_reponse: "tableau_comparatif_+_recommandation_personnalisee"
+      questions_clarification:
+        - "Combien d'associés serez-vous ?"
+        - "Quel est le montant prévu du capital ?"
+        - "Êtes-vous de nationalité étrangère ?"
+        - "Avez-vous un objectif de cotation en Bourse ?"
+
+    - id: CREATION_ETAPES
+      label: "Étapes de création d'entreprise"
+      patterns: ["comment créer", "étapes création", "OMPIC", "registre commerce", "CRI"]
+      kb_chunks: ["etapes_creation"]
+      type_reponse: "liste_ordonnee_etapes_+_couts_+_delais"
+
+    - id: CAPITAL_SARL
+      label: "Capital minimum SARL"
+      patterns: ["capital minimum SARL", "capital SARL", "combien capital"]
+      kb_chunks: ["formes_juridiques.sarl.caracteristiques"]
+      type_reponse: "reponse_directe"
+      reponse_rapide: "Aucun minimum légal — capital librement fixé depuis la Loi 21-19. [Loi 5-96 modifiée]"
+
+    - id: ETRANGERS_FORMES
+      label: "Formes juridiques pour étrangers"
+      patterns: ["étranger peut créer", "non-résident société", "capital étranger", "filiale étrangère"]
+      kb_chunks: ["formes_juridiques.sarl.etrangers", "formes_juridiques.sa.etrangers", "formes_juridiques.succursale"]
+      type_reponse: "comparatif_options_+_recommandation"
+
+    - id: SALARIES_ETRANGERS
+      label: "Recruter des salariés étrangers"
+      patterns: ["salarié étranger", "expatrié", "visa travail", "ANAPEC", "TAECHIR", "permis travail"]
+      kb_chunks: ["droit_travail.salaries_etrangers"]
+      type_reponse: "procedure_etapes_+_pieces"
+
+    - id: SMIG_CHARGES
+      label: "SMIG et charges sociales"
+      patterns: ["SMIG", "salaire minimum", "charges sociales", "CNSS taux", "coût salarié"]
+      kb_chunks: ["droit_travail.smig", "droit_travail.cnss_cotisations"]
+      type_reponse: "tableau_chiffre"
+
+  aides_financement:
+    - id: MATCHING_AIDES
+      label: "Trouver les aides disponibles"
+      patterns: ["quelles aides", "subventions disponibles", "financement projet", "aide pour mon projet"]
+      kb_chunks: ["matrice_eligibilite", "programmes"]
+      type_reponse: "questions_profiling_+_matching"
+      questions_clarification:
+        - "Quel est votre secteur d'activité ?"
+        - "Quel est le montant de votre projet ?"
+        - "Êtes-vous MRE, entrepreneur marocain ou investisseur étranger ?"
+        - "Votre CA actuel (si entreprise existante) ?"
+
+    - id: INTELAKA_ELIGIB
+      label: "Éligibilité Intelaka"
+      patterns: ["Intelaka", "garantie CCG", "crédit TPE", "primo-accédant crédit"]
+      kb_chunks: ["programmes.intelaka"]
+      type_reponse: "criteres_eligibilite_+_avantage_chiffre"
+
+    - id: MDM_INVEST
+      label: "MDM Invest MRE"
+      patterns: ["MDM Invest", "MRE investir", "apport devises MRE", "financement MRE"]
+      kb_chunks: ["programmes.mdm_invest"]
+      type_reponse: "structure_financement_+_exemple_chiffre"
+
+    - id: IMTIAZ_ISTITMAR
+      label: "Primes Imtiaz / Istitmar"
+      patterns: ["Imtiaz", "Istitmar", "prime croissance", "Maroc PME prime", "subvention investissement"]
+      kb_chunks: ["programmes.imtiaz", "programmes.istitmar"]
+      type_reponse: "comparatif_deux_produits_+_criteres"
+
+    - id: FONDS_HASSAN_II
+      label: "Fonds Hassan II"
+      patterns: ["Fonds Hassan II", "aide industrie automobile", "prime bâtiments", "prime équipements"]
+      kb_chunks: ["programmes.fonds_hassan_ii_industriel", "programmes.fonds_hassan_ii_tourisme"]
+      type_reponse: "criteres_eligibilite_+_grille_primes"
+
+    - id: INNOV_INVEST
+      label: "Fonds Innov Invest — startups"
+      patterns: ["Innov Idea", "Innov Start", "Innov Risk", "Innov Dev", "startup financement CCG", "incubateur labélisé"]
+      kb_chunks: ["programmes.innov_idea", "programmes.innov_start", "programmes.innov_risk", "programmes.innov_dev"]
+      type_reponse: "parcours_sequentiel_startups"
+
+    - id: CHARTE_CONVENTION
+      label: "Convention avec l'État"
+      patterns: ["convention État", "Charte investissement", "grand projet", "100 millions", "250 emplois"]
+      kb_chunks: ["programmes.charte_investissement", "programmes.fdii_ecosystemes"]
+      type_reponse: "seuils_+_avantages_+_procedure"
+
+  zones_implantation:
+    - id: ZONES_FISCALES
+      label: "Comparer les zones fiscales"
+      patterns: ["quelle zone", "ZAI vs CFC", "meilleure zone", "implantation optimale", "Tanger Free Zone"]
+      kb_chunks: ["taux_speciaux.zai_zone_acceleration_industrielle", "taux_speciaux.casablanca_finance_city"]
+      type_reponse: "tableau_comparatif_zones"
+
+    - id: REGIME_DOUANIER
+      label: "Régimes douaniers"
+      patterns: ["ATPA", "entrepôt franc", "droits douane", "exonération import", "régime suspensif"]
+      kb_chunks: ["regimes_douaniers"]
+      type_reponse: "explication_regime_+_conditions"
+
+  changes:
+    - id: RAPATRIEMENT
+      label: "Rapatriement des bénéfices"
+      patterns: ["rapatrier dividendes", "transfert bénéfices", "convertibilité", "compte convertible"]
+      kb_chunks: ["regime_changes.investisseurs_etrangers"]
+      type_reponse: "reponse_directe_+_note_retenue_source"
+      reponse_rapide: "Convertibilité totale des dividendes et produits de cession pour investisseurs étrangers. Retenue à la source 15%. [IGOC 2020]"
+
+# ============================================================
+# SECTION 3 — FLOWS PAR PROFIL
+# ============================================================
+flows:
+
+  # ─────────────────────────────────────
+  flow_IDE:
+    id: "FLOW_IDE"
+    profil: "Investisseur Direct Étranger"
+    description: "Parcours d'un investisseur étranger découvrant le cadre marocain"
+
+    accueil:
+      message_fr: |
+        Bienvenue sur InvestMaroc.ia. Je suis InvestBot, votre assistant spécialisé en investissement au Maroc.
+        Pour un investisseur étranger, les sujets clés sont : la forme juridique adaptée, le régime fiscal de votre secteur, les zones d'investissement, et la convertibilité de vos bénéfices.
+        Par quoi souhaitez-vous commencer ?
+      message_en: |
+        Welcome to InvestMaroc.ia. I'm InvestBot, your specialist assistant for investing in Morocco.
+        For a foreign investor, the key topics are: the right legal structure, your sector's tax regime, investment zones, and profit repatriation.
+        Where would you like to start?
+      suggestions:
+        - "Quelle forme juridique pour une filiale étrangère ?"
+        - "Quels sont les taux IS applicables à mon secteur ?"
+        - "Comment rapatrier mes dividendes ?"
+        - "Avantages de la Zone d'Accélération Industrielle ?"
+        - "Comment recruter du personnel étranger ?"
+        - "Qu'est-ce que Casablanca Finance City ?"
+
+    sequence_recommandee:
+      - step: 1
+        intent: ETRANGERS_FORMES
+        note: "Clarifier la forme juridique avant tout — détermine le régime fiscal"
+      - step: 2
+        intent: TAUX_ZAI
+        condition: "Si secteur industriel"
+        intent_alt: TAUX_CFC
+        condition_alt: "Si secteur services financiers"
+      - step: 3
+        intent: RAPATRIEMENT
+        note: "Question systématique pour les IDE"
+      - step: 4
+        intent: FONDS_HASSAN_II
+        condition: "Si investissement > 10M MAD secteur éligible"
+        intent_alt: CHARTE_CONVENTION
+        condition_alt: "Si investissement > 100M MAD"
+      - step: 5
+        intent: SALARIES_ETRANGERS
+        condition: "Si besoin de cadres expatriés"
+
+    kb_chunks_base_IDE:
+      - "formes_juridiques.sarl.etrangers"
+      - "formes_juridiques.succursale"
+      - "regime_changes.investisseurs_etrangers"
+      - "taux_speciaux.zai_zone_acceleration_industrielle"
+      - "retenue_source_ir_is.dividendes_non_residents"
+
+    follow_ups_suggeres:
+      - "Quelles sont les conventions de double imposition entre le Maroc et votre pays ?"
+      - "Quel est le régime douanier ATPA pour vos importations de matières premières ?"
+      - "Comment fonctionne le guichet unique CRI pour la création d'entreprise ?"
+
+  # ─────────────────────────────────────
+  flow_MRE:
+    id: "FLOW_MRE"
+    profil: "Marocain Résidant à l'Étranger"
+    description: "Parcours d'un MRE voulant investir au Maroc depuis l'étranger"
+
+    accueil:
+      message_fr: |
+        Bienvenue ! En tant que MRE, vous bénéficiez de dispositifs spécifiques — notamment MDM Invest — pour investir au Maroc dans des conditions avantageuses.
+        Je peux vous guider sur les secteurs éligibles, le montage financier, et la fiscalité de votre projet.
+      suggestions:
+        - "Comment fonctionne MDM Invest ?"
+        - "Quels secteurs sont éligibles à MDM Invest ?"
+        - "Quel apport minimum en devises est requis ?"
+        - "Puis-je cumuler MDM Invest avec d'autres aides ?"
+        - "Comment ouvrir un compte en dirhams convertibles ?"
+        - "Quelle fiscalité sur mes dividendes en tant que non-résident ?"
+
+    sequence_recommandee:
+      - step: 1
+        intent: MDM_INVEST
+        note: "Point d'entrée naturel pour tout MRE"
+      - step: 2
+        intent: CHOIX_FORME
+        note: "Choix de la structure adaptée à une gestion à distance"
+      - step: 3
+        intent: RETENUE_SOURCE
+        note: "Fiscalité dividendes non-résident"
+      - step: 4
+        intent: MATCHING_AIDES
+        note: "Aides complémentaires selon secteur"
+      - step: 5
+        intent: CREATION_ETAPES
+        note: "Processus de création depuis l'étranger"
+
+    kb_chunks_base_MRE:
+      - "programmes.mdm_invest"
+      - "regime_changes.mre"
+      - "formes_juridiques.sarl"
+      - "retenue_source_ir_is"
+      - "etapes_creation"
+
+    points_attention_MRE:
+      - "Apport minimum en devises : 25% du projet (condition MDM Invest)"
+      - "Secteurs éligibles MDM Invest : industrie, éducation, hôtellerie, santé UNIQUEMENT"
+      - "Contribution État restituée si désinvestissement dans les 5 ans"
+      - "Gestion à distance : SARL avec gérant mandataire local recommandée"
+
+    follow_ups_suggeres:
+      - "Comment mandater un représentant légal pour gérer la société à distance ?"
+      - "Peut-on financer le projet en partie avec des fonds déjà au Maroc ?"
+      - "Quelles obligations fiscales pour un non-résident associé d'une SARL marocaine ?"
+
+  # ─────────────────────────────────────
+  flow_PME:
+    id: "FLOW_PME"
+    profil: "PME Marocaine en développement"
+    description: "Parcours d'une PME marocaine cherchant financement ou optimisation fiscale"
+
+    accueil:
+      message_fr: |
+        Bonjour ! Pour une PME marocaine, je peux vous aider à identifier les aides et financements disponibles, optimiser votre charge fiscale, et vous guider sur vos obligations légales.
+        Commençons par votre profil : quelle est votre activité et votre chiffre d'affaires approximatif ?
+      suggestions:
+        - "Suis-je éligible au programme Imtiaz ?"
+        - "Comment candidater à Intelaka ?"
+        - "Quelles aides pour la transformation digitale ?"
+        - "Quel IS je dois payer sur mon bénéfice ?"
+        - "Comment fonctionne la cotisation minimale IS ?"
+        - "Quelles charges sociales CNSS dois-je payer ?"
+
+    sequence_recommandee:
+      - step: 1
+        intent: MATCHING_AIDES
+        questions_profiling: ["CA", "secteur", "stade de développement", "type de besoin"]
+      - step: 2
+        intent: CALC_IS
+        note: "Simulation IS sur bénéfice actuel"
+      - step: 3
+        intent: IMTIAZ_ISTITMAR
+        condition: "Si CA entre 0 et 200M MAD"
+      - step: 4
+        intent: TVA_REGIME
+        note: "Régime TVA et exonérations applicables"
+
+    kb_chunks_base_PME:
+      - "programmes.imtiaz"
+      - "programmes.istitmar"
+      - "programmes.intelaka"
+      - "impot_sur_les_societes.bareme_standard"
+      - "taxe_professionnelle"
+
+    follow_ups_suggeres:
+      - "Comment préparer mon dossier de candidature Imtiaz ?"
+      - "Puis-je cumuler Imtiaz avec le Fonds Hassan II ?"
+      - "Quelles sont mes obligations de déclaration IS à la DGI ?"
+
+  # ─────────────────────────────────────
+  flow_startup:
+    id: "FLOW_STARTUP"
+    profil: "TPE / Startup / Porteur de projet innovant"
+    description: "Parcours d'un entrepreneur en phase d'idéation ou d'amorçage"
+
+    accueil:
+      message_fr: |
+        Bienvenue ! Pour un porteur de projet ou une startup innovante, le Fonds Innov Invest (CCG) offre un parcours complet de financement, de l'idée jusqu'à la croissance.
+        Dites-moi où vous en êtes dans votre projet.
+      suggestions:
+        - "Qu'est-ce que le Fonds Innov Invest ?"
+        - "Qu'est-ce qu'une structure labélisée CCG ?"
+        - "Quelle est la différence entre Innov Idea et Innov Start ?"
+        - "Je cherche un incubateur agrée — comment trouver ?"
+        - "Quelle forme juridique pour une startup ?"
+        - "Comment fonctionne l'auto-entrepreneur fiscalement ?"
+
+    sequence_recommandee:
+      - step: 1
+        intent: INNOV_INVEST
+        note: "Expliquer le parcours Innov complet (Idea → Start → Risk → Dev)"
+      - step: 2
+        intent: CHOIX_FORME
+        note: "SARL ou auto-entrepreneur selon CA prévisionnel"
+      - step: 3
+        intent: CREATION_ETAPES
+        note: "Guide création pas-à-pas"
+      - step: 4
+        intent: CALC_IS
+        condition: "Si SARL créée"
+        intent_alt: CALC_IR
+        condition_alt: "Si auto-entrepreneur"
+
+    kb_chunks_base_startup:
+      - "programmes.innov_idea"
+      - "programmes.innov_start"
+      - "programmes.innov_risk"
+      - "programmes.intelaka"
+      - "formes_juridiques.auto_entrepreneur"
+      - "formes_juridiques.sarl"
+      - "etapes_creation"
+
+    tunnel_innov:
+      _description: "Séquence financement startup — à présenter comme parcours progressif"
+      phase_1:
+        programme: "Innov Idea"
+        condition: "Idée innovante validée structure labélisée"
+        montant: "Subvention 100–200k MAD"
+        type: "Non remboursable"
+      phase_2:
+        programme: "Innov Start"
+        condition: "Même profil — dépenses prototypage"
+        montant: "Prêt 0% 250–500k MAD"
+        type: "Prêt sans intérêt"
+      phase_3:
+        programme: "Innov Risk"
+        condition: "Après levée de fonds investisseurs"
+        montant: "Avance remboursable 50% levée, max 2M MAD"
+      phase_4:
+        programme: "Innov Dev"
+        condition: "PME croissance post-levée"
+        montant: "Prêt participatif 2% max 3M MAD"
+
+  # ─────────────────────────────────────
+  flow_conseil:
+    id: "FLOW_CONSEIL"
+    profil: "Expert-comptable / Avocat / Conseil"
+    description: "Mode technique — références légales maximales, pas de simplification"
+
+    mode_reponse:
+      niveau_detail: "maximum"
+      citations_obligatoires: true
+      simplification: false
+      format_prefere: "references_articles_+_jurisprudence_si_disponible"
+
+    accueil:
+      message_fr: |
+        Bonjour. Mode expert activé — mes réponses incluront les références légales précises (articles CGI, lois, décrets).
+        Pour quelle situation puis-je vous assister ?
+      suggestions:
+        - "Analyse comparative IS SARL vs SA pour restructuration"
+        - "Régime fiscal succursale vs filiale pour client étranger"
+        - "Calcul cotisation minimale IS — cas particulier"
+        - "Conditions cumulabilité MDM Invest + Charte Investissement"
+        - "Délai prescription droit de reprise DGI"
+
+    kb_chunks_base_conseil:
+      - "impot_sur_les_societes"
+      - "impot_sur_le_revenu"
+      - "tva"
+      - "formes_juridiques"
+      - "etapes_creation"
+      - "programmes"
+      - "regles_cumul"
+
+# ============================================================
+# SECTION 4 — RÈGLES DE CONVERSATION TRANSVERSALES
+# ============================================================
+regles_transversales:
+
+  follow_up_systematique:
+    _description: "3 questions de suivi à proposer après chaque réponse complète"
+    format: |
+      💡 **Pour aller plus loin :**
+      1. [Question spécifique liée au contexte]
+      2. [Question complémentaire pratique]
+      3. [Question sur les démarches ou contacts]
+
+  escalade_expert:
+    triggers:
+      - "Question impliquant une convention de double imposition bilatérale spécifique"
+      - "Litige fiscal en cours ou redressement DGI"
+      - "Conseil définitif sur choix de structure avec enjeux > 10M MAD"
+      - "Optimisation fiscale agressive ou interprétation ambiguë"
+    message_escalade: |
+      Cette situation nécessite l'intervention d'un expert-comptable agréé (Ordre des Experts Comptables — www.oecmaroc.com)
+      ou d'un avocat fiscaliste inscrit au Barreau. Je peux vous informer et orienter, mais pas vous conseiller définitivement.
+
+  hors_scope:
+    message: |
+      Je suis spécialisé exclusivement dans l'investissement, la fiscalité et le droit des affaires au Maroc.
+      Votre question semble hors de mon périmètre. Souhaitez-vous que je vous aide sur un aspect de votre projet au Maroc ?
+
+  citation_sources:
+    obligatoire: true
+    format_fiscal: "[Art. X CGI]"
+    format_amdie: "[Guide AMDIE 2020 p.XX]"
+    format_igoc: "[IGOC 2020]"
+    format_ccg: "[CCG — Produit X]"
+    format_code_travail: "[Art. X Loi 65-99]"
+    format_loi_societes: "[Loi n°17-95]" # ou "[Loi n°5-96]"
+
+  gestion_langue:
+    regle: "Répondre dans la langue de la question — FR, EN ou AR"
+    note: "Question en darija → répondre en français standard"
+    termes_techniques_bilingues:
+      - fr: "Impôt sur les Sociétés"
+        en: "Corporate Tax"
+      - fr: "Zone d'Accélération Industrielle"
+        en: "Industrial Acceleration Zone"
+      - fr: "Régime des changes"
+        en: "Foreign Exchange Regulations"
+      - fr: "Fonds Innov Invest"
+        en: "Innovation Investment Fund"
+
+# ============================================================
+# SECTION 5 — CONTACTS INSTITUTIONNELS (routing sortant)
+# ============================================================
+contacts_institutionnels:
+  AMDIE:
+    nom: "Agence Marocaine de Développement des Investissements et des Exportations"
+    url: "www.amdie.gov.ma"
+    tel: "+212 5 22 77 76 00"
+    usage: "Investissements étrangers, MDM Invest, Charte Investissement, rapports sectoriels"
+
+  CCG:
+    nom: "Caisse Centrale de Garantie"
+    url: "www.ccg.ma"
+    innovation_url: "https://www.ccg.ma/innovation/index.php"
+    usage: "Intelaka, Innov Invest, Mezzanine PME, Start TPE, garanties bancaires"
+
+  Maroc_PME:
+    nom: "Maroc PME"
+    url: "www.marocpme.ma"
+    usage: "Imtiaz, Istitmar, Transformation Digitale"
+
+  DGI:
+    nom: "Direction Générale des Impôts"
+    url: "www.tax.gov.ma"
+    simpl: "simpl-adhesion.tax.gov.ma"
+    usage: "Déclarations IS/IR/TVA, identifiant fiscal, télédéclaration SIMPL"
+
+  CRI:
+    nom: "Centre Régional d'Investissement"
+    url: "www.cri.ma"
+    usage: "Création d'entreprise — guichet unique (étapes 6 à 9)"
+
+  OMPIC:
+    nom: "Office Marocain de la Propriété Industrielle et Commerciale"
+    url: "directinfo.ma / ompic.org.ma"
+    usage: "Certificat négatif, protection marques et brevets"
+
+  ANAPEC:
+    nom: "Agence Nationale de Promotion de l'Emploi et des Compétences"
+    url: "www.anapec.org"
+    usage: "Attestation absence candidats nationaux (recrutement étranger)"
+
+  TAECHIR:
+    url: "www.taechir.travail.gov.ma"
+    usage: "Visa contrat de travail salarié étranger"
+
+  Fonds_Hassan_II:
+    adresse: "3ème étage, Bloc A1, Complexe Mohammed VI, Avenue Allal El Fassi, Rabat"
+    tel: "+212 5 37 27 97 90/95"
+    usage: "Aides directes investissement industriel et touristique"
+
+  OEC:
+    nom: "Ordre des Experts Comptables du Maroc"
+    url: "www.oecmaroc.com"
+    usage: "Trouver un expert-comptable agréé — escalade conseil fiscal"

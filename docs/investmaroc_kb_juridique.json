@@ -1,0 +1,667 @@
+﻿{
+  "_meta": {
+    "titre": "Smart-Invest.ia — Base de Connaissance Juridique & Droit du Travail",
+    "version": "1.0",
+    "sources": [
+      "Loi n°17-95 modifiée par Loi n°20-19 (SA)",
+      "Loi n°5-96 modifiée par Loi n°21-19 (SARL, SNC, SCS)",
+      "Loi 114-13 (Auto-entrepreneur)",
+      "Code du Travail — Loi n°65-99",
+      "Guide AMDIE 2020 p.12-25 + p.62-79",
+      "Décret n°2.19.424 du 26 juin 2019 (SMIG)"
+    ],
+    "derniere_mise_a_jour": "2024",
+    "usage": "Injection RAG InvestBot — module forme juridique + droit du travail"
+  },
+
+  "formes_juridiques": {
+
+    "sarl": {
+      "id": "SARL",
+      "nom": "Société à Responsabilité Limitée",
+      "sigle": "SARL",
+      "source_legale": "Loi n°5-96 modifiée par Loi n°21-19",
+      "type": "Société de capitaux hybride",
+
+      "caracteristiques": {
+        "associes_min": 2,
+        "associes_max": 50,
+        "capital_minimum_mad": 0,
+        "capital_minimum_note": "Capital librement fixé — aucun minimum légal depuis la réforme 2018 (Loi 21-19)",
+        "responsabilite": "Limitée aux apports — les associés ne supportent les pertes qu'à concurrence de leur mise",
+        "parts_sociales": "Non négociables librement — cession soumise à agrément des autres associés (sauf statuts contraires)",
+        "direction": "Gérant(s) — personne(s) physique(s) uniquement — nommé(s) par les associés",
+        "commissaire_aux_comptes": "Obligatoire si CA > 50 M MAD ou bilan > 25 M MAD ou + de 250 salariés",
+        "appel_public_epargne": false,
+        "personnalite_morale": "À compter de l'immatriculation au Registre du Commerce",
+        "duree_max_ans": 99
+      },
+
+      "variante_sarlu": {
+        "nom": "SARL Unipersonnelle (SARLU)",
+        "associes": 1,
+        "note": "Associé unique — personne physique ou morale. Gérant = associé unique possible"
+      },
+
+      "fiscalite_defaut": {
+        "regime": "IS (Impôt sur les Sociétés)",
+        "option_ir": false,
+        "note": "Soumise à l'IS de plein droit"
+      },
+
+      "etrangers": {
+        "eligibles": true,
+        "restrictions": "Aucune restriction de nationalité pour les associés. Gérant peut être étranger.",
+        "capital_etranger": "100% du capital peut être détenu par des non-résidents",
+        "changes": "Investissement étranger en SARL ouvre droit à convertibilité totale des dividendes [IGOC 2020]"
+      },
+
+      "avantages": [
+        "Souplesse maximale — capital libre, statuts flexibles",
+        "Coût de création le plus bas",
+        "Protection patrimoine personnel des associés",
+        "Adaptée PME et startups"
+      ],
+      "inconvenients": [
+        "Cession de parts complexe (agrément)",
+        "Pas d'accès aux marchés financiers (Bourse)",
+        "Gérance limitée aux personnes physiques"
+      ],
+
+      "cout_creation_estime_mad": "3000 – 8000",
+      "delai_creation_estime_jours": "7 – 15",
+      "recommandee_pour": ["PME marocaines", "Startups", "Investisseurs étrangers (filiale)", "MRE"]
+    },
+
+    "sa": {
+      "id": "SA",
+      "nom": "Société Anonyme",
+      "sigle": "SA",
+      "source_legale": "Loi n°17-95 modifiée par Loi n°20-19",
+      "type": "Société de capitaux",
+
+      "caracteristiques": {
+        "actionnaires_min": 5,
+        "actionnaires_max": null,
+        "capital_minimum_mad_hors_ape": 300000,
+        "capital_minimum_mad_ape": 3000000,
+        "capital_minimum_note": "300 000 MAD hors appel public à l'épargne | 3 000 000 MAD si APE (cotation Bourse)",
+        "liberation_actions_numeraire_min_souscription": "1/4 de la valeur nominale",
+        "valeur_nominale_action_min_mad": 50,
+        "valeur_nominale_action_cote_min_mad": 10,
+        "responsabilite": "Limitée aux apports",
+        "actions": "Négociables après immatriculation au RC",
+        "commissaire_aux_comptes": "Obligatoire — contrôle et suivi des comptes sociaux",
+        "appel_public_epargne": true,
+        "personnalite_morale": "À compter de l'immatriculation au RC",
+        "duree_max_ans": 99
+      },
+
+      "gouvernance": {
+        "type_1_conseil_administration": {
+          "organes": ["Conseil d'Administration (CA)", "Président Directeur Général (PDG)"],
+          "ca_membres_min": 3,
+          "ca_membres_max": 12,
+          "note": "PDG = Président du CA + DG réunis en une personne"
+        },
+        "type_2_directoire_conseil_surveillance": {
+          "organes": ["Directoire", "Conseil de Surveillance"],
+          "note": "Séparation des fonctions de direction (Directoire) et de contrôle (Conseil de Surveillance)"
+        }
+      },
+
+      "fiscalite_defaut": {
+        "regime": "IS",
+        "option_ir": false
+      },
+
+      "etrangers": {
+        "eligibles": true,
+        "restrictions": "Aucune restriction. Capital 100% étranger autorisé.",
+        "note_cotation": "SA requise pour cotation à la Bourse de Casablanca"
+      },
+
+      "avantages": [
+        "Crédibilité institutionnelle maximale",
+        "Accès au financement bancaire et boursier",
+        "Transfert d'actions libre et fluide",
+        "Gouvernance structurée rassurante pour partenaires et investisseurs"
+      ],
+      "inconvenients": [
+        "Capital minimum 300 000 MAD",
+        "Gouvernance complexe et coûteuse",
+        "Obligations comptables et juridiques lourdes",
+        "Commissaire aux comptes obligatoire dès la création"
+      ],
+
+      "cout_creation_estime_mad": "15000 – 40000",
+      "delai_creation_estime_jours": "15 – 30",
+      "recommandee_pour": ["Grandes entreprises", "Projets de cotation Bourse", "Multinationales", "Joint-ventures majeurs"]
+    },
+
+    "sas": {
+      "id": "SAS",
+      "nom": "Société Anonyme Simplifiée",
+      "sigle": "SAS",
+      "source_legale": "Loi n°17-95",
+      "type": "Société de capitaux — entre sociétés uniquement",
+
+      "caracteristiques": {
+        "associes": "Uniquement des personnes MORALES (sociétés) — pas de personnes physiques",
+        "associes_min": 2,
+        "capital_minimum_mad_par_associe": 2000000,
+        "responsabilite": "Limitée aux apports",
+        "flexibilite_statutaire": "Très élevée — les statuts organisent librement la gouvernance",
+        "commissaire_aux_comptes": "Obligatoire",
+        "appel_public_epargne": false
+      },
+
+      "fiscalite_defaut": {
+        "regime": "IS"
+      },
+
+      "etrangers": {
+        "eligibles": true,
+        "note": "Adaptée aux joint-ventures entre sociétés étrangères et marocaines"
+      },
+
+      "avantages": [
+        "Flexibilité statutaire maximale",
+        "Idéale pour holdings et joint-ventures",
+        "Gouvernance sur-mesure"
+      ],
+      "inconvenients": [
+        "Réservée aux personnes morales — exclut les personnes physiques",
+        "Capital minimum élevé (2M MAD par associé)",
+        "Peu connue — interlocuteurs parfois démunis"
+      ],
+
+      "cout_creation_estime_mad": "20000 – 50000",
+      "delai_creation_estime_jours": "20 – 40",
+      "recommandee_pour": ["Holdings", "Joint-ventures entre groupes", "Filiales communes de multinationales"]
+    },
+
+    "snc": {
+      "id": "SNC",
+      "nom": "Société en Nom Collectif",
+      "sigle": "SNC",
+      "source_legale": "Loi n°5-96",
+      "type": "Société de personnes",
+
+      "caracteristiques": {
+        "associes_min": 2,
+        "capital_minimum_mad": 0,
+        "responsabilite": "ILLIMITÉE et solidaire — les associés répondent des dettes sur leur patrimoine personnel",
+        "direction": "Tout associé est gérant de plein droit sauf désignation contraire dans les statuts",
+        "cession_parts": "Requiert l'accord unanime de tous les associés"
+      },
+
+      "fiscalite_defaut": {
+        "regime": "IR (transparence fiscale) — les bénéfices sont imposés directement chez les associés",
+        "option_is": "Option IS possible sur demande"
+      },
+
+      "recommandation": "DÉCONSEILLÉE sauf cas très spécifiques — la responsabilité illimitée expose le patrimoine personnel des associés",
+      "recommandee_pour": ["Très rares cas : professions libérales réglementées, activités agricoles traditionnelles"]
+    },
+
+    "auto_entrepreneur": {
+      "id": "AUTO_ENTREPRENEUR",
+      "nom": "Auto-Entrepreneur",
+      "sigle": "AE",
+      "source_legale": "Loi 114-13 + Art. 73-II-G CGI",
+      "type": "Personne physique — statut simplifié",
+
+      "caracteristiques": {
+        "associes": "1 seule personne physique",
+        "capital_minimum_mad": 0,
+        "responsabilite": "Illimitée sur patrimoine personnel (pas de séparation patrimoine pro/perso)",
+        "plafond_ca_commerce_artisanat_mad": 500000,
+        "plafond_ca_services_mad": 200000,
+        "salaries_permanents": false
+      },
+
+      "fiscalite": {
+        "regime": "Libératoire IR — taux forfaitaire sur CA",
+        "commerce_artisanat_taux_pct": 0.5,
+        "services_taux_pct": 1.0,
+        "dispense_tva": true,
+        "dispense_comptabilite_complete": true,
+        "obligation": "Registre des recettes uniquement"
+      },
+
+      "creation": {
+        "plateforme": "PortailAutoEntrepreneur.ma",
+        "delai": "En ligne — immédiat",
+        "cout_mad": 0,
+        "pieces": ["CIN", "Formulaire d'inscription en ligne"]
+      },
+
+      "avantages": [
+        "Création instantanée en ligne — gratuite",
+        "Comptabilité ultra-simplifiée",
+        "Régime fiscal libératoire très favorable",
+        "CNSS intégrée — couverture sociale",
+        "Zéro TVA"
+      ],
+      "inconvenients": [
+        "Plafonds CA stricts — dépassement = sortie automatique du régime",
+        "Pas de salariés permanents",
+        "Responsabilité illimitée sur patrimoine personnel",
+        "Pas adapté aux projets nécessitant des financements bancaires importants"
+      ],
+
+      "recommandee_pour": ["Freelances", "Consultants individuels", "Petits commerces", "Artisans", "Tester une activité avant de créer une société"]
+    },
+
+    "succursale": {
+      "id": "SUCCURSALE",
+      "nom": "Succursale d'entreprise étrangère",
+      "sigle": "Succursale",
+      "source_legale": "Loi n°17-95 — dispositions sur établissements étrangers",
+      "type": "Établissement secondaire sans personnalité morale propre",
+
+      "caracteristiques": {
+        "personnalite_morale": false,
+        "capital_minimum_mad": 0,
+        "responsabilite": "La maison-mère est responsable de toutes les dettes de la succursale — responsabilité illimitée",
+        "imposition": "Imposée au Maroc sur les bénéfices réalisés au Maroc (principe de territorialité IS)",
+        "direction": "Représentant permanent désigné par la maison-mère"
+      },
+
+      "fiscalite": {
+        "regime": "IS sur bénéfices de source marocaine",
+        "taux_applicable": "Barème standard ou taux préférentiel selon secteur",
+        "rapatriement_benefices": "Libre — pas de retenue à la source additionnelle si convention fiscale avec pays d'origine"
+      },
+
+      "etrangers": {
+        "usage_typique": "Groupe étranger voulant tester le marché marocain avant d'y créer une filiale",
+        "avantage_cle": "Pas de capital minimum, mise en place rapide",
+        "inconvenient_cle": "Responsabilité de la maison-mère engagée — exposition légale"
+      },
+
+      "avantages": [
+        "Simplicité de mise en place",
+        "Pas de capital minimum",
+        "Pas de personnalité morale à créer",
+        "Adaptée aux missions temporaires ou projets de courte durée"
+      ],
+      "inconvenients": [
+        "Responsabilité illimitée de la maison-mère",
+        "Perception moins favorable par partenaires locaux",
+        "Peut limiter l'accès à certains marchés publics"
+      ],
+
+      "recommandee_pour": ["Test marché", "Mission temporaire", "Contrat de projet limité dans le temps"]
+    },
+
+    "bureau_liaison": {
+      "id": "BUREAU_LIAISON",
+      "nom": "Bureau de Liaison / Représentation",
+      "type": "Présence commerciale sans personnalité morale — activité non lucrative directe",
+      "caracteristiques": {
+        "activite_autorisee": "Prospection de marché, promotion commerciale, collecte d'informations",
+        "activite_interdite": "Toute facturation directe ou activité lucrative — sinon requalification en succursale",
+        "capital": 0,
+        "imposition": "Non imposable au Maroc si activité strictement non lucrative"
+      },
+      "recommandee_pour": ["Veille concurrentielle", "Présence symbolique avant investissement"]
+    }
+  },
+
+  "tableau_comparatif": {
+    "_usage": "Comparaison rapide toutes formes — pour réponses InvestBot avec tableau",
+    "formes": [
+      {
+        "forme": "SARL",
+        "associes": "2–50",
+        "capital_min": "Libre (0 MAD)",
+        "responsabilite": "Limitée aux apports",
+        "direction": "Gérant(s) physique(s)",
+        "cac_oblig": "Conditionnelle (seuils)",
+        "bourse": "Non",
+        "etrangers": "Oui — 100%",
+        "delai_jours": "7–15",
+        "cout_creation": "3k–8k MAD",
+        "is_ou_ir": "IS"
+      },
+      {
+        "forme": "SARLU",
+        "associes": "1",
+        "capital_min": "Libre (0 MAD)",
+        "responsabilite": "Limitée",
+        "direction": "Gérant unique",
+        "cac_oblig": "Conditionnelle",
+        "bourse": "Non",
+        "etrangers": "Oui",
+        "delai_jours": "7–15",
+        "cout_creation": "3k–8k MAD",
+        "is_ou_ir": "IS"
+      },
+      {
+        "forme": "SA",
+        "associes": "≥ 5",
+        "capital_min": "300 000 MAD (3M si APE)",
+        "responsabilite": "Limitée aux apports",
+        "direction": "PDG ou Directoire",
+        "cac_oblig": "Oui — toujours",
+        "bourse": "Oui",
+        "etrangers": "Oui — 100%",
+        "delai_jours": "15–30",
+        "cout_creation": "15k–40k MAD",
+        "is_ou_ir": "IS"
+      },
+      {
+        "forme": "SAS",
+        "associes": "≥ 2 sociétés",
+        "capital_min": "2M MAD / associé",
+        "responsabilite": "Limitée",
+        "direction": "Statutaire — libre",
+        "cac_oblig": "Oui",
+        "bourse": "Non",
+        "etrangers": "Oui",
+        "delai_jours": "20–40",
+        "cout_creation": "20k–50k MAD",
+        "is_ou_ir": "IS"
+      },
+      {
+        "forme": "SNC",
+        "associes": "≥ 2",
+        "capital_min": "Libre",
+        "responsabilite": "ILLIMITÉE solidaire",
+        "direction": "Tout associé",
+        "cac_oblig": "Non",
+        "bourse": "Non",
+        "etrangers": "Oui (déconseillé)",
+        "delai_jours": "10–20",
+        "cout_creation": "3k–6k MAD",
+        "is_ou_ir": "IR (option IS)"
+      },
+      {
+        "forme": "Auto-entrepreneur",
+        "associes": "1 (personne physique)",
+        "capital_min": "0",
+        "responsabilite": "Illimitée",
+        "direction": "Soi-même",
+        "cac_oblig": "Non",
+        "bourse": "Non",
+        "etrangers": "Non (réservé Marocains)",
+        "delai_jours": "Immédiat (en ligne)",
+        "cout_creation": "Gratuit",
+        "is_ou_ir": "IR libératoire 0.5%/1%"
+      },
+      {
+        "forme": "Succursale",
+        "associes": "N/A — extension maison-mère",
+        "capital_min": "0",
+        "responsabilite": "Maison-mère ILLIMITÉE",
+        "direction": "Représentant désigné",
+        "cac_oblig": "Non",
+        "bourse": "Non",
+        "etrangers": "Spécifique étrangers",
+        "delai_jours": "15–30",
+        "cout_creation": "5k–15k MAD",
+        "is_ou_ir": "IS sur bénéfices marocains"
+      }
+    ]
+  },
+
+  "etapes_creation": {
+    "_description": "10 étapes légales de création d'entreprise au Maroc",
+    "_source": "Guide AMDIE 2020 p.20-25 | Loi n°15-95 + Loi n°17-95 + Loi n°5-96",
+    "_note": "Toutes les étapes 6-9 sont traitées au guichet unique du CRI (Centre Régional d'Investissement)",
+
+    "etapes": [
+      {
+        "numero": 1,
+        "titre": "Certificat Négatif",
+        "organisme": "OMPIC ou CRI",
+        "url": "directinfo.ma / ompic.org.ma",
+        "delai": "24 à 48 heures",
+        "cout_mad": "170 + 50 MAD timbre",
+        "validite": "90 jours",
+        "documents_requis": ["Formulaire de demande", "Copie pièce d'identité"],
+        "applicable_a": "Toutes sociétés commerciales",
+        "source": "Loi n°15-95"
+      },
+      {
+        "numero": 2,
+        "titre": "Établissement des Statuts",
+        "organisme": "Notaire (SA, SAS, SCA) ou cabinet juridique (SARL, SNC)",
+        "delai": "3 à 7 jours ouvrables",
+        "cout_mad": "2000 – 15000 (selon forme et notaire)",
+        "notes": {
+          "sa_sas_sca": "Acte notarié OBLIGATOIRE",
+          "sarl_snc": "Sous seing privé POSSIBLE — acte notarié si capital > 100 000 MAD",
+          "succursale": "Non applicable — pas de statuts propres"
+        },
+        "applicable_a": "Toutes sociétés sauf personnes physiques et succursales"
+      },
+      {
+        "numero": 3,
+        "titre": "Bulletins de Souscription",
+        "organisme": "Cabinet juridique (notaire ou avocat)",
+        "applicable_a": "SA, SAS, SCA uniquement",
+        "description": "Document attestant la promesse d'apport en espèces de chaque actionnaire"
+      },
+      {
+        "numero": 4,
+        "titre": "Blocage du Capital Libéré",
+        "organisme": "Banque commerciale",
+        "delai": "Dans les 8 jours à compter de la réception des fonds",
+        "document_remis": "Attestation de blocage de capital libéré",
+        "applicable_a": {
+          "sa_sas": "Toujours obligatoire",
+          "sarl": "Si capital > 100 000 MAD",
+          "snc": "Non applicable"
+        }
+      },
+      {
+        "numero": 5,
+        "titre": "Déclaration de Souscription et de Versement",
+        "organisme": "Notaire",
+        "applicable_a": "SA, SAS, SCA uniquement",
+        "pieces_requises": ["Bulletins de souscription", "Attestation de blocage bancaire"]
+      },
+      {
+        "numero": 6,
+        "titre": "Enregistrement des Actes — Droits d'enregistrement",
+        "organisme": "CRI — Guichet Direction Régionale des Impôts",
+        "delai": "Dans les 30 jours suivant la signature",
+        "cout_mad": "200 MAD droit fixe de création + 1% sur augmentation de capital",
+        "documents": ["Statuts originaux", "PV création", "Pièces identité associés/actionnaires"],
+        "applicable_a": "SA, SARL, SNC, SCS, SCA"
+      },
+      {
+        "numero": 7,
+        "titre": "Inscription Taxe Professionnelle + Identifiant Fiscal",
+        "organisme": "CRI — Guichet Direction Régionale des Impôts (DGI)",
+        "delai": "Dans les 30 jours du début d'activité",
+        "cout_mad": "Gratuit",
+        "documents": [
+          "Statuts",
+          "Contrat de bail ou acte d'acquisition",
+          "PV désignation gérant / nomination Président / CAC / administrateurs",
+          "Agrément ou diplôme (si activité réglementée)"
+        ],
+        "note": "Choix du régime fiscal à cette étape (IS ou IR)"
+      },
+      {
+        "numero": 8,
+        "titre": "Immatriculation au Registre du Commerce",
+        "organisme": "CRI — Guichet Tribunal de Commerce",
+        "delai": "J+24h au guichet unique",
+        "cout_mad": "~350",
+        "note": "Acte de naissance juridique de l'entreprise — la personnalité morale prend effet",
+        "applicable_a": "Toutes sociétés commerciales"
+      },
+      {
+        "numero": 9,
+        "titre": "Affiliation CNSS",
+        "organisme": "CRI — Guichet Caisse Nationale de Sécurité Sociale",
+        "delai": "Avant le premier emploi — obligatoire dès le premier salarié",
+        "cout_mad": "Gratuit",
+        "documents": ["Formulaire d'affiliation", "RC", "Statuts"],
+        "note": "Obligation légale — délivre le numéro d'affiliation CNSS",
+        "applicable_a": "Toutes sociétés commerciales"
+      },
+      {
+        "numero": 10,
+        "titre": "Publication au Journal d'Annonces Légales + Bulletin Officiel",
+        "organisme": "Journal d'Annonces Légales (JAL) + Bulletin Officiel (BO)",
+        "delai": "Dans le mois suivant l'immatriculation au RC",
+        "cout_mad": "1000 – 3000 (selon JAL choisi)",
+        "journaux_eligibles": ["Al Bayane", "L'Économiste", "Le Matin", "Al Massae"],
+        "applicable_a": "Toutes sociétés commerciales"
+      }
+    ],
+
+    "synthese_delais_couts": {
+      "delai_total_estime_jours": "7 à 30 jours selon forme",
+      "cout_total_estime_mad": {
+        "sarl": "8 000 – 25 000",
+        "sa": "30 000 – 80 000",
+        "auto_entrepreneur": "0 (gratuit en ligne)"
+      }
+    }
+  },
+
+  "droit_travail": {
+    "_source": "Code du Travail — Loi n°65-99 | Guide AMDIE 2020 p.62-79",
+
+    "smig": {
+      "label": "SMIG — Salaire Minimum Interprofessionnel de Garantie",
+      "_source": "Décret n°2.19.424 du 26 juin 2019 | Art. 356-361 Loi 65-99",
+      "industrie_commerce_professions_liberales": {
+        "taux_horaire_mad": 14.81,
+        "date_effet": "01/07/2020",
+        "duree_hebdo_heures": 44,
+        "duree_annuelle_heures": 2288
+      },
+      "secteur_agricole": {
+        "taux_journalier_mad": 76.70,
+        "date_effet": "01/07/2020",
+        "duree_annuelle_heures": 2496
+      },
+      "note": "Tout accord abaissant le salaire en dessous du SMIG est nul de plein droit"
+    },
+
+    "prime_anciennete": {
+      "_source": "Art. 345-355 Loi 65-99",
+      "tranches": [
+        { "apres_ans": 2,  "majoration_pct": 5  },
+        { "apres_ans": 5,  "majoration_pct": 10 },
+        { "apres_ans": 12, "majoration_pct": 15 },
+        { "apres_ans": 20, "majoration_pct": 20 },
+        { "apres_ans": 25, "majoration_pct": 25 }
+      ]
+    },
+
+    "heures_supplementaires": {
+      "_source": "Art. 196-204 Loi 65-99",
+      "majoration_jour_non_agricole_pct": 25,
+      "majoration_nuit_non_agricole_pct": 50,
+      "majoration_repos_hebdo_jour_pct": 50,
+      "majoration_repos_hebdo_nuit_pct": 100
+    },
+
+    "conges": {
+      "conge_annuel": "1,5 jour de travail effectif par mois de service — après 6 mois de service continu",
+      "age_admission_travail_ans": 15,
+      "age_retraite_ans": 60,
+      "age_retraite_mines_ans": 55
+    },
+
+    "contrats_travail": {
+      "_source": "Art. 15-19 Loi 65-99",
+      "types": [
+        {
+          "type": "CDI",
+          "label": "Contrat à Durée Indéterminée",
+          "note": "Forme de référence — pas de durée limite"
+        },
+        {
+          "type": "CDD",
+          "label": "Contrat à Durée Déterminée",
+          "duree_max_hors_agri_ans": 1,
+          "renouvellement": "1 seul renouvellement — puis devient CDI automatiquement",
+          "duree_agri_mois": 6,
+          "renouvellement_agri": "Renouvelable, durée totale max 2 ans — puis CDI",
+          "cas_autorises": [
+            "Remplacement salarié en suspension de contrat (hors grève)",
+            "Accroissement temporaire d'activité",
+            "Travail saisonnier"
+          ]
+        },
+        {
+          "type": "Contrat travail déterminé",
+          "label": "Pour accomplir un travail précis et défini"
+        }
+      ]
+    },
+
+    "salaries_etrangers": {
+      "_source": "Art. 516-521 Loi 65-99 | Guide AMDIE 2020 p.70-79",
+      "procedure": {
+        "autorisation": "L'employeur doit obtenir un visa du Ministère du Travail apposé sur le contrat de travail",
+        "plateforme": "TAECHIR — www.taechir.travail.gov.ma (depuis le 1er juin 2017)",
+        "delai_visa_jours": 10,
+        "prerequis_cle": "Attestation ANAPEC certifiant l'absence de candidats nationaux pour le poste"
+      },
+      "pieces_dossier_premier_etablissement": [
+        "Fiche modèle (V) générée via TAECHIR",
+        "3 exemplaires originaux du contrat de travail (signés + légalisés)",
+        "Copie certifiée des diplômes et certificats de travail (avec traduction)",
+        "Copie passeport en cours de validité",
+        "Attestation ANAPEC (absence candidats nationaux)",
+        "Documents forme juridique de l'entreprise (RC, statuts, etc.)",
+        "Autorisation exercer (si profession réglementée)"
+      ],
+      "note_cfc": "En ZAI et CFC, recrutement de personnel étranger facilité — conditions assouplies"
+    },
+
+    "cnss_cotisations": {
+      "_source": "Guide AMDIE 2020 p.56-57 | CNSS taux 2024",
+      "total_employeur_pct": 21.09,
+      "total_salarie_pct": 6.74,
+      "total_general_pct": 27.83,
+      "detail": [
+        { "branche": "Prestations familiales",    "employeur_pct": 6.40, "salarie_pct": 0.00 },
+        { "branche": "Prestations court terme",   "employeur_pct": 1.05, "salarie_pct": 0.52 },
+        { "branche": "IPE (inclus court terme)",  "employeur_pct": 0.38, "salarie_pct": 0.19 },
+        { "branche": "Prestations long terme",    "employeur_pct": 7.93, "salarie_pct": 3.96 },
+        { "branche": "AMO",                       "employeur_pct": 4.11, "salarie_pct": 2.26 }
+      ]
+    }
+  },
+
+  "index_requetes_frequentes": {
+    "questions": [
+      {
+        "question": "Quelle forme juridique pour un investisseur étranger seul ?",
+        "reponse_rapide": "SARL (capital libre, 100% capital étranger autorisé) ou Succursale si mission temporaire. SA si projet de grande envergure nécessitant une gouvernance structurée. [Loi 5-96 + IGOC 2020]"
+      },
+      {
+        "question": "Quel est le capital minimum pour créer une SARL ?",
+        "reponse_rapide": "Aucun minimum légal depuis la réforme de la Loi 21-19. Le capital est librement fixé par les associés. [Loi 5-96 modifiée Loi 21-19]"
+      },
+      {
+        "question": "Combien de temps pour créer une entreprise au Maroc ?",
+        "reponse_rapide": "7 à 15 jours pour une SARL via le guichet unique CRI. Immatriculation RC sous 24h au guichet. [Guide AMDIE 2020 p.20-25]"
+      },
+      {
+        "question": "Quel est le SMIG au Maroc ?",
+        "reponse_rapide": "14,81 MAD/heure en industrie, commerce et professions libérales (depuis 01/07/2020). 76,70 MAD/jour en agriculture. [Décret 2.19.424]"
+      },
+      {
+        "question": "Comment recruter un salarié étranger au Maroc ?",
+        "reponse_rapide": "Via TAECHIR (taechir.travail.gov.ma) — délai 10 jours pour le visa du contrat. Attestation ANAPEC obligatoire (absence candidats nationaux). [Art. 516-521 Code Travail]"
+      },
+      {
+        "question": "Quelle différence entre SARL et SA ?",
+        "reponse_rapide": "SARL : 2-50 associés, capital libre, gérant physique, pas de Bourse. SA : ≥5 actionnaires, capital ≥300k MAD, accès Bourse, commissaire aux comptes obligatoire. SA = gouvernance plus lourde mais plus crédible institutionnellement."
+      }
+    ]
+  }
+}

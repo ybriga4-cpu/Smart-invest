@@ -1,0 +1,824 @@
+﻿{
+  "_meta": {
+    "titre": "Smart-Invest.ia — Base de Connaissance Aides & Financements",
+    "version": "1.0",
+    "nb_programmes": 16,
+    "organismes_couverts": ["CCG", "Maroc PME", "FDII", "Fonds Hassan II", "MDM Invest / AMDIE", "Fonds Innov Invest"],
+    "sources": [
+      "Guide AMDIE 2020 (Guide des Affaires — FR + EN)",
+      "CCG — Fiches produits 2020",
+      "Fonds Hassan II — Convention-cadre 15 mars 2016",
+      "FDII — Plan d'Accélération Industrielle 2014-2020",
+      "Loi de Finances 2015 (création FDII)",
+      "Banque Mondiale / Fonds Innov Invest"
+    ],
+    "derniere_mise_a_jour": "2024",
+    "usage": "Injection RAG InvestBot — moteur de matching éligibilité — NE PAS modifier sans vérification source officielle",
+    "contacts": {
+      "CCG": "www.ccg.ma",
+      "Maroc_PME": "www.marocpme.ma",
+      "AMDIE": "www.amdie.gov.ma",
+      "Fonds_Hassan_II": "Complexe administratif Mohammed VI — Rabat — +212 5 37 27 97 90"
+    }
+  },
+
+  "programmes": {
+
+    "intelaka": {
+      "id": "INTELAKA",
+      "nom_complet": "Intelaka — Programme de financement des TPE/jeunes entreprises",
+      "organisme": "CCG (Caisse Centrale de Garantie)",
+      "type_aide": "Garantie bancaire",
+      "source": "CCG — Fiche produit Intelaka 2020 | Guide AMDIE 2020 p.28-29",
+      "objectif": "Garantir les crédits d'investissement et d'exploitation des TPE et jeunes entrepreneurs marocains primo-accédants au crédit",
+
+      "eligibilite": {
+        "statut_juridique": "Toute forme juridique de droit marocain — personne physique ou morale",
+        "nationalite": "Marocain de droit",
+        "age_entreprise_max_ans": 5,
+        "note_age": "Condition levée pour entreprises exportatrices vers l'Afrique",
+        "ca_max_mad": 10000000,
+        "ca_max_label": "10 M MAD HT",
+        "secteurs_exclus": ["Promotion immobilière", "Pêche hauturière"],
+        "secteurs_eligibles": "Tous secteurs sauf exclusions ci-dessus",
+        "type_credit": "Primo-accédant — entreprises accédant pour la 1ère fois à des crédits court terme",
+        "regularite_fiscale_cnss": true
+      },
+
+      "avantage": {
+        "type": "Garantie sur crédit bancaire",
+        "quotite_garantie_pct": 80,
+        "quotite_garantie_label": "80% du crédit en principal",
+        "plafond_credit_mad": 1200000,
+        "plafond_credit_label": "1,2 M MAD",
+        "credits_eligibles": [
+          "Crédits à moyen et long terme (investissement)",
+          "Crédits à court terme (exploitation) — primo-accédants"
+        ]
+      },
+
+      "procedure": {
+        "etapes": [
+          "Monter le dossier de création ou de financement",
+          "Présenter la demande de crédit à une banque partenaire CCG",
+          "La banque instruit le dossier et sollicite la garantie CCG",
+          "CCG accorde ou refuse la garantie"
+        ],
+        "interlocuteur": "Banque commerciale partenaire (CCG ne traite pas directement avec le porteur de projet)",
+        "lien": "www.ccg.ma"
+      },
+
+      "pieces_justificatives": [
+        "Business plan / étude de faisabilité",
+        "Pièce d'identité nationale",
+        "Statuts de la société (si personne morale)",
+        "Attestation régularité fiscale et CNSS",
+        "Relevés bancaires (si entreprise existante)",
+        "Devis des équipements à financer"
+      ],
+
+      "cumul": "Cumulable avec Innov Start / Innov Idea. Non cumulable avec Damane Intelak (Covid)"
+    },
+
+    "damane_intelak": {
+      "id": "DAMANE_INTELAK",
+      "nom_complet": "Damane Intelak — Garantie renforcée COVID pour TPME",
+      "organisme": "CCG",
+      "type_aide": "Garantie bancaire renforcée",
+      "source": "CCG — Fiche produit Damane Intelak 2020 | Guide AMDIE 2020 p.28",
+      "objectif": "Garantir les découverts exceptionnels accordés aux TPME impactées par la crise",
+
+      "eligibilite": {
+        "ca_cible_mad": 200000000,
+        "ca_cible_label": "CA ≤ 200 M MAD (cible principale)",
+        "ca_etendu_mad": 500000000,
+        "ca_etendu_label": "CA 200–500 M MAD (entreprises taille intermédiaire impactées)",
+        "condition": "Activité impactée par crise économique"
+      },
+
+      "avantage": {
+        "type": "Garantie sur découvert exceptionnel",
+        "quotite_garantie_pct": 95,
+        "quotite_garantie_label": "95% du principal",
+        "calcul_plafond": "20% maximum des lignes de fonctionnement existantes, plafonné à 20 M MAD",
+        "plancher_alternative_mad": 5000000,
+        "note": "Si pas de lignes de fonctionnement : découvert max 5 M MAD / 3 mois de charges courantes"
+      },
+
+      "procedure": {
+        "interlocuteur": "Banque commerciale partenaire CCG",
+        "lien": "www.ccg.ma"
+      }
+    },
+
+    "innov_idea": {
+      "id": "INNOV_IDEA",
+      "nom_complet": "Innov Idea — Subvention d'amorçage pour projets innovants",
+      "organisme": "CCG / Fonds Innov Invest (géré CCG, appui Banque Mondiale)",
+      "type_aide": "Subvention (non remboursable)",
+      "source": "CCG — Fonds Innov Invest | Guide AMDIE 2020 p.36-37",
+      "objectif": "Financer la phase d'idéation et d'étude de faisabilité de projets innovants",
+
+      "eligibilite": {
+        "profil": ["Porteur de projet individuel", "Jeune entreprise innovante"],
+        "condition_cle": "Candidature validée par une structure labélisée par la CCG (incubateur, accélérateur agréé)",
+        "type_projet": "Idée innovante : nouveau produit, nouveau process, brevets non commercialisés, adaptation technologie au marché marocain"
+      },
+
+      "avantage": {
+        "type": "Subvention directe",
+        "montant_max_1_porteur_mad": 100000,
+        "montant_max_2_porteurs_mad": 200000,
+        "remboursement": false,
+        "depenses_eligibles": [
+          "Prototypage et tests",
+          "Études de marché et sondages",
+          "Élaboration business plan et stratégie",
+          "Location de facilités techniques, laboratoires, serveurs"
+        ]
+      },
+
+      "procedure": {
+        "etapes": [
+          "Identifier une structure labélisée CCG (incubateur agréé)",
+          "Soumettre le dossier de candidature à la structure",
+          "Validation de l'idée innovante par la structure labélisée",
+          "CCG accorde la subvention via la structure"
+        ],
+        "lien": "https://www.ccg.ma/innovation/index.php"
+      },
+
+      "cumul": "Cumulable avec Innov Start. Plafond global Innov Idea + Innov Start = 2 M MAD"
+    },
+
+    "innov_start": {
+      "id": "INNOV_START",
+      "nom_complet": "Innov Start — Prêt d'honneur pour création innovante",
+      "organisme": "CCG / Fonds Innov Invest",
+      "type_aide": "Prêt d'honneur (sans intérêt, sans garantie)",
+      "source": "CCG — Fonds Innov Invest | Guide AMDIE 2020 p.38-39",
+      "objectif": "Financer le démarrage et le prototypage de projets innovants validés",
+
+      "eligibilite": {
+        "profil": ["Porteur de projet", "Entreprise nouvellement créée"],
+        "condition_cle": "Candidature validée par structure labélisée CCG",
+        "phase": "Démonstration de faisabilité et potentiel du projet"
+      },
+
+      "avantage": {
+        "type": "Prêt d'honneur",
+        "taux_interet_pct": 0,
+        "garantie_requise": false,
+        "montant_max_1_porteur_mad": 250000,
+        "montant_max_2_porteurs_plus_mad": 500000,
+        "remboursement": {
+          "differe_ans": 2,
+          "differe_calcul": "À partir de la réalisation et exploitation du projet",
+          "duree_remboursement_ans": 5
+        },
+        "condition_financement": "Convention d'accompagnement signée entre porteur et structure labélisée",
+        "depenses_eligibles": [
+          "Prototypage et tests",
+          "Location laboratoires, serveurs, facilités techniques",
+          "Étude de marché",
+          "Business plan et stratégie"
+        ]
+      },
+
+      "procedure": {
+        "etapes": [
+          "Sélection d'une structure labélisée CCG",
+          "Validation du projet par la structure",
+          "Signature convention d'accompagnement",
+          "Octroi prêt d'honneur CCG"
+        ],
+        "lien": "https://www.ccg.ma/innovation/index.php"
+      }
+    },
+
+    "innov_risk": {
+      "id": "INNOV_RISK",
+      "nom_complet": "Innov Risk — Avance remboursable pour startups post-levée",
+      "organisme": "CCG / Fonds Innov Invest",
+      "type_aide": "Avance remboursable",
+      "source": "CCG — Fonds Innov Invest | Guide AMDIE 2020 p.38-39",
+      "objectif": "Apporter un financement complémentaire aux startups ayant déjà levé des fonds",
+
+      "eligibilite": {
+        "profil": "Startup en phase création/démarrage",
+        "condition_cle": "Avoir réussi une levée de fonds auprès d'investisseurs (VC, business angels)",
+        "besoin": "Cash supplémentaire pour trésorerie, investissement complémentaire ou commercialisation"
+      },
+
+      "avantage": {
+        "type": "Avance remboursable",
+        "calcul_montant": "50% maximum des apports des investisseurs externes",
+        "plafond_mad": 2000000,
+        "plafond_label": "2 M MAD",
+        "plafond_global_entreprise_mad": 2000000,
+        "note_plafond": "2 M MAD tous concours confondus (Innov Idea + Innov Start + Innov Risk)",
+        "remboursement": {
+          "differe_ans": 1,
+          "duree_remboursement_ans": 5
+        },
+        "depenses_eligibles": [
+          "Prototypage et tests (développement/affinement produits)",
+          "Mise en place installations de production",
+          "Marketing et commercialisation",
+          "Besoin en fonds de roulement"
+        ]
+      }
+    },
+
+    "innov_dev": {
+      "id": "INNOV_DEV",
+      "nom_complet": "Innov Dev — Prêt participatif pour PME innovantes en croissance",
+      "organisme": "CCG / Fonds Innov Invest",
+      "type_aide": "Prêt participatif",
+      "source": "CCG — Fonds Innov Invest | Guide AMDIE 2020 p.38-39",
+      "objectif": "Financer la croissance des PME innovantes marocaines post-levée de fonds",
+
+      "eligibilite": {
+        "profil": "PME de droit marocain en phase de croissance",
+        "condition_cle": "Avoir réussi une levée de fonds auprès de fonds de capital-investissement ou investisseurs providentiels",
+        "besoin": "Investissement et/ou exploitation"
+      },
+
+      "avantage": {
+        "type": "Prêt participatif",
+        "montant_max_mad": 3000000,
+        "montant_max_label": "3 M MAD",
+        "calcul_plafond": "Max 50% des apports des investisseurs externes",
+        "taux_interet_pct": 2,
+        "taux_interet_label": "2% HT par an",
+        "remboursement": {
+          "duree_max_ans": 8,
+          "differe_ans": 2
+        },
+        "depenses_eligibles": [
+          "Mise en place installations de production",
+          "Marketing et commercialisation",
+          "Prospection nouveaux marchés (export notamment)",
+          "Développement nouvelles variantes de produits",
+          "Besoin en fonds de roulement"
+        ]
+      }
+    },
+
+    "start_tpe": {
+      "id": "START_TPE",
+      "nom_complet": "Start TPE — Prêt d'honneur complémentaire pour TPE Intelaka",
+      "organisme": "CCG",
+      "type_aide": "Prêt d'honneur (haut de bilan)",
+      "source": "CCG — Fiche produit Start TPE | Données master prompts Smart-Invest",
+      "objectif": "Renforcer les fonds propres des TPE bénéficiant du programme Intelaka",
+
+      "eligibilite": {
+        "condition_cle": "Avoir bénéficié du programme Intelaka",
+        "besoin": "Besoin en fonds de roulement"
+      },
+
+      "avantage": {
+        "type": "Prêt d'honneur",
+        "calcul_montant": "20% du montant du crédit Intelaka obtenu",
+        "plafond_mad": 50000,
+        "plafond_label": "50 000 MAD",
+        "taux_interet_pct": 0,
+        "remboursement": {
+          "differe_ans": 5
+        }
+      }
+    },
+
+    "mezzanine_pme": {
+      "id": "MEZZANINE_PME",
+      "nom_complet": "Mezzanine PME — Prêt subordonné pour PME industrielles sous-capitalisées",
+      "organisme": "CCG",
+      "type_aide": "Prêt subordonné (quasi-fonds propres)",
+      "source": "CCG — Fiche produit Mezzanine PME | Données master prompts Smart-Invest",
+      "objectif": "Renforcer la structure financière des PME industrielles sous-capitalisées",
+
+      "eligibilite": {
+        "secteurs": ["Industrie", "Services liés à l'industrie"],
+        "export_alternatif_pct": 20,
+        "export_alternatif_label": "OU export ≥ 20% du CA",
+        "condition_financiere": "Entreprise sous-capitalisée",
+        "exclusion": "Entreprises en procédure de redressement judiciaire"
+      },
+
+      "avantage": {
+        "type": "Prêt subordonné",
+        "montant_max_mad": 10000000,
+        "montant_max_label": "10 M MAD",
+        "remboursement": {
+          "duree_ans": 10,
+          "differe_ans": 5
+        }
+      }
+    },
+
+    "imtiaz": {
+      "id": "IMTIAZ",
+      "nom_complet": "Imtiaz — Prime à la croissance pour PME",
+      "organisme": "Maroc PME (anciennement ANPME)",
+      "type_aide": "Prime d'investissement (subvention)",
+      "source": "Maroc PME — Fiche produit Imtiaz | Guide AMDIE 2020 p.40-41",
+      "objectif": "Soutenir les projets de croissance, de montée en valeur ajoutée et de changement d'échelle des PME marocaines",
+
+      "eligibilite": {
+        "statut": "PME de droit marocain",
+        "ca_max_mad": 200000000,
+        "ca_max_label": "CA ≤ 200 M MAD",
+        "type_projet": [
+          "Projet de croissance avec création de valeur ajoutée",
+          "Changement d'échelle",
+          "Amélioration positionnement concurrentiel"
+        ],
+        "regularite_fiscale_cnss": true
+      },
+
+      "avantage": {
+        "type": "Prime directe (subvention non remboursable)",
+        "taux_prime_pct": 20,
+        "taux_prime_label": "20% du montant d'investissement",
+        "assiette": "Investissements matériels et immatériels éligibles",
+        "plafond_prime_mad": 10000000,
+        "plafond_prime_label": "10 M MAD maximum",
+        "investissement_max_eligible_mad": 50000000,
+        "note": "Prime = 20% × investissement, plafonnée à 10 M MAD → investissement max éligible = 50 M MAD"
+      },
+
+      "procedure": {
+        "etapes": [
+          "Dépôt dossier auprès de Maroc PME",
+          "Instruction et évaluation du projet",
+          "Signature convention avec Maroc PME",
+          "Réalisation du projet",
+          "Vérification des investissements réalisés",
+          "Versement de la prime"
+        ],
+        "lien": "www.marocpme.ma"
+      },
+
+      "pieces_justificatives": [
+        "Business plan du projet de croissance",
+        "Bilans des 3 dernières années",
+        "Attestation régularité fiscale et CNSS",
+        "Devis des équipements et investissements prévus",
+        "RC et statuts de la société"
+      ],
+
+      "cumul": "Non cumulable avec Istitmar sur le même projet. Cumulable avec Fonds Hassan II sous conditions."
+    },
+
+    "istitmar": {
+      "id": "ISTITMAR",
+      "nom_complet": "Istitmar — Prime à l'investissement pour TPE",
+      "organisme": "Maroc PME",
+      "type_aide": "Prime d'investissement (subvention)",
+      "source": "Maroc PME — Fiche produit Istitmar | Guide AMDIE 2020 p.40-41",
+      "objectif": "Soutenir les investissements productifs des très petites entreprises marocaines dans une logique de valorisation industrielle",
+
+      "eligibilite": {
+        "statut": "TPE de droit marocain",
+        "ca_max_mad": 10000000,
+        "ca_max_label": "CA ≤ 10 M MAD",
+        "type_projet": [
+          "Investissements liés à valorisation industrielle",
+          "Intégration dans chaîne de valeur (relation donneurs d'ordre)"
+        ],
+        "regularite_fiscale_cnss": true
+      },
+
+      "avantage": {
+        "type": "Prime directe (subvention non remboursable)",
+        "taux_prime_pct": 30,
+        "taux_prime_label": "30% du montant d'investissement",
+        "plafond_prime_mad": 2000000,
+        "plafond_prime_label": "2 M MAD maximum",
+        "investissement_max_eligible_mad": 6700000,
+        "note": "Taux prime plus élevé qu'Imtiaz car TPE — plafond plus bas"
+      },
+
+      "procedure": {
+        "etapes": [
+          "Dépôt dossier auprès de Maroc PME",
+          "Instruction et validation",
+          "Signature convention",
+          "Réalisation investissements",
+          "Versement prime après vérification"
+        ],
+        "lien": "www.marocpme.ma"
+      }
+    },
+
+    "transformation_digitale": {
+      "id": "TRANSFO_DIGITALE",
+      "nom_complet": "Programme Transformation Digitale — Maroc PME",
+      "organisme": "Maroc PME",
+      "type_aide": "Subvention sur coût d'un système d'information",
+      "source": "Maroc PME | Données master prompts Smart-Invest",
+      "objectif": "Accélérer la digitalisation des PME industrielles marocaines",
+
+      "eligibilite": {
+        "secteurs": ["Industrie", "Services liés à l'industrie"],
+        "ca_max_mad": 200000000,
+        "ca_max_label": "CA < 200 M MAD"
+      },
+
+      "avantage": {
+        "si_proprietaire": {
+          "taux_pct": 70,
+          "description": "70% du coût du SI propriétaire pris en charge"
+        },
+        "si_cloud": {
+          "taux_pct": 80,
+          "description": "80% du coût du SI en mode cloud/SaaS pris en charge"
+        }
+      }
+    },
+
+    "mdm_invest": {
+      "id": "MDM_INVEST",
+      "nom_complet": "MDM Invest — Programme de financement pour Marocains Résidant à l'Étranger",
+      "organisme": "AMDIE (Agence Marocaine de Développement des Investissements)",
+      "type_aide": "Contribution non remboursable de l'État + financement bancaire",
+      "source": "Guide AMDIE 2020 p.34-35",
+      "objectif": "Faciliter et stimuler les investissements des MRE au Maroc via un cofinancement État/MRE/banque",
+
+      "eligibilite": {
+        "beneficiaires": "Marocains Résidant à l'Étranger (MRE)",
+        "conditions_mre": [
+          "Être marocain résidant à l'étranger justifié par titre de séjour étranger valide ou pièce d'identité étrangère",
+          "OU être marocain ayant résidé à l'étranger et effectué un retour définitif dans l'année précédant le dépôt du projet"
+        ],
+        "investissement_min_mad": 1000000,
+        "investissement_min_label": "1 M MAD minimum",
+        "secteurs_eligibles": [
+          "Industrie",
+          "Services liés à l'industrie",
+          "Éducation",
+          "Hôtellerie",
+          "Santé"
+        ],
+        "type_projet": ["Création d'entreprise", "Extension d'entreprise existante"],
+        "beneficiaires_associes": "Projet promu par MRE seul OU associé à des investisseurs marocains ou étrangers"
+      },
+
+      "structure_financement": {
+        "apport_mre_devises": {
+          "pourcentage_min_pct": 25,
+          "label": "Minimum 25% du montant total du projet — versé en devises",
+          "modalites": "Versé dans un compte bancaire dédié au projet"
+        },
+        "contribution_etat": {
+          "taux_sur_apport_mre_pct": 10,
+          "label": "10% de l'apport MRE en devises",
+          "nature": "Non remboursable",
+          "plafond_mad": 5000000,
+          "plafond_label": "Plafonnée à 5 M MAD",
+          "condition_restitution": "Restituée si désinvestissement dans les 5 premières années suivant le déblocage"
+        },
+        "financement_bancaire": {
+          "label": "Crédit bancaire pour le solde — environ 65% du projet",
+          "interlocuteur": "Banques partenaires agréées"
+        }
+      },
+
+      "exemple_chiffre": {
+        "projet_total_mad": 10000000,
+        "apport_mre_mad": 2500000,
+        "contribution_etat_mad": 250000,
+        "credit_bancaire_mad": 7250000,
+        "effort_reel_mre_net_mad": 2250000,
+        "commentaire": "Pour un projet de 10 M MAD, l'effort réel net du MRE est de 2,25 M MAD"
+      },
+
+      "procedure": {
+        "etapes": [
+          "Élaborer le dossier de projet (business plan, devis, plan de financement)",
+          "Déposer le dossier auprès de l'AMDIE ou d'une banque partenaire",
+          "Instruction du dossier et accord de financement bancaire",
+          "Versement de l'apport MRE en devises sur compte dédié",
+          "Déblocage de la contribution de l'État par le Fonds MDM Invest",
+          "Réalisation du projet"
+        ],
+        "lien": "www.amdie.gov.ma",
+        "contact": "+212 5 22 77 76 00"
+      },
+
+      "devises_eligibles_apport": [
+        "Transferts en devises effectués antérieurement au dépôt du projet à la banque (logés en compte devises)",
+        "Transferts en devises effectués durant l'année précédant le dépôt du projet (logés en compte dirhams convertibles)"
+      ],
+
+      "cumul": "Cumulable avec avantages fiscaux ZAI et Charte investissement. Vérifier compatibilité avec Fonds Hassan II."
+    },
+
+    "fonds_hassan_ii_industriel": {
+      "id": "FH2_INDUSTRIEL",
+      "nom_complet": "Fonds Hassan II — Aide directe à l'investissement industriel",
+      "organisme": "Fonds Hassan II pour le Développement Économique et Social",
+      "type_aide": "Prime directe sur bâtiments et équipements",
+      "source": "Convention-cadre Fonds Hassan II / MCI / MEF — 15 mars 2016 | Guide AMDIE 2020 p.52-54",
+      "objectif": "Soutenir l'installation et l'extension d'industries à fort potentiel de valeur ajoutée",
+
+      "eligibilite": {
+        "condition_cle": "Signature d'un contrat d'investissement avec le Fonds Hassan II",
+        "statut": "Investisseur ayant le statut de société (non personne physique)",
+        "type_projet": ["Création", "Extension"],
+        "investissement_total_min_mad": 10000000,
+        "investissement_equipements_min_mad": 5000000,
+        "note_montants": "Hors droits d'importation et taxes",
+        "secteurs_eligibles": {
+          "automobile_aeronautique_electronique": [
+            "Fabrication équipements industrie automobile",
+            "Fabrication équipements industrie aéronautique",
+            "Fabrication outils et moules pour automobile et aéronautique",
+            "Maintenance aéronautique et démantèlement avions",
+            "Fabrication composants et sous-ensembles électroniques"
+          ],
+          "chimie_parachimie": [
+            "Fabrication produits cosmétiques et extraits naturels",
+            "Recyclage déchets métalliques et plastiques",
+            "Valorisation phosphore (phosphates)"
+          ],
+          "pharmacie": [
+            "Recherche nouveaux médicaments innovants (maladies graves)",
+            "Fabrication médicaments innovants, génériques ou biosimilaires à haute valeur ajoutée"
+          ],
+          "nanotechnologie_microelectronique_biotechnologie": [
+            "Activités de fabrication liées nanotechnologie",
+            "Microélectronique",
+            "Biotechnologie"
+          ]
+        }
+      },
+
+      "avantages": {
+        "batiments": {
+          "acquisition_foncier_construction": {
+            "taux_pct": 10,
+            "assiette": "10% du coût d'acquisition du foncier et de construction des bâtiments"
+          },
+          "acquisition_batiments": {
+            "taux_pct": 10,
+            "assiette": "10% du coût d'acquisition des bâtiments professionnels"
+          },
+          "location_foncier_construction": {
+            "option_a": "100% du loyer foncier calculé sur les 6 premières années (loyer max 7,5 MAD HT/m²/mois, contribution max 540 MAD/m² couvert)",
+            "option_b": "10% du coût de construction des bâtiments"
+          },
+          "location_batiments": {
+            "taux_pct": 100,
+            "assiette": "Loyer des 2 premières années (loyer max 30 MAD HT/m²/mois)"
+          }
+        },
+        "equipements_neufs": {
+          "taux_pct": 20,
+          "assiette": "20% du coût d'acquisition des biens d'équipement neufs (hors droits import et taxes)",
+          "exception_automobile": "20% également applicable aux équipements usagés importés (emboutissage, injection plastique, outils et moules)"
+        }
+      },
+
+      "procedure": {
+        "etapes": [
+          "Prendre contact avec le Fonds Hassan II ou la Direction de l'Industrie",
+          "Monter le dossier de projet (business plan, devis, implantation)",
+          "Signer un contrat d'investissement avec le Fonds Hassan II",
+          "Réaliser les investissements",
+          "Justifier les dépenses pour percevoir les contributions"
+        ],
+        "contact_industrie": "Ministère de l'Industrie — www.mcinet.gov.ma",
+        "contact_fonds": "Fonds Hassan II — Avenue Allal El Fassi, Rabat — +212 5 37 27 97 90/95"
+      }
+    },
+
+    "fonds_hassan_ii_tourisme": {
+      "id": "FH2_TOURISME",
+      "nom_complet": "Fonds Hassan II — Aide à l'investissement touristique (acquisition terrain)",
+      "organisme": "Fonds Hassan II",
+      "type_aide": "Contribution sur acquisition terrain touristique",
+      "source": "Convention-cadre Fonds Hassan II / Tourisme — 28 jan. 2002 + avenants 2006 & 2007 | Guide AMDIE 2020 p.52-53",
+      "objectif": "Soutenir l'installation d'hébergements touristiques classés dans les nouvelles stations et zones touristiques",
+
+      "eligibilite": {
+        "type_etablissement": "Unités d'hébergement touristique classées (hôtels, motels, villages vacances)",
+        "localisation": "Situées dans de nouvelles stations et zones touristiques",
+        "condition": "Signature d'un contrat avec le Fonds Hassan II"
+      },
+
+      "avantage": {
+        "type": "Contribution sur coût d'acquisition terrain touristique",
+        "taux_pct": 50,
+        "assiette": "50% du coût d'acquisition au m² des terrains à vocation touristique",
+        "plafond_par_m2_mad": 500,
+        "note": "Hors taxes et frais d'enregistrement",
+        "complement_mdiq": "Pour développement côte M'diq-Fnideq : 250 MAD/m² de surface bâtie (non cumulable avec aide foncière)"
+      },
+
+      "cumul": "Cumulable avec avantages Charte Investissement sauf dispositions foncières Art. 17"
+    },
+
+    "fdii_ecosystemes": {
+      "id": "FDII_ECOSYSTEMES",
+      "nom_complet": "FDII — Fonds de Développement Industriel et des Investissements (aides aux écosystèmes)",
+      "organisme": "FDII (Ministère de l'Industrie + MEF)",
+      "type_aide": "Aides directes aux projets d'écosystèmes industriels (Charte Investissement renforcée)",
+      "source": "Loi de Finances 2015 | Plan Accélération Industrielle 2014-2020 | Guide AMDIE 2020 p.48-50",
+      "objectif": "Soutenir les investissements structurants dans les écosystèmes industriels marocains",
+      "enveloppe_totale_mad": 20000000000,
+      "enveloppe_label": "20 milliards MAD à l'horizon 2020",
+
+      "eligibilite": {
+        "condition_cle": "Convention d'investissement dans le cadre de contrats de performance écosystème ou conventions Offset signés avec l'État",
+        "categories": {
+          "projet_strategique_locomotive": {
+            "seuil_investissement_mad": 50000000,
+            "seuil_emplois": 200,
+            "profil": "Acteur clé visant expansion avec impact structurant sur fournisseurs/clients et amélioration compétitivité de l'écosystème"
+          },
+          "projet_strategique_structurant": {
+            "seuil_investissement_mad": 100000000,
+            "seuil_emplois": 250,
+            "note": "Projet d'envergure nécessitant convention avec l'État"
+          }
+        }
+      },
+
+      "avantages": {
+        "prime_investissement_max_pct": 30,
+        "prime_export_pct": 10,
+        "prime_export_assiette": "10% du CA additionnel à l'export",
+        "appui_etat_consortium_export_pct": 65,
+        "note": "Avantages négociés dans le cadre de la convention — variables selon projet"
+      },
+
+      "procedure": {
+        "etapes": [
+          "Contact avec l'AMDIE et le Ministère de l'Industrie",
+          "Élaboration du dossier d'investissement (business plan, plan emploi, plan export)",
+          "Négociation et signature de la convention avec l'État",
+          "Réalisation du projet",
+          "Suivi et versement des aides selon calendrier convenu"
+        ],
+        "lien": "www.mcinet.gov.ma | www.amdie.gov.ma"
+      }
+    },
+
+    "charte_investissement": {
+      "id": "CHARTE_INVEST",
+      "nom_complet": "Charte de l'Investissement — Convention État (grands projets)",
+      "organisme": "État marocain / AMDIE",
+      "type_aide": "Convention d'investissement — prises en charge État sur foncier, infrastructures, formation",
+      "source": "Loi-cadre 18-95 formant Charte de l'Investissement | Guide AMDIE 2020 p.52",
+      "objectif": "Accompagner les grands projets d'investissement nécessitant un appui public significatif",
+
+      "eligibilite": {
+        "seuil_investissement_mad": 100000000,
+        "seuil_investissement_label": "Investissement ≥ 100 M MAD",
+        "seuil_emplois": 250,
+        "seuil_emplois_label": "OU création d'au moins 250 emplois stables",
+        "conditions_complementaires": [
+          "Réalisation dans provinces/préfectures prévues par décret 2-98-520",
+          "Transfert de technologie",
+          "Contribution à la protection de l'environnement"
+        ]
+      },
+
+      "avantages": {
+        "appui_foncier": {
+          "taux_pct": 20,
+          "assiette": "Participation État aux dépenses d'acquisition du terrain (max 20% du coût terrain)"
+        },
+        "infrastructures_externes": {
+          "taux_standard_pct": 5,
+          "taux_textile_pct": 10,
+          "assiette": "5% du montant global du programme (10% pour filature/tissage/ennoblissement textile)"
+        },
+        "formation_professionnelle": {
+          "taux_pct": 20,
+          "assiette": "20% du coût de formation professionnelle prévu dans le programme"
+        },
+        "plafond_cumul": {
+          "standard_pct": 5,
+          "zone_suburbaine_rurale_ou_textile_pct": 10,
+          "assiette": "Participation totale État ne dépassant pas 5% (ou 10%) du montant global du programme"
+        }
+      },
+
+      "procedure": {
+        "etapes": [
+          "Contact AMDIE pour analyse préliminaire du projet",
+          "Instruction du dossier par comité ad hoc",
+          "Négociation des termes de la convention",
+          "Signature de la convention État-Investisseur",
+          "Suivi réalisation et versement des appuis"
+        ],
+        "lien": "www.amdie.gov.ma",
+        "contact": "+212 5 22 77 76 00"
+      }
+    }
+
+  },
+
+  "matrice_eligibilite": {
+    "_usage": "Routing rapide par profil investisseur → programmes pertinents à explorer en priorité",
+    "par_profil": {
+      "startup_innovante_marocaine": {
+        "programmes_prioritaires": ["INNOV_IDEA", "INNOV_START", "INNOV_RISK", "INTELAKA", "START_TPE"],
+        "note": "Parcours Fonds Innov Invest — commencer par structure labélisée CCG"
+      },
+      "pme_croissance_marocaine": {
+        "programmes_prioritaires": ["IMTIAZ", "INNOV_DEV", "MEZZANINE_PME", "TRANSFO_DIGITALE", "INTELAKA"],
+        "note": "Imtiaz si CA ≤ 200M MAD, Istitmar si CA ≤ 10M MAD"
+      },
+      "tpe_marocaine": {
+        "programmes_prioritaires": ["ISTITMAR", "INTELAKA", "START_TPE", "INNOV_IDEA"],
+        "note": "Istitmar prime 30% jusqu'à 2M MAD — plus généreux qu'Imtiaz pour les petits projets"
+      },
+      "mre_projet_creation": {
+        "programmes_prioritaires": ["MDM_INVEST", "INTELAKA", "IMTIAZ"],
+        "note": "MDM Invest est le produit phare MRE — vérifier secteur éligible"
+      },
+      "investisseur_etranger_industrie": {
+        "programmes_prioritaires": ["FH2_INDUSTRIEL", "FDII_ECOSYSTEMES", "CHARTE_INVEST"],
+        "note": "Si investissement > 10M MAD équipements → Fonds Hassan II. Si > 100M MAD → Charte"
+      },
+      "promoteur_touristique": {
+        "programmes_prioritaires": ["FH2_TOURISME", "CHARTE_INVEST"],
+        "note": "Fonds Hassan II Tourisme pour terrain dans nouvelles stations classées"
+      }
+    },
+
+    "par_montant_investissement": [
+      { "tranche": "< 1 M MAD", "programmes": ["INNOV_IDEA", "INNOV_START", "INTELAKA", "START_TPE"] },
+      { "tranche": "1 – 10 M MAD", "programmes": ["INTELAKA", "INNOV_RISK", "INNOV_DEV", "IMTIAZ", "ISTITMAR", "MDM_INVEST"] },
+      { "tranche": "10 – 100 M MAD", "programmes": ["IMTIAZ", "FH2_INDUSTRIEL", "MDM_INVEST", "MEZZANINE_PME"] },
+      { "tranche": "> 100 M MAD", "programmes": ["FDII_ECOSYSTEMES", "CHARTE_INVEST", "FH2_INDUSTRIEL"] }
+    ]
+  },
+
+  "regles_cumul": {
+    "_description": "Règles de compatibilité entre programmes",
+    "compatibles": [
+      { "a": "MDM_INVEST", "b": "CHARTE_INVEST", "note": "Cumulable sous conditions" },
+      { "a": "FH2_INDUSTRIEL", "b": "CHARTE_INVEST", "note": "Cumulable — avantages complémentaires" },
+      { "a": "INTELAKA", "b": "INNOV_START", "note": "Cumulable" },
+      { "a": "FH2_TOURISME", "b": "CHARTE_INVEST", "note": "Cumulable sauf dispositions foncières Art. 17" }
+    ],
+    "incompatibles": [
+      { "a": "IMTIAZ", "b": "ISTITMAR", "note": "Non cumulables sur le même projet" },
+      { "a": "INTELAKA", "b": "DAMANE_INTELAK", "note": "Produits distincts — vérifier avec banque" }
+    ],
+    "a_verifier": [
+      { "a": "MDM_INVEST", "b": "FH2_INDUSTRIEL", "note": "Vérifier compatibilité auprès AMDIE" }
+    ]
+  },
+
+  "index_requetes_frequentes": {
+    "_usage": "Mapping rapide questions courantes → données",
+    "questions": [
+      {
+        "question": "Quelle aide pour une startup innovante marocaine ?",
+        "pointer": "programmes.innov_idea + programmes.innov_start + programmes.intelaka",
+        "reponse_rapide": "Parcours Fonds Innov Invest (CCG) : Innov Idea (subvention 100-200k MAD) puis Innov Start (prêt 0% 250-500k MAD). Condition : validation par structure labélisée CCG."
+      },
+      {
+        "question": "Comment fonctionne MDM Invest ?",
+        "pointer": "programmes.mdm_invest",
+        "reponse_rapide": "MRE : apport 25% en devises, État contribue 10% non remboursable (max 5M MAD), banque finance le solde. Secteurs : industrie, éducation, hôtellerie, santé. Projet min 1M MAD."
+      },
+      {
+        "question": "Quelle prime pour une PME marocaine avec CA de 50M MAD ?",
+        "pointer": "programmes.imtiaz",
+        "reponse_rapide": "Imtiaz (Maroc PME) : prime 20% de l'investissement, plafonnée à 10M MAD. CA ≤ 200M MAD. Projet de croissance ou montée en valeur ajoutée."
+      },
+      {
+        "question": "Aides pour industrie automobile ?",
+        "pointer": "programmes.fonds_hassan_ii_industriel",
+        "reponse_rapide": "Fonds Hassan II : 10% sur bâtiments + 20% sur équipements neufs. Conditions : investissement total > 10M MAD HT + équipements > 5M MAD HT. Signature contrat avec Fonds Hassan II."
+      },
+      {
+        "question": "Seuil pour convention avec l'État ?",
+        "pointer": "programmes.charte_investissement",
+        "reponse_rapide": "Charte Investissement : investissement ≥ 100M MAD OU ≥ 250 emplois stables. Avantages : 20% foncier + 5% infrastructures + 20% formation, plafonnés à 5% du projet total."
+      },
+      {
+        "question": "Peut-on cumuler plusieurs aides ?",
+        "pointer": "regles_cumul",
+        "reponse_rapide": "Oui pour certaines combinaisons : MDM Invest + Charte Invest, Fonds Hassan II + Charte Invest, Intelaka + Innov Start. Imtiaz et Istitmar non cumulables sur même projet."
+      },
+      {
+        "question": "Quelle aide pour un hôtel dans une nouvelle zone touristique ?",
+        "pointer": "programmes.fonds_hassan_ii_tourisme",
+        "reponse_rapide": "Fonds Hassan II Tourisme : 50% du coût terrain touristique plafonné à 500 MAD/m². Condition : hébergement classé dans nouvelles stations touristiques. Signature contrat avec Fonds Hassan II."
+      },
+      {
+        "question": "Intelaka — qui peut en bénéficier ?",
+        "pointer": "programmes.intelaka",
+        "reponse_rapide": "Entreprise marocaine, CA ≤ 10M MAD, créée depuis ≤ 5 ans, primo-accédante au crédit. Tous secteurs sauf promotion immobilière et pêche hauturière. Garantie CCG 80%, crédit max 1,2M MAD."
+      }
+    ]
+  }
+}
