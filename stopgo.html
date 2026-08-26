@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop/Go — Éligibilité Charte des Investissements | Smart-Invest.ia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#B8862A;--gold-light:#F0C460;--gold-pale:#FBF3DE;
+  --ink:#0E0E0C;--ink-mid:#2A2A24;--ink-soft:#4A4A40;--smoke:#7A7A70;
+  --bg:#F7F6F1;--bg2:#EFEDE6;--white:#FFFFFE;--accent:#1E4D6B;--success:#1A6B3C;
+  --danger:#C0392B;--warning:#E67E22;
+  --border:rgba(0,0,0,0.09);
+  --font-title:'Syne',sans-serif;--font-body:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(14,14,12,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(184,134,42,0.2)}
+.header-left{display:flex;align-items:center;gap:16px}
+.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.back-btn:hover{color:var(--gold-light)}
+.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white)}
+.logo span{color:var(--gold-light)}
+.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light);background:rgba(184,134,42,0.12);border:1px solid rgba(184,134,42,0.25);padding:4px 10px;border-radius:100px}
+.data-tag{font-size:11px;color:rgba(255,255,255,0.25);font-family:var(--font-mono)}
+
+.page{max-width:900px;margin:0 auto;padding:32px 32px 80px}
+.page-hero{text-align:center;margin-bottom:36px}
+.page-label{font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.page-title{font-family:var(--font-title);font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:8px}
+.page-sub{font-size:14px;color:var(--smoke);max-width:580px;margin:0 auto;line-height:1.7}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px}
+.card-title{font-family:var(--font-title);font-size:17px;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+select,.num-input{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-family:var(--font-body);font-size:13.5px;color:var(--ink);background:var(--bg);outline:none;transition:border-color 0.2s}
+select:focus,.num-input:focus{border-color:var(--gold)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.field-row{grid-template-columns:1fr}}
+
+.btn-eval{width:100%;padding:14px;background:var(--ink);color:var(--white);border:none;border-radius:10px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;transition:background 0.2s}
+.btn-eval:hover{background:var(--gold)}
+
+.verdict{border-radius:16px;padding:28px;margin-top:20px;display:none}
+.verdict.show{display:block}
+.verdict-go{background:linear-gradient(135deg,rgba(26,107,60,0.08),var(--white));border:1.5px solid rgba(26,107,60,0.35)}
+.verdict-stop{background:linear-gradient(135deg,rgba(192,57,43,0.08),var(--white));border:1.5px solid rgba(192,57,43,0.35)}
+.verdict-conditional{background:linear-gradient(135deg,rgba(184,134,42,0.08),var(--white));border:1.5px solid rgba(184,134,42,0.35)}
+.verdict-tag{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;padding:5px 12px;border-radius:100px;display:inline-block;margin-bottom:14px}
+.tag-go{background:rgba(26,107,60,0.14);color:var(--success)}
+.tag-stop{background:rgba(192,57,43,0.14);color:var(--danger)}
+.tag-conditional{background:rgba(184,134,42,0.14);color:var(--gold)}
+.verdict h3{font-family:var(--font-title);font-size:22px;margin-bottom:10px}
+.verdict-list{margin-top:14px;padding-left:0;list-style:none}
+.verdict-list li{font-size:13.5px;color:var(--ink-soft);padding:6px 0;border-top:1px dashed var(--border);display:flex;justify-content:space-between}
+.verdict-list li:first-child{border-top:none}
+.disclaimer{font-size:11.5px;color:var(--smoke);margin-top:16px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <a href="charte_investissements.html" class="back-btn">← Retour</a>
+    <div class="logo">Smart-<span>Invest</span>.ia</div>
+    <div class="module-badge">Stop/Go · Charte 2023</div>
+  </div>
+  <div class="data-tag">DAHIR N°1-22-74 · CHARTE INVESTISSEMENT 2023</div>
+</header>
+
+<div class="page">
+  <div class="page-hero">
+    <div class="page-label">Diagnostic rapide · 30 secondes</div>
+    <h1 class="page-title">Stop / Go — Éligibilité Charte des Investissements</h1>
+    <p class="page-sub">Vérifiez en un coup d'œil si votre projet est éligible aux primes de la Charte 2023 (Dahir n°1-22-74) avant de lancer une étude complète.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Paramètres du projet</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Montant d'investissement (MAD)</label>
+        <input type="number" class="num-input" id="montant" placeholder="Ex : 25 000 000" value="25000000">
+      </div>
+      <div class="field">
+        <label>Emplois stables créés</label>
+        <input type="number" class="num-input" id="emplois" placeholder="Ex : 60" value="60">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Secteur d'activité</label>
+        <select id="secteur">
+          <option value="industrie">Industrie manufacturière</option>
+          <option value="export">Activités exportatrices</option>
+          <option value="tourisme">Tourisme</option>
+          <option value="agriculture">Agro-industrie</option>
+          <option value="energie">Énergies renouvelables</option>
+          <option value="tech">Technologies / offshoring</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Région d'implantation</label>
+        <select id="region">
+          <option value="prioritaire">Zone prioritaire (Charte territoriale)</option>
+          <option value="standard">Zone standard</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-eval" onclick="evaluer()">Évaluer mon éligibilité</button>
+  </div>
+
+  <div class="verdict" id="verdict"></div>
+
+  <p class="disclaimer">⚠️ Ce diagnostic est indicatif et basé sur les seuils publics de la Charte des Investissements 2023 (Dahir n°1-22-74). Il ne remplace pas une instruction officielle par la Commission Régionale Unifiée d'Investissement (CRUI) ou l'AMDIE. Pour un dossier réel, consultez le module <a href="charte_investissements.html" style="color:var(--gold)">Charte des Investissements</a>.</p>
+</div>
+
+<script>
+function evaluer(){
+  const montant = parseFloat(document.getElementById('montant').value) || 0;
+  const emplois = parseInt(document.getElementById('emplois').value) || 0;
+  const secteur = document.getElementById('secteur').value;
+  const region = document.getElementById('region').value;
+
+  const structurant = montant >= 20000000 || emplois >= 50;
+
+  let primeBase = 10; // %
+  if (montant >= 100000000) primeBase = 15;
+
+  let primeTerritoriale = region === 'prioritaire' ? 12 : 0;
+  let primeSectorielle = ['export','energie','tech'].includes(secteur) ? 5 : 0;
+
+  let cumulBrut = primeBase + primeTerritoriale + primeSectorielle;
+  let cumul = Math.min(cumulBrut, 30); // plafond Charte 2023
+
+  const verdictEl = document.getElementById('verdict');
+  verdictEl.classList.add('show');
+
+  let verdictClass, tagClass, tagLabel, titre;
+  if (!structurant) {
+    verdictClass = 'verdict-stop'; tagClass='tag-stop'; tagLabel='STOP';
+    titre = 'Seuils non atteints';
+  } else if (cumul >= 20) {
+    verdictClass = 'verdict-go'; tagClass='tag-go'; tagLabel='GO';
+    titre = 'Projet éligible — dossier recommandé';
+  } else {
+    verdictClass = 'verdict-conditional'; tagClass='tag-conditional'; tagLabel='GO CONDITIONNEL';
+    titre = 'Éligible sous conditions';
+  }
+
+  verdictEl.className = 'verdict show ' + verdictClass;
+  verdictEl.innerHTML = `
+    <span class="verdict-tag ${tagClass}">${tagLabel}</span>
+    <h3>${titre}</h3>
+    <ul class="verdict-list">
+      <li><span>Statut "projet structurant" (≥20M MAD ou ≥50 emplois)</span><strong>${structurant ? 'Oui ✓' : 'Non ✗'}</strong></li>
+      <li><span>Prime de base</span><strong>${primeBase}%</strong></li>
+      <li><span>Prime territoriale</span><strong>${primeTerritoriale}%</strong></li>
+      <li><span>Prime sectorielle</span><strong>${primeSectorielle}%</strong></li>
+      <li><span>Cumul estimé (plafond 30%)</span><strong>${cumul}%</strong></li>
+    </ul>
+  `;
+}
+</script>
+
+</body>
+</html>

@@ -343,7 +343,7 @@ window.addEventListener('load', () => {
 
   // Si onboarding déjà fait → portail
   if (localStorage.getItem('im_onboarding_done') === '1') {
-    window.location.href = 'smart_invest_portail.html';
+    window.location.href = 'dashboard_projets.html';
     return;
   }
 
@@ -502,7 +502,7 @@ function buildResults() {
 // ── SKIP ─────────────────────────────────────────────────
 function skipOnboarding() {
   localStorage.setItem('im_onboarding_done', '1');
-  window.location.href = 'smart_invest_portail.html';
+  window.location.href = 'dashboard_projets.html';
 }
 </script>
 <script src='lib/notifications.js'></script>

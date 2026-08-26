@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracker CRI — Suivi de Dossier | Smart-Invest.ia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#B8862A;--gold-light:#F0C460;--gold-pale:#FBF3DE;
+  --ink:#0E0E0C;--ink-mid:#2A2A24;--ink-soft:#4A4A40;--smoke:#7A7A70;
+  --bg:#F7F6F1;--bg2:#EFEDE6;--white:#FFFFFE;--accent:#1E4D6B;--success:#1A6B3C;
+  --danger:#C0392B;--warning:#E67E22;
+  --border:rgba(0,0,0,0.09);
+  --font-title:'Syne',sans-serif;--font-body:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(14,14,12,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(184,134,42,0.2)}
+.header-left{display:flex;align-items:center;gap:16px}
+.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.back-btn:hover{color:var(--gold-light)}
+.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white)}
+.logo span{color:var(--gold-light)}
+.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light);background:rgba(184,134,42,0.12);border:1px solid rgba(184,134,42,0.25);padding:4px 10px;border-radius:100px}
+.data-tag{font-size:11px;color:rgba(255,255,255,0.25);font-family:var(--font-mono)}
+
+.page{max-width:900px;margin:0 auto;padding:32px 32px 80px}
+.page-hero{text-align:center;margin-bottom:36px}
+.page-label{font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.page-title{font-family:var(--font-title);font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:8px}
+.page-sub{font-size:14px;color:var(--smoke);max-width:600px;margin:0 auto;line-height:1.7}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px}
+.card-title{font-family:var(--font-title);font-size:17px;font-weight:700;margin-bottom:6px}
+.card-sub{font-size:12.5px;color:var(--smoke);margin-bottom:22px}
+
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:640px){.field-row{grid-template-columns:1fr}}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+select,.num-input{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-family:var(--font-body);font-size:13.5px;color:var(--ink);background:var(--bg);outline:none}
+.btn-eval{padding:12px 22px;background:var(--ink);color:var(--white);border:none;border-radius:10px;font-family:var(--font-body);font-weight:600;font-size:13.5px;cursor:pointer}
+.btn-eval:hover{background:var(--gold)}
+
+.timeline{position:relative;padding-left:28px;margin-top:8px}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.step{position:relative;padding-bottom:26px}
+.step:last-child{padding-bottom:0}
+.step::before{content:'';position:absolute;left:-28px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:2px solid var(--border)}
+.step.done::before{background:var(--success);border-color:var(--success)}
+.step.active::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,134,42,0.15)}
+.step-title{font-weight:700;font-size:14px;margin-bottom:3px}
+.step.done .step-title{color:var(--success)}
+.step.active .step-title{color:var(--gold)}
+.step-desc{font-size:12.5px;color:var(--smoke);line-height:1.6}
+.step-delay{font-family:var(--font-mono);font-size:10.5px;color:var(--smoke);margin-top:4px;display:inline-block;background:var(--bg2);padding:2px 8px;border-radius:6px}
+
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media(max-width:640px){.contacts{grid-template-columns:1fr}}
+.contact-item{background:var(--bg2);border-radius:10px;padding:14px}
+.contact-item strong{display:block;font-size:13px;margin-bottom:4px}
+.contact-item span{font-size:12px;color:var(--smoke)}
+.disclaimer{font-size:11.5px;color:var(--smoke);margin-top:16px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <a href="dashboard_projets.html" class="back-btn">← Retour</a>
+    <div class="logo">Smart-<span>Invest</span>.ia</div>
+    <div class="module-badge">Tracker CRI</div>
+  </div>
+  <div class="data-tag">CENTRES RÉGIONAUX D'INVESTISSEMENT · AMDIE</div>
+</header>
+
+<div class="page">
+  <div class="page-hero">
+    <div class="page-label">Suivi de dossier</div>
+    <h1 class="page-title">Tracker CRI — Où en est votre dossier ?</h1>
+    <p class="page-sub">Visualisez les étapes standard d'instruction d'un dossier d'investissement auprès d'un Centre Régional d'Investissement (CRI) et les délais légaux applicables.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📍 Sélectionnez votre région</div>
+    <div class="card-sub">Le CRI compétent dépend de la localisation du projet.</div>
+    <div class="field-row">
+      <div class="field">
+        <label>Région d'implantation</label>
+        <select id="region" onchange="majEtape()">
+          <option value="casa">Casablanca-Settat</option>
+          <option value="rabat">Rabat-Salé-Kénitra</option>
+          <option value="tanger">Tanger-Tétouan-Al Hoceïma</option>
+          <option value="marrakech">Marrakech-Safi</option>
+          <option value="fes">Fès-Meknès</option>
+          <option value="autre">Autre région</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Étape actuelle du dossier</label>
+        <select id="etape" onchange="majEtape()">
+          <option value="0">Dépôt du dossier</option>
+          <option value="1">Instruction technique CRI</option>
+          <option value="2" selected>Passage en Commission (CRUI)</option>
+          <option value="3">Notification de la décision</option>
+          <option value="4">Délivrance des actes / autorisations</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗂️ Parcours standard d'un dossier CRI</div>
+    <div class="card-sub">Délais indicatifs fixés par la réforme des CRI (loi 47-18) — peuvent varier selon la complexité du projet et la région.</div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📞 Contacts utiles</div>
+    <div class="contacts">
+      <div class="contact-item"><strong>Portail national CRI</strong><span>cri.gov.ma — dépôt et suivi en ligne des dossiers d'investissement</span></div>
+      <div class="contact-item"><strong>AMDIE</strong><span>Agence Marocaine de Développement des Investissements et des Exportations — appui aux grands projets</span></div>
+      <div class="contact-item"><strong>Guichet unique régional</strong><span>Point de contact physique de votre CRI pour le dépôt du dossier</span></div>
+      <div class="contact-item"><strong>Commission Régionale Unifiée (CRUI)</strong><span>Instance qui statue sur les autorisations et les primes d'investissement</span></div>
+    </div>
+  </div>
+
+  <p class="disclaimer">⚠️ Les délais affichés sont indicatifs, basés sur les textes régissant les CRI (loi 47-18 portant réforme des CRI). Le statut réel de votre dossier ne peut être confirmé que par le CRI compétent. Ce tracker ne se connecte à aucune base de données officielle.</p>
+</div>
+
+<script>
+const ETAPES = [
+  {titre:"Dépôt du dossier", desc:"Constitution et dépôt du dossier complet auprès du guichet unique du CRI compétent (statuts, business plan, pièces d'identité, plan de financement).", delai:"Jour J"},
+  {titre:"Instruction technique CRI", desc:"Vérification de la complétude du dossier et instruction technique par les services du CRI (conformité urbanistique, environnementale, sectorielle).", delai:"≤ 15 jours ouvrés"},
+  {titre:"Passage en Commission (CRUI)", desc:"Examen du dossier par la Commission Régionale Unifiée d'Investissement, qui statue sur les autorisations et l'éligibilité aux primes de la Charte 2023.", delai:"≤ 30 jours"},
+  {titre:"Notification de la décision", desc:"Notification écrite de la décision (accord, accord conditionnel ou refus motivé) au porteur de projet.", delai:"≤ 7 jours après commission"},
+  {titre:"Délivrance des actes / autorisations", desc:"Émission des autorisations, agréments et actes administratifs nécessaires au démarrage effectif du projet.", delai:"Variable selon le secteur"}
+];
+
+function majEtape(){
+  const etapeActuelle = parseInt(document.getElementById('etape').value);
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = ETAPES.map((e, i) => {
+    let cls = i < etapeActuelle ? 'done' : (i === etapeActuelle ? 'active' : '');
+    return `<div class="step ${cls}">
+      <div class="step-title">${i+1}. ${e.titre}</div>
+      <div class="step-desc">${e.desc}</div>
+      <span class="step-delay">${e.delai}</span>
+    </div>`;
+  }).join('');
+}
+majEtape();
+</script>
+
+</body>
+</html>
