@@ -111,7 +111,7 @@ app.use((err, req, res, next) => {
 
 // ── DÉMARRAGE ─────────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, '0.0.0.0'() => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`
 ╔══════════════════════════════════════════════════════╗
 ║  Smart-Invest.ia — Serveur Backend v2.0               ║
