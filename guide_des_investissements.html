@@ -35,6 +35,27 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 .tab.active{background:var(--wh);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .tab-panel{display:none}.tab-panel.show{display:block}
 
+/* COULEURS PAR ONGLET */
+.tab:nth-child(1){color:var(--ac)}
+.tab:nth-child(1):hover{background:rgba(30,77,107,.09)}
+.tab:nth-child(1).active{background:var(--ac);color:#fff;box-shadow:0 3px 10px rgba(30,77,107,.35)}
+
+.tab:nth-child(2){color:var(--gold)}
+.tab:nth-child(2):hover{background:rgba(184,134,42,.1)}
+.tab:nth-child(2).active{background:var(--gold);color:var(--ink);box-shadow:0 3px 10px rgba(184,134,42,.35)}
+
+.tab:nth-child(3){color:var(--ok)}
+.tab:nth-child(3):hover{background:rgba(26,107,60,.09)}
+.tab:nth-child(3).active{background:var(--ok);color:#fff;box-shadow:0 3px 10px rgba(26,107,60,.35)}
+
+.tab:nth-child(4){color:var(--wn)}
+.tab:nth-child(4):hover{background:rgba(192,88,32,.1)}
+.tab:nth-child(4).active{background:var(--wn);color:#fff;box-shadow:0 3px 10px rgba(192,88,32,.35)}
+
+.tab:nth-child(5){color:#6B4A9E}
+.tab:nth-child(5):hover{background:rgba(107,74,158,.09)}
+.tab:nth-child(5).active{background:#6B4A9E;color:#fff;box-shadow:0 3px 10px rgba(107,74,158,.35)}
+
 .card{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:16px}
 .card-title{font-family:var(--ft);font-size:14px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .card-title .ct-badge{font-family:var(--fm);font-size:9px;padding:2px 8px;border-radius:100px;background:var(--gp);color:var(--gold);border:1px solid rgba(184,134,42,.2)}

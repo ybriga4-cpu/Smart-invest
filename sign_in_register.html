@@ -406,7 +406,6 @@ function goStep3() {
       company, sector,
       selectedPlan,
     });
-window.location.href = 'onboarding.html';
 
     setLoading(false, '2');
 
@@ -421,6 +420,8 @@ window.location.href = 'onboarding.html';
       document.getElementById('planBadge').textContent = planLabels[selectedPlan];
       document.getElementById('planBadge').style.cssText = planColors[selectedPlan] + ';font-family:var(--fm);font-size:11px;padding:8px 18px;border-radius:100px;display:inline-block;margin-bottom:20px';
       switchStep(3);
+      // La redirection effective se fait via le bouton "Accéder à mes modules →" (étape 3),
+      // pour laisser le temps à l'utilisateur de voir la confirmation de son inscription.
     } else {
       showAlert('err', result.error);
     }
@@ -512,7 +513,7 @@ function clearErrors() {
 }
 
 // Redirect si déjà connecté
-if (AuthService.isLoggedIn()) window.location.href = 'index.html';
+if (AuthService.isLoggedIn()) window.location.href = 'landing.html';
 </script>
 </body>
 </html>

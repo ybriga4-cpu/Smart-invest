@@ -227,6 +227,12 @@ footer a:hover{color:var(--ink)}
   </div>
 </footer>
 
+<!-- ═══ Scripts Smart-Invest.ia — chargés AVANT le script inline qui les utilise ═══ -->
+<script src='lib/config.js'></script>
+<script src='lib/auth.js'></script>
+<script src='lib/notifications.js'></script>
+<script src='lib/analytics.js'></script>
+
 <script>
 /* ── URL PARAMS ── */
 function getParam(name) {
@@ -271,36 +277,18 @@ function doLogin() {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>CONNEXION...';
 
-  // Phase 1 : vérification localStorage
+  // Phase 1 : AuthService (localStorage — voir lib/auth.js)
   // Phase 2 : fetch('/.netlify/functions/auth-login', { method:'POST', body: JSON.stringify({email,password}) })
   setTimeout(() => {
-    const stored = localStorage.getItem('im_registered_users');
-    const users  = stored ? JSON.parse(stored) : [];
-    const user   = users.find(u => u.email === email && u.password === btoa(password));
+    const result = AuthService.login(email, password);
 
-    if(user) {
-      // Sauvegarder session
-      const session = {
-        user_id:  user.user_id,
-        email:    user.email,
-        prenom:   user.prenom,
-        nom:      user.nom,
-        plan:     user.plan || 'FREE',
-        expires_at: Date.now() + 7*24*60*60*1000, // 7 jours
-      };
-      localStorage.setItem('im_session', JSON.stringify(session));
-
-      // Mettre à jour le profil DB
-      const dbUser = JSON.parse(localStorage.getItem('im_user') || '{}');
-      Object.assign(dbUser, user);
-      localStorage.setItem('im_user', JSON.stringify(dbUser));
-
-      const redirect = getParam('redirect') || 'index.html';
+    if(result.ok) {
+      const redirect = getParam('redirect') || 'landing.html';
       window.location.href = redirect;
     } else {
       btn.disabled = false;
       btn.textContent = 'SE CONNECTER →';
-      showError('Email ou mot de passe incorrect. Vérifiez vos identifiants ou créez un compte.');
+      showError(result.error || 'Email ou mot de passe incorrect. Vérifiez vos identifiants ou créez un compte.');
     }
   }, 800);
 }
@@ -321,20 +309,13 @@ function forgotPwd(e) {
 /* ── AUTO-REDIRECT si déjà connecté ── */
 (function checkSession() {
   try {
-    const s = JSON.parse(localStorage.getItem('im_session') || 'null');
-    if(s && s.expires_at > Date.now()) {
-      const redirect = getParam('redirect') || 'index.html';
+    if(AuthService.isLoggedIn()) {
+      const redirect = getParam('redirect') || 'landing.html';
       window.location.href = redirect;
     }
   } catch {}
 })();
 </script>
 
-
-<!-- ═══ Scripts Smart-Invest.ia ═══ -->
-<script src='lib/config.js'></script>
-<script src='lib/auth.js'></script>
-<script src='lib/notifications.js'></script>
-<script src='lib/analytics.js'></script>
 </body>
 </html>

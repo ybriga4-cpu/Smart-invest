@@ -181,42 +181,6 @@ body{font-family:var(--font-body);background:var(--ink);color:var(--white);displ
 <div class="app">
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="sidebar-header">
-      <div class="sidebar-title">Mode de l'agent</div>
-      <div class="tab-switcher">
-        <button class="tab-sw-btn active" onclick="setMode('agent',this)">Agent</button>
-        <button class="tab-sw-btn" onclick="setMode('veille',this)">Veille</button>
-        <button class="tab-sw-btn" onclick="setMode('bizplan',this)">Biz Plan</button>
-      </div>
-    </div>
-
-    <div class="modes-list" id="modesList">
-      <div class="mode-card active" onclick="selectTask('fiscal-aide',this)">
-        <div class="mode-icon">🎯</div>
-        <div class="mode-name">Diagnostic complet</div>
-        <div class="mode-desc">IS → Aides éligibles → Zone optimale → Rapport en une seule requête</div>
-        <div class="mode-time">~45 secondes · 4 outils</div>
-      </div>
-      <div class="mode-card" onclick="selectTask('forme-zone',this)">
-        <div class="mode-icon">⚖️</div>
-        <div class="mode-name">Forme juridique + Zone</div>
-        <div class="mode-desc">Recommandation forme juridique ET zone d'implantation simultanément</div>
-        <div class="mode-time">~30 secondes · 3 outils</div>
-      </div>
-      <div class="mode-card" onclick="selectTask('aides-budget',this)">
-        <div class="mode-icon">💰</div>
-        <div class="mode-name">Aides + Plan financement</div>
-        <div class="mode-desc">Matching aides + calcul budget prévisionnel + sources recommandées</div>
-        <div class="mode-time">~35 secondes · 3 outils</div>
-      </div>
-      <div class="mode-card" onclick="selectTask('veille-secteur',this)">
-        <div class="mode-icon">📡</div>
-        <div class="mode-name">Veille sectorielle</div>
-        <div class="mode-desc">Actualités réglementaires + impacts sur votre secteur cette semaine</div>
-        <div class="mode-time">~20 secondes · 2 outils</div>
-      </div>
-    </div>
-
     <!-- MÉMOIRE DE SESSION -->
     <div class="memory-section">
       <div class="mem-title">🧠 Mémoire de session</div>
@@ -229,15 +193,6 @@ body{font-family:var(--font-body);background:var(--ink);color:var(--white);displ
 
   <!-- MAIN -->
   <div class="agent-main">
-    <!-- PIPELINE -->
-    <div class="pipeline" id="pipeline">
-      <div class="pipe-step"><div class="pipe-node active" id="pn1">📥 Analyse requête</div><div class="pipe-arrow">→</div></div>
-      <div class="pipe-step"><div class="pipe-node" id="pn2">🧮 Simulateur Fiscal</div><div class="pipe-arrow">→</div></div>
-      <div class="pipe-step"><div class="pipe-node" id="pn3">🎯 Matching Aides</div><div class="pipe-arrow">→</div></div>
-      <div class="pipe-step"><div class="pipe-node" id="pn4">🗺️ Zones ZAI</div><div class="pipe-arrow">→</div></div>
-      <div class="pipe-step"><div class="pipe-node" id="pn5">📄 Synthèse IA</div></div>
-    </div>
-
     <!-- MESSAGES -->
     <div class="messages" id="messages">
       <!-- Accueil -->
@@ -250,7 +205,7 @@ body{font-family:var(--font-body);background:var(--ink);color:var(--white);displ
               <strong style="color:var(--gold-light)">Bonjour, je suis InvestPilot — votre agent IA autonome.</strong><br><br>
               Contrairement à un chatbot classique, je peux <strong>enchaîner automatiquement plusieurs modules</strong> pour vous fournir une analyse complète en une seule requête :<br><br>
               <div class="agent-steps">
-                <div class="agent-step"><div class="step-check done">✓</div><span>Calculer votre IS selon le CGI 2024</span></div>
+                <div class="agent-step"><div class="step-check done">✓</div><span>Calculer votre IS selon le CGI</span></div>
                 <div class="agent-step"><div class="step-check done">✓</div><span>Identifier vos aides CCG/Maroc PME éligibles</span></div>
                 <div class="agent-step"><div class="step-check done">✓</div><span>Recommander la zone d'implantation optimale</span></div>
                 <div class="agent-step"><div class="step-check done">✓</div><span>Générer un rapport de synthèse complet</span></div>
@@ -271,7 +226,6 @@ body{font-family:var(--font-body);background:var(--ink);color:var(--white);displ
     <!-- INPUT -->
     <div class="input-zone">
       <div class="api-banner" id="apiBanner">
-        <span>🔑 Clé API Anthropic :</span>
         <input type="password" id="apiKey" placeholder="sk-ant-api03-...">
         <button class="api-save" onclick="saveKey()">Enregistrer</button>
       </div>
@@ -379,6 +333,7 @@ function setStatus(state, text) {
 function setPipeline(activeStep) {
   for (let i = 1; i <= 5; i++) {
     const el = document.getElementById(`pn${i}`);
+    if (!el) continue;
     if (i < activeStep) el.className = 'pipe-node done';
     else if (i === activeStep) el.className = 'pipe-node active';
     else el.className = 'pipe-node';
@@ -505,7 +460,7 @@ async function runAgent() {
   resetPipeline();
 }
 
-function resetPipeline() { setTimeout(() => { for(let i=1;i<=5;i++) document.getElementById(`pn${i}`).className='pipe-node'; document.getElementById('pn1').className='pipe-node active'; }, 3000); }
+function resetPipeline() { setTimeout(() => { for(let i=1;i<=5;i++) { const el = document.getElementById(`pn${i}`); if (el) el.className='pipe-node'; } const first = document.getElementById('pn1'); if (first) first.className='pipe-node active'; }, 3000); }
 
 // ── VEILLE RÉGLEMENTAIRE ──
 async function triggerVeille() {
@@ -580,11 +535,6 @@ function selectTask(id, el) { currentTask = id; document.querySelectorAll('.mode
 function setMode(mode, btn) { document.querySelectorAll('.tab-sw-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 </script>
-<script src='lib/auth.js'></script>
-<script src='lib/guard.js' data-plan="pro"></script>
-<script src='lib/upgrade-modal.js'></script>
-<script src='lib/notifications.js'></script>
-<!-- ← data-plan="pro" -->
 <script src='lib/notifications.js'></script>
 <script src='lib/analytics.js'></script>
 

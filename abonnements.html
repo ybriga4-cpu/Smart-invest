@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abonnements & Pricing  Smart-Invest.ia</title>
+<title>Tarifs & Plans – Smart-Invest.ia</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -16,177 +16,185 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 
 /* -- HEADER -- */
-.hd{position:sticky;top:0;z-index:100;height:56px;background:rgba(14,14,12,.98);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(184,134,42,.2)}
-.hl{display:flex;align-items:center;gap:12px}
-.back{font-size:11px;color:rgba(255,255,255,.35);text-decoration:none;padding:5px 10px;border:1px solid rgba(255,255,255,.1);border-radius:6px;transition:all .2s;font-family:var(--fm)}.back:hover{color:var(--gl);border-color:rgba(184,134,42,.4)}
-.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#fff}.logo span{color:var(--gl)}
-.user-badge-wrap{display:flex;align-items:center;gap:8px}
+.hd{position:sticky;top:0;z-index:100;height:60px;background:rgba(14,14,12,.98);
+  backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;border-bottom:1px solid rgba(184,134,42,.2)}
+.logo{font-family:var(--ft);font-size:17px;font-weight:800;color:#fff;text-decoration:none}
+.logo span{color:var(--gl)}
+.nav{display:flex;align-items:center;gap:8px}
+.nav a{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.45);text-decoration:none;
+  padding:6px 14px;border:1px solid rgba(255,255,255,.1);border-radius:6px;transition:all .2s}
+.nav a:hover{color:var(--gl);border-color:rgba(184,134,42,.4)}
+.nav a.cta{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.nav a.cta:hover{background:var(--gl)}
 
-/* -- HERO -- */
-.hero{background:var(--ink);padding:48px 28px 40px;text-align:center}
-.hero-tag{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px}
-.hero-tag::before,.hero-tag::after{content:'';width:30px;height:1px;background:rgba(255,255,255,.1)}
-.hero-title{font-family:var(--ft);font-size:36px;font-weight:800;color:#fff;margin-bottom:12px;line-height:1.1}
-.hero-title span{color:var(--gl)}
-.hero-sub{font-size:15px;color:rgba(255,255,255,.45);max-width:560px;margin:0 auto 28px;line-height:1.65}
+/* -- HERO PRICING -- */
+.hero{background:var(--ink);padding:72px 32px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(184,134,42,.12) 0%,transparent 70%);
+  pointer-events:none}
+.hero-tag{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.15em;
+  text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.hero-tag::before,.hero-tag::after{content:'';width:40px;height:1px;background:rgba(255,255,255,.1)}
+.hero h1{font-family:var(--ft);font-size:clamp(32px,5vw,52px);font-weight:800;color:#fff;
+  margin-bottom:14px;line-height:1.1;letter-spacing:-.03em}
+.hero h1 span{color:var(--gl)}
+.hero p{font-size:16px;color:rgba(255,255,255,.45);max-width:560px;margin:0 auto 32px;line-height:1.7}
 
 /* -- BILLING TOGGLE -- */
-.billing-toggle{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:4px;gap:4px;margin-bottom:8px}
-.bt-opt{padding:8px 22px;border-radius:100px;border:none;background:none;color:rgba(255,255,255,.45);font-family:var(--fb);font-size:13px;cursor:pointer;transition:all .25s}
-.bt-opt.active{background:var(--gold);color:var(--ink);font-weight:700}
-.save-badge{display:inline-block;background:rgba(26,107,60,.15);color:#4ADE80;border:1px solid rgba(74,222,128,.2);font-family:var(--fm);font-size:10px;padding:3px 10px;border-radius:100px;margin-left:6px}
+.billing-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:4px}
+.billing-toggle{display:inline-flex;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:4px;gap:4px}
+.bt{padding:9px 24px;border-radius:100px;border:none;background:none;
+  color:rgba(255,255,255,.4);font-family:var(--fb);font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .25s}
+.bt.active{background:var(--gold);color:var(--ink);font-weight:700}
+.save-pill{background:rgba(26,107,60,.2);color:#4ADE80;border:1px solid rgba(74,222,128,.25);
+  font-family:var(--fm);font-size:10px;padding:4px 12px;border-radius:100px}
 
-/* -- CURRENT PLAN BANNER -- */
-.cpb{max-width:960px;margin:0 auto 28px;padding:14px 20px;border-radius:12px;display:flex;align-items:center;gap:14px;font-size:13.5px}
-.cpb-icon{font-size:20px}
-.cpb-text{flex:1}
-.cpb-text strong{display:block;font-weight:700;margin-bottom:2px}
-.cpb-text span{font-size:12px;color:var(--sm)}
-.cpb-action{font-family:var(--fm);font-size:11px;padding:6px 14px;border-radius:8px;cursor:pointer;border:none;transition:all .2s}
-
-/* -- TABS NAV -- */
-.tabs-nav{display:flex;justify-content:center;gap:4px;padding:28px 28px 0;max-width:960px;margin:0 auto;border-bottom:1px solid var(--bd)}
-.tn-btn{padding:10px 22px;border:none;background:none;font-family:var(--fb);font-size:13px;color:var(--sm);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
-.tn-btn:hover{color:var(--gold)}
-.tn-btn.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:600}
-
-/* -- PANELS -- */
-.panel{display:none;max-width:960px;margin:0 auto;padding:32px 28px 80px}.panel.show{display:block}
+/* -- TRUST BAR -- */
+.trust{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;
+  padding:20px 32px;border-bottom:1px solid var(--bd);background:var(--wh)}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sm)}
+.trust-item strong{color:var(--ink);font-weight:600}
+.trust-dot{width:4px;height:4px;border-radius:50%;background:var(--bd)}
 
 /* -- PRICING GRID -- */
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:32px}
-.plan-card{background:var(--wh);border:2px solid var(--bd);border-radius:18px;padding:26px;transition:all .25s;position:relative;overflow:hidden}
-.plan-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
-.plan-card.popular{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,134,42,.1)}
-.plan-card.current-plan{border-color:var(--ok)}
-.pop-badge{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-family:var(--fm);font-size:9px;padding:4px 16px;border-radius:0 0 8px 8px;font-weight:700;letter-spacing:.06em}
-.curr-badge{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;font-family:var(--fm);font-size:9px;padding:4px 16px;border-radius:0 0 8px 8px;font-weight:700;letter-spacing:.06em}
-.plan-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
-.plan-icon{font-size:28px}
-.plan-tag{font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:100px}
+.pricing-section{max-width:1060px;margin:0 auto;padding:56px 24px 40px}
+.section-intro{text-align:center;margin-bottom:40px}
+.section-intro h2{font-family:var(--ft);font-size:28px;font-weight:800;margin-bottom:8px}
+.section-intro p{font-size:14px;color:var(--sm);max-width:480px;margin:0 auto}
+
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px}
+.plan{background:var(--wh);border:2px solid var(--bd);border-radius:20px;
+  padding:28px 24px;position:relative;overflow:hidden;transition:all .3s}
+.plan:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.1)}
+.plan.featured{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,134,42,.1)}
+.plan.current{border-color:var(--ok)}
+.pop-ribbon{position:absolute;top:0;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:var(--ink);font-family:var(--fm);font-size:9px;font-weight:700;
+  padding:5px 20px;border-radius:0 0 10px 10px;letter-spacing:.06em}
+.plan-header{margin-bottom:22px}
+.plan-icon{font-size:30px;margin-bottom:10px}
 .plan-name{font-family:var(--ft);font-size:18px;font-weight:800;margin-bottom:4px}
-.plan-tagline{font-size:12px;color:var(--sm);margin-bottom:18px;line-height:1.5}
-.plan-price-wrap{margin-bottom:6px}
-.plan-price{font-family:var(--ft);font-size:38px;font-weight:800;color:var(--gold);line-height:1}
-.plan-price small{font-size:15px;font-weight:400;color:var(--sm)}
-.plan-period{font-size:11px;color:var(--sm);font-family:var(--fm);margin-bottom:4px}
-.annual-note{font-family:var(--fm);font-size:10px;color:var(--ok);margin-bottom:18px}
-.plan-divider{height:1px;background:var(--bd);margin:16px 0}
-.plan-features{list-style:none}
-.plan-features li{font-size:13px;color:var(--is);padding:6px 0;display:flex;align-items:flex-start;gap:9px;line-height:1.5;border-bottom:1px solid rgba(0,0,0,.04)}
-.plan-features li:last-child{border:none}
-.fi-check{color:var(--ok);flex-shrink:0;font-size:13px;margin-top:1px}
-.fi-cross{color:var(--sm);flex-shrink:0;font-size:13px;margin-top:1px;opacity:.5}
-.fi-limit{color:var(--wn);flex-shrink:0;font-size:11px;margin-top:2px}
-.plan-cta{width:100%;padding:13px;border-radius:11px;border:none;cursor:pointer;font-family:var(--fb);font-size:13.5px;font-weight:700;margin-top:20px;transition:all .2s}
+.plan-tagline{font-size:12.5px;color:var(--sm);line-height:1.5}
+.plan-price{margin-bottom:6px}
+.price-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(26,107,60,.12);
+  color:var(--ok);font-family:var(--fm);font-size:10px;font-weight:700;padding:5px 12px;
+  border-radius:100px;letter-spacing:.02em;margin-bottom:12px}
+.plan-amount{font-family:var(--ft);font-size:42px;font-weight:800;color:var(--gold);line-height:1}
+.plan-amount small{font-size:16px;font-weight:400;color:var(--sm)}
+.price-compare{font-family:var(--fb);font-size:12.5px;color:var(--sm);margin-top:6px}
+.price-strike{text-decoration:line-through;color:var(--sm);opacity:.75;margin-right:4px}
+.plan-period{font-family:var(--fm);font-size:11px;color:var(--sm);margin-bottom:4px;margin-top:10px}
+.plan-annual-note{font-family:var(--fm);font-size:10px;color:var(--ok);margin-bottom:18px;min-height:16px}
+.plan-divider{height:1px;background:var(--bd);margin:18px 0}
+
+/* Features list */
+.feat-list{list-style:none;margin-bottom:22px}
+.feat-list li{font-size:13px;color:var(--is);padding:7px 0;display:flex;
+  align-items:flex-start;gap:9px;border-bottom:1px solid rgba(0,0,0,.04);line-height:1.5}
+.feat-list li:last-child{border:none}
+.fi{flex-shrink:0;margin-top:1px;font-size:14px}
+.fi-ok{color:var(--ok)}
+.fi-no{color:rgba(0,0,0,.15)}
+.fi-lim{color:var(--wn);font-size:11px;margin-top:3px}
+
+/* CTAs */
+.plan-cta{display:block;width:100%;padding:14px;border:none;border-radius:12px;
+  font-family:var(--fb);font-size:14px;font-weight:700;cursor:pointer;
+  text-align:center;text-decoration:none;transition:all .2s}
 .cta-gold{background:var(--gold);color:var(--ink)}.cta-gold:hover{background:var(--gl);transform:translateY(-1px)}
-.cta-blue{background:rgba(30,77,107,.1);color:var(--ac);border:1.5px solid rgba(30,77,107,.2)}.cta-blue:hover{background:rgba(30,77,107,.15)}
+.cta-blue{background:rgba(30,77,107,.1);color:var(--ac);border:1.5px solid rgba(30,77,107,.2)}
+.cta-blue:hover{background:rgba(30,77,107,.15)}
 .cta-green{background:rgba(26,107,60,.1);color:var(--ok);border:1.5px solid rgba(26,107,60,.2);cursor:default}
-.cta-outline{background:transparent;border:1.5px solid var(--bd);color:var(--sm);cursor:default}
+.trial-note{text-align:center;font-family:var(--fm);font-size:10px;color:var(--sm);margin-top:10px}
 
-/* -- COMPARISON TABLE -- */
-.cmp-table{width:100%;border-collapse:collapse;margin-top:24px}
-.cmp-table th{padding:12px 16px;text-align:center;font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sm);background:var(--b2);border-bottom:1px solid var(--bd)}
-.cmp-table th:first-child{text-align:left;width:40%}
-.cmp-table td{padding:11px 16px;border-bottom:1px solid var(--bd);font-size:13px;text-align:center}
-.cmp-table td:first-child{text-align:left;color:var(--is);font-weight:500}
-.cmp-table tr:hover td{background:rgba(184,134,42,.03)}
-.cmp-cat{background:rgba(184,134,42,.05);font-family:var(--fm);font-size:10px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;padding:8px 16px !important;font-weight:700;text-align:left !important;border-top:2px solid rgba(184,134,42,.15)}
-.cmp-yes{color:var(--ok);font-size:16px}
-.cmp-no{color:rgba(0,0,0,.15);font-size:16px}
-.cmp-limit{font-family:var(--fm);font-size:10px;color:var(--wn);background:rgba(192,88,32,.06);padding:2px 7px;border-radius:6px}
-.cmp-badge{font-family:var(--fm);font-size:9px;padding:2px 7px;border-radius:100px}
-.cmp-hl{font-weight:700;color:var(--gold)}
+/* -- FAQ -- */
+.faq-section{background:var(--wh);padding:64px 24px;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.faq-inner{max-width:720px;margin:0 auto}
+.faq-title{font-family:var(--ft);font-size:26px;font-weight:800;text-align:center;margin-bottom:36px}
+.faq-item{border-bottom:1px solid var(--bd);padding:18px 0;cursor:pointer}
+.faq-item:last-child{border:none}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:14px;font-weight:600;color:var(--im)}
+.faq-q .arr{font-size:16px;color:var(--gold);transition:transform .25s;flex-shrink:0}
+.faq-item.open .arr{transform:rotate(45deg)}
+.faq-a{font-size:13.5px;color:var(--sm);line-height:1.75;max-height:0;overflow:hidden;
+  transition:max-height .35s ease,padding .25s}
+.faq-item.open .faq-a{max-height:300px;padding-top:12px}
 
-/* -- MODULE ACCESS PANEL -- */
-.mod-section{margin-bottom:28px}
-.mod-section-title{font-family:var(--ft);font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.mod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.mod-item{padding:11px 14px;border-radius:10px;border:1px solid var(--bd);display:flex;align-items:center;gap:10px;transition:all .2s;cursor:pointer}
-.mod-item.unlocked{background:rgba(26,107,60,.04);border-color:rgba(26,107,60,.18)}
-.mod-item.locked-pro{background:var(--b2)}
-.mod-item.locked-prem{background:var(--b2);opacity:.75}
-.mod-item:hover.locked-pro,.mod-item:hover.locked-prem{border-color:var(--gold);opacity:1}
-.mod-icon{font-size:16px;flex-shrink:0}
-.mod-name{font-size:12.5px;font-weight:600;flex:1;color:var(--im)}
-.mod-plan-tag{font-family:var(--fm);font-size:9px;padding:2px 7px;border-radius:100px;white-space:nowrap}
-.mpt-g{background:rgba(26,107,60,.1);color:var(--ok)}
-.mpt-p{background:rgba(184,134,42,.1);color:var(--gold)}
-.mpt-e{background:rgba(30,77,107,.1);color:var(--ac)}
-.mod-lock{font-size:13px;color:var(--sm)}
-.mod-open{font-size:13px;color:var(--ok)}
+/* -- COMPARE TABLE -- */
+.compare-section{max-width:1060px;margin:0 auto;padding:48px 24px 64px}
+.compare-title{font-family:var(--ft);font-size:24px;font-weight:800;text-align:center;margin-bottom:28px}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp-table th{padding:12px 16px;font-family:var(--fm);font-size:9px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--sm);background:var(--b2);border-bottom:1px solid var(--bd)}
+.cmp-table th:first-child{text-align:left}
+.cmp-table td{padding:11px 16px;border-bottom:1px solid var(--bd);text-align:center}
+.cmp-table td:first-child{text-align:left;font-weight:500;color:var(--is)}
+.cmp-table tr:hover td{background:rgba(184,134,42,.025)}
+.cmp-cat-row td{background:rgba(184,134,42,.06);font-family:var(--fm);font-size:10px;
+  font-weight:700;color:var(--gold);letter-spacing:.06em;text-align:left !important;
+  border-top:2px solid rgba(184,134,42,.15);padding:8px 16px}
+.cyes{color:var(--ok);font-size:16px}
+.cno{color:rgba(0,0,0,.12);font-size:16px}
+.clim{font-family:var(--fm);font-size:10px;color:var(--wn);
+  background:rgba(192,88,32,.07);padding:2px 8px;border-radius:6px;display:inline-block}
 
-/* -- ACCOUNT PANEL -- */
-.form-section{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:16px}
-.fs-title{font-family:var(--ft);font-size:14px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
-.fg{margin-bottom:14px}
-.fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--is);margin-bottom:5px;text-transform:uppercase;font-family:var(--fm)}
-.fg input,.fg select{width:100%;padding:10px 13px;border:1.5px solid var(--bd);border-radius:9px;font-family:var(--fb);font-size:13.5px;color:var(--ink);background:var(--bg);outline:none;transition:border-color .2s}
-.fg input:focus,.fg select:focus{border-color:var(--gold);background:var(--wh)}
-.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn-save{padding:11px 22px;background:var(--gold);color:var(--ink);border:none;border-radius:9px;font-family:var(--fb);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
-.btn-save:hover{background:var(--gl)}
-.btn-danger{padding:11px 22px;background:transparent;color:var(--er);border:1.5px solid rgba(185,28,28,.2);border-radius:9px;font-family:var(--fb);font-size:13px;cursor:pointer;transition:all .2s}
-.btn-danger:hover{background:rgba(185,28,28,.06);border-color:var(--er)}
+/* -- SOCIAL PROOF -- */
+.proof-section{background:var(--ink);padding:64px 32px;text-align:center}
+.proof-title{font-family:var(--ft);font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
+.proof-sub{font-size:14px;color:rgba(255,255,255,.4);margin-bottom:40px}
+.stats-row{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-bottom:44px}
+.stat{text-align:center}
+.stat-n{font-family:var(--ft);font-size:40px;font-weight:800;color:var(--gl);line-height:1}
+.stat-l{font-size:12px;color:rgba(255,255,255,.4);margin-top:6px;font-family:var(--fm)}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin:0 auto}
+.testi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:20px;text-align:left}
+.testi-text{font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:14px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:32px;height:32px;border-radius:50%;background:rgba(184,134,42,.2);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gl)}
+.testi-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.8)}
+.testi-role{font-size:11px;color:rgba(255,255,255,.35);font-family:var(--fm)}
 
-/* -- PASSWORD PANEL -- */
-.pw-strength{margin-top:8px}
-.pw-bars{display:flex;gap:4px;margin-bottom:5px}
-.pw-bar{flex:1;height:3px;border-radius:2px;background:var(--b2);transition:background .3s}
-.pw-label{font-family:var(--fm);font-size:10px;color:var(--sm)}
-.pw-reqs{font-size:11px;color:var(--sm);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
-.pw-req{display:flex;align-items:center;gap:4px;transition:color .2s}
-.pw-req.met{color:var(--ok)}
+/* -- CTA BOTTOM -- */
+.cta-bottom{padding:80px 32px;text-align:center;
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(184,134,42,.07) 100%)}
+.cta-bottom h2{font-family:var(--ft);font-size:32px;font-weight:800;margin-bottom:12px}
+.cta-bottom h2 span{color:var(--gold)}
+.cta-bottom p{font-size:15px;color:var(--sm);margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-main{padding:15px 32px;background:var(--gold);color:var(--ink);border:none;
+  border-radius:12px;font-family:var(--fb);font-size:15px;font-weight:700;
+  cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-main:hover{background:var(--gl);transform:translateY(-2px);box-shadow:0 8px 28px rgba(184,134,42,.25)}
+.btn-sec{padding:15px 28px;background:transparent;color:var(--ac);border:1.5px solid rgba(30,77,107,.25);
+  border-radius:12px;font-family:var(--fb);font-size:14px;font-weight:600;
+  cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-sec:hover{background:rgba(30,77,107,.07)}
 
-/* -- PAYMENT MOCK -- */
-.payment-form{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:24px;margin-top:16px;display:none}
-.payment-form.show{display:block}
-.payment-method-tabs{display:flex;gap:8px;margin-bottom:20px}
-.pmt-btn{flex:1;padding:10px;border:1.5px solid var(--bd);border-radius:9px;background:none;font-family:var(--fb);font-size:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--is)}
-.pmt-btn.active,.pmt-btn:hover{border-color:var(--gold);background:rgba(184,134,42,.05);color:var(--gold)}
-.card-number-wrap{position:relative}
-.card-icons{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:4px;font-size:16px}
-.secure-notice{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(26,107,60,.05);border:1px solid rgba(26,107,60,.15);border-radius:8px;font-family:var(--fm);font-size:10px;color:var(--ok);margin-top:12px}
+/* -- FOOTER -- */
+footer{background:var(--ink);padding:28px 32px;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:12px;
+  border-top:1px solid rgba(184,134,42,.15)}
+.foot-logo{font-family:var(--ft);font-size:14px;font-weight:800;color:#fff}
+.foot-logo span{color:var(--gl)}
+.foot-links{display:flex;gap:20px}
+.foot-links a{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.3);text-decoration:none}
+.foot-links a:hover{color:var(--gl)}
+.foot-copy{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.2)}
 
-/* -- USAGE BAR -- */
-.usage-card{background:var(--wh);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
-.usage-row{margin-bottom:14px}
-.usage-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--is)}
-.usage-bar{height:6px;background:var(--b2);border-radius:3px;overflow:hidden}
-.usage-fill{height:100%;border-radius:3px;transition:width .6s}
-.uf-ok{background:var(--ok)}
-.uf-warn{background:var(--wn)}
-.uf-full{background:var(--er)}
-
-/* -- INVOICE -- */
-.invoice-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd);font-size:13px}
-.invoice-row:last-child{border:none}
-.inv-status{font-family:var(--fm);font-size:9px;padding:3px 8px;border-radius:100px}
-.inv-paid{background:rgba(26,107,60,.1);color:var(--ok)}
-.inv-pending{background:rgba(192,88,32,.1);color:var(--wn)}
-
-/* -- MODAL -- */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;display:none;padding:20px}
-.modal-overlay.show{display:flex}
-.modal{background:var(--wh);border-radius:16px;padding:28px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-.modal-title{font-family:var(--ft);font-size:18px;font-weight:800;margin-bottom:8px}
-.modal-sub{font-size:13px;color:var(--sm);margin-bottom:24px;line-height:1.6}
-.modal-actions{display:flex;gap:10px}
-.modal-actions button{flex:1;padding:12px;border-radius:10px;border:none;cursor:pointer;font-family:var(--fb);font-size:13px;font-weight:600;transition:all .2s}
-
-/* -- ALERTS -- */
-.alert{display:none;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;font-size:13px;margin-bottom:16px;line-height:1.5}
-.alert.show{display:flex}
-.alert-ok{background:rgba(26,107,60,.06);border:1px solid rgba(26,107,60,.15);border-left:3px solid var(--ok);color:var(--ok)}
-.alert-err{background:rgba(185,28,28,.06);border:1px solid rgba(185,28,28,.15);border-left:3px solid var(--er);color:var(--er)}
-
-@media(max-width:700px){
-  .pricing-grid{grid-template-columns:1fr}
-  .mod-grid{grid-template-columns:1fr}
-  .fg-row{grid-template-columns:1fr}
+@media(max-width:768px){
+  .plans-grid{grid-template-columns:1fr}
+  .testimonials{grid-template-columns:1fr}
+  .stats-row{gap:28px}
+  .trust{gap:16px}
 }
 </style>
 </head>
@@ -194,759 +202,219 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 
 <!-- -- HEADER -- -->
 <header class="hd">
-  <div class="hl">
-    <a href="landing.html" class="back">? Accueil</a>
-    <a href="#" class="logo">Smart-<span>Invest</span>.ia</a>
-  </div>
-  <div class="user-badge-wrap" id="userBadge">
-    <!-- Inject par JS -->
-  </div>
+  <a href="landing.html" class="logo">Smart-<span>Invest</span>.ia</a>
+  <nav class="nav">
+    <a href="sign_in_register.html" class="cta">Essai gratuit 14 jours</a>
+  </nav>
 </header>
 
 <!-- -- HERO -- -->
 <div class="hero">
-  <div class="hero-tag">Abonnements & Accs</div>
-  <h1 class="hero-title">Choisissez votre <span>plan d'accs</span></h1>
-  <p class="hero-sub">Dbloquez les modules selon vos besoins. Commencez gratuitement, montez en puissance quand vous tes prt.</p>
-  
-  <!-- Billing Toggle -->
-  <div class="billing-toggle">
-    <button class="bt-opt active" onclick="setBilling('monthly')">Mensuel</button>
-    <button class="bt-opt" onclick="setBilling('annual')">Annuel <span class="save-badge">-20%</span></button>
-  </div>
-</div>
-
-<!-- -- CURRENT PLAN BANNER -- -->
-<div style="background:var(--bg);padding:16px 28px">
-  <div class="cpb" id="cpbanner">
-    <!-- Inject dynamiquement -->
-  </div>
-</div>
-
-<!-- -- TABS NAV -- -->
-<div style="background:var(--bg)">
-  <div class="tabs-nav">
-    <button class="tn-btn active" onclick="showTab('pricing')">?? Pricing</button>
-    <button class="tn-btn" onclick="showTab('modules')">?? Modules inclus</button>
-    <button class="tn-btn" onclick="showTab('compare')">?? Comparatif</button>
-    <button class="tn-btn" onclick="showTab('account')">?? Mon compte</button>
-    <button class="tn-btn" onclick="showTab('billing')">?? Facturation</button>
-  </div>
-</div>
-
-<!-- ------------------------------------------------------
-     PANEL 1  PRICING
------------------------------------------------------- -->
-<div class="panel show" id="panel-pricing">
-  
-  <div class="alert alert-ok" id="alertOk"><span>?</span><span id="alertOkMsg"></span></div>
-  <div class="alert alert-err" id="alertErr"><span>?</span><span id="alertErrMsg"></span></div>
-
-  <div class="pricing-grid" id="pricingGrid">
-    <!-- Gnr par JS -->
-  </div>
-
-  <!-- PAYMENT FORM -->
-  <div class="payment-form" id="paymentForm">
-    <div style="font-family:var(--ft);font-size:16px;font-weight:800;margin-bottom:4px" id="payFormTitle">Passer au plan Pro</div>
-    <div style="font-size:13px;color:var(--sm);margin-bottom:20px" id="payFormSub">Activez votre abonnement en quelques secondes</div>
-
-    <div class="payment-method-tabs">
-      <button class="pmt-btn active" onclick="setPmTab(this,'card')">?? Carte bancaire</button>
-      <button class="pmt-btn" onclick="setPmTab(this,'virement')">?? Virement CIH/CMP</button>
-      <button class="pmt-btn" onclick="setPmTab(this,'cheque')">?? Chque</button>
+  <div class="hero-tag">Tarifs & Plans</div>
+  <h1>Des tarifs <span>transparents</span>,<br>des résultats mesurables</h1>
+  <p>Démarrez gratuitement avec 9 modules. Montez en puissance quand votre projet avance. Résiliez à tout moment.</p>
+  <div class="billing-wrap">
+    <div class="billing-toggle">
+      <span class="bt active">Abonnement annuel</span>
     </div>
+    <div class="save-pill" id="savePill">Économisez 20% avec l'abonnement annuel</div>
+  </div>
+</div>
 
-    <div id="pmCard">
-      <div class="fg">
-        <label>Numro de carte</label>
-        <div class="card-number-wrap">
-          <input type="text" id="cardNum" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)">
-          <div class="card-icons">??</div>
-        </div>
+<!-- -- TRUST BAR -- -->
+<div class="trust">
+  <div class="trust-item"><strong>Résiliation</strong> en 1 clic</div>
+  <div class="trust-dot"></div>
+  <div class="trust-item"><strong>Données</strong> exportables</div>
+  <div class="trust-dot"></div>
+  <div class="trust-item"><strong>26 modules</strong> spécialisés Maroc</div>
+</div>
+
+<!-- -- PLANS -- -->
+<section class="pricing-section">
+  <div class="section-intro">
+    <h2>Choisissez votre niveau d'accès</h2>
+  </div>
+
+  <div class="plans-grid">
+
+    <!-- GRATUIT -->
+    <div class="plan">
+      <div class="plan-header">
+        <div class="plan-name">Gratuit</div>
+        <div class="plan-tagline">Pour découvrir et simuler</div>
       </div>
-      <div class="fg-row">
-        <div class="fg"><label>Expiration</label><input type="text" placeholder="MM / AA" maxlength="7" oninput="formatExpiry(this)"></div>
-        <div class="fg"><label>CVV</label><input type="password" placeholder="" maxlength="3"></div>
+      <div class="plan-price">
+        <div class="plan-amount">0<small> MAD</small></div>
       </div>
-      <div class="fg"><label>Nom sur la carte</label><input type="text" placeholder="PRNOM NOM"></div>
+      <div class="plan-period">Toujours gratuit – Aucune limite dans le temps</div>
+      <div class="plan-annual-note"></div>
+      <div class="plan-divider"></div>
+      <ul class="feat-list">
+        <li><span class="fi fi-ok">✓</span> Simulateur fiscal IS / IR / TVA</li>
+        <li><span class="fi fi-ok">✓</span> Matching Aides & Subventions</li>
+        <li><span class="fi fi-ok">✓</span> Zones Économiques Spéciales</li>
+        <li><span class="fi fi-ok">✓</span> Choix forme juridique</li>
+        <li><span class="fi fi-ok">✓</span> Tracker dossier CRI</li>
+        <li><span class="fi fi-ok">✓</span> Coûts d'installation (12 régions)</li>
+        <li><span class="fi fi-lim">•</span> Assistant IA – 10 messages/jour</li>
+        <li><span class="fi fi-lim">•</span> Rapports IA – 3/mois</li>
+        <li><span class="fi fi-no">✕</span> Cockpit EVM/Gantt/PERT</li>
+        <li><span class="fi fi-no">✕</span> GIS Foncier interactif</li>
+      </ul>
+      <a href="smart_invest_register_v2.html?plan=gratuit" class="plan-cta cta-green">Commencer gratuitement</a>
     </div>
 
-    <div id="pmVirement" style="display:none;padding:16px;background:var(--b2);border-radius:10px;font-size:13px;line-height:1.8;color:var(--is)">
-      <strong>Informations de virement :</strong><br>
-      RIB : 011 780 0000001234567890 12<br>
-      Banque : CIH Bank  Agence Casablanca Centre<br>
-      Bnficiaire : Smart-Invest DIGITAL SARL<br>
-      Rfrence : <span style="font-family:var(--fm);color:var(--gold)" id="virRef">IM-2025-XXXX</span>
+    <!-- PRO -->
+    <div class="plan featured">
+      <div class="pop-ribbon">Best-seller</div>
+      <div class="plan-header" style="margin-top:12px">
+        <div class="plan-name">Pro</div>
+        <div class="plan-tagline">Pour les professionnels & PME</div>
+      </div>
+      <div class="plan-price">
+        <div class="price-badge">-20% en annuel</div>
+        <div class="plan-amount" id="pro-price">400<small> MAD<span style="display:block;font-size:11px">/mois</span></small></div>
+        <div class="price-compare"><span class="price-strike">500 MAD/mois</span> facturé mensuellement</div>
+      </div>
+      <div class="plan-period" id="pro-period">Facturé annuellement</div>
+      <div class="plan-annual-note" id="pro-annual-note">Soit 4 800 MAD/an (économisez 1 200 MAD)</div>
+      <div class="plan-divider"></div>
+      <ul class="feat-list">
+        <li><span class="fi fi-ok">✓</span> Tout le plan Gratuit</li>
+        <li><span class="fi fi-ok">✓</span> Cockpit Management (EVM/Gantt/PERT)</li>
+        <li><span class="fi fi-ok">✓</span> Charte Investissement & Primes MIP</li>
+        <li><span class="fi fi-ok">✓</span> Lean Six Sigma (7 outils)</li>
+        <li><span class="fi fi-ok">✓</span> GIS Foncier – 18 ZAI</li>
+        <li><span class="fi fi-ok">✓</span> Analyse Stop/Go & TNB 2025</li>
+        <li><span class="fi fi-ok">✓</span> ESG / RSE scoring</li>
+        <li><span class="fi fi-lim">•</span> Assistant IA – 100 messages/mois</li>
+        <li><span class="fi fi-lim">•</span> Rapports IA – 20/mois</li>
+        <li><span class="fi fi-no">✕</span> Agent IA autonome InvestPilot</li>
+      </ul>
+      <a href="smart_invest_register_v2.html?plan=pro" class="plan-cta cta-gold">Essai Pro 14 jours gratuit</a>
     </div>
 
-    <div id="pmCheque" style="display:none;padding:16px;background:var(--b2);border-radius:10px;font-size:13px;line-height:1.8;color:var(--is)">
-      Chque  l'ordre de <strong>Smart-Invest DIGITAL SARL</strong><br>
-       envoyer  : 123 Boulevard Mohamed V, Casablanca 20000<br>
-      Mentionnez votre email au dos du chque.
+    <!-- PREMIUM -->
+    <div class="plan">
+      <div class="plan-header">
+        <div class="plan-name">Premium</div>
+        <div class="plan-tagline">Pour les entreprises & investisseurs</div>
+      </div>
+      <div class="plan-price">
+        <div class="price-badge">-20% en annuel</div>
+        <div class="plan-amount" id="prem-price">792<small> MAD<span style="display:block;font-size:11px">/mois</span></small></div>
+        <div class="price-compare"><span class="price-strike">990 MAD/mois</span> facturé mensuellement</div>
+      </div>
+      <div class="plan-period" id="prem-period">Facturé annuellement</div>
+      <div class="plan-annual-note" id="prem-annual-note">Soit 9 504 MAD/an (économisez 2 376 MAD)</div>
+      <div class="plan-divider"></div>
+      <ul class="feat-list">
+        <li><span class="fi fi-ok">✓</span> Tout le plan Pro</li>
+        <li><span class="fi fi-ok">✓</span> Dashboard Projet personnel</li>
+        <li><span class="fi fi-ok">✓</span> Agent IA InvestPilot autonome</li>
+        <li><span class="fi fi-ok">✓</span> Rapports B2B + Annuaire 15 experts</li>
+        <li><span class="fi fi-ok">✓</span> Données live BAM/HCP/OMPIC</li>
+        <li><span class="fi fi-ok">✓</span> Parcours sectoriels & Communauté</li>
+        <li><span class="fi fi-ok">✓</span> Assistant IA – illimité</li>
+        <li><span class="fi fi-ok">✓</span> Rapports IA – illimités</li>
+        <li><span class="fi fi-ok">✓</span> Support prioritaire 48h</li>
+        <li><span class="fi fi-ok">✓</span> Export données & back-office</li>
+      </ul>
+      <a href="smart_invest_register_v2.html?plan=premium" class="plan-cta cta-blue">Démarrer Premium</a>
+      <div class="trial-note">Accès complet immédiat</div>
     </div>
 
-    <div class="secure-notice">?? Paiement scuris  Chiffrement TLS 1.3  Donnes non stockes</div>
+  </div>
 
-    <div style="display:flex;gap:10px;margin-top:16px">
-      <button onclick="processPay()" style="flex:1;padding:13px;background:var(--gold);color:var(--ink);border:none;border-radius:10px;font-family:var(--fb);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s" id="payBtn">
-        Confirmer l'abonnement
-      </button>
-      <button onclick="document.getElementById('paymentForm').classList.remove('show')" style="padding:13px 18px;background:transparent;border:1.5px solid var(--bd);border-radius:10px;font-family:var(--fb);font-size:13px;color:var(--sm);cursor:pointer">
-        Annuler
-      </button>
+  <!-- Code promo -->
+  <div style="text-align:center;padding:16px 0">
+    <span style="font-family:var(--fm);font-size:11px;color:var(--sm)">Vous avez un code promo ?</span>
+    <a href="smart_invest_abonnements_v2.html#promo" style="font-family:var(--fm);font-size:11px;color:var(--gold);margin-left:6px;text-decoration:underline">L'activer ici →</a>
+  </div>
+</section>
+
+<!-- -- FAQ -- -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-title">Questions fréquentes</div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Puis-je changer de plan à tout moment ? <span class="arr">+</span></div>
+      <div class="faq-a">Oui, l'upgrade est immédiat. La rétrogradation prend effet à la fin de la période facturée en cours. Aucun frais de changement de plan.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">L'essai Pro 14 jours est-il vraiment gratuit ? <span class="arr">+</span></div>
+      <div class="faq-a">Totalement gratuit, sans aucun engagement. À la fin des 14 jours, vous pouvez passer à un plan d'abonnement de votre choix. La communauté et les services du site restent à votre disposition.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Les données fiscales sont-elles à jour ? <span class="arr">+</span></div>
+      <div class="faq-a">Les simulateurs intègrent les dernières versions actualisées des textes juridiques et lois fiscales et les barèmes en vigueur. Les mises à jour sont déployées à chaque loi de finances.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Mes données sont-elles sécurisées ? <span class="arr">+</span></div>
+      <div class="faq-a">Les simulations et données de projet sont stockées localement dans votre navigateur au niveau de sessions individuelles de chaque abonné. Aucune donnée ne sort de la sandbox du projet.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Existe-t-il une offre pour les cabinets et CRI ? <span class="arr">+</span></div>
+      <div class="faq-a">Une offre sur-mesure est disponible pour les cabinets d'expertise comptable, avocats d'affaires et Centres Régionaux d'Investissement. Contactez-nous via le back-office ou par email.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Quels moyens de paiement acceptez-vous ? <span class="arr">+</span></div>
+      <div class="faq-a">Virement bancaire et chèque. Les paiements annuels offrent une facilité d'accès au site.</div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ------------------------------------------------------
-     PANEL 2  MODULES
------------------------------------------------------- -->
-<div class="panel" id="panel-modules">
-  <div id="modulesContent"><!-- Gnr JS --></div>
-</div>
-
-<!-- ------------------------------------------------------
-     PANEL 3  COMPARATIF
------------------------------------------------------- -->
-<div class="panel" id="panel-compare">
-  <table class="cmp-table" id="compareTable"><!-- Gnr JS --></table>
-</div>
-
-<!-- ------------------------------------------------------
-     PANEL 4  MON COMPTE
------------------------------------------------------- -->
-<div class="panel" id="panel-account">
-  <div id="accountContent"><!-- Gnr JS --></div>
-</div>
-
-<!-- ------------------------------------------------------
-     PANEL 5  FACTURATION
------------------------------------------------------- -->
-<div class="panel" id="panel-billing">
-  <div id="billingContent"><!-- Gnr JS --></div>
-</div>
-
-<!-- -- MODAL CONFIRM -- -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <div class="modal-title" id="modalTitle"></div>
-    <div class="modal-sub" id="modalSub"></div>
-    <div class="modal-actions">
-      <button onclick="closeModal()" style="background:var(--b2);color:var(--is)">Annuler</button>
-      <button id="modalConfirmBtn" style="background:var(--gold);color:var(--ink)">Confirmer</button>
-    </div>
+<!-- -- CTA BOTTOM -- -->
+<section class="cta-bottom">
+  <h2>Prêt à <span>investir au Maroc</span><br>avec les bons outils ?</h2>
+  <div class="cta-btns">
+    <a href="smart_invest_register_v2.html?plan=pro" class="btn-main">Essai Pro gratuit 14 jours</a>
+    <a href="dashboard_projets.html" class="btn-sec">Explorer les modules</a>
   </div>
-</div>
+</section>
+
+<!-- -- FOOTER -- -->
+<footer>
+  <div class="foot-logo">Smart-<span>Invest</span>.ia</div>
+  <div class="foot-links">
+    <a href="landing.html">Accueil</a>
+    <a href="dashboard_projets.html">Modules</a>
+    <a href="login.html">Connexion</a>
+    <a href="sign_in_register.html">S'inscrire</a>
+  </div>
+  <div class="foot-copy">© 2026 Smart-Invest.ia</div>
+</footer>
 
 <script src='lib/auth.js'></script>
 <script>
-// -- STATE -----------------------------------------------------------------
-let billingCycle = 'monthly';
-let selectedPlan = null;
-let currentUser = null;
+// -- FAQ ----------------------------------------------------
+function toggleFaq(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
 
-const PLANS_DATA = {
-  gratuit: {
-    name: 'Gratuit', icon: '??', tagline: 'Dmarrez votre projet',
-    price: { monthly: 0, annual: 0 }, color: '#1A6B3C', bg: 'rgba(26,107,60,.1)',
-    tag: 'Essai', tagStyle: 'background:rgba(26,107,60,.1);color:#1A6B3C;',
-    features: [
-      { text: '6 modules de base', ok: true },
-      { text: 'Simulateur fiscal IS/IR', ok: true },
-      { text: 'Forme juridique', ok: true },
-      { text: 'Zones conomiques', ok: true },
-      { text: 'Assistant IA  10 msg/jour', ok: 'limit' },
-      { text: 'Rapports IA  3/mois', ok: 'limit' },
-      { text: 'Modules Pilotage', ok: false },
-      { text: 'GIS Foncier', ok: false },
-      { text: 'Dashboard projet', ok: false },
-    ],
-    cta: 'Plan actuel', ctaClass: 'cta-green', upgrade: false
-  },
-  pro: {
-    name: 'Pro', icon: '?', tagline: 'Professionnels & PME',
-    price: { monthly: 490, annual: 392 }, color: '#B8862A', bg: 'rgba(184,134,42,.12)',
-    tag: 'Recommand', tagStyle: 'background:rgba(184,134,42,.12);color:#B8862A;',
-    features: [
-      { text: 'Tout le plan Gratuit', ok: true },
-      { text: 'Cockpit Management (EVM/Gantt)', ok: true },
-      { text: 'Lean Six Sigma complet', ok: true },
-      { text: 'GIS Foncier interactif', ok: true },
-      { text: 'Charte Investissement & Primes', ok: true },
-      { text: 'Assistant IA  100 msg/mois', ok: 'limit' },
-      { text: 'Rapports IA  20/mois', ok: 'limit' },
-      { text: 'Dashboard projet avanc', ok: false },
-      { text: 'Agent IA autonome', ok: false },
-    ],
-    cta: 'Passer au Pro', ctaClass: 'cta-gold', upgrade: true, popular: true
-  },
-  premium: {
-    name: 'Premium', icon: '??', tagline: 'Entreprises & investisseurs',
-    price: { monthly: 990, annual: 792 }, color: '#1E4D6B', bg: 'rgba(30,77,107,.12)',
-    tag: 'Complet', tagStyle: 'background:rgba(30,77,107,.1);color:#1E4D6B;',
-    features: [
-      { text: 'Tout le plan Pro', ok: true },
-      { text: 'Dashboard Mon Projet', ok: true },
-      { text: 'Agent IA InvestPilot autonome', ok: true },
-      { text: 'Rapports B2B + Annuaire experts', ok: true },
-      { text: 'Donnes live & indicateurs', ok: true },
-      { text: 'Communaut investisseurs', ok: true },
-      { text: 'Assistant IA  illimit', ok: true },
-      { text: 'Rapports IA  illimit', ok: true },
-      { text: 'Support prioritaire', ok: true },
-    ],
-    cta: 'Passer au Premium', ctaClass: 'cta-blue', upgrade: true
-  }
-};
-
-// -- MODULES -------------------------------------------------------------
-const MODULE_SECTIONS = [
-  {
-    title: '?? Plan Gratuit (6 modules)', plan: 'gratuit',
-    modules: [
-      { icon: '??', name: 'Simulateur Fiscal IS/IR', file: 'smart_invest_simulateur_fiscal.html' },
-      { icon: '??', name: 'Forme Juridique', file: 'smart_invest_forme_juridique.html' },
-      { icon: '???', name: 'Zones conomiques Spciales', file: 'smart_invest_zones_economiques.html' },
-      { icon: '??', name: 'Matching Aides & Subventions', file: 'smart_invest_matching_aides.html' },
-      { icon: '??', name: 'Tracker CRI', file: 'smart_invest_tracker_cri.html' },
-      { icon: '??', name: 'Cots d\'Installation', file: 'smart_invest_couts_installation.html' },
-      { icon: '??', name: 'Assistant IA (10 msg/j)', file: 'smart_invest_assistant.html', limited: true },
-      { icon: '??', name: 'Global MondoScope', file: 'moniteur_monde.html' },
-      { icon: '??', name: 'Guide Protection IP', file: 'guide_annexes_protection_ip.html' },
-    ]
-  },
-  {
-    title: '? Plan Pro (10 modules supplmentaires)', plan: 'pro',
-    modules: [
-      { icon: '???', name: 'Cockpit Management', file: 'smart_invest_cockpit_management.html' },
-      { icon: '??', name: 'Charte Investissement & Primes', file: 'smart_invest_charte_investissement.html' },
-      { icon: '??', name: 'Lean Six Sigma', file: 'smart_invest_lean_sixsigma.html' },
-      { icon: '??', name: 'Slecteur de Contrats', file: 'smart_invest_contrats.html' },
-      { icon: '???', name: 'GIS Foncier Interactif', file: 'smart_invest_gis_foncier.html' },
-      { icon: '??', name: 'Analyse Stop/Go', file: 'smart_invest_stopgo.html' },
-      { icon: '???', name: 'TNB 2025', file: 'smart_invest_tnb_2025.html' },
-      { icon: '??', name: 'ESG / RSE', file: 'smart_invest_esg_rse.html' },
-      { icon: '???', name: 'Base de Donnes Projets', file: 'db.html' },
-      { icon: '??', name: 'Module Dmo Avanc', file: 'invdemo_module23.html' },
-    ]
-  },
-  {
-    title: '?? Plan Premium (7 modules exclusifs)', plan: 'premium',
-    modules: [
-      { icon: '??', name: 'Dashboard Mon Projet', file: 'smart_invest_dashboard_projet.html' },
-      { icon: '??', name: 'Rapports IA + Annuaire B2B', file: 'smart_invest_rapports_b2b.html' },
-      { icon: '??', name: 'Agent IA InvestPilot Autonome', file: 'smart_invest_v2_agent_ia.html' },
-      { icon: '??', name: 'Donnes Live & Indicateurs', file: 'smart_invest_v2_donnees_live.html' },
-      { icon: '??', name: 'Parcours Sectoriels & Communaut', file: 'smart_invest_v2_parcours_communaute.html' },
-      { icon: '??', name: 'Owner Setup', file: 'owner_setup.html' },
-      { icon: '??', name: 'Back-Office Admin', file: 'smart_invest_owner_setup.html' },
-    ]
-  }
-];
-
-// -- INIT -----------------------------------------------------------------
+// -- AUTO-REDIRECT SI DÉJÀ CONNECTÉ --------------------------
 window.addEventListener('load', () => {
-  currentUser = AuthService.getUser();
-  renderUserBadge();
-  renderCurrentPlanBanner();
-  renderPricingGrid();
-  renderModules();
-  renderCompareTable();
-  renderAccount();
-  renderBilling();
-  
-  // Check URL params
-  const p = new URLSearchParams(location.search);
-  if (p.get('upgrade')) {
-    const plan = p.get('upgrade');
-    setTimeout(() => openUpgrade(plan), 300);
+  if (window.AuthService && AuthService.isLoggedIn()) {
+    const plan = AuthService.getCurrentPlan();
+    // Mettre à jour les CTAs pour utilisateur connecté
+    document.querySelectorAll('.plan-cta').forEach(btn => {
+      if (btn.classList.contains('cta-green')) {
+        btn.textContent = plan === 'gratuit' ? 'Plan actuel' : 'Voir mes modules';
+        btn.href = 'smart_invest_portail.html';
+      }
+    });
   }
 });
 
-// -- USER BADGE ------------------------------------------------------------
-function renderUserBadge() {
-  const el = document.getElementById('userBadge');
-  if (!currentUser) {
-    el.innerHTML = `<a href="login.html" style="font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.4);text-decoration:none;padding:5px 12px;border:1px solid rgba(255,255,255,.1);border-radius:6px;">Se connecter</a>`;
-    return;
-  }
-  const plan = AuthService.getCurrentPlan();
-  const pd = PLANS_DATA[plan];
-  const initials = (currentUser.name || 'U').split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,2);
-  el.innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="showTab('account')">
-      <div style="width:28px;height:28px;border-radius:50%;background:${pd.bg};border:1.5px solid ${pd.color}40;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:${pd.color}">${initials}</div>
-      <span style="font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:100px;background:${pd.bg};color:${pd.color};border:1px solid ${pd.color}30;">${pd.icon} ${pd.name}</span>
-    </div>`;
-}
-
-// -- CURRENT PLAN BANNER ---------------------------------------------------
-function renderCurrentPlanBanner() {
-  const el = document.getElementById('cpbanner');
-  const plan = AuthService.getCurrentPlan();
-  const pd = PLANS_DATA[plan];
-  
-  const bannerStyles = {
-    gratuit: 'background:rgba(26,107,60,.06);border:1px solid rgba(26,107,60,.15)',
-    pro:     'background:rgba(184,134,42,.07);border:1px solid rgba(184,134,42,.2)',
-    premium: 'background:rgba(30,77,107,.07);border:1px solid rgba(30,77,107,.15)',
-  };
-  el.style.cssText = (bannerStyles[plan] || '') + ';border-radius:12px';
-
-  const nextPlan = plan === 'gratuit' ? 'Pro' : plan === 'pro' ? 'Premium' : null;
-  const trialHtml = (currentUser?.isTrial && currentUser?.trialEnd) 
-    ? `<span style="font-family:var(--fm);font-size:10px;color:var(--wn)"> Priode d'essai : ${Math.max(0, Math.ceil((currentUser.trialEnd - Date.now()) / 86400000))} jours restants</span>` : '';
-
-  el.innerHTML = `
-    <div class="cpb-icon">${pd.icon}</div>
-    <div class="cpb-text">
-      <strong style="color:${pd.color}">Plan actuel : ${pd.name}</strong>
-      <span>${currentUser ? `Connect en tant que ${currentUser.email}` : 'Non connect'}  ${trialHtml}</span>
-    </div>
-    ${nextPlan ? `<button class="cpb-action" style="background:${pd.bg};color:${pd.color};border:1px solid ${pd.color}30" onclick="openUpgrade('${nextPlan.toLowerCase()}')">Passer au ${nextPlan} ?</button>` : '<span style="font-family:var(--fm);font-size:10px;color:var(--ok)">? Plan complet</span>'}
-  `;
-}
-
-// -- PRICING GRID ----------------------------------------------------------
-function renderPricingGrid() {
-  const currentPlan = AuthService.getCurrentPlan();
-  const grid = document.getElementById('pricingGrid');
-  const PLAN_LEVEL = { gratuit: 0, pro: 1, premium: 2 };
-
-  grid.innerHTML = Object.entries(PLANS_DATA).map(([id, pd]) => {
-    const price = pd.price[billingCycle];
-    const isCurrent = id === currentPlan;
-    const isLower = PLAN_LEVEL[id] < PLAN_LEVEL[currentPlan];
-    const annualNote = billingCycle === 'annual' && price > 0 
-      ? `<div class="annual-note">?? Soit ${price * 12} MAD/an (conomisez ${Math.round(pd.price.monthly * 12 * 0.2)} MAD)</div>` : '';
-
-    let ctaClass = pd.ctaClass;
-    let ctaText = pd.cta;
-    if (isCurrent) { ctaClass = 'cta-green'; ctaText = '? Plan actuel'; }
-    else if (isLower) { ctaClass = 'cta-outline'; ctaText = 'Rtrograder'; }
-
-    const featHtml = pd.features.map(f => {
-      const icon = f.ok === true ? '<span class="fi-check">?</span>' : f.ok === 'limit' ? '<span class="fi-limit">?</span>' : '<span class="fi-cross">?</span>';
-      return `<li>${icon} ${f.text}</li>`;
-    }).join('');
-
-    return `
-      <div class="plan-card ${pd.popular ? 'popular' : ''} ${isCurrent ? 'current-plan' : ''}">
-        ${pd.popular && !isCurrent ? '<div class="pop-badge">? RECOMMAND</div>' : ''}
-        ${isCurrent ? '<div class="curr-badge">? ACTUEL</div>' : ''}
-        <div class="plan-top">
-          <div class="plan-icon">${pd.icon}</div>
-          <span class="plan-tag" style="${pd.tagStyle};border-radius:100px;font-family:var(--fm);font-size:9px;padding:3px 9px">${pd.tag}</span>
-        </div>
-        <div class="plan-name">${pd.name}</div>
-        <div class="plan-tagline">${pd.tagline}</div>
-        <div class="plan-price-wrap">
-          <div class="plan-price">${price === 0 ? '0' : price}<small> MAD</small></div>
-        </div>
-        <div class="plan-period">${price === 0 ? 'Toujours gratuit' : (billingCycle === 'monthly' ? 'par mois HT' : 'par mois (factur annuellement)')}</div>
-        ${annualNote}
-        <div class="plan-divider"></div>
-        <ul class="plan-features">${featHtml}</ul>
-        <button class="${'plan-cta ' + ctaClass}" onclick="handlePlanCta('${id}', ${isCurrent}, ${isLower})">${ctaText}</button>
-      </div>`;
-  }).join('');
-}
-
-function handlePlanCta(planId, isCurrent, isLower) {
-  if (isCurrent) return;
-  if (isLower) {
-    showModal('Rtrograder votre plan ?', 'Vous perdrez accs aux modules avancs  la fin de votre priode de facturation actuelle.', () => {
-      AuthService.upgradePlan(planId);
-      showAlert('ok', 'Votre plan a t modifi.');
-      setTimeout(() => location.reload(), 1200);
-    });
-    return;
-  }
-  openUpgrade(planId);
-}
-
-function openUpgrade(planId) {
-  selectedPlan = planId;
-  const pd = PLANS_DATA[planId];
-  const price = pd.price[billingCycle];
-  document.getElementById('payFormTitle').textContent = `Passer au plan ${pd.name}`;
-  document.getElementById('payFormSub').textContent = `${price} MAD/${billingCycle === 'monthly' ? 'mois' : 'mois (annuel)'}  Accs immdiat aprs confirmation`;
-  document.getElementById('virRef').textContent = 'IM-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
-  document.getElementById('paymentForm').classList.add('show');
-  document.getElementById('paymentForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function processPay() {
-  if (!selectedPlan) return;
-  const btn = document.getElementById('payBtn');
-  btn.textContent = 'Traitement';
-  btn.disabled = true;
-
-  setTimeout(() => {
-    const result = AuthService.upgradePlan(selectedPlan, { cycle: billingCycle });
-    if (result.ok) {
-      document.getElementById('paymentForm').classList.remove('show');
-      showAlert('ok', `?? Flicitations ! Vous tes maintenant sur le plan ${PLANS_DATA[selectedPlan].name}. Tous vos modules sont dbloqus.`);
-      setTimeout(() => location.reload(), 2000);
-    } else {
-      showAlert('err', result.error);
-    }
-    btn.textContent = 'Confirmer l\'abonnement';
-    btn.disabled = false;
-  }, 1500);
-}
-
-// -- BILLING TOGGLE --------------------------------------------------------
-function setBilling(cycle) {
-  billingCycle = cycle;
-  document.querySelectorAll('.bt-opt').forEach((b, i) => {
-    b.classList.toggle('active', (cycle === 'monthly' && i === 0) || (cycle === 'annual' && i === 1));
-  });
-  renderPricingGrid();
-}
-
-// -- MODULES PANEL ---------------------------------------------------------
-function renderModules() {
-  const userPlan = AuthService.getCurrentPlan();
-  const PLAN_LEVEL = { gratuit: 0, pro: 1, premium: 2 };
-  const userLevel = PLAN_LEVEL[userPlan] ?? 0;
-
-  const html = MODULE_SECTIONS.map(sec => {
-    const secLevel = PLAN_LEVEL[sec.plan] ?? 0;
-    const secUnlocked = userLevel >= secLevel;
-
-    const modsHtml = sec.modules.map(m => {
-      const modLevel = PLAN_LEVEL[sec.plan] ?? 0;
-      const unlocked = userLevel >= modLevel;
-      const tagStyle = {
-        gratuit: 'mpt-g', pro: 'mpt-p', premium: 'mpt-e'
-      }[sec.plan];
-      const tagLabel = { gratuit: '?? Gratuit', pro: '? Pro', premium: '?? Premium' }[sec.plan];
-      const limitedHtml = m.limited ? `<span style="font-family:var(--fm);font-size:9px;color:var(--wn)">limit</span>` : '';
-
-      return `
-        <div class="mod-item ${unlocked ? 'unlocked' : 'locked-' + (sec.plan === 'pro' ? 'pro' : 'prem')}"
-             onclick="${unlocked ? `window.location.href='${m.file}'` : `openUpgrade('${sec.plan}')`}">
-          <div class="mod-icon">${m.icon}</div>
-          <div class="mod-name">${m.name} ${limitedHtml}</div>
-          <span class="mod-plan-tag ${tagStyle}">${tagLabel}</span>
-          <div class="${unlocked ? 'mod-open' : 'mod-lock'}">${unlocked ? '?' : '??'}</div>
-        </div>`;
-    }).join('');
-
-    return `
-      <div class="mod-section">
-        <div class="mod-section-title">${sec.title} ${secUnlocked ? '<span style="font-family:var(--fm);font-size:10px;color:var(--ok);font-weight:400">? Dbloqu</span>' : ''}</div>
-        <div class="mod-grid">${modsHtml}</div>
-      </div>`;
-  }).join('');
-
-  document.getElementById('modulesContent').innerHTML = html;
-}
-
-// -- COMPARE TABLE ---------------------------------------------------------
-function renderCompareTable() {
-  const rows = [
-    { cat: 'Modules & Accs', items: [
-      ['Modules Gratuits', '9', '9', '9'],
-      ['Modules Pro', '?', '10', '10'],
-      ['Modules Premium', '?', '?', '7'],
-      ['Total modules', '9', '19', '26'],
-    ]},
-    { cat: 'Intelligence Artificielle', items: [
-      ['Messages IA / mois', '<span class="cmp-limit">10/jour</span>', '<span class="cmp-limit">100/mois</span>', '<span class="cmp-hl">Illimit</span>'],
-      ['Rapports IA / mois', '<span class="cmp-limit">3</span>', '<span class="cmp-limit">20</span>', '<span class="cmp-hl">Illimit</span>'],
-      ['Agent IA autonome', '?', '?', '?'],
-    ]},
-    { cat: 'Pilotage & Gestion', items: [
-      ['Cockpit EVM/Gantt/PERT', '?', '?', '?'],
-      ['GIS Foncier interactif', '?', '?', '?'],
-      ['Dashboard projet perso', '?', '?', '?'],
-      ['Lean Six Sigma', '?', '?', '?'],
-    ]},
-    { cat: 'Donnes & Communaut', items: [
-      ['Donnes live conomiques', '?', '?', '?'],
-      ['Parcours sectoriels', '?', '?', '?'],
-      ['Annuaire B2B experts', '?', '?', '?'],
-      ['Communaut investisseurs', '?', '?', '?'],
-    ]},
-    { cat: 'Support & Administration', items: [
-      ['Support email', '?', '?', '?'],
-      ['Support prioritaire', '?', '?', '?'],
-      ['Back-office admin', '?', '?', '?'],
-      ['Projets simultans', '1', '5', 'Illimit'],
-    ]},
-    { cat: 'Tarifs', items: [
-      ['Mensuel', 'Gratuit', '490 MAD', '990 MAD'],
-      ['Annuel (-20%)', 'Gratuit', '392 MAD/m', '792 MAD/m'],
-    ]},
-  ];
-
-  let html = `
-    <thead><tr>
-      <th>Fonctionnalit</th>
-      <th style="color:#1A6B3C">?? Gratuit</th>
-      <th style="color:#B8862A">? Pro</th>
-      <th style="color:#1E4D6B">?? Premium</th>
-    </tr></thead><tbody>`;
-
-  rows.forEach(({ cat, items }) => {
-    html += `<tr><td colspan="4" class="cmp-cat">${cat}</td></tr>`;
-    items.forEach(([label, g, p, e]) => {
-      const fmt = v => v === '?' ? '<span class="cmp-yes">?</span>' : v === '?' ? '<span class="cmp-no">?</span>' : v;
-      html += `<tr><td>${label}</td><td>${fmt(g)}</td><td>${fmt(p)}</td><td>${fmt(e)}</td></tr>`;
-    });
-  });
-
-  html += '</tbody>';
-  document.getElementById('compareTable').innerHTML = html;
-}
-
-// -- ACCOUNT PANEL ---------------------------------------------------------
-function renderAccount() {
-  if (!currentUser) {
-    document.getElementById('accountContent').innerHTML = `
-      <div style="text-align:center;padding:40px;color:var(--sm)">
-        <div style="font-size:40px;margin-bottom:12px">??</div>
-        <div style="font-family:var(--ft);font-size:18px;font-weight:700;margin-bottom:8px">Connexion requise</div>
-        <a href="login.html" style="display:inline-block;padding:12px 24px;background:var(--gold);color:var(--ink);border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px">Se connecter</a>
-      </div>`;
-    return;
-  }
-
-  const usage = currentUser.usage || { aiMessages: 0, reports: 0 };
-  const plan = AuthService.getCurrentPlan();
-  const pd = PLANS_DATA[plan];
-  const msgLimit = pd.price.monthly === 0 ? 10 : plan === 'pro' ? 100 : -1;
-  const repLimit = plan === 'gratuit' ? 3 : plan === 'pro' ? 20 : -1;
-  const msgPct = msgLimit === -1 ? 0 : Math.min(100, (usage.aiMessages / msgLimit) * 100);
-  const repPct = repLimit === -1 ? 0 : Math.min(100, (usage.reports / repLimit) * 100);
-
-  document.getElementById('accountContent').innerHTML = `
-    <!-- Profil -->
-    <div class="form-section">
-      <div class="fs-title">?? Informations du compte</div>
-      <div class="fg-row">
-        <div class="fg"><label>Prnom & Nom</label><input type="text" id="acc_name" value="${currentUser.name || ''}"></div>
-        <div class="fg"><label>Email</label><input type="email" id="acc_email" value="${currentUser.email || ''}" readonly style="opacity:.6;cursor:not-allowed"></div>
-      </div>
-      <div class="fg-row">
-        <div class="fg"><label>Entreprise</label><input type="text" id="acc_company" value="${currentUser.company || ''}"></div>
-        <div class="fg"><label>Secteur</label>
-          <select id="acc_sector">
-            ${['Automobile','Aronautique','Textile','Agroalimentaire','TIC','Tourisme','Immobilier','Industrie','Services','Autre'].map(s => 
-              `<option ${currentUser.sector === s ? 'selected' : ''}>${s}</option>`).join('')}
-          </select>
-        </div>
-      </div>
-      <button class="btn-save" onclick="saveProfile()">Sauvegarder le profil</button>
-    </div>
-
-    <!-- Usage -->
-    <div class="usage-card">
-      <div style="font-family:var(--ft);font-size:14px;font-weight:700;margin-bottom:14px">?? Utilisation ce mois</div>
-      <div class="usage-row">
-        <div class="usage-label">
-          <span>Messages IA</span>
-          <span style="font-family:var(--fm);font-size:11px">${usage.aiMessages} / ${msgLimit === -1 ? '8' : msgLimit}</span>
-        </div>
-        <div class="usage-bar"><div class="usage-fill ${msgPct > 80 ? 'uf-full' : msgPct > 50 ? 'uf-warn' : 'uf-ok'}" style="width:${msgPct}%"></div></div>
-      </div>
-      <div class="usage-row">
-        <div class="usage-label">
-          <span>Rapports gnrs</span>
-          <span style="font-family:var(--fm);font-size:11px">${usage.reports} / ${repLimit === -1 ? '8' : repLimit}</span>
-        </div>
-        <div class="usage-bar"><div class="usage-fill ${repPct > 80 ? 'uf-full' : repPct > 50 ? 'uf-warn' : 'uf-ok'}" style="width:${repPct}%"></div></div>
-      </div>
-      ${plan !== 'premium' ? `<div style="margin-top:12px;font-size:12px;color:var(--sm)">Passez au plan suprieur pour des limites plus leves ? <a href="#" onclick="showTab('pricing');return false" style="color:var(--gold)">Voir les plans</a></div>` : ''}
-    </div>
-
-    <!-- Password -->
-    <div class="form-section">
-      <div class="fs-title">?? Modifier le mot de passe</div>
-      <div class="fg"><label>Mot de passe actuel</label>
-        <div style="position:relative"><input type="password" id="pw_current" placeholder="">
-        <button class="pw-toggle" type="button" onclick="togglePw('pw_current',this)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:14px;color:var(--sm)">??</button></div></div>
-      <div class="fg"><label>Nouveau mot de passe</label>
-        <div style="position:relative"><input type="password" id="pw_new" placeholder="" oninput="updatePwStrength(this.value)">
-        <button class="pw-toggle" type="button" onclick="togglePw('pw_new',this)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:14px;color:var(--sm)">??</button></div>
-        <div class="pw-strength" id="pwStrength" style="margin-top:8px;display:none">
-          <div class="pw-bars"><div class="pw-bar" id="pb1"></div><div class="pw-bar" id="pb2"></div><div class="pw-bar" id="pb3"></div><div class="pw-bar" id="pb4"></div></div>
-          <div class="pw-label" id="pwLabel"></div>
-          <div class="pw-reqs" style="font-size:11px;color:var(--sm);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">
-            <span id="req-len" style="display:flex;align-items:center;gap:3px">? 8 caractres min</span>
-            <span id="req-maj" style="display:flex;align-items:center;gap:3px">? Majuscule</span>
-            <span id="req-num" style="display:flex;align-items:center;gap:3px">? Chiffre</span>
-          </div>
-        </div>
-      </div>
-      <div class="fg"><label>Confirmer le nouveau mot de passe</label><input type="password" id="pw_confirm" placeholder=""></div>
-      <button class="btn-save" onclick="changePassword()">Changer le mot de passe</button>
-    </div>
-
-    <!-- Danger zone -->
-    <div class="form-section" style="border-color:rgba(185,28,28,.2)">
-      <div class="fs-title" style="color:var(--er)">?? Zone dangereuse</div>
-      <div style="font-size:13px;color:var(--sm);margin-bottom:14px;line-height:1.6">La rsiliation de votre abonnement prend effet  la fin de la priode actuelle. Vos donnes sont conserves pendant 30 jours.</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        ${plan !== 'gratuit' ? `<button class="btn-danger" onclick="cancelSub()">Rsilier l'abonnement</button>` : ''}
-        <button class="btn-danger" onclick="doLogout()">Se dconnecter</button>
-      </div>
-    </div>`;
-}
-
-function saveProfile() {
-  const user = AuthService.getUser();
-  if (!user) return;
-  user.name = document.getElementById('acc_name').value;
-  user.company = document.getElementById('acc_company').value;
-  user.sector = document.getElementById('acc_sector').value;
-  localStorage.setItem('im_auth_v2', JSON.stringify(user));
-  showAlert('ok', 'Profil mis  jour avec succs.');
-}
-
-function changePassword() {
-  const cur = document.getElementById('pw_current').value;
-  const nw  = document.getElementById('pw_new').value;
-  const cnf = document.getElementById('pw_confirm').value;
-  if (!cur || !nw || !cnf) { showAlert('err', 'Tous les champs sont requis.'); return; }
-  if (nw !== cnf) { showAlert('err', 'Les mots de passe ne correspondent pas.'); return; }
-  if (nw.length < 8 || !/[A-Z]/.test(nw) || !/[0-9]/.test(nw)) {
-    showAlert('err', 'Le mot de passe doit contenir 8 caractres, une majuscule et un chiffre.'); return;
-  }
-  showAlert('ok', 'Mot de passe modifi avec succs. Reconnectez-vous au prochain accs.');
-}
-
-function updatePwStrength(pw) {
-  const wrap = document.getElementById('pwStrength');
-  wrap.style.display = pw ? 'block' : 'none';
-  if (!pw) return;
-  const checks = [pw.length >= 8, /[A-Z]/.test(pw), /[0-9]/.test(pw), /[^A-Za-z0-9]/.test(pw)];
-  const score = checks.filter(Boolean).length;
-  const labels = ['','Faible','Moyen','Fort','Trs fort'];
-  const colors = ['','uf-full','uf-warn','uf-ok','uf-ok'];
-  for (let i = 1; i <= 4; i++) {
-    const bar = document.getElementById('pb' + i);
-    bar.className = 'pw-bar ' + (i <= score ? colors[score] : '');
-  }
-  document.getElementById('pwLabel').textContent = labels[score] || '';
-  document.getElementById('req-len').style.color = checks[0] ? 'var(--ok)' : '';
-  document.getElementById('req-maj').style.color = checks[1] ? 'var(--ok)' : '';
-  document.getElementById('req-num').style.color = checks[2] ? 'var(--ok)' : '';
-}
-
-function cancelSub() {
-  showModal('Rsilier votre abonnement ?', 'Votre accs aux modules Pro/Premium sera maintenu jusqu\' la fin de la priode facture actuelle. Vous passerez ensuite au plan Gratuit.', () => {
-    AuthService.cancelSubscription();
-    showAlert('ok', 'Rsiliation enregistre. Votre accs est maintenu jusqu\' la fin de la priode.');
-  });
-}
-
-function doLogout() {
-  AuthService.logout();
-}
-
-// -- BILLING PANEL ---------------------------------------------------------
-function renderBilling() {
-  if (!currentUser) { document.getElementById('billingContent').innerHTML = '<div style="text-align:center;padding:40px;color:var(--sm)">Connectez-vous pour voir votre facturation.</div>'; return; }
-  const plan = AuthService.getCurrentPlan();
-  const pd = PLANS_DATA[plan];
-  const invoices = [
-    { date: '01/05/2025', amount: pd.price.monthly || 0, status: 'paid' },
-    { date: '01/04/2025', amount: pd.price.monthly || 0, status: 'paid' },
-  ].filter(i => i.amount > 0);
-
-  document.getElementById('billingContent').innerHTML = `
-    <div class="form-section">
-      <div class="fs-title">?? Rcapitulatif d'abonnement</div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px">
-        <div style="flex:1;min-width:180px;padding:14px;background:var(--b2);border-radius:10px">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm);margin-bottom:4px">PLAN ACTUEL</div>
-          <div style="font-family:var(--ft);font-size:18px;font-weight:800;color:${pd.color}">${pd.icon} ${pd.name}</div>
-        </div>
-        <div style="flex:1;min-width:180px;padding:14px;background:var(--b2);border-radius:10px">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm);margin-bottom:4px">PROCHAINE CHANCE</div>
-          <div style="font-family:var(--ft);font-size:18px;font-weight:800">${plan === 'gratuit' ? '' : '01/06/2025'}</div>
-        </div>
-        <div style="flex:1;min-width:180px;padding:14px;background:var(--b2);border-radius:10px">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm);margin-bottom:4px">MONTANT MENSUEL</div>
-          <div style="font-family:var(--ft);font-size:18px;font-weight:800;color:var(--gold)">${pd.price.monthly === 0 ? 'Gratuit' : pd.price.monthly + ' MAD'}</div>
-        </div>
-      </div>
-    </div>
-    <div class="form-section">
-      <div class="fs-title">?? Historique de facturation</div>
-      ${invoices.length === 0 ? '<div style="color:var(--sm);font-size:13px">Aucune facture pour le moment.</div>' :
-        invoices.map(inv => `
-          <div class="invoice-row">
-            <div>
-              <div style="font-weight:600">${inv.date}</div>
-              <div style="font-size:12px;color:var(--sm)">Abonnement Smart-Invest.ia ${pd.name}</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-weight:700">${inv.amount} MAD</span>
-              <span class="inv-status ${inv.status === 'paid' ? 'inv-paid' : 'inv-pending'}">${inv.status === 'paid' ? '? Pay' : '? En attente'}</span>
-              <a href="#" style="font-family:var(--fm);font-size:10px;color:var(--gold)">PDF</a>
-            </div>
-          </div>`).join('')}
-    </div>`;
-}
-
-// -- TABS -----------------------------------------------------------------
-function showTab(id) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
-  document.getElementById('panel-' + id).classList.add('show');
-  document.querySelectorAll('.tn-btn').forEach(b => b.classList.remove('active'));
-  const tabs = ['pricing','modules','compare','account','billing'];
-  const idx = tabs.indexOf(id);
-  if (idx >= 0) document.querySelectorAll('.tn-btn')[idx].classList.add('active');
-}
-
-// -- MODAL -----------------------------------------------------------------
-function showModal(title, sub, onConfirm) {
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalSub').textContent = sub;
-  document.getElementById('modalConfirmBtn').onclick = () => { closeModal(); onConfirm(); };
-  document.getElementById('modalOverlay').classList.add('show');
-}
-function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
-
-// -- PAYMENT TABS ----------------------------------------------------------
-function setPmTab(btn, method) {
-  document.querySelectorAll('.pmt-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  ['pmCard','pmVirement','pmCheque'].forEach(id => document.getElementById(id).style.display = 'none');
-  document.getElementById('pm' + method.charAt(0).toUpperCase() + method.slice(1)).style.display = '';
-}
-
-// -- CARD FORMAT -----------------------------------------------------------
-function formatCard(input) {
-  let v = input.value.replace(/\D/g,'').slice(0,16);
-  input.value = v.replace(/(.{4})/g,'$1 ').trim();
-}
-function formatExpiry(input) {
-  let v = input.value.replace(/\D/g,'').slice(0,4);
-  if (v.length >= 2) v = v.slice(0,2) + ' / ' + v.slice(2);
-  input.value = v;
-}
-
-// -- ALERTS ----------------------------------------------------------------
-function showAlert(type, msg) {
-  const id = type === 'ok' ? 'alertOk' : 'alertErr';
-  const msgId = type === 'ok' ? 'alertOkMsg' : 'alertErrMsg';
-  document.getElementById(id).classList.add('show');
-  document.getElementById(msgId).textContent = msg;
-  setTimeout(() => document.getElementById(id).classList.remove('show'), 5000);
-}
-
-// -- PASSWORD TOGGLE -------------------------------------------------------
-function togglePw(id, btn) {
-  const inp = document.getElementById(id);
-  if (inp) { inp.type = inp.type === 'password' ? 'text' : 'password'; btn.textContent = inp.type === 'password' ? '??' : '??'; }
-}
+// -- ANALYTICS ---------------------------------------------
+if (window.IMAnalytics) IMAnalytics.track('pricing_page_view');
 </script>
+<script src='lib/notifications.js'></script>
+<script src='lib/analytics.js'></script>
 </body>
 </html>
 
