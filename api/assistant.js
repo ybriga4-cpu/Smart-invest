@@ -175,7 +175,8 @@ module.exports = async function handler(req, res) {
     // 3) Contexte
     const context = buildContext(chunks)
     const baseSystem = (system && String(system).trim()) || getDefaultSystemPrompt()
-    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}`
+    const FORMAT_INSTRUCTION = "\n\nCONSIGNE DE FORMAT IMPÉRATIVE : ta réponse s'affiche dans une page web qui ne rend PAS le Markdown — n'utilise donc JAMAIS de dièses (#), d'astérisques (** ou *), de tableaux avec des barres verticales (|), ni de tirets de séparation (---). Structure ta réponse avec des phrases et des paragraphes normaux, des sauts de ligne, et des tirets simples (-) en début de ligne pour les listes si besoin. Pour présenter des données chiffrées ou des critères, utilise des phrases complètes (\"Critère X : condition Y, taux Z\") plutôt qu'un tableau."
+    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${FORMAT_INSTRUCTION}`
 
     // 4) Réponse
     const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
@@ -199,7 +200,15 @@ module.exports = async function handler(req, res) {
       return res.status(anthropicRes.status).json({ error: data.error?.message || 'Erreur API modèle' })
     }
 
-    const answer = data.content?.find((b) => b.type === 'text')?.text || ''
+    const rawAnswer = data.content?.find((b) => b.type === 'text')?.text || ''
+    // Filet de sécurité : nettoie les résidus de Markdown si le modèle en
+    // laisse échapper malgré la consigne de format ci-dessus.
+    const answer = rawAnswer
+      .replace(/^#{1,6}\s*/gm, '')      // ## Titres
+      .replace(/\*\*(.+?)\*\*/g, '$1')  // **gras**
+      .replace(/(?<!\d)\*(?!\d)/g, '')  // * isolés (listes, italique)
+      .replace(/^-{3,}\s*$/gm, '')      // --- séparateurs
+      .replace(/\|/g, ' ')              // barres de tableau
 
     return res.status(200).json({
       answer,
