@@ -277,10 +277,10 @@ function doLogin() {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>CONNEXION...';
 
-  // Phase 1 : AuthService (localStorage — voir lib/auth.js)
-  // Phase 2 : fetch('/.netlify/functions/auth-login', { method:'POST', body: JSON.stringify({email,password}) })
-  setTimeout(() => {
-    const result = AuthService.login(email, password);
+  // AuthService.login() est asynchrone (vrai appel réseau vers le backend
+  // Express — voir lib/auth.js) : on l'attend avant de lire result.ok.
+  (async () => {
+    const result = await AuthService.login(email, password);
 
     if(result.ok) {
       const redirect = getParam('redirect') || 'landing.html';
@@ -290,7 +290,7 @@ function doLogin() {
       btn.textContent = 'SE CONNECTER →';
       showError(result.error || 'Email ou mot de passe incorrect. Vérifiez vos identifiants ou créez un compte.');
     }
-  }, 800);
+  })();
 }
 
 /* ── SSO (stub) ── */

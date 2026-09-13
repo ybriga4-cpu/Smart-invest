@@ -1,0 +1,17 @@
+# Secrets — ne jamais commiter
+.env
+.env.local
+.env.*.local
+
+# Dépendances
+node_modules/
+
+# Backend Express (base SQLite locale, logs)
+backend/*.sqlite
+backend/*.db
+backend/node_modules/
+
+# Système / éditeurs
+.DS_Store
+*.log
+.vscode/

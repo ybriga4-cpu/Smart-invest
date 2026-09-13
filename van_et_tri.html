@@ -1986,28 +1986,23 @@ TRI : ${fmtPct(state.result.irr)} | Score : ${state.result.score}/100
 Taux actualisation : ${(state.result.rate * 100).toFixed(0)}%` : 'Aucun projet calculé'
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/assistant', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': window.ANTHROPIC_API_KEY || '',
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 800,
         system: 'Tu es InvestBot, assistant IA spécialisé en ingénierie financière pour investisseurs au Maroc (Smart-Invest.ia). Réponds en français, de façon concise et actionnable.',
-        messages: [{ role: 'user', content: `${ctx}\n\nQuestion: ${msg}` }]
+        message: `${ctx}\n\nQuestion: ${msg}`
       })
     })
     const data = await res.json()
     document.getElementById('thinking').remove()
-    const reply = data.content?.[0]?.text ?? 'Réponse indisponible'
+    const reply = data.answer ?? 'Réponse indisponible'
     mc.innerHTML += `<div class="msg-ai">${reply}</div>`
   } catch {
     document.getElementById('thinking').remove()
-    mc.innerHTML += `<div class="msg-ai">⚠️ Connexion à l'API indisponible en mode autonome HTML. Intégrez ce module dans la plateforme Next.js pour activer InvestBot.</div>`
+    mc.innerHTML += `<div class="msg-ai">⚠️ InvestBot est momentanément indisponible. Réessayez dans un instant.</div>`
   }
 
   mc.scrollTop = mc.scrollHeight
@@ -2045,5 +2040,6 @@ document.addEventListener('DOMContentLoaded', () => {
   <span style="color:rgba(255,255,255,.3);font-size:11px">Clé stockée en mémoire locale uniquement</span>
 </div>
 
+<script src="/assistant-ia.js"></script>
 </body>
 </html>

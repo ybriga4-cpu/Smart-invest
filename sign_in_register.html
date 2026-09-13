@@ -399,8 +399,8 @@ function goStep3() {
 
   setLoading(true, '2');
 
-  setTimeout(() => {
-    const result = AuthService.register({
+  (async () => {
+    const result = await AuthService.register({
       email, password: pw,
       name: fname + ' ' + lname,
       company, sector,
@@ -425,7 +425,7 @@ function goStep3() {
     } else {
       showAlert('err', result.error);
     }
-  }, 900);
+  })();
 }
 
 function goStep1() { switchStep(1); }

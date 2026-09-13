@@ -225,10 +225,6 @@ body{font-family:var(--font-body);background:var(--ink);color:var(--white);displ
 
     <!-- INPUT -->
     <div class="input-zone">
-      <div class="api-banner" id="apiBanner">
-        <input type="password" id="apiKey" placeholder="sk-ant-api03-...">
-        <button class="api-save" onclick="saveKey()">Enregistrer</button>
-      </div>
       <div class="quick-actions">
         <button class="qa-btn" onclick="quickAsk('SARL automobile ZAI Tanger, 5M MAD, 30 emplois — diagnostic complet')">🚗 Auto Tanger</button>
         <button class="qa-btn" onclick="quickAsk('MRE, investissement hôtellerie Agadir, 8M MAD, famille 3 associés')">🏨 MRE Agadir</button>
@@ -257,12 +253,10 @@ body{font-family:var(--font-body);background:var(--ink);color:var(--white);displ
 // Orchestre automatiquement tous les modules
 // ══════════════════════════════════════════════
 
-let apiKey = localStorage.getItem('Smart-Invest_api_key') || '';
 let memory = JSON.parse(localStorage.getItem('investpilot_memory') || '{}');
 let currentTask = 'fiscal-aide';
 let isRunning = false;
 
-if (apiKey) document.getElementById('apiBanner').style.display = 'none';
 renderMemory();
 
 // ── SYSTEM PROMPT AGENT ──
@@ -310,17 +304,6 @@ const BIZPLAN_SYSTEM = `Tu es un analyste financier spécialisé en business pla
 <div class="bp-section"><div class="bp-section-title">5. KPIs cibles</div>...
 
 Données chiffrées précises. Prend en compte la fiscalité marocaine CGI 2024.`;
-
-// ── API KEY ──
-function saveKey() {
-  const v = document.getElementById('apiKey').value.trim();
-  if (v.startsWith('sk-ant-')) {
-    apiKey = v;
-    localStorage.setItem('Smart-Invest_api_key', v);
-    document.getElementById('apiBanner').style.display = 'none';
-    addMessage('system', '✓ Clé API enregistrée. InvestPilot est prêt.');
-  }
-}
 
 // ── UI HELPERS ──
 function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 100) + 'px'; }
@@ -381,7 +364,6 @@ async function runAgent() {
   const input = document.getElementById('userInput');
   const query = input.value.trim();
   if (!query || isRunning) return;
-  if (!apiKey) { document.getElementById('apiBanner').style.display = 'flex'; return; }
 
   isRunning = true;
   input.value = ''; input.style.height = 'auto';
@@ -428,19 +410,17 @@ async function runAgent() {
   const typing = addTyping();
 
   try {
-    const resp = await fetch('/.netlify/functions/claude-proxy', {
+    const resp = await fetch('/api/assistant', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1200,
         system: AGENT_SYSTEM,
-        messages: [{ role: 'user', content: `Projet : ${query}\nContexte mémorisé : ${JSON.stringify(memory)}` }]
+        message: `Projet : ${query}\nContexte mémorisé : ${JSON.stringify(memory)}`
       })
     });
     const data = await resp.json();
     typing.remove();
-    const reply = data.content?.[0]?.text || 'Erreur de génération.';
+    const reply = data.answer || 'Erreur de génération.';
 
     // Mémoriser la synthèse
     memory.lastSynthese = reply.substring(0, 200);
@@ -464,16 +444,15 @@ function resetPipeline() { setTimeout(() => { for(let i=1;i<=5;i++) { const el =
 
 // ── VEILLE RÉGLEMENTAIRE ──
 async function triggerVeille() {
-  if (!apiKey) { document.getElementById('apiBanner').style.display = 'flex'; return; }
   addMessage('user', '📡 Lancer la veille réglementaire hebdomadaire');
   setStatus('working', 'Analyse réglementaire...');
   const typing = addTyping();
   try {
-    const resp = await fetch('/.netlify/functions/claude-proxy', {
+    const resp = await fetch('/api/agent-proxy', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514', max_tokens: 800,
+        max_tokens: 800,
         system: VEILLE_SYSTEM,
         messages: [{ role: 'user', content: 'Génère le bulletin de veille réglementaire investissement Maroc pour cette semaine.' }]
       })
@@ -498,16 +477,15 @@ async function triggerVeille() {
 // ── BUSINESS PLAN IA ──
 async function triggerBizPlan() {
   const query = document.getElementById('userInput').value.trim();
-  if (!apiKey) { document.getElementById('apiBanner').style.display = 'flex'; return; }
   if (!query) { document.getElementById('userInput').placeholder = '⬆ Décrivez d\'abord votre projet ci-dessus...'; return; }
   addMessage('user', `📊 Générer Business Plan : ${query}`);
   const typing = addTyping();
   try {
-    const resp = await fetch('/.netlify/functions/claude-proxy', {
+    const resp = await fetch('/api/agent-proxy', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514', max_tokens: 1200,
+        max_tokens: 1200,
         system: BIZPLAN_SYSTEM,
         messages: [{ role: 'user', content: `Projet : ${query}` }]
       })
@@ -538,5 +516,6 @@ function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 <script src='lib/notifications.js'></script>
 <script src='lib/analytics.js'></script>
 
+<script src="/assistant-ia.js"></script>
 </body>
 </html>

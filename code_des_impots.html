@@ -1858,21 +1858,19 @@ ${tauxContext}
 Fournis une analyse précise et complète en citant les articles concernés.`;
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/assistant', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
         system: systemPrompt,
-        messages: [{ role: 'user', content: userMsg }]
+        message: userMsg
       })
     });
     
     const data = await res.json();
     
-    if (data.content && data.content[0]) {
-      const answer = data.content[0].text;
+    if (data.answer) {
+      const answer = data.answer;
       content.textContent = answer;
       
       // Also update filtered articles to show relevant ones
@@ -1885,7 +1883,7 @@ Fournis une analyse précise et complète en citant les articles concernés.`;
         renderPagination();
       }
     } else if (data.error) {
-      content.textContent = `⚠️ Erreur API: ${data.error.message}\n\nUtilisez la recherche textuelle classique.`;
+      content.textContent = `⚠️ Erreur API: ${data.error}\n\nUtilisez la recherche textuelle classique.`;
     }
   } catch (err) {
     content.textContent = `⚠️ Impossible de joindre l'API Claude. Vérifiez votre connexion.\n\nRésultats textuels affichés ci-dessous.`;
@@ -2075,21 +2073,19 @@ async function launchCircAI() {
   const userMsg = `${yearsFilter}${themesFilter}\n\nMesures filtrées :\n${context}\n\nFournis une synthèse stratégique des principales évolutions fiscales visibles dans les mesures ci-dessus, avec une lecture transversale des 4 circulaires.`;
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/assistant', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
         system: systemPrompt,
-        messages: [{ role: 'user', content: userMsg }]
+        message: userMsg
       })
     });
     const data = await res.json();
-    if (data.content && data.content[0]) {
-      content.textContent = data.content[0].text;
+    if (data.answer) {
+      content.textContent = data.answer;
     } else if (data.error) {
-      content.textContent = `⚠️ Erreur API: ${data.error.message}`;
+      content.textContent = `⚠️ Erreur API: ${data.error}`;
     }
   } catch (err) {
     content.textContent = `⚠️ Impossible de joindre l'API Claude. Résumé automatique :\n\nLes ${circFiltered.length} mesures filtrées couvrent les réformes IS (2023-2026), TVA (2024-2026), IR (2025) et les mesures de consolidation de la LF 2026. Points clés : convergence IS vers 20%/35%, TVA binaire 20%/10%, allègement IR salariés, lutte anti-fraude renforcée.`;
@@ -2157,5 +2153,6 @@ function switchTab(tab) {
 })();
 
 </script>
+<script src="/assistant-ia.js"></script>
 </body>
 </html>

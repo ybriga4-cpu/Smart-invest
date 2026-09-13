@@ -26,20 +26,20 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.hdr{background:rgba(249,248,244,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
-#section-carte.active{top:88px!important}
-.hdr-inner{max-width:1300px;margin:0 auto;display:flex;align-items:stretch;gap:0;height:auto;min-height:56px;flex-wrap:wrap}
-.logo-area{display:flex;align-items:center;gap:12px;padding:0 20px 0 0;border-right:1px solid var(--border);margin-right:14px;flex-shrink:0}
+.hdr{background:rgba(249,248,244,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:10px 2rem;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
+#section-carte.active{top:112px!important}
+.hdr-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:16px;height:auto;min-height:56px;flex-wrap:wrap}
+.logo-area{display:flex;align-items:center;gap:12px;padding:2px 20px 2px 0;border-right:1px solid var(--border);margin-right:2px;flex-shrink:0}
 .logo-mark{width:30px;height:30px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center}
 .logo-mark svg{fill:#fff}
 .logo-txt{font-family:"DM Serif Display",serif;font-size:15px;color:var(--ink);line-height:1.1}
 .logo-txt span{display:block;font-size:9px;font-family:"JetBrains Mono",monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
-.hdr-nav{display:flex;align-items:stretch;flex:1;flex-wrap:wrap;min-height:56px}
-.hdr-nav-row{display:flex;align-items:stretch;flex-basis:100%}
-.hdr-nav-row2{display:flex;align-items:stretch;flex-basis:100%;border-top:1px solid var(--border);background:var(--bg2)}
-.nav-btn{padding:0 12px;height:44px;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;display:flex;align-items:center;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:0}
-.nav-btn:hover{filter:brightness(.82);color:#fff!important}
-.nav-btn.active{filter:brightness(.78);color:#fff!important;border-bottom:2px solid rgba(255,255,255,.55)}
+.hdr-nav{display:flex;flex-direction:column;flex:1;gap:8px;min-height:56px}
+.hdr-nav-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px}
+.hdr-nav-row2{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px;border-top:none;background:transparent;padding-top:0}
+.nav-btn{padding:0 15px;height:38px;border:none;cursor:pointer;border-bottom:none;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:9px}
+.nav-btn:hover{filter:brightness(.88);color:#fff!important;transform:translateY(-1px)}
+.nav-btn.active{filter:brightness(.8);color:#fff!important;border-bottom:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .nb-ref{background:#2C5F8A;color:#cde2f5}
 .nb-carte{background:#1A6B4A;color:#c2edda}
 .nb-sim{background:#6A3A8A;color:#e5d5f8}
@@ -1050,7 +1050,7 @@ footer{border-top:1px solid var(--border);padding:16px 2rem;text-align:center;fo
 <!-- ══════════════════ CARTE ZONES ÉCONOMIQUES ══════════════════ -->
 <div id="section-carte" class="section">
   <style>
-    #section-carte.active{display:flex!important;flex-direction:column;position:fixed;top:88px;left:0;right:0;bottom:0;z-index:100;background:var(--bg)}
+    #section-carte.active{display:flex!important;flex-direction:column;position:fixed;top:112px;left:0;right:0;bottom:0;z-index:100;background:var(--bg)}
     .carte-layout{display:flex;flex:1;min-height:0;overflow:hidden}
     .carte-sidebar{width:270px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
     .carte-sb-head{padding:12px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
@@ -1070,6 +1070,7 @@ footer{border-top:1px solid var(--border);padding:16px 2rem;text-align:center;fo
     .carte-nm{font-size:12px;color:var(--ink);font-weight:500;flex:1}
     .carte-lbl{font-family:"JetBrains Mono",monospace;font-size:8px;padding:1px 5px;border-radius:100px;border:1px solid;flex-shrink:0}
     #carte-map-el{flex:1;min-height:0;height:100%}
+    #carte-map-el .leaflet-tile-pane{filter:grayscale(.55) brightness(1.06) contrast(.92)}
     .carte-legend{position:absolute;bottom:20px;right:14px;z-index:400;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--sh-md);font-size:11px}
     .carte-legend h4{font-family:"DM Serif Display",serif;font-size:12px;color:var(--ink);margin-bottom:7px}
     .lg-row{display:flex;align-items:center;gap:7px;margin-bottom:4px}
@@ -1331,8 +1332,8 @@ function initCarte() {
   if (carteMapInited) { if (carteMap) setTimeout(() => carteMap.invalidateSize(), 100); return; }
   carteMapInited = true;
   carteMap = L.map('carte-map-el', { center:[30.0,-7.0], zoom:6, zoomControl:true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution:'&copy; OpenStreetMap &copy; CARTO', subdomains:'abcd', maxZoom:19
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'&copy; OpenStreetMap contributors', subdomains:'abc', maxZoom:19
   }).addTo(carteMap);
 
   Object.keys(CARTE_STYLES).forEach(k => carteLayers[k] = []);

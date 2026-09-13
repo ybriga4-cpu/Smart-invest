@@ -1,0 +1,35 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/landing.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/register", "destination": "/sign_in_register.html" },
+    { "source": "/dashboard", "destination": "/dashboard_projets.html" },
+    { "source": "/portail", "destination": "/dashboard_projets.html" },
+    { "source": "/pricing", "destination": "/pricing.html" },
+    { "source": "/abonnements", "destination": "/abonnements.html" },
+    { "source": "/simulateur", "destination": "/simulateur_fiscal.html" },
+    { "source": "/onboarding", "destination": "/onboarding.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/lib/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    }
+  ]
+}
