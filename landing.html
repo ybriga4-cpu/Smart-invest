@@ -1129,25 +1129,14 @@ a { text-decoration: none; color: inherit; }
 
   <div class="features-grid">
 
-    <!-- Visual : simulateur de chat IA (fonctionnel — voir #landing-chat-form en fin de page) -->
+    <!-- Visual : question réelle → réponse IA (voir #landing-chat-form en fin de page) -->
     <div class="feature-visual">
-      <div>
-        <button class="btn-primary" onclick="navigateTo('assistant.html','Assistant IA')" style="font-size:14px;padding:10px 20px;border-radius:10px;gap:8px;margin-bottom:8px">
-          Tester l'assistant IA
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <div class="chat-bubble" id="landing-chat-question">Quelle est la fiscalité pour une SARL en Zone d'Accélération Industrielle de Tanger ?</div>
-      </div>
-      <div>
+      <div id="landing-chat-result" style="display:none">
         <div class="chat-label ai-label">Smart-Invest.IA</div>
-        <div class="chat-bubble ai" id="landing-chat-answer">En ZAI de Tanger, une SARL bénéficie d'une exonération totale d'IS pendant les 5 premiers exercices, puis un taux réduit de 20% au lieu de 31%.<br><br>
-        Avantages douaniers : importation en suspension des droits de douane sur les équipements.<br><br>
-        👉 Simulation IS disponible pour votre montant exact de bénéfice...</div>
+        <div class="chat-bubble ai" id="landing-chat-answer"></div>
       </div>
       <form id="landing-chat-form" style="display:flex;gap:8px;align-items:center;z-index:1;" onsubmit="return false;">
-        <input id="landing-chat-input" type="text" placeholder="Posez votre propre question…"
+        <input id="landing-chat-input" type="text" placeholder="Posez votre question…"
           style="flex:1;border:1px solid rgba(184,134,42,0.25);border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink);outline:none">
         <button type="submit" id="landing-chat-send" style="border:none;border-radius:8px;background:var(--gold);color:#fff;padding:9px 16px;font-size:12px;letter-spacing:.04em;cursor:pointer;white-space:nowrap">
           Envoyer
@@ -2268,7 +2257,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
   var form   = document.getElementById('landing-chat-form');
   var input  = document.getElementById('landing-chat-input');
   var sendBtn = document.getElementById('landing-chat-send');
-  var qBubble = document.getElementById('landing-chat-question');
+  var result = document.getElementById('landing-chat-result');
   var aBubble = document.getElementById('landing-chat-answer');
   if (!form) return;
 
@@ -2276,7 +2265,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
     var question = input.value.trim();
     if (!question) return;
 
-    qBubble.textContent = question;
+    result.style.display = 'block';
     aBubble.innerHTML = '<span style="opacity:.6">Recherche en cours…</span>';
     sendBtn.disabled = true;
     var originalLabel = sendBtn.textContent;
