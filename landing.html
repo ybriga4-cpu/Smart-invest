@@ -765,10 +765,14 @@ a { text-decoration: none; color: inherit; }
 .feature-visual {
   background: #EDE9DF; border-radius: 20px;
   border: 1px solid rgba(184,134,42,0.18);
-  aspect-ratio: 4/3; display: flex;
-  flex-direction: column; justify-content: space-between;
-  padding: 28px; overflow: hidden; position: relative;
+  min-height: 340px; display: flex;
+  flex-direction: column; justify-content: flex-start;
+  padding: 28px; overflow: visible; position: relative;
   box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+#landing-chat-result {
+  max-height: 320px;
+  overflow-y: auto;
 }
 .feature-visual::before {
   content: '';
@@ -1159,7 +1163,7 @@ a { text-decoration: none; color: inherit; }
         </div>
       </div>
 
-      <form id="landing-chat-form" style="display:flex;gap:8px;align-items:center;z-index:1;" onsubmit="return false;">
+      <form id="landing-chat-form" style="display:flex;gap:8px;align-items:center;z-index:1;margin-top:16px" onsubmit="return false;">
         <button type="button" id="landing-chat-mic" title="Dicter votre question" style="background:var(--gold-pale);color:var(--gold);border:1px solid rgba(150,105,15,.25);border-radius:8px;width:38px;font-size:15px;cursor:pointer;flex-shrink:0">🎙️</button>
         <input id="landing-chat-input" type="text" placeholder="Posez votre question…"
           style="flex:1;border:1px solid rgba(184,134,42,0.25);border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink);outline:none">
