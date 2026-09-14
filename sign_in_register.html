@@ -247,7 +247,7 @@ input::placeholder{color:rgba(0,0,0,.25)}
 
           <label class="check-row">
             <input type="checkbox" id="cgv" required>
-            J'accepte les <a href="#">Conditions Générales d'Utilisation</a> et la <a href="#">Politique de confidentialité</a>
+            J'accepte les <a href="conditions-generales.html#cgu" target="_blank">Conditions Générales d'Utilisation</a> et la <a href="conditions-generales.html#confidentialite" target="_blank">Politique de confidentialité</a>
           </label>
           <label class="check-row">
             <input type="checkbox" id="newsletter" checked>
@@ -343,6 +343,7 @@ input::placeholder{color:rgba(0,0,0,.25)}
   </div>
 </main>
 
+<script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
 <script>
 let currentStep = 1;
@@ -400,30 +401,44 @@ function goStep3() {
   setLoading(true, '2');
 
   (async () => {
-    const result = await AuthService.register({
-      email, password: pw,
-      name: fname + ' ' + lname,
-      company, sector,
-      selectedPlan,
-    });
+    try {
+      const result = await AuthService.register({
+        email, password: pw,
+        name: fname + ' ' + lname,
+        company, sector,
+        selectedPlan,
+      });
 
-    setLoading(false, '2');
+      setLoading(false, '2');
 
-    if (result.ok) {
-      const planLabels = { gratuit: '🌱 Plan Gratuit', pro: '⚡ Plan Pro — Essai 7 jours', premium: '👑 Plan Premium' };
-      const planColors = {
-        gratuit: 'background:rgba(26,107,60,.1);color:#1A6B3C;border:1.5px solid rgba(26,107,60,.2)',
-        pro: 'background:rgba(184,134,42,.1);color:#B8862A;border:1.5px solid rgba(184,134,42,.25)',
-        premium: 'background:rgba(30,77,107,.1);color:#1E4D6B;border:1.5px solid rgba(30,77,107,.2)',
-      };
-      document.getElementById('successSub').textContent = `Bienvenue, ${fname} ! Votre espace est prêt. ${selectedPlan !== 'gratuit' ? `Essai de 7 jours activé — aucune carte requise.` : ''}`;
-      document.getElementById('planBadge').textContent = planLabels[selectedPlan];
-      document.getElementById('planBadge').style.cssText = planColors[selectedPlan] + ';font-family:var(--fm);font-size:11px;padding:8px 18px;border-radius:100px;display:inline-block;margin-bottom:20px';
-      switchStep(3);
-      // La redirection effective se fait via le bouton "Accéder à mes modules →" (étape 3),
-      // pour laisser le temps à l'utilisateur de voir la confirmation de son inscription.
-    } else {
-      showAlert('err', result.error);
+      if (result.needsEmailConfirmation) {
+        showAlert('ok', result.message || 'Vérifiez votre boîte mail pour confirmer votre compte avant de vous connecter.');
+        return;
+      }
+
+      if (result.ok) {
+        const planLabels = { gratuit: '🌱 Plan Gratuit', pro: '⚡ Plan Pro — Essai 7 jours', premium: '👑 Plan Premium' };
+        const planColors = {
+          gratuit: 'background:rgba(26,107,60,.1);color:#1A6B3C;border:1.5px solid rgba(26,107,60,.2)',
+          pro: 'background:rgba(184,134,42,.1);color:#B8862A;border:1.5px solid rgba(184,134,42,.25)',
+          premium: 'background:rgba(30,77,107,.1);color:#1E4D6B;border:1.5px solid rgba(30,77,107,.2)',
+        };
+        document.getElementById('successSub').textContent = `Bienvenue, ${fname} ! Votre espace est prêt. ${selectedPlan !== 'gratuit' ? `Essai de 7 jours activé — aucune carte requise.` : ''}`;
+        document.getElementById('planBadge').textContent = planLabels[selectedPlan];
+        document.getElementById('planBadge').style.cssText = planColors[selectedPlan] + ';font-family:var(--fm);font-size:11px;padding:8px 18px;border-radius:100px;display:inline-block;margin-bottom:20px';
+        switchStep(3);
+        // La redirection effective se fait via le bouton "Accéder à mes modules →" (étape 3),
+        // pour laisser le temps à l'utilisateur de voir la confirmation de son inscription.
+      } else {
+        showAlert('err', result.error);
+      }
+    } catch (err) {
+      // Filet de sécurité : si AuthService.register() lève une exception
+      // inattendue (ex: script Supabase non chargé), on ne laisse jamais
+      // le bouton bloqué en "chargement" indéfiniment.
+      console.error('[goStep3] Erreur inattendue :', err);
+      setLoading(false, '2');
+      showAlert('err', 'Une erreur technique est survenue. Réessayez dans un instant.');
     }
   })();
 }
