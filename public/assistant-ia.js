@@ -57,6 +57,19 @@
     }
     .sia-send:hover { background: #B8862A; }
     .sia-send:disabled { opacity: .5; cursor: default; }
+    .sia-mic {
+      background: #FBF3DE; color: #96690F; border: 1px solid rgba(150,105,15,.25);
+      border-radius: 6px; width: 34px; font-size: 15px; cursor: pointer; flex-shrink: 0;
+    }
+    .sia-mic:hover { background: #F0E4C8; }
+    .sia-mic-active { background: #96690F; color: #fff; animation: sia-pulse 1.2s infinite; }
+    @keyframes sia-pulse { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
+    .sia-listen {
+      display: block; margin-top: 10px; background: none; border: 1px solid rgba(150,105,15,.3);
+      color: #96690F; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+    }
+    .sia-listen:hover { background: #FBF3DE; }
+    .sia-listen:disabled { opacity: .5; cursor: default; }
     .sia-login-link { color: #1E4D6B; text-decoration: underline; }
   `;
 
@@ -89,10 +102,14 @@
     body.appendChild(answer);
 
     var footer = el('div', 'sia-footer');
+    var micBtn = el('button', 'sia-mic', '🎙️');
+    micBtn.type = 'button';
+    micBtn.title = 'Dicter votre question';
     var input = el('textarea', 'sia-input');
     input.rows = 1;
     input.placeholder = 'Votre question…';
     var sendBtn = el('button', 'sia-send', 'Envoyer');
+    footer.appendChild(micBtn);
     footer.appendChild(input);
     footer.appendChild(sendBtn);
 
@@ -116,10 +133,82 @@
       sendBtn.textContent = loading ? '…' : 'Envoyer';
     }
 
+    // ── STT : dictée de la question (100% navigateur, aucun coût serveur) ──
+    var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognitionCtor) {
+      var recognition = new SpeechRecognitionCtor();
+      recognition.lang = 'fr-FR';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      var listening = false;
+
+      recognition.onresult = function (event) {
+        input.value = event.results[0][0].transcript;
+        status.textContent = '';
+      };
+      recognition.onend = function () {
+        listening = false;
+        micBtn.classList.remove('sia-mic-active');
+      };
+      recognition.onerror = function () {
+        listening = false;
+        micBtn.classList.remove('sia-mic-active');
+        status.textContent = 'Micro non disponible — vérifiez les permissions du navigateur.';
+      };
+
+      micBtn.addEventListener('click', function () {
+        if (listening) { recognition.stop(); return; }
+        listening = true;
+        micBtn.classList.add('sia-mic-active');
+        status.textContent = 'Je vous écoute…';
+        recognition.start();
+      });
+    } else {
+      micBtn.style.display = 'none'; // navigateur non compatible (ex. Safari ancien) — repli clavier
+    }
+
+    // ── TTS : lecture audio de la réponse (ElevenLabs via /api/voice/synthesize) ──
+    var currentAudio = null;
+    function stopAudio() {
+      if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
+    }
+
+    function addListenButton(text) {
+      var listenBtn = el('button', 'sia-listen', '🔊 Écouter la réponse');
+      listenBtn.type = 'button';
+      listenBtn.addEventListener('click', async function () {
+        stopAudio();
+        listenBtn.disabled = true;
+        listenBtn.textContent = '⏳ Synthèse…';
+        try {
+          var res = await fetch('/api/voice/synthesize', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: text }),
+          });
+          if (!res.ok) throw new Error('TTS indisponible');
+          var blob = await res.blob();
+          currentAudio = new Audio(URL.createObjectURL(blob));
+          currentAudio.addEventListener('ended', function () {
+            listenBtn.textContent = '🔊 Écouter la réponse';
+          });
+          currentAudio.play();
+          listenBtn.textContent = '⏸️ En lecture…';
+        } catch (e) {
+          listenBtn.textContent = 'Audio indisponible';
+          setTimeout(function () { listenBtn.textContent = '🔊 Écouter la réponse'; }, 2500);
+        } finally {
+          listenBtn.disabled = false;
+        }
+      });
+      body.appendChild(listenBtn);
+    }
+
     async function ask() {
       var question = input.value.trim();
       if (!question) return;
 
+      stopAudio();
       status.textContent = '';
       answer.textContent = '';
       setLoading(true);
@@ -148,6 +237,8 @@
             .join(' · ');
           body.appendChild(src);
         }
+
+        if (data.answer) addListenButton(data.answer);
       } catch (e) {
         answer.textContent = "L'assistant n'a pas pu répondre pour le moment. Réessayez dans un instant.";
       } finally {
