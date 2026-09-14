@@ -398,8 +398,10 @@ function toggleFaq(el) {
 
 // -- AUTO-REDIRECT SI DÉJÀ CONNECTÉ --------------------------
 window.addEventListener('load', () => {
-  if (window.AuthService && AuthService.isLoggedIn()) {
-    const plan = AuthService.getCurrentPlan();
+  if (!window.AuthService) return;
+  AuthService.isLoggedIn().then((loggedIn) => {
+    if (!loggedIn) return;
+    const plan = AuthService.getCurrentPlanCached();
     // Mettre à jour les CTAs pour utilisateur connecté
     document.querySelectorAll('.plan-cta').forEach(btn => {
       if (btn.classList.contains('cta-green')) {
@@ -407,7 +409,7 @@ window.addEventListener('load', () => {
         btn.href = 'smart_invest_portail.html';
       }
     });
-  }
+  }).catch(() => {});
 });
 
 // -- ANALYTICS ---------------------------------------------

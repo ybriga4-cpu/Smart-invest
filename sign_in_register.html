@@ -528,7 +528,9 @@ function clearErrors() {
 }
 
 // Redirect si déjà connecté
-if (AuthService.isLoggedIn()) window.location.href = 'landing.html';
+AuthService.isLoggedIn().then(function (loggedIn) {
+  if (loggedIn) window.location.href = 'landing.html';
+});
 </script>
 </body>
 </html>

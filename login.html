@@ -308,12 +308,12 @@ function forgotPwd(e) {
 
 /* ── AUTO-REDIRECT si déjà connecté ── */
 (function checkSession() {
-  try {
-    if(AuthService.isLoggedIn()) {
+  AuthService.isLoggedIn().then(function (loggedIn) {
+    if (loggedIn) {
       const redirect = getParam('redirect') || 'landing.html';
       window.location.href = redirect;
     }
-  } catch {}
+  }).catch(function () {});
 })();
 </script>
 
