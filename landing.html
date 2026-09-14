@@ -1016,8 +1016,18 @@ a { text-decoration: none; color: inherit; }
   <div class="header-right">
     <a href="mondoscope.html" target="_blank" style="font-size:15px;font-weight:600;color:#5A5A4E;text-decoration:none;padding:10px 20px;border:1px solid rgba(0,0,0,.15);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#96690F';this.style.borderColor='rgba(150,105,15,.4)'" onmouseout="this.style.color='#5A5A4E';this.style.borderColor='rgba(0,0,0,.15)'">🌍 Global MondoScope</a>
     <a href="abonnements.html" target="_blank" style="font-size:12px;color:#5A5A4E;text-decoration:none;padding:6px 12px;border:1px solid rgba(0,0,0,.15);border-radius:6px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#96690F';this.style.borderColor='rgba(150,105,15,.4)'" onmouseout="this.style.color='#5A5A4E';this.style.borderColor='rgba(0,0,0,.15)'">💳 Mon compte</a>
-    <a href="login.html" style="font-size:13px;font-weight:600;color:#5A5A4E;text-decoration:none;padding:8px 16px;border:1px solid rgba(0,0,0,.15);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#96690F';this.style.borderColor='rgba(150,105,15,.4)'" onmouseout="this.style.color='#5A5A4E';this.style.borderColor='rgba(0,0,0,.15)'">Connexion</a>
-    <a href="sign_in_register.html" class="btn-cta-header" style="text-decoration:none;display:inline-flex;align-items:center">Essai gratuit →</a>
+
+    <!-- Visiteur non connecté -->
+    <span id="nav-anon" style="display:inline-flex;gap:10px;align-items:center">
+      <a href="login.html" style="font-size:13px;font-weight:600;color:#5A5A4E;text-decoration:none;padding:8px 16px;border:1px solid rgba(0,0,0,.15);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#96690F';this.style.borderColor='rgba(150,105,15,.4)'" onmouseout="this.style.color='#5A5A4E';this.style.borderColor='rgba(0,0,0,.15)'">Connexion</a>
+      <a href="sign_in_register.html" class="btn-cta-header" style="text-decoration:none;display:inline-flex;align-items:center">Essai gratuit →</a>
+    </span>
+
+    <!-- Utilisateur connecté (masqué par défaut, affiché par JS en fin de page) -->
+    <span id="nav-user" style="display:none;gap:10px;align-items:center">
+      <span id="nav-user-name" style="font-size:13px;font-weight:600;color:#1A1A16;padding:8px 12px;background:#FBF3DE;border-radius:8px;white-space:nowrap"></span>
+      <button id="nav-logout-btn" style="font-size:13px;font-weight:600;color:#5A5A4E;background:none;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:8px 16px;cursor:pointer;white-space:nowrap" onmouseover="this.style.color='#96690F';this.style.borderColor='rgba(150,105,15,.4)'" onmouseout="this.style.color='#5A5A4E';this.style.borderColor='rgba(0,0,0,.15)'">Déconnexion</button>
+    </span>
   </div>
 </header>
 
@@ -2252,6 +2262,35 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
 <script src='lib/auth.js'></script>
 <script src='lib/notifications.js'></script>
 <script src='lib/analytics.js'></script>
+<script>
+(function () {
+  var navAnon = document.getElementById('nav-anon');
+  var navUser = document.getElementById('nav-user');
+  var navUserName = document.getElementById('nav-user-name');
+  var logoutBtn = document.getElementById('nav-logout-btn');
+
+  if (!window.AuthService) return;
+
+  AuthService.getCurrentUser().then(function (user) {
+    if (user) {
+      navAnon.style.display = 'none';
+      navUser.style.display = 'inline-flex';
+      navUserName.textContent = '👤 ' + (user.name || user.email);
+    } else {
+      navAnon.style.display = 'inline-flex';
+      navUser.style.display = 'none';
+    }
+  }).catch(function () {
+    // En cas d'erreur (réseau, etc.), on affiche l'état "non connecté" par défaut
+    navAnon.style.display = 'inline-flex';
+    navUser.style.display = 'none';
+  });
+
+  logoutBtn.addEventListener('click', function () {
+    AuthService.logout();
+  });
+})();
+</script>
 <script>
 (function () {
   var form   = document.getElementById('landing-chat-form');
