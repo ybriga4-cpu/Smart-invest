@@ -1139,13 +1139,28 @@ a { text-decoration: none; color: inherit; }
 
   <div class="features-grid">
 
-    <!-- Visual : question réelle → réponse IA (voir #landing-chat-form en fin de page) -->
+    <!-- Visual : question réelle → réponse IA, intégrée dans ce panneau (voir script en fin de page) -->
     <div class="feature-visual">
+      <div id="landing-chat-status" style="font-size:11px;color:var(--smoke);min-height:14px"></div>
+      <div id="landing-chat-loading" style="display:none;align-items:center;gap:8px;font-size:12px;color:var(--smoke)">
+        <span style="width:14px;height:14px;border:2px solid rgba(0,0,0,.12);border-top-color:var(--gold);border-radius:50%;animation:sia-spin-landing .7s linear infinite;flex-shrink:0"></span>
+        Recherche dans la base documentaire…
+      </div>
+      <style>@keyframes sia-spin-landing { to { transform: rotate(360deg); } }</style>
+
       <div id="landing-chat-result" style="display:none">
         <div class="chat-label ai-label">Smart-Invest.IA</div>
         <div class="chat-bubble ai" id="landing-chat-answer"></div>
+        <div id="landing-chat-sources" style="font-size:11px;color:var(--smoke);margin-top:6px"></div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" id="landing-chat-listen" style="padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:var(--ink);color:var(--gold-pale);border:none">🔊 Écouter la réponse</button>
+          <button type="button" id="landing-chat-stop" style="display:none;padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:#fff;color:#B5032C;border:1px solid rgba(181,3,44,.3)">⏹ Arrêter</button>
+          <button type="button" id="landing-chat-reset" style="padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:#fff;color:var(--ink-soft);border:1px solid rgba(0,0,0,.15)">↻ Nouvelle question</button>
+        </div>
       </div>
+
       <form id="landing-chat-form" style="display:flex;gap:8px;align-items:center;z-index:1;" onsubmit="return false;">
+        <button type="button" id="landing-chat-mic" title="Dicter votre question" style="background:var(--gold-pale);color:var(--gold);border:1px solid rgba(150,105,15,.25);border-radius:8px;width:38px;font-size:15px;cursor:pointer;flex-shrink:0">🎙️</button>
         <input id="landing-chat-input" type="text" placeholder="Posez votre question…"
           style="flex:1;border:1px solid rgba(184,134,42,0.25);border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink);outline:none">
         <button type="submit" id="landing-chat-send" style="border:none;border-radius:8px;background:var(--gold);color:#fff;padding:9px 16px;font-size:12px;letter-spacing:.04em;cursor:pointer;white-space:nowrap">
@@ -2293,22 +2308,118 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
 </script>
 <script>
 (function () {
-  var form   = document.getElementById('landing-chat-form');
-  var input  = document.getElementById('landing-chat-input');
-  var sendBtn = document.getElementById('landing-chat-send');
-  var result = document.getElementById('landing-chat-result');
-  var aBubble = document.getElementById('landing-chat-answer');
+  var form     = document.getElementById('landing-chat-form');
+  var input    = document.getElementById('landing-chat-input');
+  var micBtn   = document.getElementById('landing-chat-mic');
+  var sendBtn  = document.getElementById('landing-chat-send');
+  var status   = document.getElementById('landing-chat-status');
+  var loading  = document.getElementById('landing-chat-loading');
+  var result   = document.getElementById('landing-chat-result');
+  var aBubble  = document.getElementById('landing-chat-answer');
+  var sourcesEl = document.getElementById('landing-chat-sources');
+  var listenBtn = document.getElementById('landing-chat-listen');
+  var stopBtn   = document.getElementById('landing-chat-stop');
+  var resetBtn  = document.getElementById('landing-chat-reset');
   if (!form) return;
+
+  function setSubmitting(on) {
+    sendBtn.disabled = on;
+    input.disabled = on;
+    loading.style.display = on ? 'flex' : 'none';
+  }
+
+  var currentAudio = null;
+  function stopAudio() {
+    if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
+    stopBtn.style.display = 'none';
+    listenBtn.textContent = '🔊 Écouter la réponse';
+  }
+  stopBtn.addEventListener('click', stopAudio);
+
+  function resetChat() {
+    stopAudio();
+    result.style.display = 'none';
+    aBubble.textContent = '';
+    sourcesEl.textContent = '';
+    status.textContent = '';
+    input.value = '';
+    input.focus();
+  }
+  resetBtn.addEventListener('click', resetChat);
+
+  listenBtn.addEventListener('click', async function () {
+    var text = aBubble.textContent.trim();
+    if (!text) return;
+    stopAudio();
+    listenBtn.disabled = true;
+    listenBtn.textContent = '⏳ Synthèse…';
+    try {
+      var res = await fetch('/api/voice/synthesize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text })
+      });
+      if (!res.ok) throw new Error('TTS indisponible');
+      var blob = await res.blob();
+      currentAudio = new Audio(URL.createObjectURL(blob));
+      currentAudio.addEventListener('ended', function () {
+        stopBtn.style.display = 'none';
+        listenBtn.textContent = '🔊 Écouter la réponse';
+      });
+      currentAudio.play();
+      listenBtn.textContent = '🔊 Écouter la réponse';
+      stopBtn.style.display = 'inline-block';
+    } catch (e) {
+      listenBtn.textContent = 'Audio indisponible';
+      setTimeout(function () { listenBtn.textContent = '🔊 Écouter la réponse'; }, 2500);
+    } finally {
+      listenBtn.disabled = false;
+    }
+  });
+
+  // ── STT : dictée (100% navigateur) ──
+  var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognitionCtor) {
+    var recognition = new SpeechRecognitionCtor();
+    recognition.lang = 'fr-FR';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    var listening = false;
+
+    recognition.onresult = function (event) {
+      input.value = event.results[0][0].transcript;
+      status.textContent = 'Question captée : « ' + input.value + ' »';
+    };
+    recognition.onend = function () {
+      listening = false;
+      micBtn.style.background = 'var(--gold-pale)';
+      micBtn.style.color = 'var(--gold)';
+    };
+    recognition.onerror = function () {
+      listening = false;
+      status.textContent = 'Micro non disponible — vérifiez les permissions du navigateur.';
+    };
+
+    micBtn.addEventListener('click', function () {
+      if (listening) { recognition.stop(); return; }
+      listening = true;
+      micBtn.style.background = 'var(--gold)';
+      micBtn.style.color = '#fff';
+      status.textContent = 'Je vous écoute…';
+      recognition.start();
+    });
+  } else {
+    micBtn.style.display = 'none';
+  }
 
   form.addEventListener('submit', async function () {
     var question = input.value.trim();
     if (!question) return;
 
-    result.style.display = 'block';
-    aBubble.innerHTML = '<span style="opacity:.6">Recherche en cours…</span>';
-    sendBtn.disabled = true;
-    var originalLabel = sendBtn.textContent;
-    sendBtn.textContent = '…';
+    stopAudio();
+    status.textContent = '';
+    result.style.display = 'none';
+    setSubmitting(true);
 
     try {
       var res = await fetch('/api/assistant', {
@@ -2320,26 +2431,27 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
 
       if (!res.ok) {
         aBubble.textContent = data.error || 'Réponse indisponible pour le moment.';
+        result.style.display = 'block';
         return;
       }
 
       aBubble.textContent = data.answer || 'Réponse indisponible pour le moment.';
 
       if (data.sources && data.sources.length) {
-        var srcLine = document.createElement('div');
-        srcLine.style.cssText = 'margin-top:8px;font-size:11px;opacity:.65';
-        srcLine.textContent = 'Sources : ' + data.sources.map(function (s) { return s.titre; }).join(' · ');
-        aBubble.appendChild(srcLine);
+        sourcesEl.textContent = 'Sources : ' + data.sources.map(function (s) { return s.titre; }).join(' · ');
+      } else {
+        sourcesEl.textContent = '';
       }
+
+      result.style.display = 'block';
     } catch (e) {
       aBubble.textContent = 'L\'assistant n\'a pas pu répondre pour le moment. Réessayez dans un instant.';
+      result.style.display = 'block';
     } finally {
-      sendBtn.disabled = false;
-      sendBtn.textContent = originalLabel;
+      setSubmitting(false);
     }
   });
 })();
 </script>
-<script src="/assistant-ia.js"></script>
 </body>
 </html>
