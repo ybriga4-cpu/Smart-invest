@@ -2,8 +2,11 @@
  * Smart-Invest.ia — Widget Assistant IA (réutilisable sur toute page statique)
  * ────────────────────────────────────────────────────────────────────
  * Appelle /api/assistant (analyse de la question → recherche RAG dans
- * chunks_juridiques/sources_juridiques → réponse Claude sourcée). Pas de
- * nouveau backend : réutilise le pipeline déjà construit pour ce site.
+ * chunks_juridiques/sources_juridiques → réponse Claude sourcée) et
+ * /api/voice/synthesize (TTS ElevenLabs). Reprend exactement le schéma
+ * d'interaction déjà utilisé sur Import-IA (trans-txp) :
+ *   micro pour dicter → spinner pendant la recherche → une fois la réponse
+ *   trouvée, trois boutons : Écouter / Arrêter / Nouvelle question.
  *
  * Utilisation : ajouter juste avant </body> de n'importe quelle page :
  *   <script src="/assistant-ia.js"></script>
@@ -43,8 +46,36 @@
     .sia-close:hover { opacity: 1; }
     .sia-body { padding: 14px 16px; overflow-y: auto; flex: 1; font-size: 13px; color: #1A1A16; }
     .sia-body p { margin: 0 0 10px; line-height: 1.5; white-space: pre-wrap; }
-    .sia-sources { font-size: 11px; color: #6A6A60; margin-top: 6px; }
-    .sia-status { font-size: 11px; color: #6A6A60; margin-bottom: 8px; min-height: 14px; }
+    .sia-intro { color: #6A6A60; }
+
+    .sia-status { font-size: 11px; color: #6A6A60; margin-top: 6px; min-height: 14px; }
+
+    .sia-loading { display: none; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: #6A6A60; }
+    .sia-loading.show { display: flex; }
+    .sia-spinner {
+      width: 14px; height: 14px; border: 2px solid rgba(0,0,0,.12); border-top-color: #96690F;
+      border-radius: 50%; animation: sia-spin .7s linear infinite; flex-shrink: 0;
+    }
+    @keyframes sia-spin { to { transform: rotate(360deg); } }
+
+    .sia-answer { display: none; margin-top: 10px; padding: 12px; background: #FBF3DE; border: 1px solid rgba(150,105,15,.15); border-radius: 8px; }
+    .sia-answer.show { display: block; }
+    .sia-answer-text { white-space: pre-wrap; line-height: 1.55; }
+    .sia-sources { font-size: 11px; color: #6A6A60; margin-top: 8px; }
+    .sia-answer-actions { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .sia-btn-listen, .sia-btn-stop, .sia-btn-reset {
+      padding: 6px 12px; font-size: 11px; letter-spacing: .03em; border-radius: 6px; cursor: pointer;
+    }
+    .sia-btn-listen { background: #1A1A16; color: #FBF3DE; border: none; }
+    .sia-btn-listen:hover { background: #96690F; color: #fff; }
+    .sia-btn-listen:disabled { opacity: .5; cursor: default; }
+    .sia-btn-stop { background: #FFFFFE; color: #B5032C; border: 1px solid rgba(181,3,44,.3); display: none; }
+    .sia-btn-stop.show { display: inline-block; }
+    .sia-btn-stop:hover { background: #FFF0F0; }
+    .sia-btn-reset { background: #FFFFFE; color: #4A4A40; border: 1px solid rgba(0,0,0,.15); }
+    .sia-btn-reset:hover { border-color: #96690F; color: #96690F; }
+
     .sia-footer { border-top: 1px solid rgba(0,0,0,0.10); padding: 10px; display: flex; gap: 6px; }
     .sia-input {
       flex: 1; border: 1px solid rgba(0,0,0,0.15); border-radius: 6px; padding: 8px 10px;
@@ -64,12 +95,6 @@
     .sia-mic:hover { background: #F0E4C8; }
     .sia-mic-active { background: #96690F; color: #fff; animation: sia-pulse 1.2s infinite; }
     @keyframes sia-pulse { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
-    .sia-listen {
-      display: block; margin-top: 10px; background: none; border: 1px solid rgba(150,105,15,.3);
-      color: #96690F; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer;
-    }
-    .sia-listen:hover { background: #FBF3DE; }
-    .sia-listen:disabled { opacity: .5; cursor: default; }
     .sia-login-link { color: #1E4D6B; text-decoration: underline; }
   `;
 
@@ -96,10 +121,29 @@
     header.appendChild(closeBtn);
 
     var body = el('div', 'sia-body');
+    var intro = el('p', 'sia-intro', "Posez une question sur la fiscalité, la Charte de l'investissement ou la réglementation au Maroc — je consulte la base documentaire du site avant de répondre.");
     var status = el('div', 'sia-status');
-    var answer = el('p', null, "Posez une question sur la fiscalité, la Charte de l'investissement ou la réglementation au Maroc — je consulte la base documentaire du site avant de répondre.");
+    var loading = el('div', 'sia-loading', '<span class="sia-spinner"></span>Recherche dans la base documentaire…');
+
+    var answerBox = el('div', 'sia-answer');
+    var answerText = el('div', 'sia-answer-text');
+    var sourcesEl = el('div', 'sia-sources');
+    var actions = el('div', 'sia-answer-actions');
+    var listenBtn = el('button', 'sia-btn-listen', '🔊 Écouter la réponse');
+    var stopBtn = el('button', 'sia-btn-stop', '⏹ Arrêter');
+    var resetBtn = el('button', 'sia-btn-reset', '↻ Nouvelle question');
+    listenBtn.type = 'button'; stopBtn.type = 'button'; resetBtn.type = 'button';
+    actions.appendChild(listenBtn);
+    actions.appendChild(stopBtn);
+    actions.appendChild(resetBtn);
+    answerBox.appendChild(answerText);
+    answerBox.appendChild(sourcesEl);
+    answerBox.appendChild(actions);
+
+    body.appendChild(intro);
     body.appendChild(status);
-    body.appendChild(answer);
+    body.appendChild(loading);
+    body.appendChild(answerBox);
 
     var footer = el('div', 'sia-footer');
     var micBtn = el('button', 'sia-mic', '🎙️');
@@ -128,10 +172,23 @@
       panel.classList.remove('sia-open');
     });
 
-    function setLoading(loading) {
-      sendBtn.disabled = loading;
-      sendBtn.textContent = loading ? '…' : 'Envoyer';
+    function setSubmitting(on) {
+      sendBtn.disabled = on;
+      input.disabled = on;
+      loading.classList.toggle('show', on);
     }
+
+    function resetCopilot() {
+      stopAudio();
+      answerBox.classList.remove('show');
+      answerText.textContent = '';
+      sourcesEl.textContent = '';
+      stopBtn.classList.remove('show');
+      status.textContent = '';
+      input.value = '';
+      input.focus();
+    }
+    resetBtn.addEventListener('click', resetCopilot);
 
     // ── STT : dictée de la question (100% navigateur, aucun coût serveur) ──
     var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -144,7 +201,7 @@
 
       recognition.onresult = function (event) {
         input.value = event.results[0][0].transcript;
-        status.textContent = '';
+        status.textContent = 'Question captée : « ' + input.value + ' »';
       };
       recognition.onend = function () {
         listening = false;
@@ -171,38 +228,42 @@
     var currentAudio = null;
     function stopAudio() {
       if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
+      stopBtn.classList.remove('show');
+      listenBtn.textContent = '🔊 Écouter la réponse';
     }
+    stopBtn.addEventListener('click', stopAudio);
 
-    function addListenButton(text) {
-      var listenBtn = el('button', 'sia-listen', '🔊 Écouter la réponse');
-      listenBtn.type = 'button';
-      listenBtn.addEventListener('click', async function () {
-        stopAudio();
-        listenBtn.disabled = true;
-        listenBtn.textContent = '⏳ Synthèse…';
-        try {
-          var res = await fetch('/api/voice/synthesize', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: text }),
-          });
-          if (!res.ok) throw new Error('TTS indisponible');
-          var blob = await res.blob();
-          currentAudio = new Audio(URL.createObjectURL(blob));
-          currentAudio.addEventListener('ended', function () {
-            listenBtn.textContent = '🔊 Écouter la réponse';
-          });
-          currentAudio.play();
-          listenBtn.textContent = '⏸️ En lecture…';
-        } catch (e) {
-          listenBtn.textContent = 'Audio indisponible';
-          setTimeout(function () { listenBtn.textContent = '🔊 Écouter la réponse'; }, 2500);
-        } finally {
-          listenBtn.disabled = false;
-        }
-      });
-      body.appendChild(listenBtn);
-    }
+    listenBtn.addEventListener('click', async function () {
+      var text = answerText.textContent.trim();
+      if (!text) return;
+
+      stopAudio();
+      listenBtn.disabled = true;
+      listenBtn.textContent = '⏳ Synthèse…';
+
+      try {
+        var res = await fetch('/api/voice/synthesize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text }),
+        });
+        if (!res.ok) throw new Error('TTS indisponible');
+        var blob = await res.blob();
+        currentAudio = new Audio(URL.createObjectURL(blob));
+        currentAudio.addEventListener('ended', function () {
+          stopBtn.classList.remove('show');
+          listenBtn.textContent = '🔊 Écouter la réponse';
+        });
+        currentAudio.play();
+        listenBtn.textContent = '🔊 Écouter la réponse';
+        stopBtn.classList.add('show');
+      } catch (e) {
+        listenBtn.textContent = 'Audio indisponible';
+        setTimeout(function () { listenBtn.textContent = '🔊 Écouter la réponse'; }, 2500);
+      } finally {
+        listenBtn.disabled = false;
+      }
+    });
 
     async function ask() {
       var question = input.value.trim();
@@ -210,8 +271,8 @@
 
       stopAudio();
       status.textContent = '';
-      answer.textContent = '';
-      setLoading(true);
+      answerBox.classList.remove('show');
+      setSubmitting(true);
 
       try {
         var res = await fetch('/api/assistant', {
@@ -223,27 +284,27 @@
         var data = await res.json();
 
         if (!res.ok) {
-          answer.textContent = data.error || 'Réponse indisponible pour le moment.';
+          answerText.textContent = data.error || 'Réponse indisponible pour le moment.';
+          answerBox.classList.add('show');
           return;
         }
 
-        answer.textContent = data.answer || 'Réponse indisponible pour le moment.';
+        answerText.textContent = data.answer || 'Réponse indisponible pour le moment.';
 
         if (data.sources && data.sources.length) {
-          var src = document.createElement('div');
-          src.className = 'sia-sources';
-          src.textContent = 'Sources : ' + data.sources
+          sourcesEl.textContent = 'Sources : ' + data.sources
             .map(function (s) { return s.titre; })
             .join(' · ');
-          body.appendChild(src);
+        } else {
+          sourcesEl.textContent = '';
         }
 
-        if (data.answer) addListenButton(data.answer);
+        answerBox.classList.add('show');
       } catch (e) {
-        answer.textContent = "L'assistant n'a pas pu répondre pour le moment. Réessayez dans un instant.";
+        answerText.textContent = "L'assistant n'a pas pu répondre pour le moment. Réessayez dans un instant.";
+        answerBox.classList.add('show');
       } finally {
-        setLoading(false);
-        input.value = '';
+        setSubmitting(false);
         body.scrollTop = body.scrollHeight;
       }
     }
