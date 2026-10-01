@@ -32,6 +32,10 @@ const { Pool } = require('pg')
 const fs = require('fs')
 const path = require('path')
 const { requireAuth } = require('./_lib/requireAuth')
+const { extractMemoryFromMessage, generateMemoryKey } = require('./_lib/memoryTriggers')
+
+const MEMORY_MATCH_THRESHOLD = 0.75
+const MEMORY_MATCH_COUNT = 3
 
 const MODEL = 'claude-sonnet-4-6'
 const MAX_TOKENS_CEILING = 1800
@@ -142,6 +146,91 @@ function extractSources(chunks) {
   return sources
 }
 
+// ── Mémoire active par utilisateur ──────────────────────────────────────
+// Toute cette section est non-bloquante : une erreur ici est journalisée
+// mais ne doit jamais empêcher le chat de répondre (même logique que
+// l'intégration livrée sur Import-IA pages/api/chat-homepage.ts).
+
+// NB : conversations/messages existaient déjà en base avant cette
+// intégration (schéma vérifié le 2026-10-01, non géré par ce dépôt — voir
+// supabase/migrations/0001_user_memory_system.sql) : conversations a
+// user_id/session_id/titre/langue, messages a conversation_id/role/contenu/
+// sources_utilisees/query_embedding/modele_reponse/latence_ms, SANS user_id
+// propre (l'appartenance passe par conversation_id → conversations.user_id,
+// déjà la logique des policies RLS "acces_ses_conversations"/"acces_ses_messages").
+
+async function resolveConversation(userId, conversationId, moduleTag, firstMessage) {
+  const pool = getPool()
+  if (conversationId) {
+    const { rows } = await pool.query(
+      `select id from public.conversations where id = $1 and user_id = $2`,
+      [conversationId, userId]
+    )
+    if (rows[0]) return rows[0].id
+  }
+  const titre = (firstMessage || '').trim().slice(0, 80) || null
+  const { rows } = await pool.query(
+    `insert into public.conversations (user_id, titre, langue, module) values ($1, $2, 'fr', $3) returning id`,
+    [userId, titre, moduleTag || null]
+  )
+  return rows[0].id
+}
+
+async function saveMessage(conversationId, role, contenu, extra = {}) {
+  const { sourcesUtilisees = null, queryEmbedding = null, modeleReponse = null, latenceMs = null } = extra
+  const pool = getPool()
+  const queryEmbeddingLiteral = queryEmbedding ? `[${queryEmbedding.join(',')}]` : null
+  await pool.query(
+    `insert into public.messages
+       (conversation_id, role, contenu, sources_utilisees, query_embedding, modele_reponse, latence_ms)
+     values ($1, $2, $3, $4::jsonb, $5::vector, $6, $7)`,
+    [
+      conversationId,
+      role,
+      contenu,
+      sourcesUtilisees ? JSON.stringify(sourcesUtilisees) : null,
+      queryEmbeddingLiteral,
+      modeleReponse,
+      latenceMs,
+    ]
+  )
+  await pool.query(
+    `update public.conversations set updated_at = now() where id = $1`,
+    [conversationId]
+  )
+}
+
+async function recallMemories(userId, embedding, moduleTag) {
+  const vectorLiteral = `[${embedding.join(',')}]`
+  const pool = getPool()
+  const { rows } = await pool.query(
+    `select content, module from public.match_user_memories($1, $2::vector, $3, $4, $5)`,
+    [userId, vectorLiteral, MEMORY_MATCH_THRESHOLD, MEMORY_MATCH_COUNT, moduleTag || null]
+  )
+  return rows
+}
+
+function buildMemoryBlock(memories) {
+  if (!memories.length) return ''
+  const lines = memories.map((m) => `- ${m.content}`).join('\n')
+  return `\n\n[CONTEXTE CLIENT — informations que cet utilisateur a explicitement demandé de retenir lors d'échanges précédents, à utiliser si pertinent pour cette question, sans jamais les réciter telles quelles]\n${lines}`
+}
+
+async function captureMemoryIfRequested(userId, userMessage, moduleTag) {
+  const content = extractMemoryFromMessage(userMessage)
+  if (!content) return
+  const embedding = await embedQuery(content)
+  const vectorLiteral = `[${embedding.join(',')}]`
+  const key = generateMemoryKey(content)
+  const pool = getPool()
+  await pool.query(
+    `insert into public.user_memories (user_id, module, key, contenu, embedding)
+     values ($1, $2, $3, $4, $5::vector)
+     on conflict (user_id, key) do update set contenu = excluded.contenu, embedding = excluded.embedding`,
+    [userId, moduleTag || null, key, content, vectorLiteral]
+  )
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Méthode non autorisée' })
@@ -159,7 +248,7 @@ module.exports = async function handler(req, res) {
   const auth = await requireAuth(req, res, {})
   if (!auth) return
 
-  const { message, system } = req.body || {}
+  const { message, system, conversationId, module: moduleTag } = req.body || {}
   if (!message || typeof message !== 'string' || !message.trim()) {
     return res.status(400).json({ error: 'message requis' })
   }
@@ -179,9 +268,31 @@ module.exports = async function handler(req, res) {
     const context = buildContext(chunks)
     const baseSystem = (system && String(system).trim()) || getDefaultSystemPrompt()
     const FORMAT_INSTRUCTION = "\n\nCONSIGNE DE FORMAT IMPÉRATIVE : ta réponse s'affiche dans une page web qui ne rend PAS le Markdown — n'utilise donc JAMAIS de dièses (#), d'astérisques (** ou *), de tableaux avec des barres verticales (|), ni de tirets de séparation (---). Structure ta réponse avec des phrases et des paragraphes normaux, des sauts de ligne, et des tirets simples (-) en début de ligne pour les listes si besoin. Pour présenter des données chiffrées ou des critères, utilise des phrases complètes (\"Critère X : condition Y, taux Z\") plutôt qu'un tableau."
-    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${FORMAT_INSTRUCTION}`
+
+    // 3bis) Mémoire active — rappel des infos que cet utilisateur a demandé
+    // de retenir précédemment (non-bloquant : une erreur ici ne doit jamais
+    // casser la réponse de l'assistant).
+    let memoryBlock = ''
+    let conversationIdResolved = null
+    try {
+      const memories = await recallMemories(auth.user.id, embedding, moduleTag)
+      memoryBlock = buildMemoryBlock(memories)
+    } catch (memErr) {
+      console.error('Rappel mémoire échoué (non bloquant):', memErr.message)
+    }
+    try {
+      conversationIdResolved = await resolveConversation(auth.user.id, conversationId, moduleTag, message.trim())
+      // query_embedding réutilise l'embedding déjà calculé à l'étape 1 — pas
+      // d'appel OpenAI supplémentaire pour ce message utilisateur.
+      await saveMessage(conversationIdResolved, 'user', message.trim(), { queryEmbedding: embedding })
+    } catch (convErr) {
+      console.error('Persistance conversation échouée (non bloquante):', convErr.message)
+    }
+
+    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${memoryBlock}${FORMAT_INSTRUCTION}`
 
     // 4) Réponse
+    const anthropicStart = Date.now()
     const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -213,9 +324,29 @@ module.exports = async function handler(req, res) {
       .replace(/^-{3,}\s*$/gm, '')      // --- séparateurs
       .replace(/\|/g, ' ')              // barres de tableau
 
+    // 5bis) Mémoire active — persistance de la réponse + capture d'une
+    // éventuelle demande explicite de mémorisation. Non-bloquant.
+    if (conversationIdResolved) {
+      try {
+        await saveMessage(conversationIdResolved, 'assistant', answer, {
+          sourcesUtilisees: extractSources(chunks),
+          modeleReponse: MODEL,
+          latenceMs: Date.now() - anthropicStart,
+        })
+      } catch (saveErr) {
+        console.error('Sauvegarde réponse échouée (non bloquante):', saveErr.message)
+      }
+    }
+    try {
+      await captureMemoryIfRequested(auth.user.id, message.trim(), moduleTag)
+    } catch (captureErr) {
+      console.error('Capture mémoire échouée (non bloquante):', captureErr.message)
+    }
+
     return res.status(200).json({
       answer,
       sources: extractSources(chunks),
+      conversationId: conversationIdResolved,
     })
   } catch (err) {
     console.error('Erreur /api/assistant:', err)
