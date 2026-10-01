@@ -22,6 +22,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const { requireAuth } = require('./_lib/requireAuth')
+const {
+  resolveConversation,
+  saveMessage,
+  recallMemories,
+  buildMemoryBlock,
+  captureMemoryIfRequested,
+  embedText,
+} = require('./_lib/memory')
 
 const MODEL = 'claude-sonnet-4-6' // même modèle que trans-txp/Import-IA, pour cohérence
 const MAX_TOKENS_CEILING = 1500   // garde-fou coût, quel que soit ce que demande le front
@@ -57,7 +65,7 @@ module.exports = async function handler(req, res) {
   const auth = await requireAuth(req, res, { minPlan: 'premium' })
   if (!auth) return // requireAuth a déjà envoyé la réponse 401/403
 
-  const { system, messages, max_tokens } = req.body || {}
+  const { system, messages, max_tokens, conversationId, module: moduleTag } = req.body || {}
 
   if (!messages || !Array.isArray(messages) || messages.length === 0) {
     return res.status(400).json({ error: 'messages requis (tableau non vide)' })
@@ -68,7 +76,37 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Configuration serveur incomplète' })
   }
 
+  // Dernier message utilisateur du tableau — c'est lui qui porte le contenu
+  // propre à cet utilisateur (veille réglementaire : un texte fixe, peu
+  // utile à mémoriser ; business plan : la description du projet, elle,
+  // vaut la peine d'être rappelée plus tard).
+  const lastUserMessage = [...messages].reverse().find((m) => m.role === 'user')
+  const userText = lastUserMessage && typeof lastUserMessage.content === 'string' ? lastUserMessage.content.trim() : ''
+
   try {
+    // Mémoire active — rappel + persistance, non-bloquant (même logique que
+    // api/assistant.js). Sans embedding exploitable, on saute silencieusement.
+    let memoryBlock = ''
+    let conversationIdResolved = null
+    let userEmbedding = null
+    if (userText && process.env.OPENAI_API_KEY) {
+      try {
+        userEmbedding = await embedText(userText)
+        const memories = await recallMemories(auth.user.id, userEmbedding, moduleTag)
+        memoryBlock = buildMemoryBlock(memories)
+      } catch (memErr) {
+        console.error('Rappel mémoire échoué (non bloquant):', memErr.message)
+      }
+      try {
+        conversationIdResolved = await resolveConversation(auth.user.id, conversationId, moduleTag, userText)
+        await saveMessage(conversationIdResolved, 'user', userText, { queryEmbedding: userEmbedding })
+      } catch (convErr) {
+        console.error('Persistance conversation échouée (non bloquante):', convErr.message)
+      }
+    }
+
+    const fullSystem = `${system || ''}${memoryBlock}`
+    const anthropicStart = Date.now()
     const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -79,7 +117,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: Math.min(Number(max_tokens) || 1000, MAX_TOKENS_CEILING),
-        system: system || '',
+        system: fullSystem,
         messages,
       }),
     })
@@ -91,7 +129,26 @@ module.exports = async function handler(req, res) {
       return res.status(anthropicRes.status).json({ error: data.error?.message || 'Erreur API modèle' })
     }
 
-    return res.status(200).json(data)
+    if (conversationIdResolved) {
+      const answerText = data.content?.find((b) => b.type === 'text')?.text || ''
+      try {
+        await saveMessage(conversationIdResolved, 'assistant', answerText, {
+          modeleReponse: MODEL,
+          latenceMs: Date.now() - anthropicStart,
+        })
+      } catch (saveErr) {
+        console.error('Sauvegarde réponse échouée (non bloquante):', saveErr.message)
+      }
+    }
+    if (userText) {
+      try {
+        await captureMemoryIfRequested(auth.user.id, userText, moduleTag)
+      } catch (captureErr) {
+        console.error('Capture mémoire échouée (non bloquante):', captureErr.message)
+      }
+    }
+
+    return res.status(200).json({ ...data, conversationId: conversationIdResolved })
   } catch (err) {
     console.error('Erreur agent-proxy:', err)
     return res.status(500).json({ error: 'Erreur serveur lors de la génération' })

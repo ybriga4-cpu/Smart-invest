@@ -479,7 +479,8 @@ async function triggerVeille() {
       body: JSON.stringify({
         max_tokens: 800,
         system: VEILLE_SYSTEM,
-        messages: [{ role: 'user', content: 'Génère le bulletin de veille réglementaire investissement Maroc pour cette semaine.' }]
+        messages: [{ role: 'user', content: 'Génère le bulletin de veille réglementaire investissement Maroc pour cette semaine.' }],
+        module: 'agent_ia_conseil_veille'
       })
     });
     const data = await resp.json();
@@ -519,11 +520,16 @@ async function triggerBizPlan() {
       body: JSON.stringify({
         max_tokens: 1200,
         system: BIZPLAN_SYSTEM,
-        messages: [{ role: 'user', content: `Projet : ${query}` }]
+        messages: [{ role: 'user', content: `Projet : ${query}` }],
+        module: 'agent_ia_conseil_bizplan',
+        conversationId: sessionStorage.getItem('smartinvest_conv_agent_ia_bizplan') || undefined
       })
     });
     const data = await resp.json();
     typing.remove();
+    if (data.conversationId) {
+      sessionStorage.setItem('smartinvest_conv_agent_ia_bizplan', data.conversationId);
+    }
     const html = `<strong style="color:var(--gold-light)">📊 Business Plan Synthétique IA</strong><br><br>${data.content[0].text.replace(/\n/g,'<br>')}`;
     addMessage('agent', html, true);
   } catch(e) { typing.remove(); addMessage('system', `⚠ ${e.message}`); }
