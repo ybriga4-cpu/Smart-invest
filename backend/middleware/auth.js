@@ -1,5 +1,5 @@
-/**
- * Smart-Invest.ia — Middleware Auth JWT (Postgres)
+﻿/**
+ * Smart-Invest.ia — Middleware Auth JWT
  */
 
 const jwt = require('jsonwebtoken');
@@ -8,10 +8,7 @@ const { getDB } = require('../database');
 const PLAN_LEVEL = { gratuit: 0, pro: 1, premium: 2 };
 
 // ── Vérification JWT ─────────────────────────────────────────────────────────
-// Express 5 gère nativement les middlewares async (les rejets de promesse
-// sont automatiquement transmis au gestionnaire d'erreurs) — pas besoin de
-// wrapper try/catch supplémentaire pour ça.
-async function requireAuth(req, res, next) {
+function requireAuth(req, res, next) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) {
     return res.status(401).json({ ok: false, error: 'Token manquant. Connectez-vous.' });
@@ -24,7 +21,7 @@ async function requireAuth(req, res, next) {
 
     // Vérifier que l'utilisateur existe toujours en DB
     const db = getDB();
-    const user = await db.prepare('SELECT id, email, plan, is_trial, trial_end, locked_until FROM users WHERE id = ?').get(payload.sub);
+    const user = db.prepare('SELECT id, email, plan, is_trial, trial_end, locked_until FROM users WHERE id = ?').get(payload.sub);
     if (!user) return res.status(401).json({ ok: false, error: 'Compte introuvable.' });
     if (user.locked_until && Date.now() < user.locked_until) {
       return res.status(403).json({ ok: false, error: 'Compte temporairement verrouillé.' });
@@ -35,7 +32,7 @@ async function requireAuth(req, res, next) {
     if (user.is_trial && user.trial_end && Date.now() > user.trial_end) {
       effectivePlan = 'gratuit';
       // Auto-downgrade en DB
-      await db.prepare('UPDATE users SET plan = ?, is_trial = 0, trial_end = NULL WHERE id = ?')
+      db.prepare('UPDATE users SET plan = ?, is_trial = 0, trial_end = NULL WHERE id = ?')
         .run('gratuit', user.id);
     }
 
@@ -51,7 +48,6 @@ async function requireAuth(req, res, next) {
 }
 
 // ── Guard plan ───────────────────────────────────────────────────────────────
-// Inchangé — ne touche pas la base de données.
 function requirePlan(minPlan) {
   return (req, res, next) => {
     if (!req.user) return res.status(401).json({ ok: false, error: 'Non authentifié.' });
@@ -72,18 +68,17 @@ function requirePlan(minPlan) {
 }
 
 // ── Guard admin ──────────────────────────────────────────────────────────────
-// Inchangé — ne touche pas la base de données.
 function requireAdmin(req, res, next) {
   const adminKey = req.headers['x-admin-key'];
   if (adminKey && adminKey === process.env.ADMIN_SECRET_KEY) return next();
 
+  // Ou admin via JWT avec plan premium + email admin
   if (req.user?.email === process.env.ADMIN_EMAIL) return next();
 
   return res.status(403).json({ ok: false, error: 'Accès administrateur requis.' });
 }
 
 // ── Auth optionnelle (pour pages publiques) ──────────────────────────────────
-// Inchangé — ne touche pas la base de données.
 function optionalAuth(req, res, next) {
   const header = req.headers.authorization;
   if (!header?.startsWith('Bearer ')) return next();

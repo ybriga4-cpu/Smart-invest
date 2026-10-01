@@ -15,3 +15,7 @@ backend/node_modules/
 .DS_Store
 *.log
 .vscode/
+
+desktop.ini
+Icon.ico
+.hidden
