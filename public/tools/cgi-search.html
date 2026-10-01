@@ -511,6 +511,13 @@ body {
 
 <div id="dev-badge">DEV</div>
 
+<!-- AUTH (2026-10-01) : /api/cgi/search exige désormais une session Supabase
+     valide (voir api/_lib/requireAuth.js). Cette page n'avait jusqu'ici
+     aucun script d'auth chargé ; chemin absolu utilisé (/lib/...) plutôt que
+     relatif car cette page est à deux niveaux de profondeur (public/tools/). -->
+<script src="/lib/config.js"></script>
+<script src="/lib/auth.js"></script>
+
 <script>
 const IS_DEV = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
 if (IS_DEV) document.getElementById('dev-badge').style.display = 'block'
@@ -532,9 +539,21 @@ async function doSearch() {
   cont.innerHTML = `<div class="state-box"><div class="spinner"></div><div class="state-sub">Recherche en cours…</div></div>`
 
   try {
+    const token = await AuthService.getAccessToken()
+    if (!token) {
+      cont.innerHTML = `<div class="state-box">
+        <div class="state-icon">🔒</div>
+        <div class="state-title">Connexion requise</div>
+        <div class="state-sub">
+          <a href="/login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#B8862A;font-weight:600;text-decoration:none;">Se connecter →</a>
+        </div>
+      </div>`
+      return
+    }
+
     const res = await fetch('/api/cgi/search', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: JSON.stringify({ query: q, impot: impot || null, limit: 6 })
     })
 

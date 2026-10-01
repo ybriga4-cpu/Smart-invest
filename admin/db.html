@@ -162,7 +162,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
   var s = JSON.parse(localStorage.getItem('im_session') || 'null');
   if(s && s.role === 'OWNER') return; /* owner bypass complet */
   if(!s || s.expires_at < Date.now()){
-    window.location.href = '../Smart-Invest_login.html?redirect=admin%2Fdb.html&expired=1';
+    window.location.href = '../login.html?redirect=admin%2Fdb.html&expired=1';
   }
 })();
 </script>

@@ -14,14 +14,14 @@
 // À CONFIGURER SUR VERCEL (Project Settings → Environment Variables) :
 //   ANTHROPIC_API_KEY = sk-ant-...
 //
-// TODO (à faire avant mise en prod) : ce endpoint ne vérifie pas encore que
-// l'appelant a bien un abonnement "premium" — lib/auth.js et lib/guard.js
-// sont actuellement des fichiers vides côté front, donc rien n'empêche
-// aujourd'hui un visiteur non abonné d'appeler direct /api/agent-proxy et de
-// consommer votre crédit Anthropic. Tant que l'auth Supabase n'est pas
-// branchée, ajoutez au minimum une vérification de cookie de session ici
-// (voir bloc "TODO AUTH" plus bas) ou un rate-limit par IP.
+// AUTH (2026-10-01) : vérification réelle ajoutée — l'ancien TODO ci-dessous
+// est résolu. Seul agent_ia_conseil.html (plan premium, data-plan="premium"
+// sur son script guard.js) appelle cette route ; on exige donc ici le même
+// plan côté serveur, via api/_lib/requireAuth.js, pour que le guard côté
+// page ne soit plus contournable par un appel direct à /api/agent-proxy.
 // ─────────────────────────────────────────────────────────────────────────────
+
+const { requireAuth } = require('./_lib/requireAuth')
 
 const MODEL = 'claude-sonnet-4-6' // même modèle que trans-txp/Import-IA, pour cohérence
 const MAX_TOKENS_CEILING = 1500   // garde-fou coût, quel que soit ce que demande le front
@@ -54,12 +54,8 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ error: 'Trop de requêtes, réessayez dans une minute.' })
   }
 
-  // ── TODO AUTH ──────────────────────────────────────────────────────────────
-  // const session = verifySessionCookie(req.cookies)
-  // if (!session || session.plan !== 'premium') {
-  //   return res.status(403).json({ error: 'Fonctionnalité réservée aux abonnés premium.' })
-  // }
-  // ─────────────────────────────────────────────────────────────────────────
+  const auth = await requireAuth(req, res, { minPlan: 'premium' })
+  if (!auth) return // requireAuth a déjà envoyé la réponse 401/403
 
   const { system, messages, max_tokens } = req.body || {}
 

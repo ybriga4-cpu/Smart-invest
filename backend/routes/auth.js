@@ -1,5 +1,5 @@
-﻿/**
- * Smart-Invest.ia — Routes Auth
+/**
+ * Smart-Invest.ia — Routes Auth (Postgres)
  * POST /api/auth/register
  * POST /api/auth/login
  * POST /api/auth/logout
@@ -23,7 +23,7 @@ const emailSvc = require('../services/email');
 
 const PLAN_LEVEL   = { gratuit: 0, pro: 1, premium: 2 };
 const BCRYPT_ROUNDS = parseInt(process.env.BCRYPT_ROUNDS || '12');
-const TRIAL_DAYS    = 7;
+const TRIAL_DAYS    = 14;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function generateTokens(userId, email, plan) {
@@ -53,7 +53,6 @@ function safeUser(user) {
 router.post('/register', async (req, res) => {
   const { email, password, name, company = '', sector = '', plan: reqPlan = 'gratuit' } = req.body;
 
-  // Validation
   if (!email || !password || !name) return res.status(400).json({ ok: false, error: 'email, password et name sont requis.' });
   if (!validateEmail(email)) return res.status(400).json({ ok: false, error: 'Email invalide.' });
   const pwErr = validatePassword(password);
@@ -62,11 +61,9 @@ router.post('/register', async (req, res) => {
 
   const db = getDB();
 
-  // Email déjà pris
-  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email.toLowerCase());
+  const existing = await db.prepare('SELECT id FROM users WHERE email = ?').get(email.toLowerCase());
   if (existing) return res.status(409).json({ ok: false, error: 'Un compte existe déjà avec cet email.' });
 
-  // Hash
   const hash = await bcrypt.hash(password, BCRYPT_ROUNDS);
   const id   = uuidv4();
   const now  = Date.now();
@@ -75,25 +72,21 @@ router.post('/register', async (req, res) => {
   const trialEnd = isTrial ? now + TRIAL_DAYS * 24 * 3600 * 1000 : null;
   const verifyTk = uuidv4();
 
-  // Insertion
-  db.prepare(`
+  await db.prepare(`
     INSERT INTO users (id, email, name, company, sector, password_hash, plan, plan_start, is_trial, trial_end, verify_token, created_at, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).run(id, email.toLowerCase(), name.trim(), company, sector, hash, reqPlan, now, isTrial ? 1 : 0, trialEnd, verifyTk, now, now);
 
-  // Tokens JWT
   const { access, refresh } = generateTokens(id, email, reqPlan);
 
-  // Sauvegarder refresh token
   const refreshHash = await bcrypt.hash(refresh, 10);
-  db.prepare('INSERT INTO refresh_tokens (id, user_id, token_hash, expires_at) VALUES (?, ?, ?, ?)')
+  await db.prepare('INSERT INTO refresh_tokens (id, user_id, token_hash, expires_at) VALUES (?, ?, ?, ?)')
     .run(uuidv4(), id, refreshHash, now + 90 * 24 * 3600 * 1000);
 
-  // Email de bienvenue
   const tpl = emailSvc.templates.bienvenue({ name: name.split(' ')[0], plan: reqPlan, trialDays: isTrial ? TRIAL_DAYS : null });
   emailSvc.send({ to: email, ...tpl }).catch(() => {});
 
-  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(id);
+  const user = await db.prepare('SELECT * FROM users WHERE id = ?').get(id);
   res.status(201).json({ ok: true, access, refresh, user: safeUser(user) });
 });
 
@@ -103,42 +96,38 @@ router.post('/login', async (req, res) => {
   if (!email || !password) return res.status(400).json({ ok: false, error: 'Email et mot de passe requis.' });
 
   const db = getDB();
-  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email.toLowerCase());
+  const user = await db.prepare('SELECT * FROM users WHERE email = ?').get(email.toLowerCase());
 
   if (!user) return res.status(401).json({ ok: false, error: 'Aucun compte trouvé pour cet email.' });
 
-  // Lockout
   if (user.locked_until && Date.now() < user.locked_until) {
     const mins = Math.ceil((user.locked_until - Date.now()) / 60000);
     return res.status(423).json({ ok: false, error: `Compte verrouillé. Réessayez dans ${mins} min.` });
   }
 
-  // Vérif mot de passe
   const ok = await bcrypt.compare(password, user.password_hash);
   if (!ok) {
     const attempts = (user.failed_attempts || 0) + 1;
     const lockUntil = attempts >= 5 ? Date.now() + 15 * 60 * 1000 : null;
-    db.prepare('UPDATE users SET failed_attempts = ?, locked_until = ? WHERE id = ?').run(attempts, lockUntil, user.id);
+    await db.prepare('UPDATE users SET failed_attempts = ?, locked_until = ? WHERE id = ?').run(attempts, lockUntil, user.id);
     const remaining = Math.max(0, 5 - attempts);
     return res.status(401).json({ ok: false, error: `Mot de passe incorrect. ${remaining} tentative${remaining > 1 ? 's' : ''} restante${remaining > 1 ? 's' : ''}.` });
   }
 
-  // Résoudre plan effectif
   let effectivePlan = user.plan;
   if (user.is_trial && user.trial_end && Date.now() > user.trial_end) {
     effectivePlan = 'gratuit';
-    db.prepare('UPDATE users SET plan = ?, is_trial = 0, trial_end = NULL WHERE id = ?').run('gratuit', user.id);
+    await db.prepare('UPDATE users SET plan = ?, is_trial = 0, trial_end = NULL WHERE id = ?').run('gratuit', user.id);
   }
 
-  // Reset tentatives + mise à jour last_login
-  db.prepare('UPDATE users SET failed_attempts = 0, locked_until = NULL, last_login = ? WHERE id = ?').run(Date.now(), user.id);
+  await db.prepare('UPDATE users SET failed_attempts = 0, locked_until = NULL, last_login = ? WHERE id = ?').run(Date.now(), user.id);
 
   const { access, refresh } = generateTokens(user.id, user.email, effectivePlan);
   const refreshHash = await bcrypt.hash(refresh, 10);
-  db.prepare('INSERT INTO refresh_tokens (id, user_id, token_hash, expires_at) VALUES (?, ?, ?, ?)')
+  await db.prepare('INSERT INTO refresh_tokens (id, user_id, token_hash, expires_at) VALUES (?, ?, ?, ?)')
     .run(uuidv4(), user.id, refreshHash, Date.now() + 90 * 24 * 3600 * 1000);
 
-  const updatedUser = db.prepare('SELECT * FROM users WHERE id = ?').get(user.id);
+  const updatedUser = await db.prepare('SELECT * FROM users WHERE id = ?').get(user.id);
   res.json({ ok: true, access, refresh, user: safeUser(updatedUser) });
 });
 
@@ -155,7 +144,7 @@ router.post('/refresh', async (req, res) => {
   }
 
   const db = getDB();
-  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(payload.sub);
+  const user = await db.prepare('SELECT * FROM users WHERE id = ?').get(payload.sub);
   if (!user) return res.status(401).json({ ok: false, error: 'Utilisateur introuvable.' });
 
   const { access, refresh: newRefresh } = generateTokens(user.id, user.email, user.plan);
@@ -163,24 +152,24 @@ router.post('/refresh', async (req, res) => {
 });
 
 // ── LOGOUT ────────────────────────────────────────────────────────────────────
-router.post('/logout', requireAuth, (req, res) => {
+router.post('/logout', requireAuth, async (req, res) => {
   const db = getDB();
-  db.prepare('UPDATE refresh_tokens SET revoked = 1 WHERE user_id = ?').run(req.user.sub);
+  await db.prepare('UPDATE refresh_tokens SET revoked = 1 WHERE user_id = ?').run(req.user.sub);
   res.json({ ok: true });
 });
 
 // ── ME ────────────────────────────────────────────────────────────────────────
-router.get('/me', requireAuth, (req, res) => {
+router.get('/me', requireAuth, async (req, res) => {
   const db = getDB();
-  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.sub);
+  const user = await db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.sub);
   if (!user) return res.status(404).json({ ok: false, error: 'Utilisateur introuvable.' });
 
-  const usage = getOrCreateUsage(user.id);
+  const usage = await getOrCreateUsage(user.id);
   res.json({ ok: true, user: safeUser(user), usage });
 });
 
 // ── UPDATE PROFIL ─────────────────────────────────────────────────────────────
-router.patch('/me', requireAuth, (req, res) => {
+router.patch('/me', requireAuth, async (req, res) => {
   const { name, company, sector, preferences } = req.body;
   const db = getDB();
 
@@ -194,8 +183,8 @@ router.patch('/me', requireAuth, (req, res) => {
   values.push(Date.now());
   values.push(req.user.sub);
 
-  db.prepare(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`).run(...values);
-  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.sub);
+  await db.prepare(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`).run(...values);
+  const user = await db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.sub);
   res.json({ ok: true, user: safeUser(user) });
 });
 
@@ -208,13 +197,13 @@ router.patch('/password', requireAuth, async (req, res) => {
   if (pwErr) return res.status(400).json({ ok: false, error: pwErr });
 
   const db = getDB();
-  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.sub);
+  const user = await db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.sub);
 
   const ok = await bcrypt.compare(currentPassword, user.password_hash);
   if (!ok) return res.status(401).json({ ok: false, error: 'Mot de passe actuel incorrect.' });
 
   const hash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
-  db.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?').run(hash, Date.now(), user.id);
+  await db.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?').run(hash, Date.now(), user.id);
 
   res.json({ ok: true, message: 'Mot de passe modifié avec succès.' });
 });
@@ -225,16 +214,15 @@ router.post('/forgot-password', async (req, res) => {
   if (!email) return res.status(400).json({ ok: false, error: 'Email requis.' });
 
   const db = getDB();
-  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email.toLowerCase());
+  const user = await db.prepare('SELECT * FROM users WHERE email = ?').get(email.toLowerCase());
 
-  // Répondre toujours OK pour ne pas divulguer l'existence des comptes
   if (!user) return res.json({ ok: true, message: 'Si ce compte existe, un email a été envoyé.' });
 
   const token   = uuidv4();
-  const expiry  = Date.now() + 3600 * 1000; // 1h
-  db.prepare('UPDATE users SET reset_token = ?, reset_expiry = ? WHERE id = ?').run(token, expiry, user.id);
+  const expiry  = Date.now() + 3600 * 1000;
+  await db.prepare('UPDATE users SET reset_token = ?, reset_expiry = ? WHERE id = ?').run(token, expiry, user.id);
 
-  const resetUrl = `${process.env.FRONTEND_URL}/Smart-Invest_reset_password.html?token=${token}`;
+  const resetUrl = `${process.env.FRONTEND_URL}/reset_password.html?token=${token}`;
   const tpl = emailSvc.templates.resetPassword({ name: user.name.split(' ')[0], resetUrl, expiryMinutes: 60 });
   await emailSvc.send({ to: user.email, ...tpl });
 
@@ -250,11 +238,11 @@ router.post('/reset-password', async (req, res) => {
   if (pwErr) return res.status(400).json({ ok: false, error: pwErr });
 
   const db = getDB();
-  const user = db.prepare('SELECT * FROM users WHERE reset_token = ? AND reset_expiry > ?').get(token, Date.now());
+  const user = await db.prepare('SELECT * FROM users WHERE reset_token = ? AND reset_expiry > ?').get(token, Date.now());
   if (!user) return res.status(400).json({ ok: false, error: 'Lien invalide ou expiré. Redemandez une réinitialisation.' });
 
   const hash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
-  db.prepare('UPDATE users SET password_hash = ?, reset_token = NULL, reset_expiry = NULL, failed_attempts = 0, locked_until = NULL WHERE id = ?')
+  await db.prepare('UPDATE users SET password_hash = ?, reset_token = NULL, reset_expiry = NULL, failed_attempts = 0, locked_until = NULL WHERE id = ?')
     .run(hash, user.id);
 
   res.json({ ok: true, message: 'Mot de passe réinitialisé. Vous pouvez vous connecter.' });

@@ -3,6 +3,22 @@
 
 ---
 
+> ⚠️ **NON DÉPLOYÉ (vérifié le 2026-10-01)** — `vercel.json` ne référence
+> aucune route ni fonction pointant vers ce dossier : le site en production
+> utilise exclusivement Supabase Auth natif côté client (voir `lib/auth.js`
+> à la racine, et son commentaire d'en-tête). Ce backend Express est donc du
+> code **inactif**, conservé ici comme référence ou pour un usage futur.
+>
+> Avant de le déployer un jour, relisez-le entièrement en gardant à l'esprit
+> qu'il duplique une logique d'auth différente (JWT maison + SQLite) de
+> celle réellement utilisée par le front aujourd'hui (Supabase) — les deux
+> ne sont pas interchangeables sans adapter `lib/auth.js` et tous les
+> fichiers qui en dépendent. S'il ne doit jamais être déployé, le plus sûr
+> est de le supprimer du repo pour éviter toute confusion ou déploiement
+> accidentel sans audit.
+
+---
+
 ## 🏗️ Architecture
 
 ```

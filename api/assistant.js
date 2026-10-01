@@ -31,6 +31,7 @@
 const { Pool } = require('pg')
 const fs = require('fs')
 const path = require('path')
+const { requireAuth } = require('./_lib/requireAuth')
 
 const MODEL = 'claude-sonnet-4-6'
 const MAX_TOKENS_CEILING = 1800
@@ -151,10 +152,12 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ error: 'Trop de requêtes, réessayez dans une minute.' })
   }
 
-  // ── TODO AUTH ── (identique à api/agent-proxy.js — voir ce fichier)
-  // Tant que lib/auth.js / lib/guard.js ne sont pas branchés sur un vrai
-  // système de session vérifiable côté serveur, rien n'empêche un usage non
-  // abonné de cette route.
+  // AUTH (2026-10-01) : compte requis (plan gratuit suffit — cette route est
+  // appelée depuis des pages publiques comme landing.html ET depuis des
+  // pages réservées comme van_et_tri.html/agent_ia_conseil.html ; on exige
+  // ici uniquement une session valide, pas un plan précis).
+  const auth = await requireAuth(req, res, {})
+  if (!auth) return
 
   const { message, system } = req.body || {}
   if (!message || typeof message !== 'string' || !message.trim()) {

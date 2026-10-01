@@ -41,6 +41,24 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const { Pool } = require('pg')
+const { requireAuth } = require('../_lib/requireAuth')
+
+// AUTH + RATE-LIMIT (2026-10-01) : cette route n'avait jusqu'ici NI
+// vérification de session NI rate-limit (contrairement aux 3 autres routes
+// de api/) — n'importe qui pouvait l'appeler en boucle, consommant le
+// crédit OpenAI (embeddings) à volonté. Compte requis désormais, même
+// niveau que api/assistant.js.
+const hits = new Map()
+function isRateLimited(ip) {
+  const now = Date.now()
+  const windowMs = 60_000
+  const max = 12
+  const entry = hits.get(ip) || { count: 0, reset: now + windowMs }
+  if (now > entry.reset) { entry.count = 0; entry.reset = now + windowMs }
+  entry.count += 1
+  hits.set(ip, entry)
+  return entry.count > max
+}
 
 let pool
 function getPool() {
@@ -80,6 +98,14 @@ module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Méthode non autorisée' })
   }
+
+  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
+  if (isRateLimited(ip)) {
+    return res.status(429).json({ error: 'Trop de requêtes, réessayez dans une minute.' })
+  }
+
+  const auth = await requireAuth(req, res, {})
+  if (!auth) return
 
   const { query, impot, limit } = req.body || {}
   if (!query || typeof query !== 'string' || !query.trim()) {

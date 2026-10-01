@@ -13,10 +13,10 @@
 // ElevenLabs facture au caractère synthétisé. Cette route est limitée à
 // 2000 caractères par appel (garde-fou repris de trans-txp) et au même
 // rate-limit basique que les autres fonctions (12 requêtes/minute/IP).
-// Comme pour /api/assistant, il n'y a pour l'instant aucun contrôle
-// d'abonnement réel ici — à garder en tête si cette route est exposée sur
-// une page publique.
+// AUTH (2026-10-01) : compte requis — voir api/_lib/requireAuth.js.
 // ─────────────────────────────────────────────────────────────────────────────
+
+const { requireAuth } = require('../_lib/requireAuth')
 
 const hits = new Map()
 function isRateLimited(ip) {
@@ -39,6 +39,9 @@ module.exports = async function handler(req, res) {
   if (isRateLimited(ip)) {
     return res.status(429).json({ error: 'Trop de requêtes, réessayez dans une minute.' })
   }
+
+  const auth = await requireAuth(req, res, {})
+  if (!auth) return
 
   const { text } = req.body || {}
   if (!text || typeof text !== 'string') {
