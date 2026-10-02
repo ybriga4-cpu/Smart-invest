@@ -23,6 +23,18 @@
 //        - le contexte documentaire injecté à la suite
 //   5. Renvoi de { answer, sources }
 //
+// ── MODE CHAT (octobre 2026) ───────────────────────────────────────────────
+// Pour les widgets de conversation (landing.html, assistant-ia.js, InvestBot
+// de van_et_tri.html), la réponse est ciblée sur 200 mots et se termine par
+// UNE action : lien vers une page du site OU invitation à contacter l'équipe
+// (voir api/_lib/chatRules.js, sitePages.js, responseLength.js). Réponse :
+// { answer, action: { type, label, url }, sources, conversationId }.
+//
+// Le mode chat est actif quand l'appelant n'envoie pas de `system` (widgets)
+// ou envoie explicitement `format: 'chat'`. Les analyses longues qui
+// fournissent leur propre `system` (code_des_impots.html,
+// agent_ia_conseil.html) gardent leur comportement inchangé.
+//
 // ── VARIABLES D'ENVIRONNEMENT REQUISES (Vercel → Environment Variables) ────
 //   ANTHROPIC_API_KEY, OPENAI_API_KEY, DATABASE_URL   (identiques aux autres
 //   fonctions déjà livrées — une seule config à faire)
@@ -33,6 +45,13 @@ const fs = require('fs')
 const path = require('path')
 const { requireAuth } = require('./_lib/requireAuth')
 const { extractMemoryFromMessage, generateMemoryKey } = require('./_lib/memoryTriggers')
+const { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules } = require('./_lib/chatRules')
+const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
+const { pagesForPlan, findPage, contactAction, linkAction } = require('./_lib/sitePages')
+
+// ~200 mots FR ≈ 300 tokens ; marge pour le JSON de l'outil et le plafond
+// de 300 mots, afin de ne jamais couper la sortie structurée.
+const CHAT_MAX_TOKENS = 900
 
 const MEMORY_MATCH_THRESHOLD = 0.75
 const MEMORY_MATCH_COUNT = 3
@@ -245,10 +264,14 @@ module.exports = async function handler(req, res) {
   // appelée depuis des pages publiques comme landing.html ET depuis des
   // pages réservées comme van_et_tri.html/agent_ia_conseil.html ; on exige
   // ici uniquement une session valide, pas un plan précis).
-  const auth = await requireAuth(req, res, {})
+  // minPlan 'gratuit' : tout compte connecté passe, mais on récupère son
+  // palier (nécessaire au mode chat pour ne proposer que des pages accessibles).
+  const auth = await requireAuth(req, res, { minPlan: 'gratuit' })
   if (!auth) return
 
-  const { message, system, conversationId, module: moduleTag } = req.body || {}
+  const { message, system, conversationId, module: moduleTag, format } = req.body || {}
+  const hasCustomSystem = Boolean(system && String(system).trim())
+  const chatMode = !hasCustomSystem || format === 'chat'
   if (!message || typeof message !== 'string' || !message.trim()) {
     return res.status(400).json({ error: 'message requis' })
   }
@@ -289,7 +312,12 @@ module.exports = async function handler(req, res) {
       console.error('Persistance conversation échouée (non bloquante):', convErr.message)
     }
 
-    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${memoryBlock}${FORMAT_INSTRUCTION}`
+    // Mode chat : catalogue des pages accessibles à ce palier + règles prioritaires.
+    const allowedPages = chatMode ? pagesForPlan(auth.plan) : []
+    const limits = limitsForPlan(auth.plan)
+    const chatRules = chatMode ? buildChatRules(limits.target, allowedPages) : ''
+
+    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}`
 
     // 4) Réponse
     const anthropicStart = Date.now()
@@ -300,12 +328,23 @@ module.exports = async function handler(req, res) {
         'x-api-key': process.env.ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01',
       },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: MAX_TOKENS_CEILING,
-        system: fullSystem,
-        messages: [{ role: 'user', content: message.trim() }],
-      }),
+      body: JSON.stringify(
+        chatMode
+          ? {
+              model: MODEL,
+              max_tokens: CHAT_MAX_TOKENS,
+              system: fullSystem,
+              tools: [buildRespondTool(allowedPages)],
+              tool_choice: { type: 'tool', name: RESPOND_TOOL_NAME },
+              messages: [{ role: 'user', content: message.trim() }],
+            }
+          : {
+              model: MODEL,
+              max_tokens: MAX_TOKENS_CEILING,
+              system: fullSystem,
+              messages: [{ role: 'user', content: message.trim() }],
+            }
+      ),
     })
 
     const data = await anthropicRes.json()
@@ -314,21 +353,58 @@ module.exports = async function handler(req, res) {
       return res.status(anthropicRes.status).json({ error: data.error?.message || 'Erreur API modèle' })
     }
 
-    const rawAnswer = data.content?.find((b) => b.type === 'text')?.text || ''
+    // Mode chat : sortie structurée de l'outil `repondre` (repli sur un
+    // éventuel bloc texte si le modèle n'a pas appelé l'outil).
+    const toolOutput = chatMode
+      ? data.content?.find((b) => b.type === 'tool_use' && b.name === RESPOND_TOOL_NAME)?.input || {}
+      : {}
+    const rawAnswer =
+      (chatMode && typeof toolOutput.reponse === 'string' && toolOutput.reponse.trim()) ||
+      data.content?.find((b) => b.type === 'text')?.text ||
+      ''
     // Filet de sécurité : nettoie les résidus de Markdown si le modèle en
     // laisse échapper malgré la consigne de format ci-dessus.
-    const answer = rawAnswer
+    const cleaned = rawAnswer
       .replace(/^#{1,6}\s*/gm, '')      // ## Titres
       .replace(/\*\*(.+?)\*\*/g, '$1')  // **gras**
       .replace(/(?<!\d)\*(?!\d)/g, '')  // * isolés (listes, italique)
       .replace(/^-{3,}\s*$/gm, '')      // --- séparateurs
       .replace(/\|/g, ' ')              // barres de tableau
 
+    // Mode chat : contrôle serveur — aucun lien/coordonnée écrit par le
+    // modèle, longueur (200 mots, phrase en cours complétée, plafond 250/300),
+    // puis action (page du catalogue accessible à ce palier, sinon contact).
+    let answer = cleaned
+    let action = null
+    if (chatMode) {
+      const sanitized = cleaned
+        .replace(/https?:\/\/\S+/g, '')
+        .replace(/\bwww\.\S+/g, '')
+        .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '')
+        .replace(/[ \t]{2,}/g, ' ')
+        .replace(/[ \t]+\n/g, '\n')
+        .trim()
+      const lengthCheck = enforceLength(sanitized, limits)
+      answer = lengthCheck.text || 'Réponse indisponible pour le moment.'
+      const page = toolOutput.action === 'lien' ? findPage(toolOutput.page_slug, allowedPages) : null
+      action = page ? linkAction(page) : contactAction()
+      console.log(
+        '[assistant] chat action=%s slug=%s mots=%d coupe=%s plan=%s',
+        action.type,
+        page ? page.slug : '-',
+        lengthCheck.words,
+        lengthCheck.wasCut,
+        auth.plan
+      )
+    }
+
     // 5bis) Mémoire active — persistance de la réponse + capture d'une
     // éventuelle demande explicite de mémorisation. Non-bloquant.
     if (conversationIdResolved) {
       try {
-        await saveMessage(conversationIdResolved, 'assistant', answer, {
+        // l'historique conserve l'action sous forme lisible
+        const stored = action ? `${answer}\n\n→ ${action.label} : ${action.url}` : answer
+        await saveMessage(conversationIdResolved, 'assistant', stored, {
           sourcesUtilisees: extractSources(chunks),
           modeleReponse: MODEL,
           latenceMs: Date.now() - anthropicStart,
@@ -345,6 +421,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({
       answer,
+      ...(action ? { action } : {}),
       sources: extractSources(chunks),
       conversationId: conversationIdResolved,
     })

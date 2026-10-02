@@ -1160,6 +1160,7 @@ a { text-decoration: none; color: inherit; }
         <div class="chat-label ai-label">Smart-Invest.IA</div>
         <div class="chat-bubble ai" id="landing-chat-answer"></div>
         <div id="landing-chat-sources" style="font-size:11px;color:var(--smoke);margin-top:6px"></div>
+        <a id="landing-chat-action" href="#" style="display:none;margin-top:10px;padding:7px 14px;font-size:12px;font-weight:600;border-radius:6px;text-decoration:none;background:var(--ink);color:var(--gold-pale);border:1px solid var(--ink)"></a>
         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" id="landing-chat-listen" style="padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:var(--ink);color:var(--gold-pale);border:none">🔊 Écouter la réponse</button>
           <button type="button" id="landing-chat-stop" style="display:none;padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:#fff;color:#B5032C;border:1px solid rgba(181,3,44,.3)">⏹ Arrêter</button>
@@ -2325,6 +2326,25 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
   var result   = document.getElementById('landing-chat-result');
   var aBubble  = document.getElementById('landing-chat-answer');
   var sourcesEl = document.getElementById('landing-chat-sources');
+  var actionEl  = document.getElementById('landing-chat-action');
+
+  // Action de fin de réponse renvoyée par /api/assistant (mode chat) : lien
+  // vers une page du site ou invitation à contacter l'équipe. L'URL vient
+  // toujours du serveur (api/_lib/sitePages.js), jamais du modèle.
+  function showAction(action) {
+    if (!actionEl) return;
+    if (!action || typeof action.url !== 'string' || !/^(\/|mailto:)/.test(action.url)) {
+      actionEl.style.display = 'none';
+      return;
+    }
+    var isContact = action.type === 'contact';
+    actionEl.textContent = (isContact ? '✉ ' : '→ ') + action.label;
+    actionEl.href = action.url;
+    actionEl.style.background = isContact ? '#fff' : 'var(--ink)';
+    actionEl.style.color = isContact ? 'var(--ink)' : 'var(--gold-pale)';
+    actionEl.style.borderColor = isContact ? 'var(--gold)' : 'var(--ink)';
+    actionEl.style.display = 'inline-block';
+  }
   var listenBtn = document.getElementById('landing-chat-listen');
   var stopBtn   = document.getElementById('landing-chat-stop');
   var resetBtn  = document.getElementById('landing-chat-reset');
@@ -2349,6 +2369,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
     result.style.display = 'none';
     aBubble.textContent = '';
     sourcesEl.textContent = '';
+    showAction(null);
     status.textContent = '';
     input.value = '';
     input.focus();
@@ -2434,6 +2455,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
     stopAudio();
     status.textContent = '';
     result.style.display = 'none';
+    showAction(null);
     setSubmitting(true);
 
     try {
@@ -2462,6 +2484,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
       }
 
       aBubble.textContent = data.answer || 'Réponse indisponible pour le moment.';
+      showAction(data.action);
 
       if (data.sources && data.sources.length) {
         sourcesEl.textContent = 'Sources : ' + data.sources.map(function (s) { return s.titre; }).join(' · ');

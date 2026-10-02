@@ -2006,6 +2006,7 @@ Taux actualisation : ${(state.result.rate * 100).toFixed(0)}%` : 'Aucun projet c
         system: 'Tu es InvestBot, assistant IA spécialisé en ingénierie financière pour investisseurs au Maroc (Smart-Invest.ia). Réponds en français, de façon concise et actionnable.',
         message: `${ctx}\n\nQuestion: ${msg}`,
         module: 'van_et_tri',
+        format: 'chat', // réponse courte (200 mots) + lien page ou contact — voir api/assistant.js
         conversationId: sessionStorage.getItem('smartinvest_conv_van_et_tri') || undefined
       })
     })
@@ -2015,7 +2016,21 @@ Taux actualisation : ${(state.result.rate * 100).toFixed(0)}%` : 'Aucun projet c
     if (data.conversationId) {
       sessionStorage.setItem('smartinvest_conv_van_et_tri', data.conversationId)
     }
-    mc.innerHTML += `<div class="msg-ai">${reply}</div>`
+    // Réponse insérée en texte (pas en HTML) + bouton d'action de fin de
+    // réponse, dont l'URL vient du serveur (api/_lib/sitePages.js).
+    const aiDiv = document.createElement('div')
+    aiDiv.className = 'msg-ai'
+    aiDiv.style.whiteSpace = 'pre-line'
+    aiDiv.textContent = reply
+    const act = data.action
+    if (act && typeof act.url === 'string' && /^(\/|mailto:)/.test(act.url)) {
+      const a = document.createElement('a')
+      a.href = act.url
+      a.textContent = (act.type === 'contact' ? '✉ ' : '→ ') + act.label
+      a.style.cssText = 'display:block;margin-top:8px;color:#B8862A;font-weight:600;text-decoration:none;'
+      aiDiv.appendChild(a)
+    }
+    mc.appendChild(aiDiv)
   } catch {
     document.getElementById('thinking').remove()
     mc.innerHTML += `<div class="msg-ai">⚠️ InvestBot est momentanément indisponible. Réessayez dans un instant.</div>`

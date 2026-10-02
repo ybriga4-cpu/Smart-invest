@@ -111,6 +111,9 @@
     .sia-answer.show { display: block; }
     .sia-answer-text { white-space: pre-wrap; line-height: 1.55; }
     .sia-sources { font-size: 11px; color: #6A6A60; margin-top: 8px; }
+    .sia-action { display: none; margin-top: 10px; padding: 7px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; text-decoration: none; background: #1C1C1C; color: #F3E7C9; border: 1px solid #1C1C1C; }
+    .sia-action.show { display: inline-block; }
+    .sia-action.contact { background: #fff; color: #1C1C1C; border-color: #B8862A; }
     .sia-answer-actions { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 
     .sia-btn-listen, .sia-btn-stop, .sia-btn-reset {
@@ -177,6 +180,10 @@
     var answerBox = el('div', 'sia-answer');
     var answerText = el('div', 'sia-answer-text');
     var sourcesEl = el('div', 'sia-sources');
+    // Action de fin de réponse (mode chat de /api/assistant) : lien vers une
+    // page du site ou invitation à contacter l'équipe. URL fournie par le
+    // serveur (api/_lib/sitePages.js), jamais par le modèle.
+    var actionLink = el('a', 'sia-action');
     var actions = el('div', 'sia-answer-actions');
     var listenBtn = el('button', 'sia-btn-listen', '🔊 Écouter la réponse');
     var stopBtn = el('button', 'sia-btn-stop', '⏹ Arrêter');
@@ -187,6 +194,7 @@
     actions.appendChild(resetBtn);
     answerBox.appendChild(answerText);
     answerBox.appendChild(sourcesEl);
+    answerBox.appendChild(actionLink);
     answerBox.appendChild(actions);
 
     body.appendChild(intro);
@@ -227,8 +235,20 @@
       loading.classList.toggle('show', on);
     }
 
+    function showAction(action) {
+      if (!action || typeof action.url !== 'string' || !/^(\/|mailto:)/.test(action.url)) {
+        actionLink.className = 'sia-action';
+        return;
+      }
+      var isContact = action.type === 'contact';
+      actionLink.textContent = (isContact ? '✉ ' : '→ ') + action.label;
+      actionLink.href = action.url;
+      actionLink.className = 'sia-action show' + (isContact ? ' contact' : '');
+    }
+
     function resetCopilot() {
       stopAudio();
+      showAction(null);
       answerBox.classList.remove('show');
       answerText.textContent = '';
       sourcesEl.textContent = '';
@@ -328,6 +348,7 @@
       stopAudio();
       status.textContent = '';
       answerBox.classList.remove('show');
+      showAction(null);
       setSubmitting(true);
 
       try {
@@ -363,6 +384,7 @@
         }
 
         answerText.textContent = data.answer || 'Réponse indisponible pour le moment.';
+        showAction(data.action);
 
         if (data.sources && data.sources.length) {
           sourcesEl.textContent = 'Sources : ' + data.sources
