@@ -1,0 +1,692 @@
+From 407ac14d3ffdffb51754469677cd0edcdf752356 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 2 Oct 2026 19:26:58 +0100
+Subject: [PATCH] =?UTF-8?q?InvestBot=20(mode=20chat)=20:=20r=C3=A9ponses?=
+ =?UTF-8?q?=20200=20mots=20+=20action=20de=20fin=20(lien=20page=20ou=20con?=
+ =?UTF-8?q?tact)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Mode chat d'api/assistant.js (widgets landing, assistant-ia.js, InvestBot VAN/TRI) : sortie structurée (outil 'repondre' forcé) avec action lien/contact
+- Catalogue des pages (api/_lib/sitePages.js) filtré par palier gratuit/pro/premium ; le modèle choisit un slug, jamais une URL
+- Contrôle serveur de longueur (api/_lib/responseLength.js) : cible 200 mots, phrase en cours complétée, plafond 250 (option 300 via RESPONSE_MAX_WORDS)
+- Règles prioritaires du mode chat (api/_lib/chatRules.js) : pas de questions de suivi, pas de coordonnées externes, contexte documentaire prioritaire
+- Analyses longues (code_des_impots, agent_ia_conseil, agent-proxy) inchangées
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01RqFEvADwgY8dFp4TSfUqaU
+---
+ api/_lib/chatRules.js      |  86 +++++++++++++++++++++++++
+ api/_lib/responseLength.js | 129 +++++++++++++++++++++++++++++++++++++
+ api/_lib/sitePages.js      |  90 ++++++++++++++++++++++++++
+ api/assistant.js           | 101 +++++++++++++++++++++++++----
+ assistant-ia.js            |  22 +++++++
+ landing.html               |  23 +++++++
+ van_et_tri.html            |  17 ++++-
+ 7 files changed, 455 insertions(+), 13 deletions(-)
+ create mode 100644 api/_lib/chatRules.js
+ create mode 100644 api/_lib/responseLength.js
+ create mode 100644 api/_lib/sitePages.js
+
+diff --git a/api/_lib/chatRules.js b/api/_lib/chatRules.js
+new file mode 100644
+index 0000000..be5ea97
+--- /dev/null
++++ b/api/_lib/chatRules.js
+@@ -0,0 +1,86 @@
++// api/_lib/chatRules.js
++// ============================================================
++// Règles du MODE CHAT de l'assistant Smart-Invest.ia (api/assistant.js).
++//
++// Le mode chat s'applique aux widgets de conversation (landing.html,
++// assistant-ia.js, InvestBot de van_et_tri.html). Il NE s'applique PAS aux
++// analyses longues (code_des_impots.html, agent_ia_conseil.html,
++// api/agent-proxy.js : veille, business plan), qui gardent leur format.
++//
++// Format imposé en mode chat :
++//   - réponse ciblée sur 200 mots (plafond 250/300 — voir responseLength.js) ;
++//   - UNE action de fin de réponse, choisie par le modèle :
++//       « lien »    → page du site (catalogue sitePages.js, jamais d'URL écrite
++//                     par le modèle)
++//       « contact » → invitation à contacter l'équipe ;
++//   - sortie structurée (outil `repondre` forcé), contrôlée côté serveur.
++//
++// Ces règles sont ajoutées APRÈS le prompt InvestBot
++// (docs/investmaroc_system_prompt.md) et le remplacent sur les points où ils
++// divergent : longueur, questions de suivi, sections/titres, formules
++// d'orientation avec coordonnées externes.
++// ============================================================
++
++const RESPOND_TOOL_NAME = 'repondre'
++
++function buildRespondTool(pages) {
++  return {
++    name: RESPOND_TOOL_NAME,
++    description:
++      "Transmet la réponse à l'utilisateur, accompagnée de l'action de fin de réponse (lien vers une page du site ou invitation à contacter l'équipe).",
++    input_schema: {
++      type: 'object',
++      properties: {
++        reponse: {
++          type: 'string',
++          description: 'Réponse en texte brut, sans Markdown, sans lien, sans coordonnées, sans questions de suivi.',
++        },
++        action: {
++          type: 'string',
++          enum: ['lien', 'contact'],
++          description: "« lien » si une page du catalogue traite le sujet ; « contact » sinon ou si une expertise humaine est nécessaire.",
++        },
++        page_slug: {
++          type: 'string',
++          enum: pages.map((p) => p.slug),
++          description: 'Obligatoire si action = « lien » : identifiant de la page du catalogue.',
++        },
++      },
++      required: ['reponse', 'action'],
++    },
++  }
++}
++
++function buildChatRules(target, pages) {
++  const catalog = pages.map((p) => `- ${p.slug} : ${p.title} — ${p.description}`).join('\n')
++  return `
++
++══════════════════════════════════════════════
++RÈGLES DU MODE CHAT — PRIORITAIRES SUR TOUT CE QUI PRÉCÈDE
++══════════════════════════════════════════════
++
++En cas de contradiction avec les sections précédentes (format, longueur, questions de suivi, formules d'orientation), ces règles l'emportent.
++
++1. LONGUEUR — ${target} MOTS MAXIMUM : réponds d'abord directement à la question posée, sans introduction ni reformulation. Vise ${target} mots au plus, moins si la question est simple. Termine toujours par une phrase complète. Les détails relèvent de la page vers laquelle tu rediriges.
++
++2. PAS DE QUESTIONS DE SUIVI, PAS DE TITRES NI DE SECTIONS : ne propose pas les « 3 questions de suivi », n'utilise ni titres, ni sections, ni Markdown. Texte brut ; pour une courte liste, des tirets simples en début de ligne.
++
++3. SOURCES ET CHIFFRES : appuie-toi en priorité sur le CONTEXTE DOCUMENTAIRE fourni. Si un chiffre du contexte documentaire diffère de ceux du périmètre de connaissance ci-dessus, c'est le contexte documentaire qui prévaut. Si l'information n'est ni dans le contexte ni certaine, dis-le simplement plutôt que d'avancer un chiffre.
++
++4. COURTOISIE : vouvoiement, ton professionnel et bienveillant, dans la langue de l'utilisateur. Pas de formule de politesse répétée à chaque réponse. Face à un message agressif, reste neutre et propose de contacter l'équipe.
++
++5. HORS PÉRIMÈTRE : si la question ne relève pas de l'investissement, de la fiscalité, du droit des affaires ou des financements au Maroc, décline poliment en une phrase et rappelle ce que tu peux faire.
++
++6. ACTION DE FIN DE RÉPONSE — OBLIGATOIRE, UNE SEULE :
++   - action = « lien » lorsqu'une page du CATALOGUE ci-dessous traite directement le sujet (outil de calcul, guide, simulateur…). Indique son identifiant dans page_slug.
++   - action = « contact » lorsque la question exige une expertise humaine (cas particulier, projet précis à étudier, montage complexe, litige, demande d'accompagnement ou de devis, étude de faisabilité sur mesure), lorsque l'information n'est pas disponible, ou lorsqu'aucune page ne correspond clairement.
++
++7. AUCUN LIEN NI COORDONNÉE DANS LE TEXTE : n'écris jamais d'URL, d'adresse e-mail ni de numéro de téléphone, y compris ceux de l'AMDIE, des CRI, de la DGI ou de la CCG. Tu peux nommer ces organismes, sans leurs coordonnées. N'écris pas non plus de phrase d'invitation à nous contacter : le bouton d'action est ajouté automatiquement par le site.
++
++8. RÉPONSE VIA L'OUTIL « ${RESPOND_TOOL_NAME} » : transmets toujours ta réponse en appelant cet outil, jamais en texte libre.
++
++CATALOGUE DES PAGES (seules pages autorisées pour action = « lien ») :
++${catalog}`
++}
++
++module.exports = { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules }
+diff --git a/api/_lib/responseLength.js b/api/_lib/responseLength.js
+new file mode 100644
+index 0000000..ab91ea5
+--- /dev/null
++++ b/api/_lib/responseLength.js
+@@ -0,0 +1,129 @@
++// api/_lib/responseLength.js
++// ============================================================
++// Contrôle de longueur des réponses de l'assistant (mode chat) — côté serveur.
++// Même règle que Import-eXPert (trans-txp/lib/responseLength.ts) :
++//
++//   - Cible : 200 mots.
++//   - Si la 200e tombe au milieu d'une phrase, on COMPLÈTE la phrase en
++//     cours, tant que la réponse ne dépasse pas le plafond `max`.
++//   - Plafond configurable : 250 mots (défaut) ou 300 mots.
++//   - Si la phrase en cours ferait dépasser le plafond, on s'arrête à la
++//     dernière phrase complète avant la cible.
++//   - Cas extrême (une seule phrase plus longue que le plafond) : coupe au
++//     dernier séparateur de proposition (, ; :) avant le plafond, + « … ».
++//
++// Réglage sans toucher au code — variables d'environnement Vercel :
++//   RESPONSE_TARGET_WORDS (défaut 200)
++//   RESPONSE_MAX_WORDS    (défaut 250 — mettre 300 pour l'option large)
++// Réglage par palier : LIMITS_BY_PLAN ci-dessous.
++// ============================================================
++
++function envInt(name, fallback) {
++  const v = parseInt(process.env[name] || '', 10)
++  return Number.isFinite(v) && v > 0 ? v : fallback
++}
++
++const DEFAULT_LIMITS = {
++  target: envInt('RESPONSE_TARGET_WORDS', 200),
++  max: envInt('RESPONSE_MAX_WORDS', 250),
++}
++
++// Surcharges éventuelles par palier (gratuit / pro / premium). Vide = même
++// règle pour tous. Exemple : premium: { target: 200, max: 300 }
++const LIMITS_BY_PLAN = {}
++
++function limitsForPlan(plan) {
++  const l = LIMITS_BY_PLAN[plan] || DEFAULT_LIMITS
++  return { target: l.target, max: Math.max(l.max, l.target) }
++}
++
++// Abréviations après lesquelles un point ne termine pas une phrase
++// (« art. 6 », « cf. », « réf. »…).
++const ABBREVIATIONS = new Set([
++  'art', 'arts', 'al', 'cf', 'ex', 'etc', 'n', 'no', 'p', 'pp', 'réf', 'ref',
++  'min', 'max', 'env', 'm', 'mme', 'mm', 'dr', 'st', 'vol', 'ch', 'chap',
++])
++
++function countWords(s) {
++  const t = String(s).trim()
++  return t ? t.split(/\s+/).length : 0
++}
++
++/** Découpe en phrases, en conservant la ponctuation et les retours à la ligne. */
++function splitSentences(text) {
++  const out = []
++  let start = 0
++  for (let i = 0; i < text.length; i++) {
++    const ch = text[i]
++    if (ch === '\n') {
++      // une ligne (ex. élément de liste « - … ») est une unité à part entière ;
++      // un saut de ligne seul est rattaché à l'unité précédente (sinon perdu)
++      const seg = text.slice(start, i + 1)
++      if (!seg.trim() && out.length > 0) out[out.length - 1] += seg
++      else out.push(seg)
++      start = i + 1
++      continue
++    }
++    if (ch === '.' || ch === '!' || ch === '?' || ch === '…') {
++      let j = i + 1
++      while (j < text.length && /[.!?…»"')\]]/.test(text[j])) j++
++      const next = text[j]
++      const atBoundary = j >= text.length || next === ' ' || next === '\n' || next === '\t'
++      if (!atBoundary) continue // ex. 17.5 %, 8471.30
++      if (ch === '.') {
++        const prevWord = (text.slice(start, i).split(/\s+/).pop() || '')
++          .toLowerCase()
++          .replace(/[^a-zà-ÿ]/g, '')
++        if (ABBREVIATIONS.has(prevWord)) continue
++      }
++      out.push(text.slice(start, j))
++      start = j
++      i = j - 1
++    }
++  }
++  if (start < text.length) out.push(text.slice(start))
++  return out.filter((s) => s.trim().length > 0)
++}
++
++/** @returns {{ text: string, words: number, wasCut: boolean }} */
++function enforceLength(raw, limits) {
++  const text = String(raw).trim()
++  const total = countWords(text)
++  if (total <= limits.target) return { text, words: total, wasCut: false }
++
++  let kept = ''
++  let count = 0
++  for (const s of splitSentences(text)) {
++    const w = countWords(s)
++    if (count + w <= limits.target) {
++      kept += s
++      count += w
++      continue
++    }
++    // Phrase « en cours » au moment où l'on atteint la cible : on la
++    // complète si elle tient sous le plafond.
++    if (count < limits.target && count + w <= limits.max) {
++      kept += s
++      count += w
++    }
++    break
++  }
++
++  if (count > 0) {
++    return { text: kept.replace(/\n{3,}/g, '\n\n').trim(), words: count, wasCut: true }
++  }
++
++  // Phrase-fleuve : coupe au dernier séparateur de proposition avant le plafond.
++  const words = text.split(/\s+/).slice(0, limits.max)
++  let cutAt = words.length
++  for (let k = words.length - 1; k >= limits.target - 1 && k >= 0; k--) {
++    if (/[,;:]$/.test(words[k])) {
++      cutAt = k + 1
++      break
++    }
++  }
++  const head = words.slice(0, cutAt).join(' ').replace(/[,;:]$/, '')
++  return { text: head + '…', words: cutAt, wasCut: true }
++}
++
++module.exports = { DEFAULT_LIMITS, limitsForPlan, splitSentences, enforceLength }
+diff --git a/api/_lib/sitePages.js b/api/_lib/sitePages.js
+new file mode 100644
+index 0000000..ab50e08
+--- /dev/null
++++ b/api/_lib/sitePages.js
+@@ -0,0 +1,90 @@
++// api/_lib/sitePages.js
++// ============================================================
++// Catalogue des pages Smart-Invest.ia vers lesquelles l'assistant peut
++// rediriger l'utilisateur (mode chat d'api/assistant.js).
++//
++// Principe de sécurité : le modèle ne génère JAMAIS d'URL. Il choisit un
++// `slug` dans ce catalogue (contrainte `enum` du schéma de sortie), et c'est
++// le serveur qui construit le lien. Une URL inventée est impossible.
++//
++// `minPlan` reprend l'attribut data-plan du <script src="lib/guard.js"> de
++// chaque page (absent = 'gratuit'). Le catalogue est filtré selon le palier
++// de l'utilisateur : on ne propose jamais une page qu'il ne peut pas ouvrir.
++// → Si vous changez le data-plan d'une page, mettez à jour la ligne ici.
++//
++// Pour ajouter une page : une ligne suffit. `description` est lue par le
++// modèle pour choisir la bonne page : y mettre les mots que l'utilisateur
++// emploierait dans sa question.
++// ============================================================
++
++const { PLAN_LEVEL } = require('./requireAuth')
++
++const SITE_PAGES = [
++  { slug: 'guide_des_investissements', path: '/guide_des_investissements.html', minPlan: 'gratuit', title: 'Guide des IDE', description: 'Investir au Maroc en tant qu\'étranger (IDE), cadre général, secteurs, démarches de l\'investisseur' },
++  { slug: 'architecture_de_projets', path: '/architecture_de_projets.html', minPlan: 'gratuit', title: 'Manuel opérationnel de l\'investisseur', description: 'Étapes concrètes d\'un projet d\'investissement, de l\'idée à l\'exploitation' },
++  { slug: 'Etude_de_projets', path: '/Etude_de_projets.html', minPlan: 'gratuit', title: 'Étude de projet', description: 'Lancer l\'étude de son projet, fiche projet, demande d\'étude de faisabilité' },
++  { slug: 'formes_juridiques', path: '/formes_juridiques.html', minPlan: 'gratuit', title: 'Choisir sa forme juridique', description: 'SARL, SA, SAS, SARL AU, auto-entrepreneur : capital, associés, choix de la forme de société' },
++  { slug: 'guide_de_creation', path: '/guide_de_creation.html', minPlan: 'gratuit', title: 'Création d\'entreprise — étapes CRI', description: 'Créer une société au Maroc : OMPIC, statuts, RC, IF, CNSS, CRI, délais' },
++  { slug: 'tracker_cri', path: '/tracker_cri.html', minPlan: 'gratuit', title: 'Tracker CRI', description: 'Suivi d\'un dossier déposé au Centre Régional d\'Investissement' },
++  { slug: 'charte_investissements', path: '/charte_investissements.html', minPlan: 'gratuit', title: 'Charte de l\'investissement & levier financier', description: 'Charte de l\'investissement, primes de l\'État, convention d\'investissement, montage financier' },
++  { slug: 'stopgo', path: '/stopgo.html', minPlan: 'gratuit', title: 'Stop/Go — éligibilité Charte', description: 'Vérifier si son projet est éligible aux primes de la Charte de l\'investissement' },
++  { slug: 'primes_et_financements', path: '/primes_et_financements.html', minPlan: 'gratuit', title: 'Primes & financements', description: 'Subventions, aides, Tamwilcom/CCG, Maroc PME, fonds Hassan II, MDM Invest, financement bancaire' },
++  { slug: 'zones_economiques', path: '/zones_economiques.html', minPlan: 'gratuit', title: 'Zones économiques', description: 'Zones d\'accélération industrielle, zones franches, CFC, Tanger Med, avantages par zone' },
++  { slug: 'simulateur_fiscal', path: '/simulateur_fiscal.html', minPlan: 'gratuit', title: 'Simulateur fiscal CGI 2026', description: 'Calcul de l\'IS, de l\'IR, impôt sur les bénéfices, fiscalité de l\'entreprise' },
++  { slug: 'simulateur_tva_avance', path: '/simulateur_tva_avance.html', minPlan: 'gratuit', title: 'Simulateur TVA', description: 'Calcul de la TVA, taux, déductions, exonérations, crédit de TVA' },
++  { slug: 'simulateur_charges_sociales', path: '/simulateur_charges_sociales.html', minPlan: 'gratuit', title: 'Simulateur CNSS & paie', description: 'Charges sociales, cotisations CNSS, AMO, salaire net / brut, coût employeur' },
++  { slug: 'simulateur_tnb', path: '/simulateur_tnb.html', minPlan: 'pro', title: 'Simulateur TNB / taxe foncière', description: 'Taxe sur les terrains non bâtis, taxe d\'habitation, taxe de services communaux' },
++  { slug: 'code_des_impots', path: '/code_des_impots.html', minPlan: 'gratuit', title: 'Code général des impôts (recherche)', description: 'Rechercher un article du CGI, texte de loi fiscale, circulaires DGI' },
++  { slug: 'alertes-fiscales', path: '/alertes-fiscales.html', minPlan: 'gratuit', title: 'Alertes fiscales', description: 'Échéances fiscales, déclarations à faire, nouveautés de la loi de finances' },
++  { slug: 'couts_installation', path: '/couts_installation.html', minPlan: 'gratuit', title: 'Coûts d\'installation', description: 'Estimer le budget de démarrage, coûts de création, loyers, frais d\'installation' },
++  { slug: 'van_et_tri', path: '/van_et_tri.html', minPlan: 'pro', title: 'Ingénierie financière — VAN & TRI', description: 'Calcul de la VAN, du TRI, délai de récupération, rentabilité d\'un projet' },
++  { slug: 'business_plans_et_bilans', path: '/business_plans_et_bilans.html', minPlan: 'gratuit', title: 'Business plan & bilan financier', description: 'Construire un business plan, prévisionnel, bilan, compte de résultat' },
++  { slug: 'regime_de_change', path: '/regime_de_change.html', minPlan: 'gratuit', title: 'Régime de change (IGOC 2026)', description: 'Office des changes, transfert de fonds, rapatriement des dividendes, comptes en devises, investissement en devises' },
++  { slug: 'systeme_bancaire', path: '/systeme_bancaire.html', minPlan: 'gratuit', title: 'Système bancaire marocain', description: 'Banques, ouverture de compte, crédit, garanties bancaires' },
++  { slug: 'reglementation_urbanisme', path: '/reglementation_urbanisme.html', minPlan: 'gratuit', title: 'Urbanisme & construction', description: 'Permis de construire, autorisation de lotir, règlement d\'urbanisme, normes de construction' },
++  { slug: 'gis_foncier', path: '/gis_foncier.html', minPlan: 'pro', title: 'GIS foncier ZAI', description: 'Trouver un terrain ou un lot industriel, foncier disponible, carte des zones' },
++  { slug: 'acceptabilite_environnementale', path: '/acceptabilite_environnementale.html', minPlan: 'gratuit', title: 'Acceptabilité environnementale', description: 'Étude d\'impact environnemental, autorisations environnementales, notice d\'impact' },
++  { slug: 'scoring_esg_rse', path: '/scoring_esg_rse.html', minPlan: 'pro', title: 'Scoring ESG / RSE', description: 'Évaluer la performance ESG, RSE, durabilité d\'un projet' },
++  { slug: 'options_contractuelles', path: '/options_contractuelles.html', minPlan: 'pro', title: 'Sélecteur de contrat', description: 'Modèles de contrats, bail commercial, pacte d\'associés, contrats commerciaux' },
++  { slug: 'guide_annexes_protection_ip', path: '/guide_annexes_protection_ip.html', minPlan: 'gratuit', title: 'Protection de la propriété intellectuelle', description: 'Dépôt de marque, brevet, OMPIC, protection de la propriété industrielle' },
++  { slug: 'doc-generator', path: '/doc-generator.html', minPlan: 'gratuit', title: 'Suite documentaire', description: 'Générer des documents, statuts, lettres, modèles administratifs' },
++  { slug: 'live_data_invest', path: '/live_data_invest.html', minPlan: 'premium', title: 'Données macro & référence', description: 'Indicateurs économiques, inflation, taux directeur, données macroéconomiques du Maroc' },
++  { slug: 'rapports_b2b', path: '/rapports_b2b.html', minPlan: 'premium', title: 'Rapports sectoriels & annuaire B2B', description: 'Études sectorielles, analyse de marché, annuaire d\'entreprises, partenaires B2B' },
++  { slug: 'mondoscope', path: '/mondoscope.html', minPlan: 'gratuit', title: 'Global MondoScope', description: 'Veille stratégique internationale, géopolitique, tendances mondiales' },
++  { slug: 'cockpit_management', path: '/cockpit_management.html', minPlan: 'pro', title: 'Cockpit de management', description: 'Pilotage de l\'entreprise, tableaux de bord, indicateurs de gestion' },
++  { slug: 'lean_six_sigma_tools', path: '/lean_six_sigma_tools.html', minPlan: 'gratuit', title: 'Lean Six Sigma', description: 'Amélioration continue, qualité, DMAIC, outils Lean' },
++  { slug: 'agent_ia_conseil', path: '/agent_ia_conseil.html', minPlan: 'premium', title: 'InvestPilot — agent IA conseil', description: 'Analyse complète d\'un projet par l\'agent IA, veille réglementaire, rédaction de business plan' },
++  { slug: 'dashboard_projets', path: '/dashboard_projets.html', minPlan: 'premium', title: 'Mon projet d\'investissement', description: 'Suivre et gérer son propre projet, tableau de bord projet' },
++  { slug: 'parcours_communaute', path: '/parcours_communaute.html', minPlan: 'premium', title: 'Parcours investisseur', description: 'Parcours guidé et communauté d\'investisseurs' },
++  { slug: 'mapping_portal', path: '/mapping_portal.html', minPlan: 'gratuit', title: 'Portail — tous les modules', description: 'Vue d\'ensemble de tous les outils de la plateforme' },
++  { slug: 'abonnements', path: '/abonnements', minPlan: 'gratuit', title: 'Abonnements & tarifs', description: 'Prix, plans Pro et Premium, nombre de messages IA, essai, facturation' },
++]
++
++/** Pages accessibles au palier de l'utilisateur ('gratuit' | 'pro' | 'premium'). */
++function pagesForPlan(plan) {
++  const level = PLAN_LEVEL[plan] ?? 0
++  return SITE_PAGES.filter((p) => (PLAN_LEVEL[p.minPlan] ?? 0) <= level)
++}
++
++function findPage(slug, allowed) {
++  if (!slug) return null
++  return allowed.find((p) => p.slug === slug) || null
++}
++
++// ---- Action « contact » ----------------------------------------------------
++// Le site n'a pas de page Contact : par défaut, on reprend l'adresse déjà
++// utilisée par le bouton « Contacter l'équipe » de landing.html.
++// ⚠️ À CONFIRMER : « .ia » n'est pas une extension de domaine existante.
++// Pour corriger sans toucher au code, définir dans Vercel :
++//   CONTACT_URL = mailto:contact@votre-domaine   (ou /une-page-contact.html)
++const CONTACT_URL = process.env.CONTACT_URL || 'mailto:contact@Smart-Invest.ia'
++
++function contactAction() {
++  return { type: 'contact', label: 'Contacter notre équipe d\'experts', url: CONTACT_URL }
++}
++
++function linkAction(page) {
++  return { type: 'lien', label: `Voir la page : ${page.title}`, url: page.path }
++}
++
++module.exports = { SITE_PAGES, pagesForPlan, findPage, contactAction, linkAction }
+diff --git a/api/assistant.js b/api/assistant.js
+index 0052ba8..e20a54f 100644
+--- a/api/assistant.js
++++ b/api/assistant.js
+@@ -23,6 +23,18 @@
+ //        - le contexte documentaire injecté à la suite
+ //   5. Renvoi de { answer, sources }
+ //
++// ── MODE CHAT (octobre 2026) ───────────────────────────────────────────────
++// Pour les widgets de conversation (landing.html, assistant-ia.js, InvestBot
++// de van_et_tri.html), la réponse est ciblée sur 200 mots et se termine par
++// UNE action : lien vers une page du site OU invitation à contacter l'équipe
++// (voir api/_lib/chatRules.js, sitePages.js, responseLength.js). Réponse :
++// { answer, action: { type, label, url }, sources, conversationId }.
++//
++// Le mode chat est actif quand l'appelant n'envoie pas de `system` (widgets)
++// ou envoie explicitement `format: 'chat'`. Les analyses longues qui
++// fournissent leur propre `system` (code_des_impots.html,
++// agent_ia_conseil.html) gardent leur comportement inchangé.
++//
+ // ── VARIABLES D'ENVIRONNEMENT REQUISES (Vercel → Environment Variables) ────
+ //   ANTHROPIC_API_KEY, OPENAI_API_KEY, DATABASE_URL   (identiques aux autres
+ //   fonctions déjà livrées — une seule config à faire)
+@@ -33,6 +45,13 @@ const fs = require('fs')
+ const path = require('path')
+ const { requireAuth } = require('./_lib/requireAuth')
+ const { extractMemoryFromMessage, generateMemoryKey } = require('./_lib/memoryTriggers')
++const { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules } = require('./_lib/chatRules')
++const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
++const { pagesForPlan, findPage, contactAction, linkAction } = require('./_lib/sitePages')
++
++// ~200 mots FR ≈ 300 tokens ; marge pour le JSON de l'outil et le plafond
++// de 300 mots, afin de ne jamais couper la sortie structurée.
++const CHAT_MAX_TOKENS = 900
+ 
+ const MEMORY_MATCH_THRESHOLD = 0.75
+ const MEMORY_MATCH_COUNT = 3
+@@ -245,10 +264,14 @@ module.exports = async function handler(req, res) {
+   // appelée depuis des pages publiques comme landing.html ET depuis des
+   // pages réservées comme van_et_tri.html/agent_ia_conseil.html ; on exige
+   // ici uniquement une session valide, pas un plan précis).
+-  const auth = await requireAuth(req, res, {})
++  // minPlan 'gratuit' : tout compte connecté passe, mais on récupère son
++  // palier (nécessaire au mode chat pour ne proposer que des pages accessibles).
++  const auth = await requireAuth(req, res, { minPlan: 'gratuit' })
+   if (!auth) return
+ 
+-  const { message, system, conversationId, module: moduleTag } = req.body || {}
++  const { message, system, conversationId, module: moduleTag, format } = req.body || {}
++  const hasCustomSystem = Boolean(system && String(system).trim())
++  const chatMode = !hasCustomSystem || format === 'chat'
+   if (!message || typeof message !== 'string' || !message.trim()) {
+     return res.status(400).json({ error: 'message requis' })
+   }
+@@ -289,7 +312,12 @@ module.exports = async function handler(req, res) {
+       console.error('Persistance conversation échouée (non bloquante):', convErr.message)
+     }
+ 
+-    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${memoryBlock}${FORMAT_INSTRUCTION}`
++    // Mode chat : catalogue des pages accessibles à ce palier + règles prioritaires.
++    const allowedPages = chatMode ? pagesForPlan(auth.plan) : []
++    const limits = limitsForPlan(auth.plan)
++    const chatRules = chatMode ? buildChatRules(limits.target, allowedPages) : ''
++
++    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}`
+ 
+     // 4) Réponse
+     const anthropicStart = Date.now()
+@@ -300,12 +328,23 @@ module.exports = async function handler(req, res) {
+         'x-api-key': process.env.ANTHROPIC_API_KEY,
+         'anthropic-version': '2023-06-01',
+       },
+-      body: JSON.stringify({
+-        model: MODEL,
+-        max_tokens: MAX_TOKENS_CEILING,
+-        system: fullSystem,
+-        messages: [{ role: 'user', content: message.trim() }],
+-      }),
++      body: JSON.stringify(
++        chatMode
++          ? {
++              model: MODEL,
++              max_tokens: CHAT_MAX_TOKENS,
++              system: fullSystem,
++              tools: [buildRespondTool(allowedPages)],
++              tool_choice: { type: 'tool', name: RESPOND_TOOL_NAME },
++              messages: [{ role: 'user', content: message.trim() }],
++            }
++          : {
++              model: MODEL,
++              max_tokens: MAX_TOKENS_CEILING,
++              system: fullSystem,
++              messages: [{ role: 'user', content: message.trim() }],
++            }
++      ),
+     })
+ 
+     const data = await anthropicRes.json()
+@@ -314,21 +353,58 @@ module.exports = async function handler(req, res) {
+       return res.status(anthropicRes.status).json({ error: data.error?.message || 'Erreur API modèle' })
+     }
+ 
+-    const rawAnswer = data.content?.find((b) => b.type === 'text')?.text || ''
++    // Mode chat : sortie structurée de l'outil `repondre` (repli sur un
++    // éventuel bloc texte si le modèle n'a pas appelé l'outil).
++    const toolOutput = chatMode
++      ? data.content?.find((b) => b.type === 'tool_use' && b.name === RESPOND_TOOL_NAME)?.input || {}
++      : {}
++    const rawAnswer =
++      (chatMode && typeof toolOutput.reponse === 'string' && toolOutput.reponse.trim()) ||
++      data.content?.find((b) => b.type === 'text')?.text ||
++      ''
+     // Filet de sécurité : nettoie les résidus de Markdown si le modèle en
+     // laisse échapper malgré la consigne de format ci-dessus.
+-    const answer = rawAnswer
++    const cleaned = rawAnswer
+       .replace(/^#{1,6}\s*/gm, '')      // ## Titres
+       .replace(/\*\*(.+?)\*\*/g, '$1')  // **gras**
+       .replace(/(?<!\d)\*(?!\d)/g, '')  // * isolés (listes, italique)
+       .replace(/^-{3,}\s*$/gm, '')      // --- séparateurs
+       .replace(/\|/g, ' ')              // barres de tableau
+ 
++    // Mode chat : contrôle serveur — aucun lien/coordonnée écrit par le
++    // modèle, longueur (200 mots, phrase en cours complétée, plafond 250/300),
++    // puis action (page du catalogue accessible à ce palier, sinon contact).
++    let answer = cleaned
++    let action = null
++    if (chatMode) {
++      const sanitized = cleaned
++        .replace(/https?:\/\/\S+/g, '')
++        .replace(/\bwww\.\S+/g, '')
++        .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '')
++        .replace(/[ \t]{2,}/g, ' ')
++        .replace(/[ \t]+\n/g, '\n')
++        .trim()
++      const lengthCheck = enforceLength(sanitized, limits)
++      answer = lengthCheck.text || 'Réponse indisponible pour le moment.'
++      const page = toolOutput.action === 'lien' ? findPage(toolOutput.page_slug, allowedPages) : null
++      action = page ? linkAction(page) : contactAction()
++      console.log(
++        '[assistant] chat action=%s slug=%s mots=%d coupe=%s plan=%s',
++        action.type,
++        page ? page.slug : '-',
++        lengthCheck.words,
++        lengthCheck.wasCut,
++        auth.plan
++      )
++    }
++
+     // 5bis) Mémoire active — persistance de la réponse + capture d'une
+     // éventuelle demande explicite de mémorisation. Non-bloquant.
+     if (conversationIdResolved) {
+       try {
+-        await saveMessage(conversationIdResolved, 'assistant', answer, {
++        // l'historique conserve l'action sous forme lisible
++        const stored = action ? `${answer}\n\n→ ${action.label} : ${action.url}` : answer
++        await saveMessage(conversationIdResolved, 'assistant', stored, {
+           sourcesUtilisees: extractSources(chunks),
+           modeleReponse: MODEL,
+           latenceMs: Date.now() - anthropicStart,
+@@ -345,6 +421,7 @@ module.exports = async function handler(req, res) {
+ 
+     return res.status(200).json({
+       answer,
++      ...(action ? { action } : {}),
+       sources: extractSources(chunks),
+       conversationId: conversationIdResolved,
+     })
+diff --git a/assistant-ia.js b/assistant-ia.js
+index 736f0ea..513a995 100644
+--- a/assistant-ia.js
++++ b/assistant-ia.js
+@@ -111,6 +111,9 @@
+     .sia-answer.show { display: block; }
+     .sia-answer-text { white-space: pre-wrap; line-height: 1.55; }
+     .sia-sources { font-size: 11px; color: #6A6A60; margin-top: 8px; }
++    .sia-action { display: none; margin-top: 10px; padding: 7px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; text-decoration: none; background: #1C1C1C; color: #F3E7C9; border: 1px solid #1C1C1C; }
++    .sia-action.show { display: inline-block; }
++    .sia-action.contact { background: #fff; color: #1C1C1C; border-color: #B8862A; }
+     .sia-answer-actions { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+ 
+     .sia-btn-listen, .sia-btn-stop, .sia-btn-reset {
+@@ -177,6 +180,10 @@
+     var answerBox = el('div', 'sia-answer');
+     var answerText = el('div', 'sia-answer-text');
+     var sourcesEl = el('div', 'sia-sources');
++    // Action de fin de réponse (mode chat de /api/assistant) : lien vers une
++    // page du site ou invitation à contacter l'équipe. URL fournie par le
++    // serveur (api/_lib/sitePages.js), jamais par le modèle.
++    var actionLink = el('a', 'sia-action');
+     var actions = el('div', 'sia-answer-actions');
+     var listenBtn = el('button', 'sia-btn-listen', '🔊 Écouter la réponse');
+     var stopBtn = el('button', 'sia-btn-stop', '⏹ Arrêter');
+@@ -187,6 +194,7 @@
+     actions.appendChild(resetBtn);
+     answerBox.appendChild(answerText);
+     answerBox.appendChild(sourcesEl);
++    answerBox.appendChild(actionLink);
+     answerBox.appendChild(actions);
+ 
+     body.appendChild(intro);
+@@ -227,8 +235,20 @@
+       loading.classList.toggle('show', on);
+     }
+ 
++    function showAction(action) {
++      if (!action || typeof action.url !== 'string' || !/^(\/|mailto:)/.test(action.url)) {
++        actionLink.className = 'sia-action';
++        return;
++      }
++      var isContact = action.type === 'contact';
++      actionLink.textContent = (isContact ? '✉ ' : '→ ') + action.label;
++      actionLink.href = action.url;
++      actionLink.className = 'sia-action show' + (isContact ? ' contact' : '');
++    }
++
+     function resetCopilot() {
+       stopAudio();
++      showAction(null);
+       answerBox.classList.remove('show');
+       answerText.textContent = '';
+       sourcesEl.textContent = '';
+@@ -328,6 +348,7 @@
+       stopAudio();
+       status.textContent = '';
+       answerBox.classList.remove('show');
++      showAction(null);
+       setSubmitting(true);
+ 
+       try {
+@@ -363,6 +384,7 @@
+         }
+ 
+         answerText.textContent = data.answer || 'Réponse indisponible pour le moment.';
++        showAction(data.action);
+ 
+         if (data.sources && data.sources.length) {
+           sourcesEl.textContent = 'Sources : ' + data.sources
+diff --git a/landing.html b/landing.html
+index a66f26b..4c44e81 100644
+--- a/landing.html
++++ b/landing.html
+@@ -1160,6 +1160,7 @@ a { text-decoration: none; color: inherit; }
+         <div class="chat-label ai-label">Smart-Invest.IA</div>
+         <div class="chat-bubble ai" id="landing-chat-answer"></div>
+         <div id="landing-chat-sources" style="font-size:11px;color:var(--smoke);margin-top:6px"></div>
++        <a id="landing-chat-action" href="#" style="display:none;margin-top:10px;padding:7px 14px;font-size:12px;font-weight:600;border-radius:6px;text-decoration:none;background:var(--ink);color:var(--gold-pale);border:1px solid var(--ink)"></a>
+         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+           <button type="button" id="landing-chat-listen" style="padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:var(--ink);color:var(--gold-pale);border:none">🔊 Écouter la réponse</button>
+           <button type="button" id="landing-chat-stop" style="display:none;padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:#fff;color:#B5032C;border:1px solid rgba(181,3,44,.3)">⏹ Arrêter</button>
+@@ -2325,6 +2326,25 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
+   var result   = document.getElementById('landing-chat-result');
+   var aBubble  = document.getElementById('landing-chat-answer');
+   var sourcesEl = document.getElementById('landing-chat-sources');
++  var actionEl  = document.getElementById('landing-chat-action');
++
++  // Action de fin de réponse renvoyée par /api/assistant (mode chat) : lien
++  // vers une page du site ou invitation à contacter l'équipe. L'URL vient
++  // toujours du serveur (api/_lib/sitePages.js), jamais du modèle.
++  function showAction(action) {
++    if (!actionEl) return;
++    if (!action || typeof action.url !== 'string' || !/^(\/|mailto:)/.test(action.url)) {
++      actionEl.style.display = 'none';
++      return;
++    }
++    var isContact = action.type === 'contact';
++    actionEl.textContent = (isContact ? '✉ ' : '→ ') + action.label;
++    actionEl.href = action.url;
++    actionEl.style.background = isContact ? '#fff' : 'var(--ink)';
++    actionEl.style.color = isContact ? 'var(--ink)' : 'var(--gold-pale)';
++    actionEl.style.borderColor = isContact ? 'var(--gold)' : 'var(--ink)';
++    actionEl.style.display = 'inline-block';
++  }
+   var listenBtn = document.getElementById('landing-chat-listen');
+   var stopBtn   = document.getElementById('landing-chat-stop');
+   var resetBtn  = document.getElementById('landing-chat-reset');
+@@ -2349,6 +2369,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
+     result.style.display = 'none';
+     aBubble.textContent = '';
+     sourcesEl.textContent = '';
++    showAction(null);
+     status.textContent = '';
+     input.value = '';
+     input.focus();
+@@ -2434,6 +2455,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
+     stopAudio();
+     status.textContent = '';
+     result.style.display = 'none';
++    showAction(null);
+     setSubmitting(true);
+ 
+     try {
+@@ -2462,6 +2484,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
+       }
+ 
+       aBubble.textContent = data.answer || 'Réponse indisponible pour le moment.';
++      showAction(data.action);
+ 
+       if (data.sources && data.sources.length) {
+         sourcesEl.textContent = 'Sources : ' + data.sources.map(function (s) { return s.titre; }).join(' · ');
+diff --git a/van_et_tri.html b/van_et_tri.html
+index 059ca6d..97ee22a 100644
+--- a/van_et_tri.html
++++ b/van_et_tri.html
+@@ -2006,6 +2006,7 @@ Taux actualisation : ${(state.result.rate * 100).toFixed(0)}%` : 'Aucun projet c
+         system: 'Tu es InvestBot, assistant IA spécialisé en ingénierie financière pour investisseurs au Maroc (Smart-Invest.ia). Réponds en français, de façon concise et actionnable.',
+         message: `${ctx}\n\nQuestion: ${msg}`,
+         module: 'van_et_tri',
++        format: 'chat', // réponse courte (200 mots) + lien page ou contact — voir api/assistant.js
+         conversationId: sessionStorage.getItem('smartinvest_conv_van_et_tri') || undefined
+       })
+     })
+@@ -2015,7 +2016,21 @@ Taux actualisation : ${(state.result.rate * 100).toFixed(0)}%` : 'Aucun projet c
+     if (data.conversationId) {
+       sessionStorage.setItem('smartinvest_conv_van_et_tri', data.conversationId)
+     }
+-    mc.innerHTML += `<div class="msg-ai">${reply}</div>`
++    // Réponse insérée en texte (pas en HTML) + bouton d'action de fin de
++    // réponse, dont l'URL vient du serveur (api/_lib/sitePages.js).
++    const aiDiv = document.createElement('div')
++    aiDiv.className = 'msg-ai'
++    aiDiv.style.whiteSpace = 'pre-line'
++    aiDiv.textContent = reply
++    const act = data.action
++    if (act && typeof act.url === 'string' && /^(\/|mailto:)/.test(act.url)) {
++      const a = document.createElement('a')
++      a.href = act.url
++      a.textContent = (act.type === 'contact' ? '✉ ' : '→ ') + act.label
++      a.style.cssText = 'display:block;margin-top:8px;color:#B8862A;font-weight:600;text-decoration:none;'
++      aiDiv.appendChild(a)
++    }
++    mc.appendChild(aiDiv)
+   } catch {
+     document.getElementById('thinking').remove()
+     mc.innerHTML += `<div class="msg-ai">⚠️ InvestBot est momentanément indisponible. Réessayez dans un instant.</div>`
+-- 
+2.43.0
+

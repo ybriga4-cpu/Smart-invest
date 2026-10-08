@@ -1062,7 +1062,7 @@ function parseResponse(text) {
 }
 
 function extractFollowUps(text) {
-  const match = text.match(/??.*?Pour aller plus loin.*?(?:\n|:)([\s\S]*?)(?:\n\n|$)/i);
+  const match = text.match(/.*?Pour aller plus loin.*?(?:\n|:)([\s\S]*?)(?:\n\n|$)/i);
   if (!match) return [];
   return match[1].split('\n')
     .map(l => l.replace(/^\d+\.\s*/, '').replace(/^\s*[-�]\s*/, '').trim())

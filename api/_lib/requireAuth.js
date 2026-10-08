@@ -124,4 +124,4 @@ async function requireAuth(req, res, { minPlan } = {}) {
   return { user, token, plan };
 }
 
-module.exports = { requireAuth, PLAN_LEVEL };
+module.exports = { requireAuth, PLAN_LEVEL, getAuthenticatedUser, getUserPlan };

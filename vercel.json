@@ -1,34 +1,136 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "api/_pages/**"
+    },
+    "api/assistant.js": {
+      "includeFiles": "docs/investmaroc_system_prompt.md"
+    },
+    "api/calc/[module].js": {
+      "includeFiles": "api/_calc/**",
+      "maxDuration": 10
+    }
+  },
   "rewrites": [
-    { "source": "/", "destination": "/landing.html" },
-    { "source": "/login", "destination": "/login.html" },
-    { "source": "/register", "destination": "/sign_in_register.html" },
-    { "source": "/dashboard", "destination": "/dashboard_projets.html" },
-    { "source": "/portail", "destination": "/dashboard_projets.html" },
-    { "source": "/pricing", "destination": "/pricing.html" },
-    { "source": "/abonnements", "destination": "/abonnements.html" },
-    { "source": "/simulateur", "destination": "/simulateur_fiscal.html" },
-    { "source": "/onboarding", "destination": "/onboarding.html" }
+    {
+      "source": "/",
+      "destination": "/landing.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/sign_in_register.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/abonnements.html"
+    },
+    {
+      "source": "/abonnements",
+      "destination": "/abonnements.html"
+    },
+    {
+      "source": "/simulateur",
+      "destination": "/simulateur_fiscal.html"
+    },
+    {
+      "source": "/onboarding",
+      "destination": "/onboarding.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/api/page?p=dashboard_projets.html"
+    },
+    {
+      "source": "/portail",
+      "destination": "/api/page?p=dashboard_projets.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/page?p=admin/index.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/api/page?p=admin/index.html"
+    },
+    {
+      "source": "/:page((?!api/).+\\.html)",
+      "destination": "/api/page?p=:page"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), payment=(), usb=(), interest-cohort=(), geolocation=(self), microphone=(self)"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.frankfurter.app https://latest.currency-api.pages.dev https://cdn.jsdelivr.net; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     },
     {
       "source": "/lib/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, immutable"
+        }
       ]
     }
   ]

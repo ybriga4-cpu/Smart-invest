@@ -22,6 +22,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const { requireAuth } = require('./_lib/requireAuth')
+const { frameSystem, validateMessages } = require('./_lib/inputGuard')
 const {
   resolveConversation,
   saveMessage,
@@ -65,11 +66,12 @@ module.exports = async function handler(req, res) {
   const auth = await requireAuth(req, res, { minPlan: 'premium' })
   if (!auth) return // requireAuth a déjà envoyé la réponse 401/403
 
-  const { system, messages, max_tokens, conversationId, module: moduleTag } = req.body || {}
+  const { system, messages: rawMessages, max_tokens, conversationId, module: moduleTag } = req.body || {}
 
-  if (!messages || !Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: 'messages requis (tableau non vide)' })
-  }
+  // Historique validé et plafonné (rôles, taille) — voir _lib/inputGuard.js.
+  const checked = validateMessages(rawMessages)
+  if (!checked.ok) return res.status(400).json({ error: checked.error })
+  const messages = checked.messages
 
   if (!process.env.ANTHROPIC_API_KEY) {
     console.error('ANTHROPIC_API_KEY manquante dans les variables d\'environnement Vercel')
@@ -105,7 +107,7 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    const fullSystem = `${system || ''}${memoryBlock}`
+    const fullSystem = `${frameSystem(system)}${memoryBlock}`
     const anthropicStart = Date.now()
     const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',

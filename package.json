@@ -1,23 +1,18 @@
 {
+  "name": "smart-invest-ia",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "vercel-build": "node scripts/build.mjs",
+    "test:security": "node scripts/test-security.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
-    "@radix-ui/react-tooltip": "^1.2.8",
-    "@supabase/ssr": "^0.10.2",
-    "@supabase/supabase-js": "^2.78.0",
-    "bcrypt": "^6.0.0",
-    "bcryptjs": "^3.0.3",
-    "clsx": "^2.1.1",
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.4.1",
-    "helmet": "^8.1.0",
-    "jsonwebtoken": "^9.0.3",
-    "lucide-react": "^1.11.0",
-    "nodemailer": "^8.0.7",
-    "pg": "^8.20.0",
-    "recharts": "^3.8.1",
-    "stripe": "^22.1.0",
-    "tailwind-merge": "^3.5.0",
-    "uuid": "^14.0.0"
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "5.7.0"
   }
 }

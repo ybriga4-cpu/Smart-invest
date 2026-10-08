@@ -1,0 +1,11 @@
+# Jamais envoyé à Vercel (ni publié, ni disponible pour les fonctions)
+.env
+.env.*
+backend/
+dev-tools/
+*.patch
+*.db
+*.db-shm
+*.db-wal
+desktop.ini
+.hidden

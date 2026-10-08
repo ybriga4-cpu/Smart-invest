@@ -1,0 +1,51 @@
+{
+  "_lisezmoi": [
+    "Configuration de la protection des pages — lue par scripts/build.mjs à chaque déploiement.",
+    "Niveaux d'accès : public (servie à tous, JS obfusqué), gratuit (compte requis), pro, premium, admin (emails listés dans la variable Vercel ADMIN_EMAILS).",
+    "Une page non publique n'est JAMAIS publiée en fichier statique : elle est servie par api/page.js après vérification de la session côté serveur.",
+    "Les pages qui contiennent <script src=\"lib/guard.js\" data-plan=\"...\"> prennent automatiquement ce plan. 'access' ci-dessous a priorité.",
+    "Pour exiger un compte sur TOUS les modules gratuits, passez defaultModuleAccess à \"gratuit\".",
+    "staticAssets est une LISTE BLANCHE : un nouveau script partagé doit y être ajouté pour être publié (lib/database.js, code serveur, est volontairement absent)."
+  ],
+  "defaultModuleAccess": "public",
+  "publicPages": [
+    "index.html",
+    "landing.html",
+    "login.html",
+    "sign_in_register.html",
+    "abonnements.html",
+    "conditions-generales.html",
+    "onboarding.html",
+    "public/smart_invest_landing.html"
+  ],
+  "access": {
+    "admin/index.html": "admin",
+    "admin/db.html": "admin",
+    "admin/investmaroc_backoffice.html": "admin",
+    "public/tools/cgi-search.html": "gratuit"
+  },
+  "exclude": [
+    "owner_setup.html"
+  ],
+  "staticAssets": [
+    "lib/shield.js",
+    "lib/config.js",
+    "lib/calc-client.js",
+    "lib/auth.js",
+    "lib/guard.js",
+    "lib/analytics.js",
+    "lib/notifications.js",
+    "lib/upgrade-modal.js",
+    "lib/demo-mode.js",
+    "lib/dashboard-banner.js",
+    "lib/portail-auth-patch.js",
+    "lib/llm_local.js",
+    "lib/rag_data.js",
+    "fiscal-engine.js",
+    "assistant-ia.js",
+    "Icon.ico"
+  ],
+  "doNotObfuscate": [
+    "lib/config.js"
+  ]
+}

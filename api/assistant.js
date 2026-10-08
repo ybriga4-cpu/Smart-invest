@@ -44,6 +44,7 @@ const { Pool } = require('pg')
 const fs = require('fs')
 const path = require('path')
 const { requireAuth } = require('./_lib/requireAuth')
+const { frameSystem, MESSAGE_MAX_CHARS } = require('./_lib/inputGuard')
 const { extractMemoryFromMessage, generateMemoryKey } = require('./_lib/memoryTriggers')
 const { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules } = require('./_lib/chatRules')
 const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
@@ -275,6 +276,9 @@ module.exports = async function handler(req, res) {
   if (!message || typeof message !== 'string' || !message.trim()) {
     return res.status(400).json({ error: 'message requis' })
   }
+  if (message.length > MESSAGE_MAX_CHARS) {
+    return res.status(413).json({ error: 'message trop long' })
+  }
   if (!process.env.ANTHROPIC_API_KEY || !process.env.OPENAI_API_KEY) {
     console.error('Clé(s) API manquante(s) dans les variables d\'environnement Vercel')
     return res.status(500).json({ error: 'Configuration serveur incomplète' })
@@ -289,7 +293,8 @@ module.exports = async function handler(req, res) {
 
     // 3) Contexte
     const context = buildContext(chunks)
-    const baseSystem = (system && String(system).trim()) || getDefaultSystemPrompt()
+    // Prompt fourni par la page : borné et précédé du cadre serveur (voir _lib/inputGuard.js).
+    const baseSystem = hasCustomSystem ? frameSystem(String(system)) : getDefaultSystemPrompt()
     const FORMAT_INSTRUCTION = "\n\nCONSIGNE DE FORMAT IMPÉRATIVE : ta réponse s'affiche dans une page web qui ne rend PAS le Markdown — n'utilise donc JAMAIS de dièses (#), d'astérisques (** ou *), de tableaux avec des barres verticales (|), ni de tirets de séparation (---). Structure ta réponse avec des phrases et des paragraphes normaux, des sauts de ligne, et des tirets simples (-) en début de ligne pour les listes si besoin. Pour présenter des données chiffrées ou des critères, utilise des phrases complètes (\"Critère X : condition Y, taux Z\") plutôt qu'un tableau."
 
     // 3bis) Mémoire active — rappel des infos que cet utilisateur a demandé

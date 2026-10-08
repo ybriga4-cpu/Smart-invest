@@ -156,15 +156,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 </head>
 <body>
 <script>
-/* ══ GARDE-SESSION Smart-Invest.ia ══
-   OWNER : jamais redirigé — accès permanent en développement  */
-(function(){
-  var s = JSON.parse(localStorage.getItem('im_session') || 'null');
-  if(s && s.role === 'OWNER') return; /* owner bypass complet */
-  if(!s || s.expires_at < Date.now()){
-    window.location.href = '../login.html?redirect=admin%2Fdb.html&expired=1';
-  }
-})();
+/* ══ ACCÈS ADMIN ══
+   L'ancien garde reposait sur localStorage.im_session (role 'OWNER'), que
+   n'importe quel visiteur pouvait créer depuis la console. L'accès à cette
+   page est désormais vérifié CÔTÉ SERVEUR par api/page.js (session Supabase
+   + email présent dans la variable Vercel ADMIN_EMAILS) avant tout envoi
+   du HTML : aucun contrôle navigateur n'est nécessaire ici. */
 </script>
 
 
