@@ -212,12 +212,13 @@ footer{background:var(--ink);padding:28px 32px;display:flex;align-items:center;
 <div class="hero">
   <div class="hero-tag">Tarifs & Plans</div>
   <h1>Des tarifs <span>transparents</span>,<br>des résultats mesurables</h1>
-  <p>Démarrez gratuitement avec 9 modules. Montez en puissance quand votre projet avance. Résiliez à tout moment.</p>
+  <p>Démarrez gratuitement avec les simulateurs et les guides. Montez en puissance quand votre projet avance. Résiliez à tout moment.</p>
   <div class="billing-wrap">
-    <div class="billing-toggle">
-      <span class="bt active">Abonnement annuel</span>
+    <div class="billing-toggle" role="tablist" aria-label="Période de facturation">
+      <button type="button" class="bt" id="bt-monthly" onclick="setBilling('monthly')">Mensuel</button>
+      <button type="button" class="bt active" id="bt-annual" onclick="setBilling('annual')">Annuel</button>
     </div>
-    <div class="save-pill" id="savePill">Économisez 20% avec l'abonnement annuel</div>
+    <div class="save-pill" id="savePill">Annuel : 2 mois offerts</div>
   </div>
 </div>
 
@@ -227,7 +228,7 @@ footer{background:var(--ink);padding:28px 32px;display:flex;align-items:center;
   <div class="trust-dot"></div>
   <div class="trust-item"><strong>Données</strong> exportables</div>
   <div class="trust-dot"></div>
-  <div class="trust-item"><strong>26 modules</strong> spécialisés Maroc</div>
+  <div class="trust-item"><strong>28 modules</strong> spécialisés Maroc</div>
 </div>
 
 <!-- -- PLANS -- -->
@@ -273,12 +274,12 @@ footer{background:var(--ink);padding:28px 32px;display:flex;align-items:center;
         <div class="plan-tagline">Pour les professionnels & PME</div>
       </div>
       <div class="plan-price">
-        <div class="price-badge">-20% en annuel</div>
-        <div class="plan-amount" id="pro-price">400<small> MAD<span style="display:block;font-size:11px">/mois</span></small></div>
-        <div class="price-compare"><span class="price-strike">500 MAD/mois</span> facturé mensuellement</div>
+        <div class="price-badge" id="pro-badge">2 mois offerts</div>
+        <div class="plan-amount" id="pro-price">5 000<small> MAD<span style="display:block;font-size:11px">/an</span></small></div>
+        <div class="price-compare" id="pro-compare"><span class="price-strike">6 000 MAD</span> au lieu de 12 × 500 MAD</div>
       </div>
       <div class="plan-period" id="pro-period">Facturé annuellement</div>
-      <div class="plan-annual-note" id="pro-annual-note">Soit 4 800 MAD/an (économisez 1 200 MAD)</div>
+      <div class="plan-annual-note" id="pro-annual-note">12 mois pour le prix de 10, soit 1 000 MAD d'économie</div>
       <div class="plan-divider"></div>
       <ul class="feat-list">
         <li><span class="fi fi-ok">✓</span> Tout le plan Gratuit</li>
@@ -302,18 +303,18 @@ footer{background:var(--ink);padding:28px 32px;display:flex;align-items:center;
         <div class="plan-tagline">Pour les entreprises & investisseurs</div>
       </div>
       <div class="plan-price">
-        <div class="price-badge">-20% en annuel</div>
-        <div class="plan-amount" id="prem-price">792<small> MAD<span style="display:block;font-size:11px">/mois</span></small></div>
-        <div class="price-compare"><span class="price-strike">990 MAD/mois</span> facturé mensuellement</div>
+        <div class="price-badge" id="prem-badge">2 mois offerts</div>
+        <div class="plan-amount" id="prem-price">9 900<small> MAD<span style="display:block;font-size:11px">/an</span></small></div>
+        <div class="price-compare" id="prem-compare"><span class="price-strike">11 880 MAD</span> au lieu de 12 × 990 MAD</div>
       </div>
       <div class="plan-period" id="prem-period">Facturé annuellement</div>
-      <div class="plan-annual-note" id="prem-annual-note">Soit 9 504 MAD/an (économisez 2 376 MAD)</div>
+      <div class="plan-annual-note" id="prem-annual-note">12 mois pour le prix de 10, soit 1 980 MAD d'économie</div>
       <div class="plan-divider"></div>
       <ul class="feat-list">
         <li><span class="fi fi-ok">✓</span> Tout le plan Pro</li>
         <li><span class="fi fi-ok">✓</span> Dashboard Projet personnel</li>
         <li><span class="fi fi-ok">✓</span> Agent IA InvestPilot autonome</li>
-        <li><span class="fi fi-ok">✓</span> Rapports B2B + Annuaire 15 experts</li>
+        <li><span class="fi fi-ok">✓</span> Rapports B2B + accompagnement Structura</li>
         <li><span class="fi fi-ok">✓</span> Données live BAM/HCP/OMPIC</li>
         <li><span class="fi fi-ok">✓</span> Parcours sectoriels & Communauté</li>
         <li><span class="fi fi-ok">✓</span> Assistant IA – illimité</li>
@@ -353,7 +354,7 @@ footer{background:var(--ink);padding:28px 32px;display:flex;align-items:center;
     </div>
     <div class="faq-item" onclick="toggleFaq(this)">
       <div class="faq-q">Mes données sont-elles sécurisées ? <span class="arr">+</span></div>
-      <div class="faq-a">Les simulations et données de projet sont stockées localement dans votre navigateur au niveau de sessions individuelles de chaque abonné. Aucune donnée ne sort de la sandbox du projet.</div>
+      <div class="faq-a">Votre compte et vos projets enregistrés sont hébergés sur une infrastructure sécurisée en Europe (Francfort), protégée par des règles d'accès propres à chaque compte : vous seul y avez accès. Les échanges sont chiffrés (HTTPS) et vos données restent exportables à tout moment. Les simulations ponctuelles, non enregistrées, restent dans votre navigateur.</div>
     </div>
     <div class="faq-item" onclick="toggleFaq(this)">
       <div class="faq-q">Existe-t-il une offre pour les cabinets et CRI ? <span class="arr">+</span></div>
@@ -361,7 +362,7 @@ footer{background:var(--ink);padding:28px 32px;display:flex;align-items:center;
     </div>
     <div class="faq-item" onclick="toggleFaq(this)">
       <div class="faq-q">Quels moyens de paiement acceptez-vous ? <span class="arr">+</span></div>
-      <div class="faq-a">Virement bancaire et chèque. Les paiements annuels offrent une facilité d'accès au site.</div>
+      <div class="faq-a">Virement bancaire et chèque. L'abonnement annuel se règle en un seul paiement et vous offre 2 mois : 12 mois pour le prix de 10.</div>
     </div>
   </div>
 </section>
@@ -389,6 +390,38 @@ footer{background:var(--ink);padding:28px 32px;display:flex;align-items:center;
 
 <script src='lib/auth.js'></script>
 <script>
+// -- FACTURATION MENSUELLE / ANNUELLE ------------------------
+const PRICING = {
+  pro:  { monthly: 500, annual: 5000 },
+  prem: { monthly: 990, annual: 9900 }
+};
+function fmtMAD(n) { return n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' '); }
+function setBilling(mode) {
+  const annual = mode === 'annual';
+  document.getElementById('bt-annual').classList.toggle('active', annual);
+  document.getElementById('bt-monthly').classList.toggle('active', !annual);
+  document.getElementById('bt-annual').setAttribute('aria-selected', annual);
+  document.getElementById('bt-monthly').setAttribute('aria-selected', !annual);
+  ['pro', 'prem'].forEach(k => {
+    const p = PRICING[k];
+    const full = p.monthly * 12;
+    document.getElementById(k + '-price').innerHTML = fmtMAD(annual ? p.annual : p.monthly) +
+      '<small> MAD<span style="display:block;font-size:11px">' + (annual ? '/an' : '/mois') + '</span></small>';
+    document.getElementById(k + '-badge').style.display = annual ? '' : 'none';
+    document.getElementById(k + '-compare').innerHTML = annual
+      ? '<span class="price-strike">' + fmtMAD(full) + ' MAD</span> au lieu de 12 × ' + fmtMAD(p.monthly) + ' MAD'
+      : 'ou ' + fmtMAD(p.annual) + ' MAD/an en annuel (2 mois offerts)';
+    document.getElementById(k + '-period').textContent = annual ? 'Facturé annuellement' : 'Facturé mensuellement, sans engagement';
+    document.getElementById(k + '-annual-note').textContent = annual
+      ? '12 mois pour le prix de 10, soit ' + fmtMAD(full - p.annual) + " MAD d'économie" : '';
+  });
+  document.querySelectorAll('a.plan-cta[href*="plan="]').forEach(a => {
+    const u = new URL(a.getAttribute('href'), location.href);
+    if (u.searchParams.get('plan') !== 'gratuit') u.searchParams.set('billing', mode);
+    a.setAttribute('href', u.pathname.split('/').pop() + u.search);
+  });
+}
+
 // -- FAQ ----------------------------------------------------
 function toggleFaq(el) {
   const wasOpen = el.classList.contains('open');
