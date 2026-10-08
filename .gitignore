@@ -19,9 +19,11 @@ backend/node_modules/
 desktop.ini
 Icon.ico
 .hidden
+
 # Sorties du build de protection (régénérées par Vercel à chaque déploiement)
 dist/
 api/_pages/
 
 # Base SQLite locale — ne doit jamais être publiée (contenait les codes promo)
+
 backend/data/
