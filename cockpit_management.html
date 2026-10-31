@@ -3,205 +3,204 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cockpit de Management — Smart-Invest.ia</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#B8862A;--gl:#F0C460;--gp:#FBF3DE;
-  --ink:#0E0E0C;--im:#1A1A18;--is:#4A4A40;--sm:#7A7A70;
-  --bg:#F7F6F1;--b2:#EFEDE6;--wh:#FFFFFE;
-  --ac:#1E4D6B;--ok:#1A6B3C;--wn:#C05820;--er:#B91C1C;
-  --bd:rgba(0,0,0,0.09);
-  --ft:'Syne',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'JetBrains Mono',monospace
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#0D1915;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
+  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;
+  --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
+  --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 
 /* ── HEADER ── */
-.hd{position:sticky;top:0;z-index:200;height:62px;background:rgba(14,14,12,.98);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid rgba(184,134,42,.2)}
+.hd{position:sticky;top:0;z-index:200;height:62px;background:rgba(8,16,15,0.98);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid rgba(226,169,59,0.26)}
 .hl{display:flex;align-items:center;gap:10px}
-.back{font-size:12px;color:rgba(255,255,255,.35);text-decoration:none;padding:4px 8px;border:1px solid rgba(255,255,255,.08);border-radius:5px;transition:all .2s}.back:hover{color:var(--gl);border-color:rgba(184,134,42,.3)}
-.logo{font-family:var(--ft);font-size:15px;font-weight:800;color:var(--wh)}.logo span{color:var(--gl)}
-.badge{font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:100px;color:var(--gl);background:rgba(184,134,42,.12);border:1px solid rgba(184,134,42,.25)}
+.back{font-size:12px;color:rgba(255,255,255,0.35);text-decoration:none;padding:4px 8px;border:1px solid rgba(255,255,255,0.08);border-radius:5px;transition:all .2s}.back:hover{color:var(--gl-xfg);border-color:rgba(226,169,59,0.39)}
+.logo{font-family:var(--ft);font-size:15px;font-weight:800;color:var(--wh-xfg)}.logo span{color:var(--gl-xfg)}
+.badge{font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:100px;color:var(--gl-xfg);background:rgba(226,169,59,0.16);border:1px solid rgba(226,169,59,0.33)}
 .hnav{display:flex;gap:4px}
-.hnav a{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.35);text-decoration:none;padding:4px 9px;border:1px solid rgba(255,255,255,.07);border-radius:5px;transition:all .2s}
-.hnav a:hover,.hnav a.cur{color:var(--gl);border-color:rgba(184,134,42,.3);background:rgba(184,134,42,.07)}
+.hnav a{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,0.35);text-decoration:none;padding:4px 9px;border:1px solid rgba(255,255,255,0.07);border-radius:5px;transition:all .2s}
+.hnav a:hover,.hnav a.cur{color:var(--gl-xfg);border-color:rgba(226,169,59,0.39);background:rgba(226,169,59,0.09)}
 
 /* ── HEALTH HERO ── */
-.hero{background:var(--ink);padding:18px 28px;display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(255,255,255,.04)}
+.hero{background:var(--ink-xbg);padding:18px 28px;display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(255,255,255,0.04)}
 .hero-info{flex:1}
-.hero-proj{font-family:var(--ft);font-size:18px;font-weight:800;color:var(--wh);outline:none;background:none;border:none;cursor:pointer;border-bottom:1px dashed rgba(255,255,255,.2);width:100%}
-.hero-proj:focus{border-bottom-color:var(--gl)}
-.hero-proj::placeholder{color:rgba(255,255,255,.25);font-weight:400;font-style:italic}
-.hero-sub{font-size:12px;color:rgba(255,255,255,.4);margin-top:3px}
+.hero-proj{font-family:var(--ft);font-size:18px;font-weight:800;color:var(--wh-xfg);outline:none;background:none;border:none;cursor:pointer;border-bottom:1px dashed rgba(255,255,255,0.2);width:100%}
+.hero-proj:focus{border-bottom-color:var(--gl-xbd)}
+.hero-proj::placeholder{color:rgba(255,255,255,0.25);font-weight:400;font-style:italic}
+.hero-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-top:3px}
 .hero-status{display:flex;align-items:center;gap:5px;margin-top:6px}
 .sdot{width:7px;height:7px;border-radius:50%;animation:pp 2s infinite}
 @keyframes pp{0%,100%{opacity:1}50%{opacity:.35}}
 .hero-kpis{display:flex;gap:10px;flex-wrap:wrap}
-.hkpi{text-align:center;padding:10px 14px;background:rgba(255,255,255,.04);border-radius:8px;border:1px solid rgba(255,255,255,.05);min-width:72px}
+.hkpi{text-align:center;padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:8px;border:1px solid rgba(255,255,255,0.05);min-width:72px}
 .hkpi-n{font-family:var(--ft);font-size:18px;font-weight:800;line-height:1}
-.hkpi-l{font-size:9px;color:rgba(255,255,255,.3);margin-top:3px;font-family:var(--fm)}
+.hkpi-l{font-size:9px;color:rgba(255,255,255,0.3);margin-top:3px;font-family:var(--fm)}
 .gauge-mini{display:flex;flex-direction:column;align-items:center;gap:4px}
-.gauge-n{font-family:var(--ft);font-size:32px;font-weight:800;color:var(--gl);line-height:1}
-.gauge-l{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.3);text-align:center}
-.gauge-pct{font-family:var(--fm);font-size:10px;color:#4ADE80;margin-top:1px}
+.gauge-n{font-family:var(--ft);font-size:32px;font-weight:800;color:var(--gl-xfg);line-height:1}
+.gauge-l{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,0.3);text-align:center}
+.gauge-pct{font-family:var(--fm);font-size:10px;color:#75E69E;margin-top:1px}
 
 /* ── NAV TABS ── */
-.tabbar{display:flex;background:var(--im);border-bottom:1px solid rgba(255,255,255,.05);position:sticky;top:62px;z-index:150;overflow-x:auto}
-.tabbar::-webkit-scrollbar{height:2px}.tabbar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1)}
-.tb{padding:11px 18px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;background:none;color:rgba(255,255,255,.4);font-family:var(--fb);border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .25s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:5px}
+.tabbar{display:flex;background:var(--im-xbg);border-bottom:1px solid rgba(255,255,255,0.05);position:sticky;top:62px;z-index:150;overflow-x:auto}
+.tabbar::-webkit-scrollbar{height:2px}.tabbar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1)}
+.tb{padding:11px 18px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;background:none;color:rgba(255,255,255,0.4);font-family:var(--fb);border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .25s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:5px}
 
 /* Couleur par onglet — état inactif */
-.tb-evm{color:rgba(59,130,246,.55)}
-.tb-evm:hover{color:#3B82F6;background:rgba(59,130,246,.09);border-bottom-color:#3B82F6}
-.tb-evm.on{color:#3B82F6;border-bottom-color:#3B82F6;background:rgba(59,130,246,.07)}
+.tb-evm{color:rgba(112,159,235,0.55)}
+.tb-evm:hover{color:#709FEB;background:rgba(112,159,235,0.12);border-bottom-color:#3C79DD}
+.tb-evm.on{color:#709FEB;border-bottom-color:#3C79DD;background:rgba(112,159,235,0.09)}
 
-.tb-wbs{color:rgba(34,197,94,.55)}
-.tb-wbs:hover{color:#22C55E;background:rgba(34,197,94,.09);border-bottom-color:#22C55E}
-.tb-wbs.on{color:#22C55E;border-bottom-color:#22C55E;background:rgba(34,197,94,.07)}
+.tb-wbs{color:rgba(116,231,158,0.55)}
+.tb-wbs:hover{color:#74E79E;background:rgba(116,231,158,0.12);border-bottom-color:#3CDD77}
+.tb-wbs.on{color:#74E79E;border-bottom-color:#3CDD77;background:rgba(116,231,158,0.09)}
 
-.tb-gantt{color:rgba(251,191,36,.55)}
-.tb-gantt:hover{color:#FBBF24;background:rgba(251,191,36,.09);border-bottom-color:#FBBF24}
-.tb-gantt.on{color:#FBBF24;border-bottom-color:#FBBF24;background:rgba(251,191,36,.07)}
+.tb-gantt{color:rgba(231,190,85,0.55)}
+.tb-gantt:hover{color:#E7BE55;background:rgba(231,190,85,0.12);border-bottom-color:#DDB03C}
+.tb-gantt.on{color:#E7BE55;border-bottom-color:#DDB03C;background:rgba(231,190,85,0.09)}
 
-.tb-pert{color:rgba(168,85,247,.55)}
-.tb-pert:hover{color:#A855F7;background:rgba(168,85,247,.09);border-bottom-color:#A855F7}
-.tb-pert.on{color:#A855F7;border-bottom-color:#A855F7;background:rgba(168,85,247,.07)}
+.tb-pert{color:rgba(168,85,247,0.55)}
+.tb-pert:hover{color:#A855F7;background:rgba(168,85,247,0.12);border-bottom-color:#8E3CDD}
+.tb-pert.on{color:#A855F7;border-bottom-color:#8E3CDD;background:rgba(168,85,247,0.09)}
 
-.tb-risks{color:rgba(239,68,68,.55)}
-.tb-risks:hover{color:#EF4444;background:rgba(239,68,68,.09);border-bottom-color:#EF4444}
-.tb-risks.on{color:#EF4444;border-bottom-color:#EF4444;background:rgba(239,68,68,.07)}
+.tb-risks{color:rgba(239,68,68,0.55)}
+.tb-risks:hover{color:#EF4444;background:rgba(239,68,68,0.12);border-bottom-color:#DD3C3C}
+.tb-risks.on{color:#EF4444;border-bottom-color:#DD3C3C;background:rgba(239,68,68,0.09)}
 
-.tb-burn{color:rgba(249,115,22,.55)}
-.tb-burn:hover{color:#F97316;background:rgba(249,115,22,.09);border-bottom-color:#F97316}
-.tb-burn.on{color:#F97316;border-bottom-color:#F97316;background:rgba(249,115,22,.07)}
+.tb-burn{color:rgba(235,162,112,0.55)}
+.tb-burn:hover{color:#EBA270;background:rgba(235,162,112,0.12);border-bottom-color:#DD7E3C}
+.tb-burn.on{color:#EBA270;border-bottom-color:#DD7E3C;background:rgba(235,162,112,0.09)}
 
-.tb-stopgo{color:rgba(20,184,166,.55)}
-.tb-stopgo:hover{color:#14B8A6;background:rgba(20,184,166,.09);border-bottom-color:#14B8A6}
-.tb-stopgo.on{color:#14B8A6;border-bottom-color:#14B8A6;background:rgba(20,184,166,.07)}
+.tb-stopgo{color:rgba(112,235,221,0.55)}
+.tb-stopgo:hover{color:#70EBDD;background:rgba(112,235,221,0.12);border-bottom-color:#3CDDCB}
+.tb-stopgo.on{color:#70EBDD;border-bottom-color:#3CDDCB;background:rgba(112,235,221,0.09)}
 
 /* ── PANELS ── */
 .panel{display:none;max-width:1240px;margin:0 auto;padding:24px 20px 80px}
 .panel.on{display:block}
 
 /* ── CARDS ── */
-.card{background:var(--wh);border:1px solid var(--bd);border-radius:13px;padding:18px}
+.card{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:13px;padding:18px}
 .card + .card{margin-top:14px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .ct{font-family:var(--ft);font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ct-left{display:flex;align-items:center;gap:8px}
-.cs{font-size:11px;color:var(--sm);font-family:var(--fm);margin-bottom:10px}
+.cs{font-size:11px;color:var(--sm-xfg);font-family:var(--fm);margin-bottom:10px}
 
 /* ── FORM ── */
 .fg{margin-bottom:10px}
-.fg label{display:block;font-size:11.5px;font-weight:600;color:var(--is);margin-bottom:4px}
-.fg input,.fg select,.fg textarea{width:100%;padding:7px 10px;border:1.5px solid var(--bd);border-radius:7px;font-family:var(--fb);font-size:12.5px;color:var(--ink);background:var(--bg);outline:none;transition:border-color .2s}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:var(--wh)}
-.fg .hint{font-size:10px;color:var(--sm);margin-top:3px;font-family:var(--fm)}
+.fg label{display:block;font-size:11.5px;font-weight:600;color:var(--is-xfg);margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;padding:7px 10px;border:1.5px solid var(--bd-xbd);border-radius:7px;font-family:var(--fb);font-size:12.5px;color:var(--ink-xfg);background:var(--bg-xbg);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold-xbd);background:var(--wh-xbg)}
+.fg .hint{font-size:10px;color:var(--sm-xfg);margin-top:3px;font-family:var(--fm)}
 .fr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .fr4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
 
 /* ── BUTTONS ── */
 .btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-family:var(--fb);font-size:12.5px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:5px}
-.btn-g{background:var(--gold);color:var(--ink)}.btn-g:hover{background:var(--gl)}
-.btn-h{background:var(--b2);color:var(--is);border:1px solid var(--bd)}.btn-h:hover{border-color:var(--gold);color:var(--gold)}
-.btn-ink{background:var(--ink);color:var(--gl)}.btn-ink:hover{background:#1A1A18}
-.btn-er{background:rgba(185,28,28,.08);color:var(--er);border:1px solid rgba(185,28,28,.18)}.btn-er:hover{background:rgba(185,28,28,.15)}
+.btn-g{background:var(--gold-xbg);color:var(--ink-xfg)}.btn-g:hover{background:var(--gl-xbg)}
+.btn-h{background:var(--b2-xbg);color:var(--is-xfg);border:1px solid var(--bd-xbd)}.btn-h:hover{border-color:var(--gold-xbd);color:var(--gold-xfg)}
+.btn-ink{background:var(--ink-xbg);color:var(--gl-xfg)}.btn-ink:hover{background:#0D1915}
+.btn-er{background:rgba(234,113,113,0.1);color:var(--er-xfg);border:1px solid rgba(234,113,113,0.23)}.btn-er:hover{background:rgba(234,113,113,0.2)}
 .btn-sm{padding:5px 10px;font-size:11px;border-radius:6px}
 .act-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 /* ── KPI CARDS ── */
 .kpis4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 .kpis3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.kc{background:var(--wh);border:1px solid var(--bd);border-radius:11px;padding:14px;text-align:center;transition:all .2s}
-.kc:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.kc{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:11px;padding:14px;text-align:center;transition:all .2s}
+.kc:hover{border-color:var(--gold-xbd);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.06)}
 .kc-n{font-family:var(--ft);font-size:22px;font-weight:800;line-height:1;margin-bottom:3px}
-.kc-l{font-size:10.5px;color:var(--sm);font-family:var(--fm)}
-.kc-n.g{color:var(--ok)}.kc-n.r{color:var(--er)}.kc-n.gold{color:var(--gold)}.kc-n.b{color:var(--ac)}.kc-n.w{color:var(--wn)}
+.kc-l{font-size:10.5px;color:var(--sm-xfg);font-family:var(--fm)}
+.kc-n.g{color:var(--ok-xfg)}.kc-n.r{color:var(--er-xfg)}.kc-n.gold{color:var(--gold-xfg)}.kc-n.b{color:var(--ac-xfg)}.kc-n.w{color:var(--wn-xfg)}
 
 /* ── METRIC ROWS ── */
-.mr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd);font-size:12.5px}
+.mr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd-xbd);font-size:12.5px}
 .mr:last-child{border-bottom:none}
-.mk{color:var(--is)}.mv{font-family:var(--fm);font-weight:700}
-.mv.g{color:var(--ok)}.mv.r{color:var(--er)}.mv.gold{color:var(--gold)}.mv.w{color:var(--wn)}.mv.b{color:var(--ac)}
+.mk{color:var(--is-xfg)}.mv{font-family:var(--fm);font-weight:700}
+.mv.g{color:var(--ok-xfg)}.mv.r{color:var(--er-xfg)}.mv.gold{color:var(--gold-xfg)}.mv.w{color:var(--wn-xfg)}.mv.b{color:var(--ac-xfg)}
 
 /* ── CHIPS / PILLS ── */
 .chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--fm);font-size:10.5px;padding:3px 9px;border-radius:100px}
-.chip-ok{background:rgba(26,107,60,.1);color:var(--ok)}.chip-warn{background:rgba(192,88,32,.1);color:var(--wn)}.chip-bad{background:rgba(185,28,28,.1);color:var(--er)}.chip-b{background:rgba(30,77,107,.1);color:var(--ac)}
+.chip-ok{background:rgba(92,203,146,0.13);color:var(--ok-xfg)}.chip-warn{background:rgba(232,156,115,0.13);color:var(--wn-xfg)}.chip-bad{background:rgba(234,113,113,0.13);color:var(--er-xfg)}.chip-b{background:rgba(79,179,169,0.13);color:var(--ac-xfg)}
 .pill{display:inline-block;font-family:var(--fm);font-size:9px;padding:2px 7px;border-radius:100px}
-.pill-g{background:rgba(26,107,60,.1);color:var(--ok)}.pill-y{background:rgba(184,134,42,.1);color:var(--gold)}.pill-r{background:rgba(185,28,28,.1);color:var(--er)}.pill-b{background:rgba(30,77,107,.1);color:var(--ac)}.pill-gr{background:rgba(0,0,0,.06);color:var(--sm)}
+.pill-g{background:rgba(92,203,146,0.13);color:var(--ok-xfg)}.pill-y{background:rgba(226,169,59,0.13);color:var(--gold-xfg)}.pill-r{background:rgba(234,113,113,0.13);color:var(--er-xfg)}.pill-b{background:rgba(79,179,169,0.13);color:var(--ac-xfg)}.pill-gr{background:rgba(255,255,255,0.05);color:var(--sm-xfg)}
 
 /* ── TABLES ── */
 table.dt{width:100%;border-collapse:collapse;font-size:12px}
-table.dt th{background:var(--ink);color:var(--gl);font-family:var(--fm);font-size:9.5px;padding:8px 10px;text-align:left;white-space:nowrap}
-table.dt td{padding:7px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}
-table.dt tbody tr:hover td{background:var(--gp)}
+table.dt th{background:var(--ink-xbg);color:var(--gl-xfg);font-family:var(--fm);font-size:9.5px;padding:8px 10px;text-align:left;white-space:nowrap}
+table.dt td{padding:7px 10px;border-bottom:1px solid var(--bd-xbd);vertical-align:middle}
+table.dt tbody tr:hover td{background:var(--gp-xbg)}
 table.dt tr:last-child td{border-bottom:none}
-.td-input{width:100%;padding:4px 6px;border:1px solid transparent;border-radius:5px;font-family:inherit;font-size:12px;color:var(--ink);background:transparent;outline:none;transition:all .2s}
-.td-input:hover{border-color:var(--bd);background:var(--bg)}
-.td-input:focus{border-color:var(--gold);background:var(--wh)}
+.td-input{width:100%;padding:4px 6px;border:1px solid transparent;border-radius:5px;font-family:inherit;font-size:12px;color:var(--ink-xfg);background:transparent;outline:none;transition:all .2s}
+.td-input:hover{border-color:var(--bd-xbd);background:var(--bg-xbg)}
+.td-input:focus{border-color:var(--gold-xbd);background:var(--wh-xbg)}
 .td-num{font-family:var(--fm);font-size:11px;text-align:center}
-.del-btn{background:none;border:none;cursor:pointer;color:rgba(0,0,0,.2);font-size:14px;padding:2px 5px;border-radius:4px;transition:all .2s}
-.del-btn:hover{color:var(--er);background:rgba(185,28,28,.08)}
+.del-btn{background:none;border:none;cursor:pointer;color:rgba(234,240,236,0.55);font-size:14px;padding:2px 5px;border-radius:4px;transition:all .2s}
+.del-btn:hover{color:var(--er-xfg);background:rgba(234,113,113,0.1)}
 
 /* ── WBS ── */
 .wbs-tree{max-height:600px;overflow-y:auto}
-.wbs-tree::-webkit-scrollbar{width:4px}.wbs-tree::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+.wbs-tree::-webkit-scrollbar{width:4px}.wbs-tree::-webkit-scrollbar-thumb{background:var(--bd-xbg);border-radius:2px}
 .wbs-row{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;margin-bottom:3px;transition:all .2s;cursor:default}
-.wbs-row:hover{background:var(--gp)}
-.wbs-row.l0{background:var(--ink);color:var(--wh);border-radius:10px;cursor:pointer}
-.wbs-row.l1{background:rgba(30,77,107,.06);border:1px solid rgba(30,77,107,.12);margin-left:0}
-.wbs-row.l2{background:var(--bg);border:1px solid var(--bd);margin-left:16px;font-size:12.5px}
-.wbs-row.l3{background:var(--b2);border:1px solid rgba(0,0,0,.06);margin-left:32px;font-size:12px}
-.wbs-code{font-family:var(--fm);font-size:9px;color:var(--gold);width:36px;flex-shrink:0}
+.wbs-row:hover{background:var(--gp-xbg)}
+.wbs-row.l0{background:var(--ink-xbg);color:var(--wh-xfg);border-radius:10px;cursor:pointer}
+.wbs-row.l1{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.16);margin-left:0}
+.wbs-row.l2{background:var(--bg-xbg);border:1px solid var(--bd-xbd);margin-left:16px;font-size:12.5px}
+.wbs-row.l3{background:var(--b2-xbg);border:1px solid rgba(255,255,255,0.05);margin-left:32px;font-size:12px}
+.wbs-code{font-family:var(--fm);font-size:9px;color:var(--gold-xfg);width:36px;flex-shrink:0}
 .wbs-name-input{flex:1;background:none;border:none;outline:none;font-family:inherit;font-size:inherit;color:inherit;cursor:text;padding:2px 4px;border-radius:4px;transition:all .2s}
-.wbs-name-input:hover{background:rgba(255,255,255,.1)}
-.wbs-name-input:focus{background:var(--wh);color:var(--ink);padding:2px 6px;box-shadow:0 0 0 2px rgba(184,134,42,.3)}
-.wbs-name-input.dark{color:rgba(255,255,255,.9)}
-.wbs-name-input.dark:hover{background:rgba(255,255,255,.08)}
-.wbs-pct{font-family:var(--fm);font-size:10px;color:var(--gold);width:44px;text-align:right}
-.wbs-pct-input{width:50px;background:none;border:none;outline:none;font-family:var(--fm);font-size:10px;color:var(--gold);text-align:right;cursor:text;padding:2px 3px;border-radius:3px}
-.wbs-pct-input:focus{background:var(--wh);color:var(--ink);box-shadow:0 0 0 2px rgba(184,134,42,.3)}
-.wbs-done-bar{width:60px;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;flex-shrink:0}
+.wbs-name-input:hover{background:rgba(255,255,255,0.1)}
+.wbs-name-input:focus{background:var(--wh-xbg);color:var(--ink-xfg);padding:2px 6px;box-shadow:0 0 0 2px rgba(184,134,42,0.3)}
+.wbs-name-input.dark{color:rgba(255,255,255,0.9)}
+.wbs-name-input.dark:hover{background:rgba(255,255,255,0.08)}
+.wbs-pct{font-family:var(--fm);font-size:10px;color:var(--gold-xfg);width:44px;text-align:right}
+.wbs-pct-input{width:50px;background:none;border:none;outline:none;font-family:var(--fm);font-size:10px;color:var(--gold-xfg);text-align:right;cursor:text;padding:2px 3px;border-radius:3px}
+.wbs-pct-input:focus{background:var(--wh-xbg);color:var(--ink-xfg);box-shadow:0 0 0 2px rgba(184,134,42,0.3)}
+.wbs-done-bar{width:60px;height:5px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;flex-shrink:0}
 .wbs-done-fill{height:100%;border-radius:3px;transition:width .4s}
 .wbs-actions{display:flex;gap:3px;opacity:0;transition:opacity .2s}
 .wbs-row:hover .wbs-actions{opacity:1}
 .wbs-row.l0:hover .wbs-actions{opacity:1}
 .wbs-act-btn{background:none;border:none;cursor:pointer;font-size:13px;padding:2px 4px;border-radius:4px;transition:all .2s}
-.wbs-act-btn:hover{background:rgba(255,255,255,.15)}
-.add-phase-btn{display:flex;align-items:center;gap:6px;padding:8px 12px;border:1.5px dashed var(--bd);border-radius:8px;background:none;cursor:pointer;color:var(--sm);font-size:12.5px;font-family:var(--fb);width:100%;transition:all .2s;margin-top:6px}
-.add-phase-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gp)}
+.wbs-act-btn:hover{background:rgba(255,255,255,0.15)}
+.add-phase-btn{display:flex;align-items:center;gap:6px;padding:8px 12px;border:1.5px dashed var(--bd-xbd);border-radius:8px;background:none;cursor:pointer;color:var(--sm-xfg);font-size:12.5px;font-family:var(--fb);width:100%;transition:all .2s;margin-top:6px}
+.add-phase-btn:hover{border-color:var(--gold-xbd);color:var(--gold-xfg);background:var(--gp-xbg)}
 
 /* ── GANTT ── */
 .gantt-wrap{overflow-x:auto;margin-top:8px}
-.gantt-wrap::-webkit-scrollbar{height:4px}.gantt-wrap::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+.gantt-wrap::-webkit-scrollbar{height:4px}.gantt-wrap::-webkit-scrollbar-thumb{background:var(--bd-xbg);border-radius:2px}
 .gantt-table{border-collapse:collapse;font-size:12px;min-width:900px}
-.gantt-table th{background:var(--ink);color:var(--gl);font-family:var(--fm);font-size:9px;padding:8px 8px;text-align:left;white-space:nowrap;position:sticky;top:0}
-.gantt-table td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}
-.gantt-table tbody tr:hover td{background:var(--gp)}
+.gantt-table th{background:var(--ink-xbg);color:var(--gl-xfg);font-family:var(--fm);font-size:9px;padding:8px 8px;text-align:left;white-space:nowrap;position:sticky;top:0}
+.gantt-table td{padding:5px 8px;border-bottom:1px solid var(--bd-xbd);vertical-align:middle}
+.gantt-table tbody tr:hover td{background:var(--gp-xbg)}
 .gantt-bar-cell{width:44%;min-width:280px}
-.gb-wrap{height:16px;background:var(--b2);border-radius:4px;overflow:hidden;position:relative;cursor:pointer}
+.gb-wrap{height:16px;background:var(--b2-xbg);border-radius:4px;overflow:hidden;position:relative;cursor:pointer}
 .gb{height:100%;border-radius:4px;position:absolute;top:0;transition:all .3s}
-.gb.cr{background:linear-gradient(90deg,#EF4444,#B91C1C)}
-.gb.nr{background:linear-gradient(90deg,#3B82F6,#1E4D6B)}
-.gb.dn{background:linear-gradient(90deg,#4ADE80,#1A6B3C)}
-.gb.sg{background:linear-gradient(90deg,#F97316,#C05820)}
-.gb-float{height:100%;border-radius:4px;position:absolute;top:0;background:rgba(0,0,0,.06)}
-.gantt-add-row{display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid var(--bd);background:var(--bg)}
-.gantt-add-row input,.gantt-add-row select{padding:5px 8px;border:1.5px solid var(--bd);border-radius:6px;font-family:var(--fb);font-size:11.5px;background:var(--wh);color:var(--ink);outline:none}
-.gantt-add-row input:focus,.gantt-add-row select:focus{border-color:var(--gold)}
+.gb.cr{background:linear-gradient(90deg,#772222,#8B1818)}
+.gb.nr{background:linear-gradient(90deg,#224277,#0F4C4A)}
+.gb.dn{background:linear-gradient(90deg,#227741,#1F7A4D)}
+.gb.sg{background:linear-gradient(90deg,#774522,#8B4018)}
+.gb-float{height:100%;border-radius:4px;position:absolute;top:0;background:rgba(255,255,255,0.05)}
+.gantt-add-row{display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid var(--bd-xbd);background:var(--bg-xbg)}
+.gantt-add-row input,.gantt-add-row select{padding:5px 8px;border:1.5px solid var(--bd-xbd);border-radius:6px;font-family:var(--fb);font-size:11.5px;background:var(--wh-xbg);color:var(--ink-xfg);outline:none}
+.gantt-add-row input:focus,.gantt-add-row select:focus{border-color:var(--gold-xbd)}
 .toggle{position:relative;width:38px;height:20px;cursor:pointer;flex-shrink:0}
 .toggle input{opacity:0;width:0;height:0;position:absolute}
-.tslider{position:absolute;inset:0;background:#CCC;border-radius:10px;transition:.25s}
-.tslider::before{content:'';position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-input:checked+.tslider{background:var(--ok)}
+.tslider{position:absolute;inset:0;background:#182924;border-radius:10px;transition:.25s}
+.tslider::before{content:'';position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:#16231F;border-radius:50%;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+input:checked+.tslider{background:var(--ok-xbg)}
 input:checked+.tslider::before{transform:translateX(18px)}
 
 /* ── PERT ── */
 .pert-table-wrap{overflow-x:auto;margin-bottom:16px}
-.pert-svg-wrap{background:var(--bg);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.pert-svg-wrap{background:var(--bg-xbg);border:1px solid var(--bd-xbd);border-radius:12px;overflow:hidden}
 
 /* ── RISK ── */
 .risk-matrix-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:8px 0}
@@ -211,41 +210,41 @@ input:checked+.tslider::before{transform:translateX(18px)}
 .rc-risks{font-size:7px;text-align:center;line-height:1.2;opacity:.8;overflow:hidden;max-height:20px}
 
 /* ── STOP/GO ── */
-.sg-item{background:var(--wh);border:1px solid var(--bd);border-radius:10px;padding:13px 15px;display:flex;align-items:flex-start;gap:12px;margin-bottom:8px;transition:all .2s}
-.sg-item.critical{border-color:rgba(185,28,28,.3);background:rgba(185,28,28,.02)}
-.sg-item.passed{border-color:rgba(26,107,60,.3);background:rgba(26,107,60,.02)}
-.sg-item.overruled{border-color:rgba(192,88,32,.4);background:rgba(192,88,32,.03)}
+.sg-item{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:10px;padding:13px 15px;display:flex;align-items:flex-start;gap:12px;margin-bottom:8px;transition:all .2s}
+.sg-item.critical{border-color:rgba(234,113,113,0.39);background:rgba(234,113,113,0.03)}
+.sg-item.passed{border-color:rgba(92,203,146,0.39);background:rgba(92,203,146,0.03)}
+.sg-item.overruled{border-color:rgba(221,116,60,0.4);background:rgba(232,156,115,0.04)}
 .sg-name{font-weight:600;font-size:13px}
-.sg-impact{font-size:11px;color:var(--sm);margin-top:2px}
-.ovr-btn{font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:5px;border:1px solid rgba(185,28,28,.3);background:rgba(185,28,28,.06);color:var(--er);cursor:pointer;transition:all .2s;white-space:nowrap}
-.ovr-btn:hover{background:rgba(185,28,28,.14)}
+.sg-impact{font-size:11px;color:var(--sm-xfg);margin-top:2px}
+.ovr-btn{font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:5px;border:1px solid rgba(234,113,113,0.39);background:rgba(234,113,113,0.08);color:var(--er-xfg);cursor:pointer;transition:all .2s;white-space:nowrap}
+.ovr-btn:hover{background:rgba(234,113,113,0.18)}
 
 /* ── SCENARIO CARDS ── */
 .sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.sc{border:1.5px solid var(--bd);border-radius:11px;padding:15px;transition:all .2s}
+.sc{border:1.5px solid var(--bd-xbd);border-radius:11px;padding:15px;transition:all .2s}
 .sc:hover{transform:translateY(-2px)}
-.sc-label{font-family:var(--fm);font-size:9px;color:var(--sm);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.sc-label{font-family:var(--fm);font-size:9px;color:var(--sm-xfg);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .sc-num{font-family:var(--ft);font-size:20px;font-weight:800;margin-bottom:4px}
-.sc-desc{font-size:11.5px;color:var(--sm);line-height:1.5}
+.sc-desc{font-size:11.5px;color:var(--sm-xfg);line-height:1.5}
 
 /* ── BURN ── */
 .burn-alert{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:9px;margin-top:10px}
 
 /* ── MODAL ── */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);z-index:500;align-items:center;justify-content:center}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(3px);z-index:500;align-items:center;justify-content:center}
 .modal-bg.show{display:flex}
-.modal{background:var(--wh);border-radius:16px;padding:24px;max-width:520px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.2);animation:mfade .2s ease}
+.modal{background:var(--wh-xbg);border-radius:16px;padding:24px;max-width:520px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:mfade .2s ease}
 @keyframes mfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .modal-title{font-family:var(--ft);font-size:17px;font-weight:800;margin-bottom:16px}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 
 /* ── TOOLTIP ── */
 .tooltip{position:relative;display:inline-flex}
-.tooltip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--wh);font-family:var(--fm);font-size:10px;padding:4px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:99}
+.tooltip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink-xbg);color:var(--wh-xfg);font-family:var(--fm);font-size:10px;padding:4px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:99}
 .tooltip:hover::after{opacity:1}
 
 /* ── EVM CHART ── */
-.evm-chart-wrap{background:var(--bg);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-top:10px}
+.evm-chart-wrap{background:var(--bg-xbg);border:1px solid var(--bd-xbd);border-radius:10px;overflow:hidden;margin-top:10px}
 
 @media(max-width:900px){
   .g2,.g3,.kpis4,.kpis3,.sc-grid,.fr3,.fr4{grid-template-columns:1fr}
@@ -254,6 +253,10 @@ input:checked+.tslider::before{transform:translateX(18px)}
 }
 @media print{.hd,.tabbar,.act-row,.btn,.del-btn,.wbs-actions,.gantt-add-row{display:none!important}.panel{display:block!important;padding:0}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -264,10 +267,10 @@ input:checked+.tslider::before{transform:translateX(18px)}
     <div class="logo">Smart-<span>Invest</span>.ia</div>
   </div>
   <div style="position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;white-space:nowrap">
-    <div style="font-family:var(--ft);font-size:15px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.015em;line-height:1.2">
+    <div style="font-family:var(--ft);font-size:15px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:.015em;line-height:1.2">
       Votre Cockpit de Management
     </div>
-    <div style="font-family:var(--ft);font-size:14px;font-weight:800;color:#FFAA00;letter-spacing:.04em;line-height:1.2">
+    <div style="font-family:var(--ft);font-size:14px;font-weight:800;color:#E7B655;letter-spacing:.04em;line-height:1.2">
       Pilotez votre projet.
     </div>
   </div>
@@ -280,8 +283,8 @@ input:checked+.tslider::before{transform:translateX(18px)}
     <input class="hero-proj" id="projName" value="" placeholder="Intitulé du projet" oninput="saveState()" title="Cliquez pour modifier le nom du projet">
     <div class="hero-sub">Tableau de bord de pilotage · Mis à jour : <span id="lastUpdate">—</span></div>
     <div class="hero-status">
-      <div class="sdot" id="sDot" style="background:#4ADE80"></div>
-      <span id="sLabel" style="font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.5)">Chargement...</span>
+      <div class="sdot" id="sDot" style="background:#227741"></div>
+      <span id="sLabel" style="font-family:var(--fm);font-size:11px;color:rgba(255,255,255,0.5)">Chargement...</span>
     </div>
   </div>
   <div class="hero-kpis" id="heroKpis"></div>
@@ -326,14 +329,14 @@ input:checked+.tslider::before{transform:translateX(18px)}
         <div class="fg"><label>Trésorerie disponible (MAD)</label><input type="number" id="e_cash" value="3500000" oninput="calcEVM()"></div>
         <div class="fg"><label>Dépenses mensuelles réelles</label><input type="number" id="e_monthly" value="1210000" oninput="calcEVM()"></div>
       </div>
-      <div style="background:rgba(184,134,42,.06);border:1px solid rgba(184,134,42,.15);border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--is);margin-top:6px">
+      <div style="background:rgba(226,169,59,0.08);border:1px solid rgba(226,169,59,0.2);border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--is-xfg);margin-top:6px">
         ℹ️ Si vos données Min/Max ne sont pas connues, une marge d'incertitude de <strong>±10%</strong> est appliquée automatiquement sur les projections.
       </div>
     </div>
     <div class="card">
       <div class="ct"><div class="ct-left">📈 Indicateurs temps réel</div></div>
       <div id="evmMetrics">
-        <div style="text-align:center;padding:20px;color:var(--sm)">Entrez vos données →</div>
+        <div style="text-align:center;padding:20px;color:var(--sm-xfg)">Entrez vos données →</div>
       </div>
     </div>
   </div>
@@ -353,13 +356,13 @@ input:checked+.tslider::before{transform:translateX(18px)}
   <div class="card" style="margin-top:14px">
     <div class="ct"><div class="ct-left">📉 Courbe S — Évolution PV · EV · AC dans le temps</div></div>
     <div style="display:flex;gap:14px;margin-bottom:8px;font-family:var(--fm);font-size:10px">
-      <span style="color:var(--ac)">── PV planifié</span>
-      <span style="color:var(--ok)">── EV acquis</span>
-      <span style="color:var(--er)">── AC réel</span>
-      <span style="color:var(--gold)">- - BAC</span>
-      <span style="color:rgba(26,107,60,.35)">▒ Zone ±10%</span>
+      <span style="color:var(--ac-xfg)">── PV planifié</span>
+      <span style="color:var(--ok-xfg)">── EV acquis</span>
+      <span style="color:var(--er-xfg)">── AC réel</span>
+      <span style="color:var(--gold-xfg)">- - BAC</span>
+      <span style="color:rgba(92,203,146,0.45)">▒ Zone ±10%</span>
     </div>
-    <svg id="evmSvg" width="100%" height="230" viewBox="0 0 900 210" style="background:var(--bg);border-radius:9px;border:1px solid var(--bd)"></svg>
+    <svg id="evmSvg" width="100%" height="230" viewBox="0 0 900 210" style="background:var(--bg-xbg);border-radius:9px;border:1px solid var(--bd-xbd)"></svg>
   </div>
 </div>
 
@@ -386,7 +389,7 @@ input:checked+.tslider::before{transform:translateX(18px)}
           <input type="number" id="wbs_budget" value="25000000" oninput="renderWBS()">
         </div>
       </div>
-      <div style="font-size:11.5px;color:var(--sm);margin-top:4px">✏️ <strong>Cliquez sur n'importe quel nom ou pourcentage</strong> pour le modifier directement dans le tableau.</div>
+      <div style="font-size:11.5px;color:var(--sm-xfg);margin-top:4px">✏️ <strong>Cliquez sur n'importe quel nom ou pourcentage</strong> pour le modifier directement dans le tableau.</div>
     </div>
     <div class="card">
       <div class="ct"><div class="ct-left">📊 Récapitulatif des phases</div></div>
@@ -427,16 +430,16 @@ input:checked+.tslider::before{transform:translateX(18px)}
     <div class="ct">
       <div class="ct-left">📅 Diagramme de Gantt interactif</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <span style="display:flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--fm)"><span style="width:12px;height:7px;background:var(--er);border-radius:2px;display:inline-block"></span>Critique</span>
-        <span style="display:flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--fm)"><span style="width:12px;height:7px;background:#3B82F6;border-radius:2px;display:inline-block"></span>Normal</span>
-        <span style="display:flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--fm)"><span style="width:12px;height:7px;background:var(--ok);border-radius:2px;display:inline-block"></span>Terminé</span>
-        <span style="display:flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--fm)"><span style="width:12px;height:7px;background:var(--wn);border-radius:2px;display:inline-block"></span>Stop/Go</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--fm)"><span style="width:12px;height:7px;background:var(--er-xbg);border-radius:2px;display:inline-block"></span>Critique</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--fm)"><span style="width:12px;height:7px;background:#224277;border-radius:2px;display:inline-block"></span>Normal</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--fm)"><span style="width:12px;height:7px;background:var(--ok-xbg);border-radius:2px;display:inline-block"></span>Terminé</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:10.5px;font-family:var(--fm)"><span style="width:12px;height:7px;background:var(--wn-xbg);border-radius:2px;display:inline-block"></span>Stop/Go</span>
       </div>
     </div>
     <div class="gantt-wrap">
       <table class="gantt-table" id="ganttTable"></table>
     </div>
-    <div style="margin-top:8px;font-size:11px;color:var(--sm);font-family:var(--fm)">✏️ Modifiez directement dans le tableau · Glissez les barres pour ajuster les durées</div>
+    <div style="margin-top:8px;font-size:11px;color:var(--sm-xfg);font-family:var(--fm)">✏️ Modifiez directement dans le tableau · Glissez les barres pour ajuster les durées</div>
   </div>
 
   <div class="card" style="margin-top:12px">
@@ -529,19 +532,19 @@ input:checked+.tslider::before{transform:translateX(18px)}
       </div>
       <div class="fg"><label>Responsable du risque</label><input type="text" id="r_owner" placeholder="PM, DAF, Architecte..."></div>
       <button class="btn btn-g" onclick="addRisk()" style="width:100%;margin-top:4px">+ Ajouter au registre</button>
-      <div style="font-size:11px;color:var(--sm);margin-top:6px;font-family:var(--fm)">💡 Appuyez Entrée ou cliquez Ajouter · Cliquez sur une cellule du registre pour la modifier</div>
+      <div style="font-size:11px;color:var(--sm-xfg);margin-top:6px;font-family:var(--fm)">💡 Appuyez Entrée ou cliquez Ajouter · Cliquez sur une cellule du registre pour la modifier</div>
     </div>
     <div class="card">
       <div class="ct"><div class="ct-left">Matrice P × I (5×5)</div></div>
       <div style="display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center">
-        <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--fm);font-size:9px;color:var(--sm);text-align:center;letter-spacing:.06em">PROBABILITÉ ↑</div>
+        <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--fm);font-size:9px;color:var(--sm-xfg);text-align:center;letter-spacing:.06em">PROBABILITÉ ↑</div>
         <div class="risk-matrix-grid" id="riskMatrix"></div>
       </div>
-      <div style="text-align:center;font-family:var(--fm);font-size:9px;color:var(--sm);margin-top:4px">IMPACT →</div>
+      <div style="text-align:center;font-family:var(--fm);font-size:9px;color:var(--sm-xfg);margin-top:4px">IMPACT →</div>
       <div style="display:flex;gap:10px;margin-top:10px;font-size:10.5px;font-family:var(--fm)">
-        <span><span style="display:inline-block;width:10px;height:10px;background:#86EFAC;border-radius:2px;margin-right:3px"></span>Faible (1-4)</span>
-        <span><span style="display:inline-block;width:10px;height:10px;background:#FBBF24;border-radius:2px;margin-right:3px"></span>Modéré (5-12)</span>
-        <span><span style="display:inline-block;width:10px;height:10px;background:#F87171;border-radius:2px;margin-right:3px"></span>Élevé (15-25)</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#227741;border-radius:2px;margin-right:3px"></span>Faible (1-4)</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#775F22;border-radius:2px;margin-right:3px"></span>Modéré (5-12)</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#772222;border-radius:2px;margin-right:3px"></span>Élevé (15-25)</span>
       </div>
     </div>
   </div>
@@ -557,7 +560,7 @@ input:checked+.tslider::before{transform:translateX(18px)}
         <tbody id="riskTable"></tbody>
       </table>
     </div>
-    <div style="margin-top:10px;padding:10px 14px;background:rgba(192,88,32,.06);border:1px solid rgba(192,88,32,.15);border-radius:8px;font-size:12px;color:var(--is)" id="riskSummary">
+    <div style="margin-top:10px;padding:10px 14px;background:rgba(232,156,115,0.08);border:1px solid rgba(232,156,115,0.2);border-radius:8px;font-size:12px;color:var(--is-xfg)" id="riskSummary">
       EMV Totale : — · Provision recommandée : —
     </div>
   </div>
@@ -578,7 +581,7 @@ input:checked+.tslider::before{transform:translateX(18px)}
     </div>
     <div class="card">
       <div class="ct"><div class="ct-left">📊 Projection trésorerie</div></div>
-      <svg id="burnSvg" width="100%" height="230" viewBox="0 0 500 200" style="background:var(--bg);border-radius:9px;border:1px solid var(--bd)"></svg>
+      <svg id="burnSvg" width="100%" height="230" viewBox="0 0 500 200" style="background:var(--bg-xbg);border-radius:9px;border:1px solid var(--bd-xbd)"></svg>
     </div>
   </div>
 </div>
@@ -594,7 +597,7 @@ input:checked+.tslider::before{transform:translateX(18px)}
     </div>
     <div class="cs">Un jalon non validé bloque automatiquement les phases dépendantes · Overrule possible avec marquage "Dette Technique"</div>
     <div id="sgList"></div>
-    <div style="margin-top:12px;padding:11px 14px;background:rgba(184,134,42,.06);border:1px solid rgba(184,134,42,.15);border-radius:8px;font-size:12px;color:var(--is)">
+    <div style="margin-top:12px;padding:11px 14px;background:rgba(226,169,59,0.08);border:1px solid rgba(226,169,59,0.2);border-radius:8px;font-size:12px;color:var(--is-xfg)">
       ⚙️ <strong>Mode Admin :</strong> Les jalons Stop/Go peuvent être configurés par l'administrateur du site ou par l'utilisateur. Les switches permettent de valider ou invalider un jalon. Le bouton Overrule force le passage et enregistre une "Dette Technique".
     </div>
   </div>
@@ -681,33 +684,33 @@ function calcEVM(){
   ].map(k=>`<div class="kc"><div class="kc-n ${k.cls}">${k.n}</div><div class="kc-l">${k.l}</div></div>`).join('');
 
   document.getElementById('scenarioGrid').innerHTML=`
-    <div class="sc" style="border-color:rgba(30,77,107,.3);background:rgba(30,77,107,.04)">
+    <div class="sc" style="border-color:rgba(79,179,169,0.39);background:rgba(79,179,169,0.05)">
       <div class="sc-label">Scénario Nominal</div>
-      <div class="sc-num" style="color:var(--ac)">${fmtMAD(eac_n)}</div>
+      <div class="sc-num" style="color:var(--ac-xfg)">${fmtMAD(eac_n)}</div>
       <div class="sc-desc">On respecte le budget initial — hypothèse optimiste. <strong>EAC = BAC</strong></div>
     </div>
-    <div class="sc" style="border-color:rgba(192,88,32,.3);background:rgba(192,88,32,.04)">
+    <div class="sc" style="border-color:rgba(232,156,115,0.39);background:rgba(232,156,115,0.05)">
       <div class="sc-label">Scénario Actuel (CPI)</div>
-      <div class="sc-num" style="color:var(--wn)">${fmtMAD(eac_a)}</div>
+      <div class="sc-num" style="color:var(--wn-xfg)">${fmtMAD(eac_a)}</div>
       <div class="sc-desc">En prolongeant la dérive actuelle. <strong>EAC = BAC / CPI (${fmtN(cpi)})</strong></div>
     </div>
-    <div class="sc" style="border-color:rgba(185,28,28,.3);background:rgba(185,28,28,.04)">
+    <div class="sc" style="border-color:rgba(234,113,113,0.39);background:rgba(234,113,113,0.05)">
       <div class="sc-label">Scénario Critique (CPI × SPI)</div>
-      <div class="sc-num" style="color:var(--er)">${fmtMAD(Math.round(eac_c))}</div>
+      <div class="sc-num" style="color:var(--er-xfg)">${fmtMAD(Math.round(eac_c))}</div>
       <div class="sc-desc">Cumul retard (SPI ${fmtN(spi)}) et surcoût. Pire cas.</div>
     </div>`;
 
   const score=Math.round(Math.max(0,Math.min(100,(cpi*40+spi*20+Math.max(0,1-(eac_a-bac)/bac)*40)*100/100)));
   document.getElementById('gScore').textContent=score;
-  document.getElementById('gScore').style.color=score>=70?'#4ADE80':score>=50?'#FBBF24':'#F87171';
+  document.getElementById('gScore').style.color=score>=70?'#75E69E':score>=50?'#E7BE55':'#F87171';
   document.getElementById('gProb').textContent=`Succès estimé : ${Math.round(score*0.85+(cpi>=1?10:0)+(spi>=1?5:0))}%`;
   document.getElementById('sLabel').textContent=cpi>=0.95&&spi>=0.95?'Projet sain':cpi>=0.85?'Dépassement modéré':'Difficulté critique';
-  document.getElementById('sDot').style.background=cpi>=0.95&&spi>=0.95?'#4ADE80':cpi>=0.85?'#FBBF24':'#F87171';
+  document.getElementById('sDot').style.background=cpi>=0.95&&spi>=0.95?'#75E69E':cpi>=0.85?'#E7BE55':'#F87171';
   document.getElementById('heroKpis').innerHTML=`
-    <div class="hkpi"><div class="hkpi-n" style="color:${cpi>=1?'#4ADE80':cpi>=0.85?'#FBBF24':'#F87171'}">${fmtN(cpi)}</div><div class="hkpi-l">CPI</div></div>
-    <div class="hkpi"><div class="hkpi-n" style="color:${spi>=1?'#4ADE80':spi>=0.9?'#FBBF24':'#F87171'}">${fmtN(spi)}</div><div class="hkpi-l">SPI</div></div>
-    <div class="hkpi"><div class="hkpi-n" style="color:var(--gl)">${fmtMAD(eac_a).replace(' MAD','')}</div><div class="hkpi-l">EAC</div></div>
-    <div class="hkpi"><div class="hkpi-n" style="color:${runway<3?'#F87171':runway<6?'#FBBF24':'#4ADE80'}">${fmtN(runway,0)}M</div><div class="hkpi-l">Runway</div></div>`;
+    <div class="hkpi"><div class="hkpi-n" style="color:${cpi>=1?'#75E69E':cpi>=0.85?'#E7BE55':'#F87171'}">${fmtN(cpi)}</div><div class="hkpi-l">CPI</div></div>
+    <div class="hkpi"><div class="hkpi-n" style="color:${spi>=1?'#75E69E':spi>=0.9?'#E7BE55':'#F87171'}">${fmtN(spi)}</div><div class="hkpi-l">SPI</div></div>
+    <div class="hkpi"><div class="hkpi-n" style="color:var(--gl-xfg)">${fmtMAD(eac_a).replace(' MAD','')}</div><div class="hkpi-l">EAC</div></div>
+    <div class="hkpi"><div class="hkpi-n" style="color:${runway<3?'#F87171':runway<6?'#E7BE55':'#75E69E'}">${fmtN(runway,0)}M</div><div class="hkpi-l">Runway</div></div>`;
 
   drawEVMChart(bac,pv,ev,ac,dur);
 }
@@ -720,15 +723,15 @@ function drawEVMChart(bac,pv,ev,ac,dur){
   const line=(pts,k,c,dash='')=>`<path d="${pts.map((p,i)=>`${i?'L':'M'}${tx(p.t).toFixed(1)},${ty(p[k]).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" ${dash}/>`;
   const band=pts.map(p=>({t:p.t,lo:p.ev*.9,hi:p.ev*1.1}));
   const bp=`${band.map((p,i)=>`${i?'L':'M'}${tx(p.t).toFixed(1)},${ty(p.hi).toFixed(1)}`).join(' ')} ${[...band].reverse().map(p=>`L${tx(p.t).toFixed(1)},${ty(p.lo).toFixed(1)}`).join(' ')} Z`;
-  const yLabels=[0,.25,.5,.75,1].map(f=>`<line x1="${PL}" y1="${ty(maxV*f)}" x2="${W-PR}" y2="${ty(maxV*f)}" stroke="rgba(0,0,0,.04)" stroke-width="1"/><text x="${PL-5}" y="${ty(maxV*f)+4}" text-anchor="end" font-family="'JetBrains Mono'" font-size="8" fill="#999">${(maxV*f/1e6).toFixed(0)}M</text>`).join('');
-  const xLabels=Array.from({length:7},(_,i)=>`<text x="${tx(i*dur/6).toFixed(0)}" y="${H-PB+14}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="#999">M${Math.round(i*dur/6)}</text>`).join('');
+  const yLabels=[0,.25,.5,.75,1].map(f=>`<line x1="${PL}" y1="${ty(maxV*f)}" x2="${W-PR}" y2="${ty(maxV*f)}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><text x="${PL-5}" y="${ty(maxV*f)+4}" text-anchor="end" font-family="'JetBrains Mono'" font-size="8" fill="#9DB0A8">${(maxV*f/1e6).toFixed(0)}M</text>`).join('');
+  const xLabels=Array.from({length:7},(_,i)=>`<text x="${tx(i*dur/6).toFixed(0)}" y="${H-PB+14}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="#9DB0A8">M${Math.round(i*dur/6)}</text>`).join('');
   svg.innerHTML=`${yLabels}
-    <path d="${bp}" fill="rgba(26,107,60,.07)"/>
-    <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#DDD" stroke-width="1.5"/>
-    <line x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke="#DDD" stroke-width="1.5"/>
+    <path d="${bp}" fill="rgba(92,203,146,0.09)"/>
+    <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#14211D" stroke-width="1.5"/>
+    <line x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke="#14211D" stroke-width="1.5"/>
     <line x1="${PL}" y1="${ty(bac)}" x2="${W-PR}" y2="${ty(bac)}" stroke="var(--gold)" stroke-width="1" stroke-dasharray="5,3"/>
-    <text x="${W-PR+4}" y="${ty(bac)+4}" font-family="'JetBrains Mono'" font-size="8" fill="var(--gold)">BAC</text>
-    ${line(pts,'pv','#1E4D6B','stroke-dasharray="6,3"')}${line(pts,'ev','#1A6B3C','')}${line(pts,'ac','#B91C1C','')}${xLabels}`;
+    <text x="${W-PR+4}" y="${ty(bac)+4}" font-family="'JetBrains Mono'" font-size="8" fill="var(--gold-xfg)">BAC</text>
+    ${line(pts,'pv','#4FB3A9','stroke-dasharray="6,3"')}${line(pts,'ev','#5CCB92','')}${line(pts,'ac','#EA7171','')}${xLabels}`;
 }
 
 // ══════════════════════════════════════
@@ -738,7 +741,7 @@ const WBS_SECTORS = {
   hotel:{
     name:'Hôtel / Tourisme',
     phases:[
-      {id:'p1',name:'PHASE 1 — Études, Permis & Financement',pct:5,color:'#1E4D6B',tasks:[
+      {id:'p1',name:'PHASE 1 — Études, Permis & Financement',pct:5,color:'#4FB3A9',tasks:[
         {id:'t1',name:'Mission de maîtrise d\'œuvre (architecte + BET)',pct:1.5,done:100,prev:'—'},
         {id:'t2',name:'Études géotechniques et sondages',pct:0.5,done:100,prev:'t1'},
         {id:'t3',name:'Permis de construire (CRI + Commune)',pct:0.3,done:80,prev:'t1'},
@@ -747,7 +750,7 @@ const WBS_SECTORS = {
         {id:'t6',name:'Assurance Tous Risques Chantier (TRC)',pct:0.3,done:100,prev:'t5'},
         {id:'t7',name:'Plan marketing & étude de marché',pct:1.2,done:50,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Terrassement & Fondations',pct:12,color:'#B8862A',tasks:[
+      {id:'p2',name:'PHASE 2 — Terrassement & Fondations',pct:12,color:'#E2A93B',tasks:[
         {id:'t8',name:'Installation chantier et clôture',pct:0.5,done:100,prev:'t3'},
         {id:'t9',name:'Terrassement et excavation générale',pct:3.0,done:100,prev:'t8'},
         {id:'t10',name:'Remblais et compactage',pct:1.5,done:90,prev:'t9'},
@@ -755,7 +758,7 @@ const WBS_SECTORS = {
         {id:'t12',name:'Voiles de sous-sol (cave / parking)',pct:2.0,done:30,prev:'t11'},
         {id:'t13',name:'Étanchéité sous-sol',pct:1.0,done:10,prev:'t12'},
       ]},
-      {id:'p3',name:'PHASE 3 — Structure & Gros Œuvre',pct:25,color:'#1A6B3C',tasks:[
+      {id:'p3',name:'PHASE 3 — Structure & Gros Œuvre',pct:25,color:'#5CCB92',tasks:[
         {id:'t14',name:'Poteaux et voiles du RDC',pct:3.0,done:20,prev:'t12'},
         {id:'t15',name:'Planchers R+1 à R+7 (béton armé)',pct:12.0,done:0,prev:'t14'},
         {id:'t16',name:'Escaliers et circulations verticales',pct:2.0,done:0,prev:'t15'},
@@ -764,7 +767,7 @@ const WBS_SECTORS = {
         {id:'t19',name:'Réservations (gaines, trémies)',pct:1.0,done:0,prev:'t15'},
         {id:'t20',name:'Charpente couverture restaurant rooftop',pct:2.0,done:0,prev:'t15'},
       ]},
-      {id:'p4',name:'PHASE 4 — Corps d\'État Secondaires (CES)',pct:22,color:'#7A3560',tasks:[
+      {id:'p4',name:'PHASE 4 — Corps d\'État Secondaires (CES)',pct:22,color:'#D289B6',tasks:[
         {id:'t21',name:'Maçonnerie — cloisons, doublages',pct:3.5,done:0,prev:'t16'},
         {id:'t22',name:'Plomberie sanitaire — réseau EF/EC/EU',pct:4.0,done:0,prev:'t21'},
         {id:'t23',name:'Climatisation CVC (4 tubes toutes chambres)',pct:5.0,done:0,prev:'t22'},
@@ -773,7 +776,7 @@ const WBS_SECTORS = {
         {id:'t26',name:'Ascenseurs (pose et mise en service)',pct:2.5,done:0,prev:'t24'},
         {id:'t27',name:'Détection incendie et sprinklers',pct:1.5,done:0,prev:'t24'},
       ]},
-      {id:'p5',name:'PHASE 5 — Finitions & Aménagements',pct:18,color:'#0E4D4D',tasks:[
+      {id:'p5',name:'PHASE 5 — Finitions & Aménagements',pct:18,color:'#75E6E6',tasks:[
         {id:'t28',name:'Enduits façades + isolation thermique',pct:2.5,done:0,prev:'t23'},
         {id:'t29',name:'Revêtements sols chambres (parquet, moquette)',pct:2.0,done:0,prev:'t23'},
         {id:'t30',name:'Carrelages et faïences salles de bains',pct:2.0,done:0,prev:'t23'},
@@ -784,7 +787,7 @@ const WBS_SECTORS = {
         {id:'t35',name:'Signalétique intérieure et extérieure',pct:1.0,done:0,prev:'t34'},
         {id:'t36',name:'VRD extérieur (voiries, parking, clôtures)',pct:2.0,done:0,prev:'t33'},
       ]},
-      {id:'p6',name:'PHASE 6 — Équipements Hôteliers',pct:10,color:'#4D3500',tasks:[
+      {id:'p6',name:'PHASE 6 — Équipements Hôteliers',pct:10,color:'#E7B955',tasks:[
         {id:'t37',name:'Mobilier chambres (lits, armoires, bureaux)',pct:3.0,done:0,prev:'t31'},
         {id:'t38',name:'Literie haut de gamme (4★)',pct:1.0,done:0,prev:'t37'},
         {id:'t39',name:'Cuisine professionnelle (froid, cuisson, laverie)',pct:2.5,done:0,prev:'t37'},
@@ -792,7 +795,7 @@ const WBS_SECTORS = {
         {id:'t41',name:'Équipements salle de conférence',pct:0.8,done:0,prev:'t37'},
         {id:'t42',name:'Déco, art et plantes intérieures',pct:0.7,done:0,prev:'t37'},
       ]},
-      {id:'p7',name:'PHASE 7 — Mise en service & Ouverture',pct:4,color:'#2D6A4F',tasks:[
+      {id:'p7',name:'PHASE 7 — Mise en service & Ouverture',pct:4,color:'#89D2B2',tasks:[
         {id:'t43',name:'Réception des travaux (levée de réserves)',pct:0.5,done:0,prev:'t42'},
         {id:'t44',name:'Tests et commissioning systèmes techniques',pct:0.8,done:0,prev:'t43'},
         {id:'t45',name:'Inspection CRI + obtention classement 4★',pct:0.3,done:0,prev:'t44'},
@@ -800,7 +803,7 @@ const WBS_SECTORS = {
         {id:'t47',name:'Marketing de lancement + inauguration',pct:0.6,done:0,prev:'t46'},
         {id:'t48',name:'Démarrage opérationnel et période de rodage',pct:1.0,done:0,prev:'t47'},
       ]},
-      {id:'p8',name:'RÉSERVES & ALÉAS',pct:4,color:'#555',tasks:[
+      {id:'p8',name:'RÉSERVES & ALÉAS',pct:4,color:'#B7C6BF',tasks:[
         {id:'t49',name:'Réserve de contingence (risques identifiés)',pct:2.5,done:0,prev:'—'},
         {id:'t50',name:'Réserve de management (imprévus)',pct:1.5,done:0,prev:'—'},
       ]},
@@ -809,7 +812,7 @@ const WBS_SECTORS = {
   usine:{
     name:'Usine industrielle (ZAI)',
     phases:[
-      {id:'p1',name:'PHASE 1 — Études, Admin & Implantation ZAI',pct:4,color:'#1E4D6B',tasks:[
+      {id:'p1',name:'PHASE 1 — Études, Admin & Implantation ZAI',pct:4,color:'#4FB3A9',tasks:[
         {id:'t1',name:'Études de faisabilité technico-économique',pct:0.5,done:100,prev:'—'},
         {id:'t2',name:'Convention CRI — ZAI (IS 0%→15%)',pct:0.3,done:100,prev:'t1'},
         {id:'t3',name:'Permis de construire industriel',pct:0.3,done:80,prev:'t2'},
@@ -819,7 +822,7 @@ const WBS_SECTORS = {
         {id:'t7',name:'Assurance TRC + responsabilité civile',pct:0.2,done:100,prev:'t5'},
         {id:'t8',name:'Montage financier et convention bancaire',pct:1.0,done:60,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Foncier, VRD & Viabilisation',pct:18,color:'#B8862A',tasks:[
+      {id:'p2',name:'PHASE 2 — Foncier, VRD & Viabilisation',pct:18,color:'#E2A93B',tasks:[
         {id:'t9',name:'Acquisition / bail terrain ZAI',pct:10.0,done:100,prev:'t2'},
         {id:'t10',name:'Terrassement général et nivellement',pct:2.5,done:90,prev:'t9'},
         {id:'t11',name:'Raccordement ONEE (électricité MT/BT)',pct:2.0,done:40,prev:'t10'},
@@ -827,7 +830,7 @@ const WBS_SECTORS = {
         {id:'t13',name:'Réseau assainissement et eaux pluviales',pct:1.0,done:30,prev:'t10'},
         {id:'t14',name:'Voiries internes et parkings',pct:1.5,done:0,prev:'t13'},
       ]},
-      {id:'p3',name:'PHASE 3 — Construction Bâtiment Industriel',pct:30,color:'#1A6B3C',tasks:[
+      {id:'p3',name:'PHASE 3 — Construction Bâtiment Industriel',pct:30,color:'#5CCB92',tasks:[
         {id:'t15',name:'Fondations spéciales (poteaux/radier industriel)',pct:6.0,done:30,prev:'t10'},
         {id:'t16',name:'Ossature métallique principale (charpente)',pct:8.0,done:10,prev:'t15'},
         {id:'t17',name:'Couverture et bardage (isolation sandwich)',pct:4.0,done:0,prev:'t16'},
@@ -839,13 +842,13 @@ const WBS_SECTORS = {
         {id:'t23',name:'Réservations trémies équipements lourds',pct:0.7,done:0,prev:'t18'},
         {id:'t24',name:'Station épuration eaux usées industrielles',pct:1.5,done:0,prev:'t17'},
       ]},
-      {id:'p4',name:'PHASE 4 — Équipements de Production',pct:28,color:'#7A3560',tasks:[
+      {id:'p4',name:'PHASE 4 — Équipements de Production',pct:28,color:'#D289B6',tasks:[
         {id:'t25',name:'Commande équipements (importation USD/EUR)',pct:20.0,done:0,prev:'t16'},
         {id:'t26',name:'Transport international et dédouanement',pct:2.5,done:0,prev:'t25'},
         {id:'t27',name:'Installation et génie industriel',pct:3.0,done:0,prev:'t26'},
         {id:'t28',name:'Utilités process (air comprimé, vapeur, froid)',pct:2.5,done:0,prev:'t26'},
       ]},
-      {id:'p5',name:'PHASE 5 — Installations Techniques',pct:10,color:'#0E4D4D',tasks:[
+      {id:'p5',name:'PHASE 5 — Installations Techniques',pct:10,color:'#75E6E6',tasks:[
         {id:'t29',name:'Armoire générale TGBT + câblage',pct:2.5,done:0,prev:'t17'},
         {id:'t30',name:'Éclairage LED industriel + toiture',pct:1.0,done:0,prev:'t29'},
         {id:'t31',name:'Chauffage / ventilation ateliers (CTA)',pct:1.5,done:0,prev:'t29'},
@@ -853,7 +856,7 @@ const WBS_SECTORS = {
         {id:'t33',name:'Vidéosurveillance et contrôle d\'accès',pct:0.8,done:0,prev:'t29'},
         {id:'t34',name:'Pont roulant ou chariot élévateur',pct:2.7,done:0,prev:'t27'},
       ]},
-      {id:'p6',name:'PHASE 6 — Certifications & Mise en service',pct:5,color:'#2D6A4F',tasks:[
+      {id:'p6',name:'PHASE 6 — Certifications & Mise en service',pct:5,color:'#89D2B2',tasks:[
         {id:'t35',name:'Qualification & validation ligne de prod.',pct:1.0,done:0,prev:'t27'},
         {id:'t36',name:'Audit ISO 9001 / IATF 16949 (si auto.)',pct:0.8,done:0,prev:'t35'},
         {id:'t37',name:'Formation opérateurs et techniciens',pct:1.2,done:0,prev:'t35'},
@@ -861,7 +864,7 @@ const WBS_SECTORS = {
         {id:'t39',name:'Recrutement + affiliation CNSS / ANAPEC',pct:0.5,done:0,prev:'t37'},
         {id:'t40',name:'Démarrage production pilote',pct:0.7,done:0,prev:'t38'},
       ]},
-      {id:'p7',name:'RÉSERVES & ALÉAS',pct:5,color:'#555',tasks:[
+      {id:'p7',name:'RÉSERVES & ALÉAS',pct:5,color:'#B7C6BF',tasks:[
         {id:'t41',name:'Réserve contingence risques identifiés (12%)',pct:3.0,done:0,prev:'—'},
         {id:'t42',name:'Réserve management (imprévus — 5%)',pct:2.0,done:0,prev:'—'},
       ]},
@@ -870,7 +873,7 @@ const WBS_SECTORS = {
   agro:{
     name:'Agroalimentaire',
     phases:[
-      {id:'p1',name:'PHASE 1 — Études & Autorisations',pct:4,color:'#1E4D6B',tasks:[
+      {id:'p1',name:'PHASE 1 — Études & Autorisations',pct:4,color:'#4FB3A9',tasks:[
         {id:'t1',name:'Étude de marché et analyse concurrentielle',pct:0.8,done:100,prev:'—'},
         {id:'t2',name:'Conception unité de transformation',pct:0.7,done:80,prev:'t1'},
         {id:'t3',name:'Agrément ONSSA (autorisation sanitaire)',pct:0.5,done:50,prev:'t1'},
@@ -878,7 +881,7 @@ const WBS_SECTORS = {
         {id:'t5',name:'Permis de construire',pct:0.3,done:30,prev:'t2'},
         {id:'t6',name:'Montage financier CCG / Maroc PME',pct:1.3,done:60,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Génie Civil Alimentaire',pct:22,color:'#B8862A',tasks:[
+      {id:'p2',name:'PHASE 2 — Génie Civil Alimentaire',pct:22,color:'#E2A93B',tasks:[
         {id:'t7',name:'Fondations et dallage industriel',pct:5.0,done:40,prev:'t5'},
         {id:'t8',name:'Bâtiment production (norme hygiène)',pct:8.0,done:10,prev:'t7'},
         {id:'t9',name:'Chambre froide positive (0-4°C)',pct:3.0,done:0,prev:'t8'},
@@ -887,7 +890,7 @@ const WBS_SECTORS = {
         {id:'t12',name:'Réseaux eau potable certifiée + EPI',pct:1.5,done:0,prev:'t8'},
         {id:'t13',name:'Station prétraitement effluents (ONAS)',pct:1.0,done:0,prev:'t8'},
       ]},
-      {id:'p3',name:'PHASE 3 — Équipements Process',pct:38,color:'#1A6B3C',tasks:[
+      {id:'p3',name:'PHASE 3 — Équipements Process',pct:38,color:'#5CCB92',tasks:[
         {id:'t14',name:'Lignes de réception et tri matière première',pct:4.0,done:0,prev:'t8'},
         {id:'t15',name:'Équipements de transformation principale',pct:18.0,done:0,prev:'t14'},
         {id:'t16',name:'Conditionnement et emballage automatique',pct:7.0,done:0,prev:'t15'},
@@ -895,13 +898,13 @@ const WBS_SECTORS = {
         {id:'t18',name:'Nettoyage CIP (Cleaning In Place)',pct:3.0,done:0,prev:'t15'},
         {id:'t19',name:'Manutention interne (convoyeurs, chariots)',pct:3.0,done:0,prev:'t15'},
       ]},
-      {id:'p4',name:'PHASE 4 — Certifications & Démarrage',pct:7,color:'#2D6A4F',tasks:[
+      {id:'p4',name:'PHASE 4 — Certifications & Démarrage',pct:7,color:'#89D2B2',tasks:[
         {id:'t20',name:'Certification ISO 22000 / HACCP',pct:2.0,done:0,prev:'t17'},
         {id:'t21',name:'Agrément export UE (si nécessaire)',pct:1.5,done:0,prev:'t20'},
         {id:'t22',name:'Formation GMP + bonnes pratiques hygiène',pct:1.5,done:0,prev:'t20'},
         {id:'t23',name:'Production pilote et ajustements',pct:2.0,done:0,prev:'t22'},
       ]},
-      {id:'p5',name:'RÉSERVES',pct:4,color:'#555',tasks:[
+      {id:'p5',name:'RÉSERVES',pct:4,color:'#B7C6BF',tasks:[
         {id:'t24',name:'Contingence (12%)',pct:2.5,done:0,prev:'—'},
         {id:'t25',name:'Réserve management (5%)',pct:1.5,done:0,prev:'—'},
       ]},
@@ -910,7 +913,7 @@ const WBS_SECTORS = {
   immo:{
     name:'Promotion immobilière',
     phases:[
-      {id:'p1',name:'PHASE 1 — Montage juridique & commercial',pct:5,color:'#1E4D6B',tasks:[
+      {id:'p1',name:'PHASE 1 — Montage juridique & commercial',pct:5,color:'#4FB3A9',tasks:[
         {id:'t1',name:'Acquisition foncière et purge hypothèques',pct:2.0,done:100,prev:'—'},
         {id:'t2',name:'Autorisation de lotir / permis de construire',pct:0.5,done:80,prev:'t1'},
         {id:'t3',name:'Études architecturales (plans vente)',pct:0.8,done:70,prev:'t1'},
@@ -918,14 +921,14 @@ const WBS_SECTORS = {
         {id:'t5',name:'Contrats VEFA et commercialisation',pct:0.8,done:30,prev:'t4'},
         {id:'t6',name:'Financement promoteur (crédit bancaire)',pct:0.4,done:60,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Infrastructure & VRD',pct:15,color:'#B8862A',tasks:[
+      {id:'p2',name:'PHASE 2 — Infrastructure & VRD',pct:15,color:'#E2A93B',tasks:[
         {id:'t7',name:'Terrassement et voirie principale',pct:4.0,done:60,prev:'t2'},
         {id:'t8',name:'Réseaux AEP, assainissement, électricité',pct:5.0,done:30,prev:'t7'},
         {id:'t9',name:'Espaces verts et paysagisme',pct:2.0,done:0,prev:'t8'},
         {id:'t10',name:'Éclairage public et signalétique',pct:1.5,done:0,prev:'t8'},
         {id:'t11',name:'Parkings communs et clôtures',pct:2.5,done:0,prev:'t8'},
       ]},
-      {id:'p3',name:'PHASE 3 — Construction (structure)',pct:38,color:'#1A6B3C',tasks:[
+      {id:'p3',name:'PHASE 3 — Construction (structure)',pct:38,color:'#5CCB92',tasks:[
         {id:'t12',name:'Fondations et sous-sol (caves)',pct:8.0,done:20,prev:'t7'},
         {id:'t13',name:'Structure béton RDC + étages',pct:18.0,done:5,prev:'t12'},
         {id:'t14',name:'Toiture terrasse + étanchéité',pct:5.0,done:0,prev:'t13'},
@@ -933,7 +936,7 @@ const WBS_SECTORS = {
         {id:'t16',name:'Cages ascenseurs (structure)',pct:2.0,done:0,prev:'t13'},
         {id:'t17',name:'Locaux communs (hall, locaux vélos)',pct:2.0,done:0,prev:'t13'},
       ]},
-      {id:'p4',name:'PHASE 4 — Corps d\'état secondaires',pct:22,color:'#7A3560',tasks:[
+      {id:'p4',name:'PHASE 4 — Corps d\'état secondaires',pct:22,color:'#D289B6',tasks:[
         {id:'t18',name:'Maçonnerie, cloisons et doublage',pct:4.0,done:0,prev:'t13'},
         {id:'t19',name:'Plomberie sanitaire (EF/EC/EU)',pct:3.5,done:0,prev:'t18'},
         {id:'t20',name:'Électricité + tableau TGBT commun',pct:3.0,done:0,prev:'t19'},
@@ -942,7 +945,7 @@ const WBS_SECTORS = {
         {id:'t23',name:'Enduits + carrelages + peintures',pct:4.0,done:0,prev:'t21'},
         {id:'t24',name:'Ascenseurs (fourniture et pose)',pct:1.5,done:0,prev:'t20'},
       ]},
-      {id:'p5',name:'RÉSERVES',pct:5,color:'#555',tasks:[
+      {id:'p5',name:'RÉSERVES',pct:5,color:'#B7C6BF',tasks:[
         {id:'t25',name:'Contingence aléas (10%)',pct:3.0,done:0,prev:'—'},
         {id:'t26',name:'Réserve promoteur',pct:2.0,done:0,prev:'—'},
       ]},
@@ -951,14 +954,14 @@ const WBS_SECTORS = {
   pharma:{
     name:'Pharmacie / Santé',
     phases:[
-      {id:'p1',name:'PHASE 1 — Études réglementaires & Autorisations',pct:8,color:'#1E4D6B',tasks:[
+      {id:'p1',name:'PHASE 1 — Études réglementaires & Autorisations',pct:8,color:'#4FB3A9',tasks:[
         {id:'t1',name:'Dépôt dossier AMM (autorisation mise sur marché)',pct:2.0,done:90,prev:'—'},
         {id:'t2',name:'Études BPF (Bonnes Pratiques de Fabrication)',pct:1.5,done:80,prev:'t1'},
         {id:'t3',name:'Validation du site de production (DPPM)',pct:1.5,done:50,prev:'t2'},
         {id:'t4',name:'Études bioéquivalence (si générique)',pct:2.0,done:30,prev:'t1'},
         {id:'t5',name:'Montage financier et partenariats',pct:1.0,done:60,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Construction Salle Blanche',pct:30,color:'#B8862A',tasks:[
+      {id:'p2',name:'PHASE 2 — Construction Salle Blanche',pct:30,color:'#E2A93B',tasks:[
         {id:'t6',name:'Fondations et structure bâtiment GMP',pct:5.0,done:40,prev:'t3'},
         {id:'t7',name:'Salles blanches ISO 7 et 8',pct:10.0,done:10,prev:'t6'},
         {id:'t8',name:'Centrale traitement d\'air CTA qualifiée',pct:5.0,done:0,prev:'t7'},
@@ -966,20 +969,20 @@ const WBS_SECTORS = {
         {id:'t10',name:'Vestiaires décontamination et sas',pct:2.0,done:0,prev:'t7'},
         {id:'t11',name:'Laboratoire contrôle qualité IPC',pct:4.0,done:0,prev:'t7'},
       ]},
-      {id:'p3',name:'PHASE 3 — Équipements Production',pct:35,color:'#1A6B3C',tasks:[
+      {id:'p3',name:'PHASE 3 — Équipements Production',pct:35,color:'#5CCB92',tasks:[
         {id:'t12',name:'Équipements fabrication (granulateurs, mélangeurs)',pct:15.0,done:0,prev:'t8'},
         {id:'t13',name:'Équipements compression / gélulage',pct:8.0,done:0,prev:'t12'},
         {id:'t14',name:'Ligne d\'emballage primaire et secondaire',pct:7.0,done:0,prev:'t13'},
         {id:'t15',name:'Système MES et traçabilité numérique',pct:5.0,done:0,prev:'t13'},
       ]},
-      {id:'p4',name:'PHASE 4 — Qualifications & Certifications',pct:12,color:'#2D6A4F',tasks:[
+      {id:'p4',name:'PHASE 4 — Qualifications & Certifications',pct:12,color:'#89D2B2',tasks:[
         {id:'t16',name:'Qualification installation (IQ) tous équipements',pct:2.0,done:0,prev:'t13'},
         {id:'t17',name:'Qualification opération (OQ)',pct:2.0,done:0,prev:'t16'},
         {id:'t18',name:'Qualification performance (PQ)',pct:2.0,done:0,prev:'t17'},
         {id:'t19',name:'Audit BPF DPPM et obtention agrément',pct:3.0,done:0,prev:'t18'},
         {id:'t20',name:'Formation personnel BPF + HSE',pct:3.0,done:0,prev:'t17'},
       ]},
-      {id:'p5',name:'RÉSERVES',pct:5,color:'#555',tasks:[
+      {id:'p5',name:'RÉSERVES',pct:5,color:'#B7C6BF',tasks:[
         {id:'t21',name:'Contingence (15% — secteur très contrôlé)',pct:3.5,done:0,prev:'—'},
         {id:'t22',name:'Réserve management (5%)',pct:1.5,done:0,prev:'—'},
       ]},
@@ -988,33 +991,33 @@ const WBS_SECTORS = {
   tic:{
     name:'TIC / Offshoring',
     phases:[
-      {id:'p1',name:'PHASE 1 — Setup & Infrastructure',pct:15,color:'#1E4D6B',tasks:[
+      {id:'p1',name:'PHASE 1 — Setup & Infrastructure',pct:15,color:'#4FB3A9',tasks:[
         {id:'t1',name:'Aménagement bureaux (open-space, salles)',pct:4.0,done:80,prev:'—'},
         {id:'t2',name:'Infrastructure réseau (fibre, LAN, WiFi)',pct:3.0,done:60,prev:'t1'},
         {id:'t3',name:'Serveurs et cloud privé / hybride',pct:4.0,done:40,prev:'t2'},
         {id:'t4',name:'Téléphonie VoIP et centre d\'appels',pct:2.0,done:20,prev:'t3'},
         {id:'t5',name:'Sécurité physique et logique (RGPD)',pct:2.0,done:30,prev:'t3'},
       ]},
-      {id:'p2',name:'PHASE 2 — Recrutement & Formation',pct:20,color:'#B8862A',tasks:[
+      {id:'p2',name:'PHASE 2 — Recrutement & Formation',pct:20,color:'#E2A93B',tasks:[
         {id:'t6',name:'Recrutement profils techniques (développeurs)',pct:6.0,done:40,prev:'t1'},
         {id:'t7',name:'Recrutement chefs de projet et managers',pct:3.0,done:60,prev:'t6'},
         {id:'t8',name:'Formation langues et compétences métier',pct:5.0,done:20,prev:'t6'},
         {id:'t9',name:'Formation outils (ERP, CRM, BI)',pct:4.0,done:10,prev:'t7'},
         {id:'t10',name:'Certifications professionnelles (ITIL, PMP)',pct:2.0,done:0,prev:'t8'},
       ]},
-      {id:'p3',name:'PHASE 3 — Développement & Déploiement',pct:40,color:'#1A6B3C',tasks:[
+      {id:'p3',name:'PHASE 3 — Développement & Déploiement',pct:40,color:'#5CCB92',tasks:[
         {id:'t11',name:'Sprint 1-3 — Architecture et backend',pct:12.0,done:0,prev:'t8'},
         {id:'t12',name:'Sprint 4-6 — Frontend et UX/UI',pct:10.0,done:0,prev:'t11'},
         {id:'t13',name:'Sprint 7-9 — Intégrations et API',pct:8.0,done:0,prev:'t12'},
         {id:'t14',name:'Tests QA, sécurité et performance',pct:5.0,done:0,prev:'t13'},
         {id:'t15',name:'Déploiement production et go-live',pct:5.0,done:0,prev:'t14'},
       ]},
-      {id:'p4',name:'PHASE 4 — Certifications CFC',pct:10,color:'#7A3560',tasks:[
+      {id:'p4',name:'PHASE 4 — Certifications CFC',pct:10,color:'#D289B6',tasks:[
         {id:'t16',name:'Dossier CFC (Casablanca Finance City)',pct:3.0,done:0,prev:'t15'},
         {id:'t17',name:'Certification ISO 27001 sécurité info',pct:4.0,done:0,prev:'t15'},
         {id:'t18',name:'Audit CMMI ou équivalent qualité',pct:3.0,done:0,prev:'t17'},
       ]},
-      {id:'p5',name:'RÉSERVES',pct:5,color:'#555',tasks:[
+      {id:'p5',name:'RÉSERVES',pct:5,color:'#B7C6BF',tasks:[
         {id:'t19',name:'Contingence et aléas (10%)',pct:3.0,done:0,prev:'—'},
         {id:'t20',name:'Réserve management',pct:2.0,done:0,prev:'—'},
       ]},
@@ -1023,7 +1026,7 @@ const WBS_SECTORS = {
   energie:{
     name:'Énergie renouvelable',
     phases:[
-      {id:'p1',name:'PHASE 1 — Études & Concessions',pct:6,color:'#1E4D6B',tasks:[
+      {id:'p1',name:'PHASE 1 — Études & Concessions',pct:6,color:'#4FB3A9',tasks:[
         {id:'t1',name:'Étude vent / irradiation solaire (12 mois)',pct:1.5,done:100,prev:'—'},
         {id:'t2',name:'Appel d\'offres MASEN ou ONEE',pct:0.5,done:100,prev:'t1'},
         {id:'t3',name:'Contrat PPA (Power Purchase Agreement)',pct:0.8,done:80,prev:'t2'},
@@ -1031,27 +1034,27 @@ const WBS_SECTORS = {
         {id:'t5',name:'Permis de construire et autorisation ANRE',pct:0.7,done:40,prev:'t4'},
         {id:'t6',name:'Financement projet (dette + fonds propres)',pct:1.5,done:50,prev:'t2'},
       ]},
-      {id:'p2',name:'PHASE 2 — Génie Civil & Infrastructure',pct:20,color:'#B8862A',tasks:[
+      {id:'p2',name:'PHASE 2 — Génie Civil & Infrastructure',pct:20,color:'#E2A93B',tasks:[
         {id:'t7',name:'Voiries d\'accès au site',pct:3.0,done:30,prev:'t5'},
         {id:'t8',name:'Fondations massifs (éolien) ou châssis (PV)',pct:7.0,done:10,prev:'t7'},
         {id:'t9',name:'Réseau câblage inter-panneaux / éolien',pct:3.0,done:0,prev:'t8'},
         {id:'t10',name:'Poste de livraison HTA',pct:3.5,done:0,prev:'t8'},
         {id:'t11',name:'Local onduleurs et batteries (si stockage)',pct:3.5,done:0,prev:'t8'},
       ]},
-      {id:'p3',name:'PHASE 3 — Équipements Électromécaniques',pct:45,color:'#1A6B3C',tasks:[
+      {id:'p3',name:'PHASE 3 — Équipements Électromécaniques',pct:45,color:'#5CCB92',tasks:[
         {id:'t12',name:'Éoliennes (tour + nacelle + pales) — import',pct:30.0,done:0,prev:'t8'},
         {id:'t13',name:'Onduleurs string et centraux',pct:5.0,done:0,prev:'t12'},
         {id:'t14',name:'Transformateurs HTA/HTB',pct:5.0,done:0,prev:'t12'},
         {id:'t15',name:'Système SCADA et télésurveillance',pct:3.0,done:0,prev:'t13'},
         {id:'t16',name:'Câbles HTA et BT + grounding',pct:2.0,done:0,prev:'t13'},
       ]},
-      {id:'p4',name:'PHASE 4 — Raccordement & Commissioning',pct:14,color:'#2D6A4F',tasks:[
+      {id:'p4',name:'PHASE 4 — Raccordement & Commissioning',pct:14,color:'#89D2B2',tasks:[
         {id:'t17',name:'Raccordement réseau ONEE (GTL)',pct:5.0,done:0,prev:'t14'},
         {id:'t18',name:'Tests et commissioning équipements',pct:4.0,done:0,prev:'t17'},
         {id:'t19',name:'Qualification ONEE et mise en service',pct:3.0,done:0,prev:'t18'},
         {id:'t20',name:'Formation équipe O&M',pct:2.0,done:0,prev:'t18'},
       ]},
-      {id:'p5',name:'RÉSERVES',pct:5,color:'#555',tasks:[
+      {id:'p5',name:'RÉSERVES',pct:5,color:'#B7C6BF',tasks:[
         {id:'t21',name:'Contingence risques (15%)',pct:3.0,done:0,prev:'—'},
         {id:'t22',name:'Réserve management (5%)',pct:2.0,done:0,prev:'—'},
       ]},
@@ -1076,12 +1079,12 @@ function renderWBS(){
     const phaseBgt=Math.round(bgt*phase.pct/100);
     const avgDone=phase.tasks.length?Math.round(phase.tasks.reduce((s,t)=>s+t.done,0)/phase.tasks.length):0;
     html+=`<div class="wbs-row l0" style="margin-bottom:6px">
-      <span class="wbs-code" style="color:rgba(255,255,255,.5)">${String(pi+1).padStart(2,'0')}</span>
+      <span class="wbs-code" style="color:rgba(255,255,255,0.5)">${String(pi+1).padStart(2,'0')}</span>
       <input class="wbs-name-input dark" value="${esc(phase.name)}" onchange="currentWBS[${pi}].name=this.value" title="Modifier le nom de la phase">
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
         <input class="wbs-pct-input" type="number" value="${phase.pct}" min="0" max="100" step="0.5" onchange="currentWBS[${pi}].pct=+this.value;renderWBS()" title="Modifier le %">%
-        <span style="font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.4)">${fmtMAD(phaseBgt).replace(' MAD','')}</span>
-        <span style="font-size:10px;color:${avgDone>=100?'#4ADE80':avgDone>0?'#FBBF24':'rgba(255,255,255,.3)'};font-family:var(--fm)">${avgDone}%</span>
+        <span style="font-family:var(--fm);font-size:9px;color:rgba(255,255,255,0.4)">${fmtMAD(phaseBgt).replace(' MAD','')}</span>
+        <span style="font-size:10px;color:${avgDone>=100?'#75E69E':avgDone>0?'#E7BE55':'rgba(255,255,255,0.3)'};font-family:var(--fm)">${avgDone}%</span>
       </div>
       <div class="wbs-actions">
         <button class="wbs-act-btn" title="Ajouter une tâche" onclick="addWBSTask(${pi})">＋</button>
@@ -1096,9 +1099,9 @@ function renderWBS(){
         <input class="wbs-name-input" value="${esc(task.name)}" onchange="currentWBS[${pi}].tasks[${ti}].name=this.value" title="Cliquez pour modifier">
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
           <input class="wbs-pct-input" type="number" value="${task.pct}" min="0" max="100" step="0.1" onchange="currentWBS[${pi}].tasks[${ti}].pct=+this.value;renderWBS()" title="Modifier le %">%
-          <span style="font-family:var(--fm);font-size:9.5px;color:var(--sm)">${(taskBgt/1000).toFixed(0)}K</span>
-          <input type="number" value="${task.done}" min="0" max="100" onchange="currentWBS[${pi}].tasks[${ti}].done=+this.value;renderWBS()" title="Avancement %" style="width:42px;padding:2px 5px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:10px;text-align:right;background:var(--bg);outline:none;color:${task.done>=100?'var(--ok)':task.done>0?'var(--wn)':'var(--sm)'}">%
-          <div class="wbs-done-bar"><div class="wbs-done-fill" style="width:${task.done}%;background:${task.done>=100?'var(--ok)':task.done>0?'var(--gold)':'var(--b2)'}"></div></div>
+          <span style="font-family:var(--fm);font-size:9.5px;color:var(--sm-xfg)">${(taskBgt/1000).toFixed(0)}K</span>
+          <input type="number" value="${task.done}" min="0" max="100" onchange="currentWBS[${pi}].tasks[${ti}].done=+this.value;renderWBS()" title="Avancement %" style="width:42px;padding:2px 5px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:10px;text-align:right;background:var(--bg-xbg);outline:none;color:${task.done>=100?'var(--ok-xfg)':task.done>0?'var(--wn-xfg)':'var(--sm-xfg)'}">%
+          <div class="wbs-done-bar"><div class="wbs-done-fill" style="width:${task.done}%;background:${task.done>=100?'var(--ok-xbg)':task.done>0?'var(--gold-xbg)':'var(--b2-xbg)'}"></div></div>
         </div>
         <div class="wbs-actions">
           <button class="del-btn" onclick="removeWBSTask(${pi},${ti})" title="Supprimer">🗑</button>
@@ -1132,16 +1135,16 @@ function renderWBS(){
     return `<div style="margin-bottom:10px">
       <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
         <span style="font-weight:600;color:${p.color}">${i+1}. ${p.name.split('—')[1]?.trim()||p.name.split('PHASE')[1]?.trim().split('—')[1]?.trim()||p.name}</span>
-        <span style="font-family:var(--fm);font-size:11px;color:${avgDone>=100?'var(--ok)':avgDone>0?'var(--gold)':'var(--sm)'}">${avgDone}%</span>
+        <span style="font-family:var(--fm);font-size:11px;color:${avgDone>=100?'var(--ok-xfg)':avgDone>0?'var(--gold-xfg)':'var(--sm-xfg)'}">${avgDone}%</span>
       </div>
-      <div style="height:7px;background:var(--b2);border-radius:4px;overflow:hidden"><div style="height:100%;width:${avgDone}%;background:${avgDone>=100?'var(--ok)':avgDone>0?p.color:'var(--b2)'};transition:width .5s;border-radius:4px"></div></div>
-      <div style="font-family:var(--fm);font-size:10px;color:var(--sm);margin-top:3px">${p.tasks.length} tâches · ${fmtMAD(Math.round(bgt*phasePctTasks/100))}</div>
+      <div style="height:7px;background:var(--b2-xbg);border-radius:4px;overflow:hidden"><div style="height:100%;width:${avgDone}%;background:${avgDone>=100?'var(--ok-xbg)':avgDone>0?p.color:'var(--b2-xfg)'};transition:width .5s;border-radius:4px"></div></div>
+      <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-top:3px">${p.tasks.length} tâches · ${fmtMAD(Math.round(bgt*phasePctTasks/100))}</div>
     </div>`;
   }).join('');
 }
 
 function addWBSPhase(){
-  currentWBS.push({id:'p'+Date.now(),name:'NOUVELLE PHASE — À définir',pct:5,color:'#555',tasks:[]});
+  currentWBS.push({id:'p'+Date.now(),name:'NOUVELLE PHASE — À définir',pct:5,color:'#B7C6BF',tasks:[]});
   renderWBS();
   setTimeout(()=>{const inputs=document.querySelectorAll('.wbs-row.l0 .wbs-name-input');const last=inputs[inputs.length-1];if(last){last.focus();last.select();}},100);
 }
@@ -1207,22 +1210,22 @@ function renderGantt(){
   const rows=ganttTasks.map((t,i)=>{
     const ps=(t.start/maxEnd)*100, pd=(t.dur/maxEnd)*100;
     const bc=t.done?'dn':t.sg?'sg':t.cr?'cr':'nr';
-    return `<tr style="${i%2?'background:var(--bg)':''}${t.sg&&!t.sg_val?';background:rgba(249,115,22,.03)':''}">
-      <td style="font-family:var(--fm);font-size:10px;text-align:center;color:var(--sm)">${t.id}</td>
-      <td><input class="td-input" value="${esc(t.name)}" onchange="ganttTasks[${i}].name=this.value;renderGantt()" style="${t.sg?'font-weight:600;color:var(--wn)':t.cr?'color:var(--er)':''}"></td>
+    return `<tr style="${i%2?'background:var(--bg-xbg)':''}${t.sg&&!t.sg_val?';background:rgba(235,162,112,0.04)':''}">
+      <td style="font-family:var(--fm);font-size:10px;text-align:center;color:var(--sm-xfg)">${t.id}</td>
+      <td><input class="td-input" value="${esc(t.name)}" onchange="ganttTasks[${i}].name=this.value;renderGantt()" style="${t.sg?'font-weight:600;color:var(--wn-xfg)':t.cr?'color:var(--er-xfg)':''}"></td>
       <td><input class="td-num td-input" type="number" value="${t.dur}" min="1" onchange="ganttTasks[${i}].dur=+this.value;renderGantt()" style="width:40px"></td>
       <td><input class="td-num td-input" type="number" value="${t.start}" min="0" onchange="ganttTasks[${i}].start=+this.value;renderGantt()" style="width:40px"></td>
-      <td class="td-num" style="color:var(--sm)">${t.start+t.dur}</td>
+      <td class="td-num" style="color:var(--sm-xfg)">${t.start+t.dur}</td>
       <td class="gantt-bar-cell">
         <div class="gb-wrap" title="Début M${t.start+1} — Fin M${t.start+t.dur}">
           <div class="gb ${bc}" style="left:${ps}%;width:${pd}%"></div>
         </div>
       </td>
-      <td><input class="td-input" type="number" value="${t.cost}" onchange="ganttTasks[${i}].cost=+this.value" style="font-family:var(--fm);font-size:11px;text-align:right;color:var(--gold)"></td>
+      <td><input class="td-input" type="number" value="${t.cost}" onchange="ganttTasks[${i}].cost=+this.value" style="font-family:var(--fm);font-size:11px;text-align:right;color:var(--gold-xfg)"></td>
       <td style="text-align:center">
         <label class="toggle" title="Chemin critique">
           <input type="checkbox" ${t.cr?'checked':''} onchange="ganttTasks[${i}].cr=this.checked;renderGantt()">
-          <span class="tslider" style="${t.cr?'background:var(--er)':''}"></span>
+          <span class="tslider" style="${t.cr?'background:var(--er-xbg)':''}"></span>
         </label>
       </td>
       <td style="text-align:center">
@@ -1236,13 +1239,13 @@ function renderGantt(){
   }).join('');
 
   const addRow=`<tr class="gantt-add-row">
-    <td colspan="10" style="background:var(--bg);padding:8px 10px">
+    <td colspan="10" style="background:var(--bg-xbg);padding:8px 10px">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <input id="ga_name" placeholder="Nom de la nouvelle tâche..." style="flex:2;min-width:160px">
         <input id="ga_dur" type="number" value="2" min="1" placeholder="Durée" style="width:65px">
         <input id="ga_start" type="number" value="0" min="0" placeholder="Déb." style="width:65px">
         <input id="ga_cost" type="number" value="0" placeholder="Coût MAD" style="width:100px">
-        <select id="ga_type" style="padding:5px 8px;border:1.5px solid var(--bd);border-radius:6px;font-family:var(--fb);font-size:11.5px;background:var(--wh);outline:none">
+        <select id="ga_type" style="padding:5px 8px;border:1.5px solid var(--bd-xbd);border-radius:6px;font-family:var(--fb);font-size:11.5px;background:var(--wh-xbg);outline:none">
           <option value="nr">Normal</option>
           <option value="cr">Critique</option>
           <option value="sg">Stop/Go</option>
@@ -1265,7 +1268,7 @@ function renderGantt(){
       <div class="kc"><div class="kc-n r">${crits.length}</div><div class="kc-l">Activités sur chemin critique</div></div>
       <div class="kc"><div class="kc-n b">${fmtMAD(totalCost)}</div><div class="kc-l">Budget total planifié</div></div>
     </div>
-    <div style="padding:10px 14px;background:rgba(30,77,107,.05);border:1px solid rgba(30,77,107,.12);border-radius:8px;font-size:12.5px;color:var(--is)">
+    <div style="padding:10px 14px;background:rgba(79,179,169,0.07);border:1px solid rgba(79,179,169,0.16);border-radius:8px;font-size:12.5px;color:var(--is-xfg)">
       Chemin critique : ${crits.map(t=>t.name.replace('🔀','')).join(' → ')}
     </div>`;
 }
@@ -1297,15 +1300,15 @@ const varOf=t=>((t.b-t.a)/6)**2;
 
 function renderPERT(){
   document.getElementById('pertBody').innerHTML=pertTasks.map((t,i)=>`<tr>
-    <td style="font-family:var(--fm);font-weight:700;color:var(--gold)">
-      <input class="td-input" value="${esc(t.id)}" onchange="pertTasks[${i}].id=this.value.toUpperCase();renderPERTAnalysis()" style="width:32px;font-family:var(--fm);font-weight:700;color:var(--gold);text-align:center">
+    <td style="font-family:var(--fm);font-weight:700;color:var(--gold-xfg)">
+      <input class="td-input" value="${esc(t.id)}" onchange="pertTasks[${i}].id=this.value.toUpperCase();renderPERTAnalysis()" style="width:32px;font-family:var(--fm);font-weight:700;color:var(--gold-xfg);text-align:center">
     </td>
     <td><input class="td-input" value="${esc(t.name)}" onchange="pertTasks[${i}].name=this.value;renderPERTAnalysis()" style="min-width:160px"></td>
-    <td><input class="td-num td-input" type="number" value="${t.a}" min="0.5" step="0.5" onchange="pertTasks[${i}].a=+this.value;refreshPERT(${i})" style="width:55px;background:rgba(26,107,60,.04)"></td>
-    <td><input class="td-num td-input" type="number" value="${t.m}" min="0.5" step="0.5" onchange="pertTasks[${i}].m=+this.value;refreshPERT(${i})" style="width:55px;background:rgba(184,134,42,.04)"></td>
-    <td><input class="td-num td-input" type="number" value="${t.b}" min="0.5" step="0.5" onchange="pertTasks[${i}].b=+this.value;refreshPERT(${i})" style="width:55px;background:rgba(185,28,28,.04)"></td>
-    <td class="td-num" id="pte_${i}" style="color:var(--ac);font-weight:700">${teOf(t).toFixed(2)}</td>
-    <td class="td-num" id="pvar_${i}" style="color:var(--sm)">${varOf(t).toFixed(2)}</td>
+    <td><input class="td-num td-input" type="number" value="${t.a}" min="0.5" step="0.5" onchange="pertTasks[${i}].a=+this.value;refreshPERT(${i})" style="width:55px;background:rgba(92,203,146,0.05)"></td>
+    <td><input class="td-num td-input" type="number" value="${t.m}" min="0.5" step="0.5" onchange="pertTasks[${i}].m=+this.value;refreshPERT(${i})" style="width:55px;background:rgba(226,169,59,0.05)"></td>
+    <td><input class="td-num td-input" type="number" value="${t.b}" min="0.5" step="0.5" onchange="pertTasks[${i}].b=+this.value;refreshPERT(${i})" style="width:55px;background:rgba(234,113,113,0.05)"></td>
+    <td class="td-num" id="pte_${i}" style="color:var(--ac-xfg);font-weight:700">${teOf(t).toFixed(2)}</td>
+    <td class="td-num" id="pvar_${i}" style="color:var(--sm-xfg)">${varOf(t).toFixed(2)}</td>
     <td><input class="td-input" value="${esc(t.pred)}" onchange="pertTasks[${i}].pred=this.value;renderPERTAnalysis()" placeholder="A,B" style="width:65px;font-family:var(--fm);font-size:11px"></td>
     <td><button class="del-btn" onclick="pertTasks.splice(${i},1);renderPERT()">🗑</button></td>
   </tr>`).join('');
@@ -1340,12 +1343,12 @@ function renderPERTAnalysis(){
       <div class="kc"><div class="kc-n b">${sd.toFixed(2)}</div><div class="kc-l">Écart-type σ</div></div>
       <div class="kc"><div class="kc-n r">${(total_te+2*sd).toFixed(0)}</div><div class="kc-l">Durée max. (95% confiance)</div></div>
     </div>
-    <div style="padding:11px 14px;background:var(--gp);border:1px solid rgba(184,134,42,.2);border-radius:9px;font-size:12.5px;color:var(--is);margin-top:10px">
+    <div style="padding:11px 14px;background:var(--gp-xbg);border:1px solid rgba(226,169,59,0.26);border-radius:9px;font-size:12.5px;color:var(--is-xfg);margin-top:10px">
       <div style="margin-bottom:5px">📊 <strong>Fourchette 68% (±1σ) :</strong> ${(total_te-sd).toFixed(0)} → ${(total_te+sd).toFixed(0)} mois</div>
       <div style="margin-bottom:5px">📊 <strong>Fourchette 95% (±2σ) :</strong> ${(total_te-2*sd).toFixed(0)} → ${(total_te+2*sd).toFixed(0)} mois</div>
-      <div style="color:var(--er);font-weight:600">⚠ Durée prudente à retenir : <strong>${(total_te+2*sd).toFixed(0)} mois</strong></div>
+      <div style="color:var(--er-xfg);font-weight:600">⚠ Durée prudente à retenir : <strong>${(total_te+2*sd).toFixed(0)} mois</strong></div>
     </div>
-    <div style="margin-top:10px;padding:9px 12px;background:rgba(30,77,107,.05);border:1px solid rgba(30,77,107,.12);border-radius:8px;font-size:11.5px;color:var(--is)">
+    <div style="margin-top:10px;padding:9px 12px;background:rgba(79,179,169,0.07);border:1px solid rgba(79,179,169,0.16);border-radius:8px;font-size:11.5px;color:var(--is-xfg)">
       <strong>Formules :</strong> TE = (a + 4m + b) / 6 &nbsp;·&nbsp; σ² = ((b−a)/6)² &nbsp;·&nbsp; Durée totale = Σ TE chemin critique
     </div>`;
 }
@@ -1359,14 +1362,14 @@ function renderPERTNetwork(){
   const W=860,H=220;
   const xP=id=>((levs[id]||0)/(maxLv||1))*780+40;
   const yP=id=>{const l=levs[id]||0,cnt=lvCnt[l]||1,idx=lvIdx[id]||0;return (idx+1)/(cnt+1)*200+20;};
-  const cols=['#1E4D6B','#1A6B3C','#B8862A','#7A3560','#C05820','#0E4D4D','#4D3500','#3D1A6B','#6B1A1A','#1A506B'];
+  const cols=['#4FB3A9','#5CCB92','#E2A93B','#D289B6','#E89C73','#75E6E6','#E7B955','#A77CDF','#DF7C7C','#7CBEDF'];
   let s=`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 Z" fill="var(--sm)"/></marker></defs>`;
-  acts.forEach(a=>{(a.pred?a.pred.split(',').map(p=>p.trim()).filter(p=>p):[]).forEach(pid=>{if(levs[pid]===undefined)return;const x1=xP(pid),y1=yP(pid),x2=xP(a.id),y2=yP(a.id);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(0,0,0,.12)" stroke-width="1.8" marker-end="url(#arr)"/>`;});});
+  acts.forEach(a=>{(a.pred?a.pred.split(',').map(p=>p.trim()).filter(p=>p):[]).forEach(pid=>{if(levs[pid]===undefined)return;const x1=xP(pid),y1=yP(pid),x2=xP(a.id),y2=yP(a.id);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,0.11)" stroke-width="1.8" marker-end="url(#arr)"/>`;});});
   acts.forEach((a,i)=>{const x=xP(a.id),y=yP(a.id),r=24,col=cols[i%cols.length];
     s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="white" stroke-width="2"/>
-    <text x="${x}" y="${y-5}" text-anchor="middle" font-family="'Syne'" font-size="12" font-weight="800" fill="white">${a.id}</text>
-    <text x="${x}" y="${y+8}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="rgba(255,255,255,.8)">TE=${teOf(a).toFixed(1)}</text>
-    <text x="${x}" y="${y+r+13}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="7" fill="var(--sm)">${a.name.substring(0,18)}</text>`;
+    <text x="${x}" y="${y-5}" text-anchor="middle" font-family="'Bricolage Grotesque'" font-size="12" font-weight="800" fill="white">${a.id}</text>
+    <text x="${x}" y="${y+8}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="rgba(255,255,255,0.8)">TE=${teOf(a).toFixed(1)}</text>
+    <text x="${x}" y="${y+r+13}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="7" fill="var(--sm-xfg)">${a.name.substring(0,18)}</text>`;
   });
   document.getElementById('pertSvg').innerHTML=s;
 }
@@ -1384,11 +1387,11 @@ let risks=[
 ];
 
 const RISK_COLS=[
-  ['#86EFAC','#86EFAC','#FBBF24','#F87171','#F87171'],
-  ['#86EFAC','#FBBF24','#FBBF24','#F87171','#F87171'],
-  ['#86EFAC','#FBBF24','#FBBF24','#FBBF24','#F87171'],
-  ['#86EFAC','#86EFAC','#FBBF24','#FBBF24','#F87171'],
-  ['#86EFAC','#86EFAC','#86EFAC','#FBBF24','#FBBF24'],
+  ['#86EFAC','#86EFAC','#E7BE55','#F87171','#F87171'],
+  ['#86EFAC','#E7BE55','#E7BE55','#F87171','#F87171'],
+  ['#86EFAC','#E7BE55','#E7BE55','#E7BE55','#F87171'],
+  ['#86EFAC','#86EFAC','#E7BE55','#E7BE55','#F87171'],
+  ['#86EFAC','#86EFAC','#86EFAC','#E7BE55','#E7BE55'],
 ];
 
 function renderRiskMatrix(){
@@ -1399,7 +1402,7 @@ function renderRiskMatrix(){
       cells+=`<div class="rc" style="background:${RISK_COLS[p-1][i-1]}" title="P${p}×I${i} — Score ${s}" onclick="document.getElementById('r_prob').value=${p};document.getElementById('r_impact').value=${i}">
         <div class="rc-score">${s}</div>
         <div class="rc-risks">${rs.map(r=>r.d.substring(0,10)).join('\n')}</div>
-        ${rs.length?`<div style="font-size:8px;font-weight:700;background:rgba(0,0,0,.15);border-radius:2px;padding:1px 3px;margin-top:2px">${rs.length}▲</div>`:''}
+        ${rs.length?`<div style="font-size:8px;font-weight:700;background:rgba(255,255,255,0.14);border-radius:2px;padding:1px 3px;margin-top:2px">${rs.length}▲</div>`:''}
       </div>`;
     }
   }
@@ -1421,18 +1424,18 @@ function renderRiskTable(){
   document.getElementById('riskTable').innerHTML=sorted.map((r,idx)=>{
     const score=r.p*r.i, emv=Math.round((r.p/5)*r.fin), prov=Math.round(emv*1.2);
     const ri=risks.findIndex(x=>x.id===r.id);
-    return `<tr style="${idx%2?'background:var(--bg)':''}">
+    return `<tr style="${idx%2?'background:var(--bg-xbg)':''}">
       <td class="td-num">${r.id}</td>
       <td><input class="td-input" value="${esc(r.d)}" onchange="risks[${ri}].d=this.value" style="min-width:200px"></td>
-      <td class="td-num"><select style="padding:2px 4px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:10px;background:var(--bg);outline:none" onchange="risks[${ri}].p=+this.value;renderRiskMatrix();renderRiskTable()">${[1,2,3,4,5].map(n=>`<option ${r.p===n?'selected':''}>${n}</option>`).join('')}</select></td>
-      <td class="td-num"><select style="padding:2px 4px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:10px;background:var(--bg);outline:none" onchange="risks[${ri}].i=+this.value;renderRiskMatrix();renderRiskTable()">${[1,2,3,4,5].map(n=>`<option ${r.i===n?'selected':''}>${n}</option>`).join('')}</select></td>
-      <td style="text-align:center;font-family:var(--fm);font-weight:800;color:${score>=15?'var(--er)':score>=8?'var(--wn)':'var(--ok)'}">${score}</td>
+      <td class="td-num"><select style="padding:2px 4px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:10px;background:var(--bg-xbg);outline:none" onchange="risks[${ri}].p=+this.value;renderRiskMatrix();renderRiskTable()">${[1,2,3,4,5].map(n=>`<option ${r.p===n?'selected':''}>${n}</option>`).join('')}</select></td>
+      <td class="td-num"><select style="padding:2px 4px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:10px;background:var(--bg-xbg);outline:none" onchange="risks[${ri}].i=+this.value;renderRiskMatrix();renderRiskTable()">${[1,2,3,4,5].map(n=>`<option ${r.i===n?'selected':''}>${n}</option>`).join('')}</select></td>
+      <td style="text-align:center;font-family:var(--fm);font-weight:800;color:${score>=15?'var(--er-xfg)':score>=8?'var(--wn-xfg)':'var(--ok-xfg)'}">${score}</td>
       <td>${pri(score)}</td>
-      <td style="font-family:var(--fm);font-size:10.5px;color:var(--er)">${emv.toLocaleString('fr-FR')}</td>
-      <td><select style="padding:2px 4px;border:1px solid var(--bd);border-radius:5px;font-size:10px;background:var(--bg);outline:none" onchange="risks[${ri}].cat=this.value">${['Financier','Technique','Administratif','RH & Social','Environnemental','Marché'].map(c=>`<option ${r.cat===c?'selected':''}>${c}</option>`).join('')}</select></td>
-      <td><select style="padding:2px 4px;border:1px solid var(--bd);border-radius:5px;font-size:10px;background:var(--bg);outline:none" onchange="risks[${ri}].resp=this.value">${['Éviter','Transférer','Atténuer','Accepter'].map(c=>`<option ${r.resp===c?'selected':''}>${c}</option>`).join('')}</select></td>
+      <td style="font-family:var(--fm);font-size:10.5px;color:var(--er-xfg)">${emv.toLocaleString('fr-FR')}</td>
+      <td><select style="padding:2px 4px;border:1px solid var(--bd-xbd);border-radius:5px;font-size:10px;background:var(--bg-xbg);outline:none" onchange="risks[${ri}].cat=this.value">${['Financier','Technique','Administratif','RH & Social','Environnemental','Marché'].map(c=>`<option ${r.cat===c?'selected':''}>${c}</option>`).join('')}</select></td>
+      <td><select style="padding:2px 4px;border:1px solid var(--bd-xbd);border-radius:5px;font-size:10px;background:var(--bg-xbg);outline:none" onchange="risks[${ri}].resp=this.value">${['Éviter','Transférer','Atténuer','Accepter'].map(c=>`<option ${r.resp===c?'selected':''}>${c}</option>`).join('')}</select></td>
       <td><input class="td-input" value="${esc(r.owner)}" onchange="risks[${ri}].owner=this.value" style="width:70px;font-family:var(--fm);font-size:10.5px"></td>
-      <td style="font-family:var(--fm);font-size:10.5px;color:var(--wn)">${prov.toLocaleString('fr-FR')}</td>
+      <td style="font-family:var(--fm);font-size:10.5px;color:var(--wn-xfg)">${prov.toLocaleString('fr-FR')}</td>
       <td><button class="del-btn" onclick="risks=risks.filter(x=>x.id!==${r.id});renderRiskMatrix();renderRiskTable()">🗑</button></td>
     </tr>`;
   }).join('');
@@ -1464,8 +1467,8 @@ function calcBurn(){
       <div class="kc"><div class="kc-n gold">${fmtMAD(spend)}</div><div class="kc-l">Dépenses réelles / mois</div></div>
       <div class="kc"><div class="kc-n b">${fmtMAD(planned)}</div><div class="kc-l">Budget prévu / mois</div></div>
     </div>
-    ${runway<3?`<div class="burn-alert" style="background:rgba(185,28,28,.07);border:1px solid rgba(185,28,28,.2)"><span style="font-size:22px">🚨</span><div style="font-size:13px;color:var(--er)"><strong>ALERTE CRITIQUE :</strong> Trésorerie pour seulement ${runway.toFixed(1)} mois — Action immédiate requise.</div></div>`:''}
-    ${runway>=3&&runway<6?`<div class="burn-alert" style="background:rgba(192,88,32,.07);border:1px solid rgba(192,88,32,.2)"><span style="font-size:22px">⚠️</span><div style="font-size:13px;color:var(--wn)"><strong>ATTENTION :</strong> Runway de ${runway.toFixed(1)} mois — Prévoyez un financement complémentaire.</div></div>`:''}`;
+    ${runway<3?`<div class="burn-alert" style="background:rgba(234,113,113,0.09);border:1px solid rgba(234,113,113,0.26)"><span style="font-size:22px">🚨</span><div style="font-size:13px;color:var(--er-xfg)"><strong>ALERTE CRITIQUE :</strong> Trésorerie pour seulement ${runway.toFixed(1)} mois — Action immédiate requise.</div></div>`:''}
+    ${runway>=3&&runway<6?`<div class="burn-alert" style="background:rgba(232,156,115,0.09);border:1px solid rgba(232,156,115,0.26)"><span style="font-size:22px">⚠️</span><div style="font-size:13px;color:var(--wn-xfg)"><strong>ATTENTION :</strong> Runway de ${runway.toFixed(1)} mois — Prévoyez un financement complémentaire.</div></div>`:''}`;
   drawBurn(cash,spend,extra);
 }
 
@@ -1478,21 +1481,21 @@ function drawBurn(cash,spend,extra){
   const maxV=Math.max(cash,cash+extra);
   const tx=i=>i/maxM*(W-PL-10)+PL, ty=v=>PT+(H-PT-PB)*(1-v/maxV);
   const cashout=Math.ceil(cash/spend),cashout2=extra?Math.ceil((cash+extra)/spend):null;
-  const col=cash/spend<3?'#B91C1C':cash/spend<6?'#F97316':'#1A6B3C';
-  let s=`<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#DDD" stroke-width="1.5"/>
-    <line x1="${PL}" y1="${H-PB}" x2="${W-10}" y2="${H-PB}" stroke="#DDD" stroke-width="1.5"/>`;
+  const col=cash/spend<3?'#EA7171':cash/spend<6?'#EBA270':'#5CCB92';
+  let s=`<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#14211D" stroke-width="1.5"/>
+    <line x1="${PL}" y1="${H-PB}" x2="${W-10}" y2="${H-PB}" stroke="#14211D" stroke-width="1.5"/>`;
   if(pts2){
     const gp2=`${pts2.map((v,i)=>`${i?'L':'M'}${tx(i).toFixed(1)},${ty(v).toFixed(1)}`).join(' ')} L${tx(maxM)},${ty(0)} L${tx(0)},${ty(0)} Z`;
-    s+=`<path d="${gp2}" fill="rgba(30,77,107,.08)"/>`;
-    s+=`<path d="${pts2.map((v,i)=>`${i?'L':'M'}${tx(i).toFixed(1)},${ty(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#1E4D6B" stroke-width="2" stroke-dasharray="6,3" opacity=".7"/>`;
+    s+=`<path d="${gp2}" fill="rgba(79,179,169,0.1)"/>`;
+    s+=`<path d="${pts2.map((v,i)=>`${i?'L':'M'}${tx(i).toFixed(1)},${ty(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#4FB3A9" stroke-width="2" stroke-dasharray="6,3" opacity=".7"/>`;
   }
   const gp=`${pts1.map((v,i)=>`${i?'L':'M'}${tx(i).toFixed(1)},${ty(v).toFixed(1)}`).join(' ')} L${tx(maxM)},${ty(0)} L${tx(0)},${ty(0)} Z`;
   s+=`<defs><linearGradient id="bGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="${col}" stop-opacity=".25"/><stop offset="100%" stop-color="${col}" stop-opacity=".03"/></linearGradient></defs>
     <path d="${gp}" fill="url(#bGrad)"/>
     <path d="${pts1.map((v,i)=>`${i?'L':'M'}${tx(i).toFixed(1)},${ty(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
-  if(cashout<=maxM) s+=`<line x1="${tx(cashout)}" y1="${PT}" x2="${tx(cashout)}" y2="${H-PB}" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,3"/><text x="${tx(cashout)}" y="${PT+10}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="#B91C1C">M${cashout} — Cash Out</text>`;
-  if(cashout2&&cashout2<=maxM) s+=`<line x1="${tx(cashout2)}" y1="${PT}" x2="${tx(cashout2)}" y2="${H-PB}" stroke="#1E4D6B" stroke-width="1.5" stroke-dasharray="4,3"/><text x="${tx(cashout2)}" y="${PT+20}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="#1E4D6B">M${cashout2} — avec refinanc.</text>`;
-  Array.from({length:Math.min(maxM,8)},(_,i)=>s+=`<text x="${tx(Math.floor(i*maxM/7)).toFixed(0)}" y="${H-PB+14}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="7" fill="#999">M${Math.floor(i*maxM/7)}</text>`);
+  if(cashout<=maxM) s+=`<line x1="${tx(cashout)}" y1="${PT}" x2="${tx(cashout)}" y2="${H-PB}" stroke="#EA7171" stroke-width="1.5" stroke-dasharray="4,3"/><text x="${tx(cashout)}" y="${PT+10}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="#EA7171">M${cashout} — Cash Out</text>`;
+  if(cashout2&&cashout2<=maxM) s+=`<line x1="${tx(cashout2)}" y1="${PT}" x2="${tx(cashout2)}" y2="${H-PB}" stroke="#4FB3A9" stroke-width="1.5" stroke-dasharray="4,3"/><text x="${tx(cashout2)}" y="${PT+20}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="#4FB3A9">M${cashout2} — avec refinanc.</text>`;
+  Array.from({length:Math.min(maxM,8)},(_,i)=>s+=`<text x="${tx(Math.floor(i*maxM/7)).toFixed(0)}" y="${H-PB+14}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="7" fill="#9DB0A8">M${Math.floor(i*maxM/7)}</text>`);
   svg.innerHTML=s;
 }
 
@@ -1515,7 +1518,7 @@ function renderStopGo(){
         <div class="sg-name">${sg.name}</div>
         <div class="sg-impact">📍 ${sg.phase} &nbsp;·&nbsp; ⏱ Délai administratif estimé : ${sg.delay} semaines</div>
         <div class="sg-impact" style="margin-top:3px">⚡ Impact si non validé : ${sg.impact}</div>
-        ${sg.overruled?`<div style="font-size:11px;color:var(--er);font-family:var(--fm);margin-top:4px;font-weight:600">⚠ OVERRULE ACTIVÉ — Décision forcée — Dette Technique enregistrée (-10 pts Health Score)</div>`:''}
+        ${sg.overruled?`<div style="font-size:11px;color:var(--er-xfg);font-family:var(--fm);margin-top:4px;font-weight:600">⚠ OVERRULE ACTIVÉ — Décision forcée — Dette Technique enregistrée (-10 pts Health Score)</div>`:''}
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0">
         <label class="toggle" title="${sg.validated?'Validé — cliquer pour invalider':'Non validé — cliquer pour valider'}">

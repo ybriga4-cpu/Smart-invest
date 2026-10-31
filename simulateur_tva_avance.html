@@ -4,65 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulateur TVA — Smart-Invest.ia · CGI 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --gold:#B8862A; --gl:#F0C460; --gp:#FBF3DE;
-  --ink:#0E0E0C; --im:#2A2A24; --is:#44443C; --sm:#7A7A70;
-  --bg:#F4F3EE; --b2:#EBEBDF; --wh:#FFFFFE;
-  --ac:#1E4D6B; --ok:#1A6B3C; --er:#B91C1C; --wn:#C05820;
-  --bd:rgba(0,0,0,.09);
-  --ft:'Syne',sans-serif; --fb:'DM Sans',sans-serif; --fm:'JetBrains Mono',monospace;
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B; --gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B; --gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D; --im:#EAF0EC;--im-xbg:#101E1A;--im-xfg:#EAF0EC;--im-xbd:#3E544D; --is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D; --sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
+  --bg:#0F1816;--bg-xbg:#0F1816;--bg-xfg:#F4F3EE;--bg-xbd:#2A3B36; --b2:#121E1A;--b2-xbg:#121E1A;--b2-xfg:#EBEBDF;--b2-xbd:#2A3B36; --wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
+  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9; --ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92; --er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C; --wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;
+  --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
+  --ft:'Bricolage Grotesque',sans-serif; --fb:'IBM Plex Sans',sans-serif; --fm:'JetBrains Mono',monospace;
   /* Button palette */
-  --btn-20:#1C3A5B; --btn-20-h:#22466e; --btn-20-t:#fff;
-  --btn-10:#1A5C2A; --btn-10-h:#207332; --btn-10-t:#fff;
-  --btn-exo:#7B3800; --btn-exo-h:#9a4500; --btn-exo-t:#fff;
-  --btn-0:#4A1070; --btn-0-h:#5d1490; --btn-0-t:#fff;
+  --btn-20:#82ABD9;--btn-20-xbg:#1C3A5B;--btn-20-xfg:#82ABD9;--btn-20-xbd:#5089C9; --btn-20-h:#82ABD8;--btn-20-h-xbg:#22466e;--btn-20-h-xfg:#82ABD8;--btn-20-h-xbd:#5089C9; --btn-20-t:#16231F;--btn-20-t-xbg:#16231F;--btn-20-t-xfg:#FFFFFF;--btn-20-t-xbd:#2A3B36;
+  --btn-10:#80DB96;--btn-10-xbg:#1A5C2A;--btn-10-xfg:#80DB96;--btn-10-xbd:#4CCC6B; --btn-10-h:#7FDB93;--btn-10-h-xbg:#207332;--btn-10-h-xfg:#7FDB93;--btn-10-h-xbd:#4BCD68; --btn-10-t:#16231F;--btn-10-t-xbg:#16231F;--btn-10-t-xfg:#FFFFFF;--btn-10-t-xbd:#2A3B36;
+  --btn-exo:#EBA870;--btn-exo-xbg:#7B3800;--btn-exo-xfg:#EBA870;--btn-exo-xbd:#DD853C; --btn-exo-h:#EBA770;--btn-exo-h-xbg:#9a4500;--btn-exo-h-xfg:#EBA770;--btn-exo-h-xbd:#DD843C; --btn-exo-t:#16231F;--btn-exo-t-xbg:#16231F;--btn-exo-t-xfg:#FFFFFF;--btn-exo-t-xbd:#2A3B36;
+  --btn-0:#BA70EB;--btn-0-xbg:#4A1070;--btn-0-xfg:#BA70EB;--btn-0-xbd:#9D3CDD; --btn-0-h:#B870EB;--btn-0-h-xbg:#5C188B;--btn-0-h-xfg:#B870EB;--btn-0-h-xbd:#9B3CDD; --btn-0-t:#16231F;--btn-0-t-xbg:#16231F;--btn-0-t-xfg:#FFFFFF;--btn-0-t-xbd:#2A3B36;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
 
 /* ── HEADER ── */
-.header{position:sticky;top:0;z-index:50;height:54px;background:rgba(14,14,12,.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(184,134,42,.22)}
+.header{position:sticky;top:0;z-index:50;height:54px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(226,169,59,0.29)}
 .hl{display:flex;align-items:center;gap:12px}
-.back{font-size:11px;color:rgba(255,255,255,.38);text-decoration:none;transition:color .2s}.back:hover{color:var(--gl)}
-.logo{font-family:var(--ft);font-size:15px;font-weight:800;color:#fff}.logo span{color:var(--gl)}
-.h-badge{font-family:var(--fm);font-size:9.5px;color:var(--gl);background:rgba(184,134,42,.14);border:1px solid rgba(184,134,42,.28);padding:3px 9px;border-radius:100px;letter-spacing:.04em}
-.h-disc{font-size:10.5px;color:rgba(255,255,255,.22);font-family:var(--fm)}
-.h-new{font-family:var(--fm);font-size:9px;color:#fff;background:#B91C1C;padding:2px 7px;border-radius:4px;letter-spacing:.04em;animation:pulse 2.5s ease-in-out infinite}
+.back{font-size:11px;color:rgba(255,255,255,0.38);text-decoration:none;transition:color .2s}.back:hover{color:var(--gl-xfg)}
+.logo{font-family:var(--ft);font-size:15px;font-weight:800;color:#FFFFFF}.logo span{color:var(--gl-xfg)}
+.h-badge{font-family:var(--fm);font-size:9.5px;color:var(--gl-xfg);background:rgba(226,169,59,0.18);border:1px solid rgba(226,169,59,0.36);padding:3px 9px;border-radius:100px;letter-spacing:.04em}
+.h-disc{font-size:10.5px;color:rgba(255,255,255,0.22);font-family:var(--fm)}
+.h-new{font-family:var(--fm);font-size:9px;color:#FFFFFF;background:#8B1818;padding:2px 7px;border-radius:4px;letter-spacing:.04em;animation:pulse 2.5s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
 
 /* ── PAGE ── */
 .page{max-width:1200px;margin:0 auto;padding:28px 28px 80px}
 .page-title{font-family:var(--ft);font-size:24px;font-weight:800;margin-bottom:5px}
-.page-title span{color:var(--gold)}
-.page-sub{font-size:13px;color:var(--sm);margin-bottom:10px;line-height:1.65}
-.reform-banner{background:linear-gradient(90deg,rgba(185,28,28,.08),rgba(185,28,28,.03));border:1px solid rgba(185,28,28,.2);border-left:3px solid var(--er);border-radius:9px;padding:10px 14px;margin-bottom:22px;font-size:12px;color:var(--er);line-height:1.55}
+.page-title span{color:var(--gold-xfg)}
+.page-sub{font-size:13px;color:var(--sm-xfg);margin-bottom:10px;line-height:1.65}
+.reform-banner{background:linear-gradient(90deg,rgba(234,113,113,0.1),rgba(234,113,113,0.04));border:1px solid rgba(234,113,113,0.26);border-left:3px solid var(--er-xbd);border-radius:9px;padding:10px 14px;margin-bottom:22px;font-size:12px;color:var(--er-xfg);line-height:1.55}
 .reform-banner strong{font-weight:700}
 
 /* ── TABS ── */
 .tabs{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
-.tab{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .22s;font-family:var(--fb);display:flex;align-items:center;gap:8px;white-space:nowrap;letter-spacing:.01em;box-shadow:0 2px 8px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.tab{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .22s;font-family:var(--fb);display:flex;align-items:center;gap:8px;white-space:nowrap;letter-spacing:.01em;box-shadow:0 2px 8px rgba(0,0,0,0.12);position:relative;overflow:hidden}
 .tab::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .2s}
-.tab:hover::after{background:rgba(255,255,255,.12)}
+.tab:hover::after{background:rgba(255,255,255,0.12)}
 .tab .tab-icon{font-size:15px;line-height:1}
 /* Tab 1 — Calculateur — gold/amber */
-.tab-calcul{background:linear-gradient(135deg,#B8862A 0%,#d4a034 100%);color:#1a1000}
-.tab-calcul.active{box-shadow:0 4px 18px rgba(184,134,42,.5),0 0 0 2px rgba(184,134,42,.3)}
-.tab-calcul:not(.active){opacity:.72;transform:translateY(1px);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tab-calcul{background:linear-gradient(135deg,#1D6A64 0%,#775B22 100%);color:#E7AF55}
+.tab-calcul.active{box-shadow:0 4px 18px rgba(184,134,42,0.5),0 0 0 2px rgba(184,134,42,0.3)}
+.tab-calcul:not(.active){opacity:.72;transform:translateY(1px);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
 /* Tab 2 — Prorata — blue */
-.tab-prorata{background:linear-gradient(135deg,#1C3A5B 0%,#2a527a 100%);color:#fff}
-.tab-prorata.active{box-shadow:0 4px 18px rgba(28,58,91,.5),0 0 0 2px rgba(28,58,91,.3)}
-.tab-prorata:not(.active){opacity:.72;transform:translateY(1px);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tab-prorata{background:linear-gradient(135deg,#1C3A5B 0%,#2A5279 100%);color:#FFFFFF}
+.tab-prorata.active{box-shadow:0 4px 18px rgba(28,58,91,0.5),0 0 0 2px rgba(28,58,91,0.3)}
+.tab-prorata:not(.active){opacity:.72;transform:translateY(1px);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
 /* Tab 3 — Régimes — green */
-.tab-regimes{background:linear-gradient(135deg,#1A5C2A 0%,#227a38 100%);color:#fff}
-.tab-regimes.active{box-shadow:0 4px 18px rgba(26,92,42,.5),0 0 0 2px rgba(26,92,42,.3)}
-.tab-regimes:not(.active){opacity:.72;transform:translateY(1px);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tab-regimes{background:linear-gradient(135deg,#1A5C2A 0%,#227a38 100%);color:#FFFFFF}
+.tab-regimes.active{box-shadow:0 4px 18px rgba(26,92,42,0.5),0 0 0 2px rgba(26,92,42,0.3)}
+.tab-regimes:not(.active){opacity:.72;transform:translateY(1px);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
 /* Tab 4 — Exonérations — violet */
-.tab-exo{background:linear-gradient(135deg,#4A1070 0%,#6d18a3 100%);color:#fff}
-.tab-exo.active{box-shadow:0 4px 18px rgba(74,16,112,.5),0 0 0 2px rgba(74,16,112,.3)}
-.tab-exo:not(.active){opacity:.72;transform:translateY(1px);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tab-exo{background:linear-gradient(135deg,#4A1070 0%,#5E188B 100%);color:#FFFFFF}
+.tab-exo.active{box-shadow:0 4px 18px rgba(74,16,112,0.5),0 0 0 2px rgba(74,16,112,0.3)}
+.tab-exo:not(.active){opacity:.72;transform:translateY(1px);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
 .tab-panel{display:none}.tab-panel.show{display:block}
 
 /* ── GRID ── */
@@ -70,27 +69,27 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 @media(max-width:860px){.sim-panel{grid-template-columns:1fr}}
 
 /* ── CARDS ── */
-.card{background:var(--wh);border:1px solid var(--bd);border-radius:13px;padding:20px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.card{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:13px;padding:20px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
 .card-title{font-family:var(--ft);font-size:13px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ct-badge{font-family:var(--fm);font-size:8.5px;padding:2px 7px;border-radius:100px;background:var(--gp);color:var(--gold);border:1px solid rgba(184,134,42,.2)}
+.ct-badge{font-family:var(--fm);font-size:8.5px;padding:2px 7px;border-radius:100px;background:var(--gp-xbg);color:var(--gold-xfg);border:1px solid rgba(226,169,59,0.26)}
 
 /* ── FORM ── */
 .fg{margin-bottom:13px}
-.fg label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--is);margin-bottom:4px;text-transform:uppercase;font-family:var(--fm)}
-.fg input,.fg select{width:100%;padding:9px 12px;border:1.5px solid var(--bd);border-radius:8px;font-family:var(--fb);font-size:13.5px;color:var(--ink);background:var(--bg);outline:none;transition:border-color .2s}
-.fg input:focus,.fg select:focus{border-color:var(--gold);background:var(--wh)}
-.fg .hint{font-size:10.5px;color:var(--sm);margin-top:3px;font-family:var(--fm)}
+.fg label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--is-xfg);margin-bottom:4px;text-transform:uppercase;font-family:var(--fm)}
+.fg input,.fg select{width:100%;padding:9px 12px;border:1.5px solid var(--bd-xbd);border-radius:8px;font-family:var(--fb);font-size:13.5px;color:var(--ink-xfg);background:var(--bg-xbg);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus{border-color:var(--gold-xbd);background:var(--wh-xbg)}
+.fg .hint{font-size:10.5px;color:var(--sm-xfg);margin-top:3px;font-family:var(--fm)}
 .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 
 /* ── TOGGLE ── */
-.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd);font-size:12.5px;color:var(--is)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd-xbd);font-size:12.5px;color:var(--is-xfg)}
 .toggle-row:last-child{border:none}
 .tgl{position:relative;width:36px;height:20px;cursor:pointer;flex-shrink:0}
 .tgl input{opacity:0;width:0;height:0;position:absolute}
-.tgl-bg{position:absolute;inset:0;background:var(--b2);border-radius:10px;transition:.22s}
-.tgl-bg::before{content:'';position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:var(--sm);border-radius:50%;transition:.22s}
-.tgl input:checked+.tgl-bg{background:var(--ok)}
-.tgl input:checked+.tgl-bg::before{transform:translateX(16px);background:#fff}
+.tgl-bg{position:absolute;inset:0;background:var(--b2-xbg);border-radius:10px;transition:.22s}
+.tgl-bg::before{content:'';position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:var(--sm-xbg);border-radius:50%;transition:.22s}
+.tgl input:checked+.tgl-bg{background:var(--ok-xbg)}
+.tgl input:checked+.tgl-bg::before{transform:translateX(16px);background:#16231F}
 
 /* ── RATE CARDS ── */
 .rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
@@ -98,24 +97,24 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 .rate-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .22s}
 .rate-card:hover::before{opacity:.08}
 /* 20% - deep navy */
-.rc-20{background:linear-gradient(135deg,var(--btn-20) 0%,#2a527a 100%);color:#fff}
-.rc-20::before{background:#fff}
-.rc-20.selected{box-shadow:0 0 0 3px rgba(28,58,91,.35),0 4px 14px rgba(28,58,91,.4)}
+.rc-20{background:linear-gradient(135deg,var(--btn-20-xbg) 0%,#2A5279 100%);color:#FFFFFF}
+.rc-20::before{background:#16231F}
+.rc-20.selected{box-shadow:0 0 0 3px rgba(28,58,91,0.35),0 4px 14px rgba(28,58,91,0.4)}
 .rc-20:not(.selected){opacity:.7;transform:scale(.97)}
 /* 10% - forest green */
-.rc-10{background:linear-gradient(135deg,var(--btn-10) 0%,#227a38 100%);color:#fff}
-.rc-10::before{background:#fff}
-.rc-10.selected{box-shadow:0 0 0 3px rgba(26,92,42,.35),0 4px 14px rgba(26,92,42,.4)}
+.rc-10{background:linear-gradient(135deg,var(--btn-10-xbg) 0%,#227a38 100%);color:#FFFFFF}
+.rc-10::before{background:#16231F}
+.rc-10.selected{box-shadow:0 0 0 3px rgba(26,92,42,0.35),0 4px 14px rgba(26,92,42,0.4)}
 .rc-10:not(.selected){opacity:.7;transform:scale(.97)}
 /* 0% Export - violet */
-.rc-0{background:linear-gradient(135deg,var(--btn-0) 0%,#6d18a3 100%);color:#fff}
-.rc-0::before{background:#fff}
-.rc-0.selected{box-shadow:0 0 0 3px rgba(74,16,112,.35),0 4px 14px rgba(74,16,112,.4)}
+.rc-0{background:linear-gradient(135deg,var(--btn-0-xbg) 0%,#5E188B 100%);color:#FFFFFF}
+.rc-0::before{background:#16231F}
+.rc-0.selected{box-shadow:0 0 0 3px rgba(74,16,112,0.35),0 4px 14px rgba(74,16,112,0.4)}
 .rc-0:not(.selected){opacity:.7;transform:scale(.97)}
 /* Exo - amber */
-.rc-exo{background:linear-gradient(135deg,#7B3800 0%,#9e5000 100%);color:#fff}
-.rc-exo::before{background:#fff}
-.rc-exo.selected{box-shadow:0 0 0 3px rgba(123,56,0,.35),0 4px 14px rgba(123,56,0,.4)}
+.rc-exo{background:linear-gradient(135deg,#7B3800 0%,#9e5000 100%);color:#FFFFFF}
+.rc-exo::before{background:#16231F}
+.rc-exo.selected{box-shadow:0 0 0 3px rgba(123,56,0,0.35),0 4px 14px rgba(123,56,0,0.4)}
 .rc-exo:not(.selected){opacity:.7;transform:scale(.97)}
 
 .rate-card.selected{opacity:1;transform:scale(1)}
@@ -124,54 +123,54 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 .rc-ref{font-family:var(--fm);font-size:8.5px;opacity:.65;margin-top:2px}
 
 /* ── RESULTS ── */
-.result-hero{background:linear-gradient(140deg,rgba(14,14,12,.97) 0%,rgba(28,58,91,.9) 100%);border-radius:13px;padding:22px;color:#fff;margin-bottom:14px}
-.rh-title{font-family:var(--fm);font-size:9.5px;color:rgba(255,255,255,.4);letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
-.rh-amount{font-family:var(--ft);font-size:38px;font-weight:800;color:var(--gl);line-height:1;margin-bottom:3px}
-.rh-sub{font-size:11.5px;color:rgba(255,255,255,.4)}
-.result-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.result-hero{background:linear-gradient(140deg,rgba(8,16,15,0.97) 0%,rgba(28,58,91,0.9) 100%);border-radius:13px;padding:22px;color:#FFFFFF;margin-bottom:14px}
+.rh-title{font-family:var(--fm);font-size:9.5px;color:rgba(255,255,255,0.4);letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+.rh-amount{font-family:var(--ft);font-size:38px;font-weight:800;color:var(--gl-xfg);line-height:1;margin-bottom:3px}
+.rh-sub{font-size:11.5px;color:rgba(255,255,255,0.4)}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd-xbd);font-size:13px}
 .result-row:last-child{border:none;font-weight:700;font-size:13.5px}
-.result-row .rr-label{color:var(--is)}
+.result-row .rr-label{color:var(--is-xfg)}
 .result-row .rr-val{font-family:var(--fm);font-weight:600}
-.result-row.total .rr-val{color:var(--gold)}
-.result-row.credit .rr-val{color:var(--ok)}
-.result-row.debit .rr-val{color:var(--er)}
+.result-row.total .rr-val{color:var(--gold-xfg)}
+.result-row.credit .rr-val{color:var(--ok-xfg)}
+.result-row.debit .rr-val{color:var(--er-xfg)}
 
 /* ── TABLES ── */
 .reg-table{width:100%;border-collapse:collapse;font-size:12px}
-.reg-table th{padding:8px 11px;background:var(--ink);color:rgba(255,255,255,.65);font-family:var(--fm);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;text-align:left}
+.reg-table th{padding:8px 11px;background:var(--ink-xbg);color:rgba(255,255,255,0.65);font-family:var(--fm);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;text-align:left}
 .reg-table th:first-child{border-radius:6px 0 0 6px}
 .reg-table th:last-child{border-radius:0 6px 6px 0}
-.reg-table td{padding:10px 11px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.reg-table td{padding:10px 11px;border-bottom:1px solid var(--bd-xbd);vertical-align:middle}
 .reg-table tr:last-child td{border:none}
-.reg-table tr:hover td{background:rgba(184,134,42,.03)}
+.reg-table tr:hover td{background:rgba(226,169,59,0.04)}
 .chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:100px;font-weight:700}
-.chip-20{background:rgba(28,58,91,.12);color:var(--btn-20);border:1px solid rgba(28,58,91,.2)}
-.chip-10{background:rgba(26,92,42,.12);color:var(--btn-10);border:1px solid rgba(26,92,42,.2)}
-.chip-exo-ok{background:rgba(74,16,112,.1);color:var(--btn-0);border:1px solid rgba(74,16,112,.2)}
-.chip-exo{background:rgba(192,88,32,.1);color:var(--wn);border:1px solid rgba(192,88,32,.2)}
-.chip-new{background:rgba(185,28,28,.1);color:var(--er);border:1px solid rgba(185,28,28,.2)}
+.chip-20{background:rgba(130,171,217,0.16);color:var(--btn-20-xfg);border:1px solid rgba(130,171,217,0.26)}
+.chip-10{background:rgba(128,219,150,0.16);color:var(--btn-10-xfg);border:1px solid rgba(128,219,150,0.26)}
+.chip-exo-ok{background:rgba(186,112,235,0.13);color:var(--btn-0-xfg);border:1px solid rgba(186,112,235,0.26)}
+.chip-exo{background:rgba(232,156,115,0.13);color:var(--wn-xfg);border:1px solid rgba(232,156,115,0.26)}
+.chip-new{background:rgba(234,113,113,0.13);color:var(--er-xfg);border:1px solid rgba(234,113,113,0.26)}
 
 /* ── EXO GRID ── */
 .exo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
-.exo-item{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;background:var(--b2);border-radius:8px;font-size:11.5px;color:var(--is);line-height:1.4}
+.exo-item{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;background:var(--b2-xbg);border-radius:8px;font-size:11.5px;color:var(--is-xfg);line-height:1.4}
 .exo-icon{font-size:15px;flex-shrink:0;margin-top:1px}
 
 /* ── BUTTONS ── */
-.btn-calc{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold) 0%,#d4a034 100%);color:var(--ink);border:none;border-radius:10px;font-family:var(--fb);font-size:13.5px;font-weight:700;cursor:pointer;transition:all .22s;margin-top:4px;box-shadow:0 2px 8px rgba(184,134,42,.3);letter-spacing:.01em}
-.btn-calc:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(184,134,42,.4)}
-.btn-calc:active{transform:translateY(0);box-shadow:0 1px 4px rgba(184,134,42,.2)}
-.btn-reset{padding:8px 16px;background:transparent;border:1.5px solid var(--bd);border-radius:8px;font-family:var(--fb);font-size:11.5px;color:var(--sm);cursor:pointer;transition:all .2s}
-.btn-reset:hover{border-color:var(--er);color:var(--er)}
-.btn-export{padding:8px 16px;background:linear-gradient(135deg,var(--ink) 0%,var(--im) 100%);border:none;border-radius:8px;font-family:var(--fb);font-size:11.5px;color:rgba(255,255,255,.8);cursor:pointer;transition:all .2s}
-.btn-export:hover{color:#fff;transform:translateY(-1px)}
+.btn-calc{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold-xbg) 0%,#775B22 100%);color:var(--ink-xfg);border:none;border-radius:10px;font-family:var(--fb);font-size:13.5px;font-weight:700;cursor:pointer;transition:all .22s;margin-top:4px;box-shadow:0 2px 8px rgba(184,134,42,0.3);letter-spacing:.01em}
+.btn-calc:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(184,134,42,0.4)}
+.btn-calc:active{transform:translateY(0);box-shadow:0 1px 4px rgba(184,134,42,0.2)}
+.btn-reset{padding:8px 16px;background:transparent;border:1.5px solid var(--bd-xbd);border-radius:8px;font-family:var(--fb);font-size:11.5px;color:var(--sm-xfg);cursor:pointer;transition:all .2s}
+.btn-reset:hover{border-color:var(--er-xbd);color:var(--er-xfg)}
+.btn-export{padding:8px 16px;background:linear-gradient(135deg,var(--ink-xbg) 0%,var(--im-xbg) 100%);border:none;border-radius:8px;font-family:var(--fb);font-size:11.5px;color:rgba(255,255,255,0.8);cursor:pointer;transition:all .2s}
+.btn-export:hover{color:#FFFFFF;transform:translateY(-1px)}
 .btn-row{display:flex;gap:8px;margin-top:10px}
 
 /* ── ALERTS ── */
 .alert{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:8px;font-size:12.5px;margin-bottom:12px;line-height:1.55}
-.alert-info{background:rgba(30,77,107,.06);border:1px solid rgba(30,77,107,.2);border-left:3px solid var(--ac);color:var(--ac)}
-.alert-ok{background:rgba(26,107,60,.06);border:1px solid rgba(26,107,60,.2);border-left:3px solid var(--ok);color:var(--ok)}
-.alert-warn{background:rgba(192,88,32,.07);border:1px solid rgba(192,88,32,.2);border-left:3px solid var(--wn);color:var(--wn)}
-.alert-reform{background:rgba(185,28,28,.05);border:1px solid rgba(185,28,28,.2);border-left:3px solid var(--er);color:var(--er)}
+.alert-info{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.26);border-left:3px solid var(--ac-xbd);color:var(--ac-xfg)}
+.alert-ok{background:rgba(92,203,146,0.08);border:1px solid rgba(92,203,146,0.26);border-left:3px solid var(--ok-xbd);color:var(--ok-xfg)}
+.alert-warn{background:rgba(232,156,115,0.09);border:1px solid rgba(232,156,115,0.26);border-left:3px solid var(--wn-xbd);color:var(--wn-xfg)}
+.alert-reform{background:rgba(234,113,113,0.07);border:1px solid rgba(234,113,113,0.26);border-left:3px solid var(--er-xbd);color:var(--er-xfg)}
 
 /* ── TAUX VIS ── */
 .taux-vis{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
@@ -180,31 +179,31 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 .tv-pill .tv-info{display:flex;flex-direction:column;gap:2px}
 .tv-pill .tv-name{font-size:11px;font-weight:700}
 .tv-pill .tv-ref{font-family:var(--fm);font-size:9px;opacity:.7}
-.tp-20{background:linear-gradient(135deg,var(--btn-20),#2a527a);color:#fff;flex:1;min-width:160px}
-.tp-10{background:linear-gradient(135deg,var(--btn-10),#227a38);color:#fff;flex:1;min-width:160px}
-.tp-exo{background:linear-gradient(135deg,#4A1070,#6d18a3);color:#fff;flex:1;min-width:160px}
-.tp-nc{background:linear-gradient(135deg,#7B3800,#9e5000);color:#fff;flex:1;min-width:160px}
+.tp-20{background:linear-gradient(135deg,var(--btn-20-xbg),#2A5279);color:#FFFFFF;flex:1;min-width:160px}
+.tp-10{background:linear-gradient(135deg,var(--btn-10-xbg),#227a38);color:#FFFFFF;flex:1;min-width:160px}
+.tp-exo{background:linear-gradient(135deg,#4A1070,#5E188B);color:#FFFFFF;flex:1;min-width:160px}
+.tp-nc{background:linear-gradient(135deg,#7B3800,#9e5000);color:#FFFFFF;flex:1;min-width:160px}
 
 /* ── PHASE TABLE ── */
 .phase-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:12px}
-.phase-table th{padding:7px 10px;background:var(--b2);color:var(--sm);font-family:var(--fm);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid var(--bd);text-align:center}
-.phase-table td{padding:9px 10px;border-bottom:1px solid var(--bd);text-align:center}
-.phase-table td:first-child{text-align:left;font-weight:600;color:var(--is)}
-.phase-old{color:var(--sm);text-decoration:line-through;font-family:var(--fm)}
-.phase-new{font-family:var(--fm);font-weight:700;color:var(--ok)}
-.phase-new-20{font-family:var(--fm);font-weight:700;color:var(--btn-20)}
+.phase-table th{padding:7px 10px;background:var(--b2-xbg);color:var(--sm-xfg);font-family:var(--fm);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid var(--bd-xbd);text-align:center}
+.phase-table td{padding:9px 10px;border-bottom:1px solid var(--bd-xbd);text-align:center}
+.phase-table td:first-child{text-align:left;font-weight:600;color:var(--is-xfg)}
+.phase-old{color:var(--sm-xfg);text-decoration:line-through;font-family:var(--fm)}
+.phase-new{font-family:var(--fm);font-weight:700;color:var(--ok-xfg)}
+.phase-new-20{font-family:var(--fm);font-weight:700;color:var(--btn-20-xfg)}
 
 /* ── SCORE BOX ── */
-.score-box{background:var(--gp);border:1px solid rgba(184,134,42,.25);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--im);margin-top:12px;line-height:1.65}
-.score-box strong{color:var(--gold)}
+.score-box{background:var(--gp-xbg);border:1px solid rgba(226,169,59,0.33);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--im-xfg);margin-top:12px;line-height:1.65}
+.score-box strong{color:var(--gold-xfg)}
 
 /* ── ECHEANCES ── */
-.ech-row{padding:8px 0;border-bottom:1px solid var(--bd);font-size:12.5px;display:flex;align-items:center;gap:8px;color:var(--is)}
+.ech-row{padding:8px 0;border-bottom:1px solid var(--bd-xbd);font-size:12.5px;display:flex;align-items:center;gap:8px;color:var(--is-xfg)}
 .ech-row:last-child{border:none}
-.ech-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.ech-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-xbg);flex-shrink:0}
 
 /* divider */
-.div-line{height:1px;background:var(--b2);margin:10px 0}
+.div-line{height:1px;background:var(--b2-xbg);margin:10px 0}
 
 @media(max-width:640px){
   .tabs{overflow-x:auto;width:100%}
@@ -213,6 +212,10 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
   .exo-grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -463,13 +466,13 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
         </div>
         <div class="card">
           <div class="card-title">💡 Impact sur la déduction</div>
-          <div id="p_impact" style="font-size:13px;color:var(--is);line-height:1.85"></div>
+          <div id="p_impact" style="font-size:13px;color:var(--is-xfg);line-height:1.85"></div>
         </div>
         <div class="card">
           <div class="card-title">⚠️ Régularisation Art. 104-II</div>
-          <div style="font-size:12.5px;color:var(--is);line-height:1.75">
+          <div style="font-size:12.5px;color:var(--is-xfg);line-height:1.75">
             <p>Si le prorata d'une année suivante varie de <strong>plus de 5 centièmes</strong> par rapport au prorata initial, une régularisation s'impose sur les immobilisations (1/5 de la différence par an pour les biens meubles, 1/10 pour les immeubles).</p>
-            <p style="margin-top:8px;font-family:var(--fm);font-size:11px;color:var(--sm)">Régularisation à reporter sur la déclaration de mars (mensuel) ou 1er trimestre (trimestriel).</p>
+            <p style="margin-top:8px;font-family:var(--fm);font-size:11px;color:var(--sm-xfg)">Régularisation à reporter sur la déclaration de mars (mensuel) ou 1er trimestre (trimestriel).</p>
           </div>
         </div>
       </div>
@@ -529,7 +532,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
         <tbody>
           <tr>
             <td><span class="chip chip-20">20%</span></td>
-            <td>Taux normal — tous produits et services non listés ci-dessous<br><small style="color:var(--sm);font-family:var(--fm);font-size:10px">⚡ Incl. électricité distribution (ex-14%, passage à 20% au 01/01/2026 — Art. 247-XXXXI-B)</small></td>
+            <td>Taux normal — tous produits et services non listés ci-dessous<br><small style="color:var(--sm-xfg);font-family:var(--fm);font-size:10px">⚡ Incl. électricité distribution (ex-14%, passage à 20% au 01/01/2026 — Art. 247-XXXXI-B)</small></td>
             <td><span class="chip chip-20">Taxable</span></td>
             <td>Mensuel / Trimestriel</td>
           </tr>
@@ -547,19 +550,19 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
           </tr>
           <tr>
             <td><span class="chip chip-10">10%</span></td>
-            <td>Eau — réseaux de distribution publique + assainissement + location compteur<br><small style="color:var(--sm);font-family:var(--fm);font-size:10px">🆕 Passage de 14% à 10% depuis 01/01/2024 — Art. 247-XXXXI-A</small></td>
+            <td>Eau — réseaux de distribution publique + assainissement + location compteur<br><small style="color:var(--sm-xfg);font-family:var(--fm);font-size:10px">🆕 Passage de 14% à 10% depuis 01/01/2024 — Art. 247-XXXXI-A</small></td>
             <td><span class="chip chip-10">Taxable</span></td>
             <td>Mensuel / Trimestriel</td>
           </tr>
           <tr>
             <td><span class="chip chip-10">10%</span></td>
-            <td>Transport urbain + transport routier voyageurs/marchandises<br><small style="color:var(--sm);font-family:var(--fm);font-size:10px">🆕 Passage de 14% → 13% (2024) → 12% (2025) → 10% (01/01/2026) — Art. 247-XXXXI-G</small></td>
+            <td>Transport urbain + transport routier voyageurs/marchandises<br><small style="color:var(--sm-xfg);font-family:var(--fm);font-size:10px">🆕 Passage de 14% → 13% (2024) → 12% (2025) → 10% (01/01/2026) — Art. 247-XXXXI-G</small></td>
             <td><span class="chip chip-10">Taxable</span></td>
             <td>Mensuel / Trimestriel</td>
           </tr>
           <tr>
             <td><span class="chip chip-10">10%</span></td>
-            <td>Sucre raffiné/aggloméré, vergeoises, candis<br><small style="color:var(--sm);font-family:var(--fm);font-size:10px">🆕 Passage de 7% → 8% (2024) → 9% (2025) → 10% (01/01/2026) — Art. 247-XXXXI-E</small></td>
+            <td>Sucre raffiné/aggloméré, vergeoises, candis<br><small style="color:var(--sm-xfg);font-family:var(--fm);font-size:10px">🆕 Passage de 7% → 8% (2024) → 9% (2025) → 10% (01/01/2026) — Art. 247-XXXXI-E</small></td>
             <td><span class="chip chip-10">Taxable</span></td>
             <td>Mensuel / Trimestriel</td>
           </tr>
@@ -577,13 +580,13 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
           </tr>
           <tr>
             <td><span class="chip chip-10">10%</span></td>
-            <td>Énergie électrique issue d'énergies renouvelables (producteurs)<br><small style="color:var(--sm);font-family:var(--fm);font-size:10px">Passage de 14% → 12% (2024) → 10% (01/01/2025) — Art. 247-XXXXI-D</small></td>
+            <td>Énergie électrique issue d'énergies renouvelables (producteurs)<br><small style="color:var(--sm-xfg);font-family:var(--fm);font-size:10px">Passage de 14% → 12% (2024) → 10% (01/01/2025) — Art. 247-XXXXI-D</small></td>
             <td><span class="chip chip-10">Taxable</span></td>
             <td>Mensuel</td>
           </tr>
           <tr>
             <td><span class="chip chip-10">10%</span></td>
-            <td>Courtiers/démarcheurs d'assurances (sans droit à déduction)<br><small style="color:var(--sm);font-family:var(--fm);font-size:10px">Passage de 14% → 12% (2024) → 10% (01/01/2025) — Art. 247-XXXXI-H</small></td>
+            <td>Courtiers/démarcheurs d'assurances (sans droit à déduction)<br><small style="color:var(--sm-xfg);font-family:var(--fm);font-size:10px">Passage de 14% → 12% (2024) → 10% (01/01/2025) — Art. 247-XXXXI-H</small></td>
             <td><span class="chip chip-exo">10% sans déd.</span></td>
             <td>Mensuel</td>
           </tr>
@@ -776,7 +779,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
       <div class="card-title">🔄 Remboursement de crédit TVA — Art. 103 &amp; 103 bis CGI</div>
       <div class="sim-panel" style="gap:14px">
         <div>
-          <div style="font-size:13px;color:var(--is);line-height:1.85">
+          <div style="font-size:13px;color:var(--is-xfg);line-height:1.85">
             <p><strong>Art. 103 — Cas ouvrant droit :</strong></p>
             <p style="margin:6px 0">① Opérations réalisées sous exonération (Art. 92) ou suspension (Art. 94) — délai : <strong>3 mois</strong></p>
             <p style="margin:6px 0">② Cessation d'activité taxable</p>
@@ -787,7 +790,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
           </div>
         </div>
         <div>
-          <div style="font-size:13px;color:var(--is);line-height:1.85">
+          <div style="font-size:13px;color:var(--is-xfg);line-height:1.85">
             <p><strong>Art. 103 bis — Remboursement investissement :</strong></p>
             <p style="margin:6px 0">Pour les biens d'investissement (hors mobilier bureau, véhicules de personnes non collectifs), remboursement en <strong>30 jours</strong> — demande trimestrielle.</p>
             <p style="margin-top:12px"><strong>Documents requis :</strong></p>
@@ -874,19 +877,19 @@ function calcTVA() {
 
   if (solde > 0) {
     netEl.textContent = fmt(solde);
-    netEl.style.color = '#F0C460';
+    netEl.style.color = '#E2A93B';
     subEl.textContent = 'TVA à reverser à la DGI';
     finEl.className = 'rr-val debit';
     finEl.textContent = fmt(solde) + ' ← à payer';
   } else if (solde < 0) {
     netEl.textContent = fmt(absNet);
-    netEl.style.color = '#4ADE80';
+    netEl.style.color = '#75E69E';
     subEl.textContent = 'Crédit de TVA — remboursable si exportateur (Art. 103)';
     finEl.className = 'rr-val credit';
     finEl.textContent = fmt(absNet) + ' ← crédit';
   } else {
     netEl.textContent = '0,00 MAD';
-    netEl.style.color = 'rgba(255,255,255,.6)';
+    netEl.style.color = 'rgba(255,255,255,0.6)';
     subEl.textContent = 'TVA équilibrée';
     finEl.textContent = '0,00 MAD';
     finEl.className = 'rr-val';
@@ -933,8 +936,8 @@ function calcTVA() {
   const next2 = `20 ${mois[(m+2)%12]} ${(m+2) >= 12 ? y+1 : y}`;
   document.getElementById('echeances').innerHTML = `
     <div class="ech-row"><span class="ech-dot"></span>Prochaine déclaration : <strong>${next1}</strong></div>
-    <div class="ech-row"><span class="ech-dot" style="background:var(--sm)"></span>Suivante : <strong>${next2}</strong></div>
-    <div class="ech-row" style="color:var(--sm);font-size:11.5px;font-family:var(--fm)">Régime ${periode} · Dépôt en ligne sur Simpl-TVA (DGI)</div>`;
+    <div class="ech-row"><span class="ech-dot" style="background:var(--sm-xbg)"></span>Suivante : <strong>${next2}</strong></div>
+    <div class="ech-row" style="color:var(--sm-xfg);font-size:11.5px;font-family:var(--fm)">Régime ${periode} · Dépôt en ligne sur Simpl-TVA (DGI)</div>`;
 
   // Sync champ TTC
   if (taux_eff > 0) document.getElementById('ca_ttc').placeholder = fmt(ca_ttc);
@@ -990,10 +993,10 @@ function calcProrata() {
   const tva100k_nd  = 100000 - tva100k_ded;
 
   document.getElementById('p_impact').innerHTML = `
-    <div style="padding:7px 0;border-bottom:1px solid var(--bd)">🔹 Sur 100 000 MAD de TVA sur achats : <strong style="color:var(--ok)">${tva100k_ded.toLocaleString('fr-MA')} MAD déductibles</strong></div>
-    <div style="padding:7px 0;border-bottom:1px solid var(--bd)">🔹 TVA non déductible : <strong style="color:var(--er)">${tva100k_nd.toLocaleString('fr-MA')} MAD</strong> (charge définitive)</div>
-    ${tva_immo > 0 ? `<div style="padding:7px 0;border-bottom:1px solid var(--bd)">🔹 TVA immobilisations : <strong>${fmt(tva_immo)}</strong> — déductible à 100% hors prorata (Art. 102 CGI)</div>` : ''}
-    <div style="padding:7px 0;font-size:11px;color:var(--sm);font-family:var(--fm)">Art. 104 CGI : prorata arrondi au % supérieur. Régularisation possible si variation &gt; 5 centièmes (Art. 104-II).</div>`;
+    <div style="padding:7px 0;border-bottom:1px solid var(--bd-xbd)">🔹 Sur 100 000 MAD de TVA sur achats : <strong style="color:var(--ok-xfg)">${tva100k_ded.toLocaleString('fr-MA')} MAD déductibles</strong></div>
+    <div style="padding:7px 0;border-bottom:1px solid var(--bd-xbd)">🔹 TVA non déductible : <strong style="color:var(--er-xfg)">${tva100k_nd.toLocaleString('fr-MA')} MAD</strong> (charge définitive)</div>
+    ${tva_immo > 0 ? `<div style="padding:7px 0;border-bottom:1px solid var(--bd-xbd)">🔹 TVA immobilisations : <strong>${fmt(tva_immo)}</strong> — déductible à 100% hors prorata (Art. 102 CGI)</div>` : ''}
+    <div style="padding:7px 0;font-size:11px;color:var(--sm-xfg);font-family:var(--fm)">Art. 104 CGI : prorata arrondi au % supérieur. Régularisation possible si variation &gt; 5 centièmes (Art. 104-II).</div>`;
 }
 
 // Init

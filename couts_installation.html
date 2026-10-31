@@ -4,70 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulateur des Coûts d'Installation — Smart-Invest.ia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#B8862A;--gold-light:#F0C460;--gold-pale:#FBF3DE;
-  --ink:#0E0E0C;--ink-mid:#2A2A24;--ink-soft:#4A4A40;--smoke:#7A7A70;
-  --bg:#F7F6F1;--bg2:#EFEDE6;--white:#FFFFFE;--accent:#1E4D6B;--success:#1A6B3C;
-  --danger:#C0392B;--warning:#E67E22;
-  --border:rgba(0,0,0,0.09);
-  --font-title:'Syne',sans-serif;--font-body:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gold-light:#E2A93B;--gold-light-xbg:#1D6A64;--gold-light-xfg:#E2A93B;--gold-light-xbd:#E2A93B;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#E2A93B;--gold-pale-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;--ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;--smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#0F4C4A;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#1F7A4D;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
+  --danger:#E1837A;--danger-xbg:#772A22;--danger-xfg:#E1837A;--danger-xbd:#D55143;--warning:#EBAA70;--warning-xbg:#774A22;--warning-xfg:#EBAA70;--warning-xbd:#DD873C;
+  --border:rgba(255,255,255,0.08);--border-xbg:rgba(255,255,255,0.08);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.08);
+  --font-title:'Bricolage Grotesque',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-body);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
 
-.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(14,14,12,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(184,134,42,0.2)}
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(226,169,59,0.26)}
 .header-left{display:flex;align-items:center;gap:16px}
 .back-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
-.back-btn:hover{color:var(--gold-light)}
-.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white)}
-.logo span{color:var(--gold-light)}
-.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light);background:rgba(184,134,42,0.12);border:1px solid rgba(184,134,42,0.25);padding:4px 10px;border-radius:100px}
+.back-btn:hover{color:var(--gold-light-xfg)}
+.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white-xfg)}
+.logo span{color:var(--gold-light-xfg)}
+.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light-xfg);background:rgba(226,169,59,0.16);border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
 .data-tag{font-size:11px;color:rgba(255,255,255,0.25);font-family:var(--font-mono)}
 
 .page{max-width:1200px;margin:0 auto;padding:32px 32px 80px}
 .page-hero{text-align:center;margin-bottom:36px}
-.page-label{font-family:var(--font-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.page-label{font-family:var(--font-mono);font-size:11px;color:var(--gold-xfg);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
 .page-title{font-family:var(--font-title);font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:8px}
-.page-sub{font-size:14px;color:var(--smoke);max-width:580px;margin:0 auto;line-height:1.7}
+.page-sub{font-size:14px;color:var(--smoke-xfg);max-width:580px;margin:0 auto;line-height:1.7}
 
-.tabs{display:flex;gap:4px;background:var(--bg2);border-radius:12px;padding:4px;width:fit-content;margin:0 auto 36px;flex-wrap:wrap;justify-content:center}
-.tab{padding:9px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--smoke);transition:all 0.2s;font-family:var(--font-body)}
-.tab.active{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.tabs{display:flex;gap:4px;background:var(--bg2-xbg);border-radius:12px;padding:4px;width:fit-content;margin:0 auto 36px;flex-wrap:wrap;justify-content:center}
+.tab{padding:9px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--smoke-xfg);transition:all 0.2s;font-family:var(--font-body)}
+.tab.active{background:var(--white-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
 
 /* CALCULATEUR */
 .calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 @media(max-width:900px){.calc-layout{grid-template-columns:1fr}}
 
-.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px}
+.card{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:16px;padding:28px}
 .card-title{font-family:var(--font-title);font-size:17px;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:8px}
-.card-title .badge{font-family:var(--font-mono);font-size:10px;color:var(--gold);background:var(--gold-pale);padding:3px 8px;border-radius:4px}
+.card-title .badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-xfg);background:var(--gold-pale-xbg);padding:3px 8px;border-radius:4px}
 
 .field{margin-bottom:18px}
-.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
-.source-note{font-family:var(--font-mono);font-size:10px;color:var(--smoke);margin-top:3px}
-select,.num-input{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-family:var(--font-body);font-size:13.5px;color:var(--ink);background:var(--bg);outline:none;transition:border-color 0.2s}
-select:focus,.num-input:focus{border-color:var(--gold)}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft-xfg);margin-bottom:6px}
+.source-note{font-family:var(--font-mono);font-size:10px;color:var(--smoke-xfg);margin-top:3px}
+select,.num-input{width:100%;padding:9px 12px;border:1.5px solid var(--border-xbd);border-radius:9px;font-family:var(--font-body);font-size:13.5px;color:var(--ink-xfg);background:var(--bg-xbg);outline:none;transition:border-color 0.2s}
+select:focus,.num-input:focus{border-color:var(--gold-xbd)}
 
 .slider-row{display:flex;gap:10px;align-items:center;margin-top:4px}
-input[type=range]{flex:1;height:4px;accent-color:var(--gold);cursor:pointer;border:none;background:linear-gradient(to right, var(--gold) 0%, var(--bg2) 0%)}
-.sv{font-family:var(--font-mono);font-size:12px;color:var(--gold);min-width:100px;text-align:right}
+input[type=range]{flex:1;height:4px;accent-color:var(--gold-xfg);cursor:pointer;border:none;background:linear-gradient(to right, var(--gold-xbg) 0%, var(--bg2-xbg) 0%)}
+.sv{font-family:var(--font-mono);font-size:12px;color:var(--gold-xfg);min-width:100px;text-align:right}
 
 /* RÉSULTATS */
-.result-dark{background:var(--ink);border-radius:16px;padding:28px;color:var(--white)}
-.result-title{font-family:var(--font-title);font-size:16px;font-weight:700;color:var(--gold-light);margin-bottom:20px}
+.result-dark{background:var(--ink-xbg);border-radius:16px;padding:28px;color:var(--white-xfg)}
+.result-title{font-family:var(--font-title);font-size:16px;font-weight:700;color:var(--gold-light-xfg);margin-bottom:20px}
 .result-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13.5px}
 .result-row:last-of-type{border-bottom:none}
 .rl{color:rgba(255,255,255,0.5)}
-.rv{font-family:var(--font-mono);color:var(--white)}
+.rv{font-family:var(--font-mono);color:var(--white-xfg)}
 .result-row.hl .rl{color:rgba(255,255,255,0.8);font-weight:600}
-.result-row.hl .rv{color:var(--gold-light)}
-.result-row.total{background:rgba(184,134,42,0.1);border-radius:8px;padding:12px 14px;margin-top:8px}
-.result-row.total .rl{color:var(--gold-light);font-weight:700}
-.result-row.total .rv{color:var(--gold-light);font-size:17px}
+.result-row.hl .rv{color:var(--gold-light-xfg)}
+.result-row.total{background:rgba(226,169,59,0.13);border-radius:8px;padding:12px 14px;margin-top:8px}
+.result-row.total .rl{color:var(--gold-light-xfg);font-weight:700}
+.result-row.total .rv{color:var(--gold-light-xfg);font-size:17px}
 
 /* PIE */
 .pie-wrap{margin-top:20px}
@@ -76,65 +73,69 @@ input[type=range]{flex:1;height:4px;accent-color:var(--gold);cursor:pointer;bord
 .pie-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
 /* SOURCE TAG */
-.src{font-family:var(--font-mono);font-size:10px;background:rgba(184,134,42,0.1);border:1px solid rgba(184,134,42,0.2);color:var(--gold-light);padding:3px 8px;border-radius:4px;display:inline-block;margin:2px}
+.src{font-family:var(--font-mono);font-size:10px;background:rgba(226,169,59,0.13);border:1px solid rgba(226,169,59,0.26);color:var(--gold-light-xfg);padding:3px 8px;border-radius:4px;display:inline-block;margin:2px}
 
 /* TABLEAU RÉGIONAL */
 table.regions{width:100%;border-collapse:collapse;font-size:13px}
-table.regions th{background:var(--ink);color:var(--gold-light);font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;padding:10px 12px;text-align:left;white-space:nowrap}
-table.regions td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--ink-soft);vertical-align:top}
-table.regions tr:hover td{background:var(--gold-pale)}
-table.regions .r-name{font-weight:700;color:var(--ink);font-size:12.5px}
-table.regions .zai-badge{font-family:var(--font-mono);font-size:9px;background:rgba(26,107,60,0.1);color:var(--success);padding:2px 7px;border-radius:4px}
-table.regions .cri-link{font-size:11px;color:var(--accent);text-decoration:none}
-table.regions .cri-link:hover{color:var(--gold)}
+table.regions th{background:var(--ink-xbg);color:var(--gold-light-xfg);font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;padding:10px 12px;text-align:left;white-space:nowrap}
+table.regions td{padding:10px 12px;border-bottom:1px solid var(--border-xbd);color:var(--ink-soft-xfg);vertical-align:top}
+table.regions tr:hover td{background:var(--gold-pale-xbg)}
+table.regions .r-name{font-weight:700;color:var(--ink-xfg);font-size:12.5px}
+table.regions .zai-badge{font-family:var(--font-mono);font-size:9px;background:rgba(92,203,146,0.13);color:var(--success-xfg);padding:2px 7px;border-radius:4px}
+table.regions .cri-link{font-size:11px;color:var(--accent-xfg);text-decoration:none}
+table.regions .cri-link:hover{color:var(--gold-xfg)}
 
 /* BENCHMARK */
 .bench-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .bench-controls select{width:auto;padding:7px 12px;font-size:12.5px}
-.bench-controls label{font-size:12px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
-.sort-btn{padding:6px 14px;font-family:var(--font-mono);font-size:10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--ink-soft);transition:all 0.2s;white-space:nowrap}
-.sort-btn:hover,.sort-btn.active{background:var(--ink);color:var(--gold-light);border-color:var(--ink)}
+.bench-controls label{font-size:12px;font-weight:600;color:var(--ink-soft-xfg);white-space:nowrap}
+.sort-btn{padding:6px 14px;font-family:var(--font-mono);font-size:10px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);border-radius:6px;cursor:pointer;color:var(--ink-soft-xfg);transition:all 0.2s;white-space:nowrap}
+.sort-btn:hover,.sort-btn.active{background:var(--ink-xbg);color:var(--gold-light-xfg);border-color:var(--ink-xbd)}
 
 table.bench{width:100%;border-collapse:collapse;font-size:12.5px}
-table.bench th{background:var(--ink-mid);color:var(--gold-light);font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;padding:10px 12px;text-align:left;cursor:pointer;user-select:none;white-space:nowrap}
-table.bench th:hover{background:var(--ink);color:var(--gold-light)}
-table.bench td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--ink-soft);vertical-align:middle}
-table.bench tr:hover td{background:rgba(184,134,42,0.03)}
-table.bench .b-country{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap}
-table.bench .b-maroc td{background:rgba(184,134,42,0.05)}
-table.bench .b-maroc .b-country{color:var(--gold)}
+table.bench th{background:var(--ink-mid-xbg);color:var(--gold-light-xfg);font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;padding:10px 12px;text-align:left;cursor:pointer;user-select:none;white-space:nowrap}
+table.bench th:hover{background:var(--ink-xbg);color:var(--gold-light-xfg)}
+table.bench td{padding:10px 12px;border-bottom:1px solid var(--border-xbd);color:var(--ink-soft-xfg);vertical-align:middle}
+table.bench tr:hover td{background:rgba(226,169,59,0.04)}
+table.bench .b-country{font-weight:700;color:var(--ink-xfg);font-size:13px;white-space:nowrap}
+table.bench .b-maroc td{background:rgba(226,169,59,0.07)}
+table.bench .b-maroc .b-country{color:var(--gold-xfg)}
 
 /* Bar mini */
 .bar-mini{display:flex;align-items:center;gap:6px}
-.bar-bg{flex:1;height:5px;background:rgba(0,0,0,0.06);border-radius:99px;min-width:60px;max-width:90px}
+.bar-bg{flex:1;height:5px;background:rgba(255,255,255,0.05);border-radius:99px;min-width:60px;max-width:90px}
 .bar-fill{height:5px;border-radius:99px;transition:width 0.3s}
-.bar-val{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);white-space:nowrap}
+.bar-val{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft-xfg);white-space:nowrap}
 
 /* Delta badge */
 .delta{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-mono);font-size:10px;padding:2px 7px;border-radius:4px;white-space:nowrap}
-.delta.better{background:rgba(26,107,60,0.1);color:var(--success)}
-.delta.worse{background:rgba(192,57,43,0.08);color:var(--danger)}
-.delta.neutral{background:rgba(0,0,0,0.05);color:var(--smoke)}
+.delta.better{background:rgba(92,203,146,0.13);color:var(--success-xfg)}
+.delta.worse{background:rgba(225,131,122,0.1);color:var(--danger-xfg)}
+.delta.neutral{background:rgba(255,255,255,0.05);color:var(--smoke-xfg)}
 
 /* Region badge */
-.reg-badge{font-family:var(--font-mono);font-size:9px;padding:2px 6px;border-radius:3px;background:var(--bg2);color:var(--smoke);white-space:nowrap}
+.reg-badge{font-family:var(--font-mono);font-size:9px;padding:2px 6px;border-radius:3px;background:var(--bg2-xbg);color:var(--smoke-xfg);white-space:nowrap}
 
 /* Légende avantage */
-.bench-note-cell{font-size:11px;color:var(--smoke);max-width:200px;line-height:1.4}
-.note-data{font-size:11px;color:var(--smoke);font-family:var(--font-mono);margin-top:16px;line-height:1.6;padding:12px;background:var(--bg2);border-radius:8px}
+.bench-note-cell{font-size:11px;color:var(--smoke-xfg);max-width:200px;line-height:1.4}
+.note-data{font-size:11px;color:var(--smoke-xfg);font-family:var(--font-mono);margin-top:16px;line-height:1.6;padding:12px;background:var(--bg2-xbg);border-radius:8px}
 
 /* Légende comparatif */
 .legend-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;font-size:11px}
-.legend-item{display:flex;align-items:center;gap:5px;color:var(--ink-soft)}
+.legend-item{display:flex;align-items:center;gap:5px;color:var(--ink-soft-xfg)}
 
 /* Stats cards */
 .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
 @media(max-width:760px){.stats-bar{grid-template-columns:1fr 1fr}}
-.stat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
-.stat-label{font-family:var(--font-mono);font-size:10px;color:var(--smoke);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px}
-.stat-val{font-family:var(--font-title);font-size:22px;font-weight:800;color:var(--gold)}
-.stat-sub{font-size:11px;color:var(--smoke);margin-top:2px}
+.stat-card{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:12px;padding:16px 18px}
+.stat-label{font-family:var(--font-mono);font-size:10px;color:var(--smoke-xfg);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px}
+.stat-val{font-family:var(--font-title);font-size:22px;font-weight:800;color:var(--gold-xfg)}
+.stat-sub{font-size:11px;color:var(--smoke-xfg);margin-top:2px}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -450,15 +451,15 @@ function calc() {
     <div class="result-row"><span class="rl">Télécoms TTC</span><span class="rv">${fmt(telecom_ttc)}</span></div>
     <div style="height:1px;background:rgba(255,255,255,0.06);margin:8px 0"></div>
     <div class="result-row total"><span class="rl">TOTAL mensuel d'exploitation</span><span class="rv">${fmt(total_mensuel)}</span></div>
-    <div class="result-row" style="margin-top:6px"><span class="rl">TOTAL annuel estimé</span><span class="rv" style="color:#4ADE80;font-size:14px">${fmt(total_annuel)}</span></div>
+    <div class="result-row" style="margin-top:6px"><span class="rl">TOTAL annuel estimé</span><span class="rv" style="color:#75E69E;font-size:14px">${fmt(total_annuel)}</span></div>
     <div class="result-row"><span class="rl">Coût employeur moyen / salarié</span><span class="rv">${nbEmp>0?fmt(cout_employeur/nbEmp):'–'}</span></div>
   `;
 
   const pieData = [
-    { label:'Masse salariale + charges', val: cout_employeur, color:'#F0C460' },
-    { label:'Électricité', val: elec_ttc, color:'#B8862A' },
-    { label:'Eau & Assainissement', val: eau_ttc+ass_ttc, color:'#7A5520' },
-    { label:'Télécoms', val: telecom_ttc, color:'#4A7A8A' },
+    { label:'Masse salariale + charges', val: cout_employeur, color:'#E2A93B' },
+    { label:'Électricité', val: elec_ttc, color:'#E2A93B' },
+    { label:'Eau & Assainissement', val: eau_ttc+ass_ttc, color:'#DDB67E' },
+    { label:'Télécoms', val: telecom_ttc, color:'#89C0D2' },
   ].filter(d => d.val > 0);
 
   renderPie(pieData, total_mensuel);
@@ -477,7 +478,7 @@ function renderPie(data, total) {
     const x2 = cx + r*Math.cos(angle);
     const y2 = cy + r*Math.sin(angle);
     const large = slice > Math.PI ? 1 : 0;
-    paths += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${d.color}" stroke="#0E0E0C" stroke-width="1.5"/>`;
+    paths += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${d.color}" stroke="#EAF0EC" stroke-width="1.5"/>`;
     legends += `<div class="pie-legend"><div class="pie-dot" style="background:${d.color}"></div>${d.label} (${(d.val/total*100).toFixed(0)}%)</div>`;
   });
   document.getElementById('pie-chart').innerHTML = paths;
@@ -783,9 +784,9 @@ function renderBench() {
   const maxKwh   = Math.max(...BENCH_DATA.map(d=>d.kwh));
 
   function barColor(val, marocVal, inverted) {
-    if(val === marocVal) return '#B8862A';
+    if(val === marocVal) return '#E2A93B';
     const better = inverted ? val < marocVal : val > marocVal;
-    return better ? '#1A6B3C' : '#C0392B';
+    return better ? '#5CCB92' : '#E1837A';
   }
 
   function deltaTag(val, marocVal, label, inverted) {
@@ -805,9 +806,9 @@ function renderBench() {
     const chargBar = Math.round((r.charges / maxCharg) * 100);
     const kwhBar   = Math.round((r.kwh / maxKwh) * 100);
 
-    const smigColor  = isMaroc ? '#B8862A' : barColor(r.smig, marocData.smig, true);
-    const chargColor = isMaroc ? '#B8862A' : barColor(r.charges, marocData.charges, true);
-    const kwhColor   = isMaroc ? '#B8862A' : barColor(r.kwh, marocData.kwh, true);
+    const smigColor  = isMaroc ? '#E2A93B' : barColor(r.smig, marocData.smig, true);
+    const chargColor = isMaroc ? '#E2A93B' : barColor(r.charges, marocData.charges, true);
+    const kwhColor   = isMaroc ? '#E2A93B' : barColor(r.kwh, marocData.kwh, true);
 
     return `
     <tr class="${isMaroc?'b-maroc':''}">
@@ -818,17 +819,17 @@ function renderBench() {
           <div class="bar-bg"><div class="bar-fill" style="width:${smigBar}%;background:${smigColor}"></div></div>
           <span class="bar-val">${r.smig} $</span>
         </div>
-        ${isMaroc?'<div style="font-size:10px;color:var(--smoke);margin-top:2px">≈ 3 429 MAD/mois</div>':deltaTag(r.smig, marocData.smig, '', true)}
+        ${isMaroc?'<div style="font-size:10px;color:var(--smoke-xfg);margin-top:2px">≈ 3 429 MAD/mois</div>':deltaTag(r.smig, marocData.smig, '', true)}
       </td>
       <td>
         <div class="bar-mini">
           <div class="bar-bg"><div class="bar-fill" style="width:${chargBar}%;background:${chargColor}"></div></div>
           <span class="bar-val">${r.charges}%</span>
         </div>
-        ${isMaroc?'<div style="font-size:10px;color:var(--smoke);margin-top:2px">CNSS+AMO+TFP…</div>':deltaTag(r.charges, marocData.charges, '', true)}
+        ${isMaroc?'<div style="font-size:10px;color:var(--smoke-xfg);margin-top:2px">CNSS+AMO+TFP…</div>':deltaTag(r.charges, marocData.charges, '', true)}
       </td>
       <td>
-        ${isStr}${isMaroc?'<br><span style="font-size:10px;color:var(--success)">0% ZAI · 5 ans</span>':''}
+        ${isStr}${isMaroc?'<br><span style="font-size:10px;color:var(--success-xfg)">0% ZAI · 5 ans</span>':''}
       </td>
       <td>
         <div class="bar-mini">
@@ -838,7 +839,7 @@ function renderBench() {
         ${isMaroc?'':deltaTag(r.kwh, marocData.kwh, '', true)}
       </td>
       <td>
-        ${r.delai} j${isMaroc?'<br><span style="font-size:10px;color:var(--success)">72h via CRI</span>':''}
+        ${r.delai} j${isMaroc?'<br><span style="font-size:10px;color:var(--success-xfg)">72h via CRI</span>':''}
         ${!isMaroc?deltaTag(r.delai, marocData.delai, '', true):''}
       </td>
       <td style="font-family:var(--font-mono);font-size:11px">${r.db}</td>

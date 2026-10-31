@@ -3,110 +3,113 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulateur CNSS & Paie — Smart-Invest.ia</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#B8862A;--gl:#F0C460;--gp:#FBF3DE;
-  --ink:#0E0E0C;--im:#2A2A24;--is:#4A4A40;--sm:#7A7A70;
-  --bg:#F7F6F1;--b2:#EFEDE6;--wh:#FFFFFE;
-  --ac:#1E4D6B;--ok:#1A6B3C;--er:#B91C1C;--wn:#C05820;
-  --bd:rgba(0,0,0,.09);
-  --ft:'Syne',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'JetBrains Mono',monospace
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#101E1A;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
+  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;
+  --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
+  --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
-.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(14,14,12,.97);backdrop-filter:blur(12px);
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);
   display:flex;align-items:center;justify-content:space-between;padding:0 32px;
-  border-bottom:1px solid rgba(184,134,42,.2)}
+  border-bottom:1px solid rgba(226,169,59,0.26)}
 .hl{display:flex;align-items:center;gap:14px}
-.back{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none}.back:hover{color:var(--gl)}
-.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#fff}.logo span{color:var(--gl)}
-.badge{font-family:var(--fm);font-size:10px;color:var(--gl);background:rgba(184,134,42,.12);
-  border:1px solid rgba(184,134,42,.25);padding:4px 10px;border-radius:100px}
-.disc{font-size:11px;color:rgba(255,255,255,.25);font-family:var(--fm)}
+.back{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none}.back:hover{color:var(--gl-xfg)}
+.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#FFFFFF}.logo span{color:var(--gl-xfg)}
+.badge{font-family:var(--fm);font-size:10px;color:var(--gl-xfg);background:rgba(226,169,59,0.16);
+  border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
+.disc{font-size:11px;color:rgba(255,255,255,0.25);font-family:var(--fm)}
 
 .page{max-width:1200px;margin:0 auto;padding:32px 32px 80px}
 .page-title{font-family:var(--ft);font-size:26px;font-weight:800;margin-bottom:6px}
-.page-title span{color:var(--gold)}
-.page-sub{font-size:14px;color:var(--sm);margin-bottom:28px;line-height:1.65}
+.page-title span{color:var(--gold-xfg)}
+.page-sub{font-size:14px;color:var(--sm-xfg);margin-bottom:28px;line-height:1.65}
 
-.tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--b2);border-radius:12px;padding:4px;width:fit-content}
+.tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--b2-xbg);border-radius:12px;padding:4px;width:fit-content}
 .tab{padding:9px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;
-  border:none;background:none;color:var(--sm);transition:all .2s;font-family:var(--fb)}
-.tab.active{background:var(--wh);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  border:none;background:none;color:var(--sm-xfg);transition:all .2s;font-family:var(--fb)}
+.tab.active{background:var(--wh-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
 .tab-panel{display:none}.tab-panel.show{display:block}
 
 .sim-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 @media(max-width:900px){.sim-panel{grid-template-columns:1fr}}
 
-.card{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:16px}
+.card{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:14px;padding:22px;margin-bottom:16px}
 .card-title{font-family:var(--ft);font-size:14px;font-weight:800;margin-bottom:16px;
   display:flex;align-items:center;gap:8px}
 .ct-badge{font-family:var(--fm);font-size:9px;padding:2px 8px;border-radius:100px;
-  background:var(--gp);color:var(--gold);border:1px solid rgba(184,134,42,.2)}
+  background:var(--gp-xbg);color:var(--gold-xfg);border:1px solid rgba(226,169,59,0.26)}
 
 .fg{margin-bottom:14px}
-.fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--is);
+.fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--is-xfg);
   margin-bottom:5px;text-transform:uppercase;font-family:var(--fm)}
-.fg input,.fg select{width:100%;padding:10px 13px;border:1.5px solid var(--bd);border-radius:9px;
-  font-family:var(--fb);font-size:14px;color:var(--ink);background:var(--bg);outline:none;transition:border-color .2s}
-.fg input:focus,.fg select:focus{border-color:var(--gold);background:var(--wh)}
-.fg .hint{font-size:11px;color:var(--sm);margin-top:4px;font-family:var(--fm)}
+.fg input,.fg select{width:100%;padding:10px 13px;border:1.5px solid var(--bd-xbd);border-radius:9px;
+  font-family:var(--fb);font-size:14px;color:var(--ink-xfg);background:var(--bg-xbg);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus{border-color:var(--gold-xbd);background:var(--wh-xbg)}
+.fg .hint{font-size:11px;color:var(--sm-xfg);margin-top:4px;font-family:var(--fm)}
 .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fg-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 
 /* BULLETIN DE PAIE */
-.bulletin{background:var(--wh);border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin-bottom:16px}
-.bul-header{background:var(--ink);padding:18px 20px;color:#fff}
+.bulletin{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.bul-header{background:var(--ink-xbg);padding:18px 20px;color:#FFFFFF}
 .bul-company{font-family:var(--ft);font-size:16px;font-weight:800;margin-bottom:4px}
 .bul-info{display:flex;gap:24px;flex-wrap:wrap;margin-top:8px}
-.bul-info-item{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.5)}
-.bul-info-item strong{color:rgba(255,255,255,.85);display:block;font-size:11px}
+.bul-info-item{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,0.5)}
+.bul-info-item strong{color:rgba(255,255,255,0.85);display:block;font-size:11px}
 .bul-body{padding:0}
-.bul-section{padding:12px 20px;border-bottom:1px solid var(--bd)}
-.bul-section-title{font-family:var(--fm);font-size:9px;color:var(--gold);text-transform:uppercase;
+.bul-section{padding:12px 20px;border-bottom:1px solid var(--bd-xbd)}
+.bul-section-title{font-family:var(--fm);font-size:9px;color:var(--gold-xfg);text-transform:uppercase;
   letter-spacing:.1em;margin-bottom:8px}
 .bul-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
-  padding:6px 0;font-size:12.5px;border-bottom:1px solid rgba(0,0,0,.04)}
+  padding:6px 0;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,0.04)}
 .bul-row:last-child{border:none}
-.bul-row .br-label{color:var(--is)}
-.bul-row .br-base{font-family:var(--fm);font-size:11px;color:var(--sm);text-align:right;min-width:100px}
+.bul-row .br-label{color:var(--is-xfg)}
+.bul-row .br-base{font-family:var(--fm);font-size:11px;color:var(--sm-xfg);text-align:right;min-width:100px}
 .bul-row .br-montant{font-family:var(--fm);font-weight:600;text-align:right;min-width:90px}
-.bul-row.positive .br-montant{color:var(--ok)}
-.bul-row.negative .br-montant{color:var(--er)}
-.bul-row.subtotal{background:var(--b2);border-radius:6px;padding:7px 10px;margin:4px 0;font-weight:700}
-.bul-footer{padding:16px 20px;background:var(--b2)}
+.bul-row.positive .br-montant{color:var(--ok-xfg)}
+.bul-row.negative .br-montant{color:var(--er-xfg)}
+.bul-row.subtotal{background:var(--b2-xbg);border-radius:6px;padding:7px 10px;margin:4px 0;font-weight:700}
+.bul-footer{padding:16px 20px;background:var(--b2-xbg)}
 .bul-net{display:flex;justify-content:space-between;align-items:center}
 .bul-net-label{font-family:var(--ft);font-size:14px;font-weight:800}
-.bul-net-amount{font-family:var(--ft);font-size:28px;font-weight:800;color:var(--ok)}
+.bul-net-amount{font-family:var(--ft);font-size:28px;font-weight:800;color:var(--ok-xfg)}
 
 /* COTISATIONS TABLEAU */
 .cotis-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.cotis-table th{padding:8px 12px;background:var(--b2);color:var(--sm);font-family:var(--fm);
-  font-size:9px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--bd);text-align:left}
-.cotis-table td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.cotis-table th{padding:8px 12px;background:var(--b2-xbg);color:var(--sm-xfg);font-family:var(--fm);
+  font-size:9px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--bd-xbd);text-align:left}
+.cotis-table td{padding:9px 12px;border-bottom:1px solid var(--bd-xbd);vertical-align:middle}
 .cotis-table tr:last-child td{border:none}
-.cotis-table .tfoot td{background:rgba(184,134,42,.05);font-weight:700;border-top:2px solid var(--gold)}
+.cotis-table .tfoot td{background:rgba(226,169,59,0.07);font-weight:700;border-top:2px solid var(--gold-xbd)}
 
 /* MASSE SALARIALE */
 .ms-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;
-  border-bottom:1px solid var(--bd);font-size:13.5px}
+  border-bottom:1px solid var(--bd-xbd);font-size:13.5px}
 .ms-row:last-child{border:none}
-.ms-total{font-family:var(--ft);font-size:20px;font-weight:800;color:var(--gold);margin-top:12px}
+.ms-total{font-family:var(--ft);font-size:20px;font-weight:800;color:var(--gold-xfg);margin-top:12px}
 
-.btn-calc{width:100%;padding:13px;background:var(--gold);color:var(--ink);border:none;
+.btn-calc{width:100%;padding:13px;background:var(--gold-xbg);color:var(--ink-xfg);border:none;
   border-radius:10px;font-family:var(--fb);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
-.btn-calc:hover{background:var(--gl);transform:translateY(-1px)}
-.btn-export{padding:9px 18px;background:transparent;border:1.5px solid var(--bd);
-  border-radius:8px;font-family:var(--fb);font-size:12px;color:var(--is);cursor:pointer;transition:all .2s}
-.btn-export:hover{border-color:var(--gold);color:var(--gold)}
+.btn-calc:hover{background:var(--gl-xbg);transform:translateY(-1px)}
+.btn-export{padding:9px 18px;background:transparent;border:1.5px solid var(--bd-xbd);
+  border-radius:8px;font-family:var(--fb);font-size:12px;color:var(--is-xfg);cursor:pointer;transition:all .2s}
+.btn-export:hover{border-color:var(--gold-xbd);color:var(--gold-xfg)}
 
 .alert{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:9px;
   font-size:13px;margin-bottom:14px;line-height:1.55}
-.alert-info{background:rgba(30,77,107,.06);border:1px solid rgba(30,77,107,.2);border-left:3px solid var(--ac);color:var(--ac)}
-.alert-ok{background:rgba(26,107,60,.06);border:1px solid rgba(26,107,60,.2);border-left:3px solid var(--ok);color:var(--ok)}
-.alert-warn{background:rgba(192,88,32,.07);border:1px solid rgba(192,88,32,.2);border-left:3px solid var(--wn);color:var(--wn)}
+.alert-info{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.26);border-left:3px solid var(--ac-xbd);color:var(--ac-xfg)}
+.alert-ok{background:rgba(92,203,146,0.08);border:1px solid rgba(92,203,146,0.26);border-left:3px solid var(--ok-xbd);color:var(--ok-xfg)}
+.alert-warn{background:rgba(232,156,115,0.09);border:1px solid rgba(232,156,115,0.26);border-left:3px solid var(--wn-xbd);color:var(--wn-xfg)}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -216,7 +219,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
         <div class="bulletin" id="bulletinBox">
           <div class="bul-header">
             <div class="bul-company" id="b_company">Votre Entreprise SARL</div>
-            <div style="font-size:11px;color:rgba(255,255,255,.4);font-family:var(--fm);margin-top:2px">BULLETIN DE PAIE</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);font-family:var(--fm);margin-top:2px">BULLETIN DE PAIE</div>
             <div class="bul-info" id="b_infos"></div>
           </div>
           <div class="bul-body" id="b_body"></div>
@@ -225,7 +228,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
               <div class="bul-net-label">NET À PAYER</div>
               <div class="bul-net-amount" id="b_net">—</div>
             </div>
-            <div style="font-size:11px;color:var(--sm);margin-top:8px;font-family:var(--fm)" id="b_footer_info"></div>
+            <div style="font-size:11px;color:var(--sm-xfg);margin-top:8px;font-family:var(--fm)" id="b_footer_info"></div>
           </div>
         </div>
         <div style="display:flex;gap:8px">
@@ -246,7 +249,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
           <div id="masseSalaries">
             <!-- Généré dynamiquement -->
           </div>
-          <button onclick="addSalarie()" style="width:100%;padding:10px;background:transparent;border:1.5px dashed var(--bd);border-radius:9px;font-family:var(--fb);font-size:13px;color:var(--sm);cursor:pointer;transition:all .2s;margin-top:8px" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--bd)';this.style.color='var(--sm)'">
+          <button onclick="addSalarie()" style="width:100%;padding:10px;background:transparent;border:1.5px dashed var(--bd-xbd);border-radius:9px;font-family:var(--fb);font-size:13px;color:var(--sm-xfg);cursor:pointer;transition:all .2s;margin-top:8px" onmouseover="this.style.borderColor='var(--gold-xbd)';this.style.color='var(--gold-xfg)'" onmouseout="this.style.borderColor='var(--bd-xbd)';this.style.color='var(--sm-xfg)'">
             + Ajouter un poste
           </button>
           <button class="btn-calc" onclick="calcMasse()" style="margin-top:12px">Calculer la masse salariale</button>
@@ -257,7 +260,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
           <div class="card-title">📊 Coût total employeur</div>
           <div id="masseRows"></div>
           <div class="ms-total" id="masseTotalEl"></div>
-          <div style="font-size:12px;color:var(--sm);margin-top:8px;font-family:var(--fm)" id="masseFooter"></div>
+          <div style="font-size:12px;color:var(--sm-xfg);margin-top:8px;font-family:var(--fm)" id="masseFooter"></div>
         </div>
       </div>
     </div>
@@ -271,44 +274,44 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
         <thead><tr><th>Branche</th><th>Part salarié</th><th>Part patronal</th><th>Assiette</th><th>Plafond</th></tr></thead>
         <tbody>
           <tr>
-            <td><strong>Prestations Sociales Courtes (PSC)</strong><br><small style="color:var(--sm)">Maladie AT, Maternité, Décès</small></td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--er)">4,29%</td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--gold)">8,98%</td>
+            <td><strong>Prestations Sociales Courtes (PSC)</strong><br><small style="color:var(--sm-xfg)">Maladie AT, Maternité, Décès</small></td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--er-xfg)">4,29%</td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">8,98%</td>
             <td>Salaire brut plafonné</td>
             <td style="font-family:var(--fm)">6 000 MAD/mois</td>
           </tr>
           <tr>
-            <td><strong>Prestations Sociales Longues (PSL)</strong><br><small style="color:var(--sm)">Retraite, Invalidité, Survivants</small></td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--er)">3,96%</td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--gold)">7,93%</td>
+            <td><strong>Prestations Sociales Longues (PSL)</strong><br><small style="color:var(--sm-xfg)">Retraite, Invalidité, Survivants</small></td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--er-xfg)">3,96%</td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">7,93%</td>
             <td>Salaire brut plafonné</td>
             <td style="font-family:var(--fm)">6 000 MAD/mois</td>
           </tr>
           <tr>
-            <td><strong>AMO (Assurance Maladie Obligatoire)</strong><br><small style="color:var(--sm)">Non plafonné</small></td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--er)">2,26%</td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--gold)">4,11%</td>
+            <td><strong>AMO (Assurance Maladie Obligatoire)</strong><br><small style="color:var(--sm-xfg)">Non plafonné</small></td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--er-xfg)">2,26%</td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">4,11%</td>
             <td>Salaire brut total</td>
             <td style="font-family:var(--fm)">Aucun plafond</td>
           </tr>
           <tr>
             <td><strong>CNSS Accidents du Travail</strong></td>
-            <td style="font-family:var(--fm);color:var(--sm)">0%</td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--gold)">0,26% à 4%</td>
+            <td style="font-family:var(--fm);color:var(--sm-xfg)">0%</td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">0,26% à 4%</td>
             <td>Salaire brut</td>
             <td style="font-family:var(--fm)">Selon risque secteur</td>
           </tr>
           <tr>
             <td><strong>Taxe de Formation Professionnelle (TFP)</strong></td>
-            <td style="font-family:var(--fm);color:var(--sm)">0%</td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--gold)">1,6% ou 1%</td>
+            <td style="font-family:var(--fm);color:var(--sm-xfg)">0%</td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">1,6% ou 1%</td>
             <td>Masse salariale brute</td>
             <td style="font-family:var(--fm)">1,6% industrie · 1% autres</td>
           </tr>
           <tr class="tfoot">
             <td><strong>TOTAL CNSS + AMO</strong></td>
-            <td style="font-family:var(--fm);color:var(--er)">≈ 6,5% - 10,51%</td>
-            <td style="font-family:var(--fm);color:var(--gold)">≈ 21,28% - 25%</td>
+            <td style="font-family:var(--fm);color:var(--er-xfg)">≈ 6,5% - 10,51%</td>
+            <td style="font-family:var(--fm);color:var(--gold-xfg)">≈ 21,28% - 25%</td>
             <td colspan="2">Selon plafond et secteur</td>
           </tr>
         </tbody>
@@ -320,15 +323,15 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
       <table class="cotis-table">
         <thead><tr><th>Revenu net imposable annuel</th><th>Taux marginal</th><th>Application</th></tr></thead>
         <tbody>
-          <tr><td>0 à 30 000 MAD</td><td style="color:var(--ok);font-family:var(--fm);font-weight:600">0%</td><td>Exonéré</td></tr>
-          <tr><td>30 001 à 50 000 MAD</td><td style="color:var(--gold);font-family:var(--fm);font-weight:600">10%</td><td>Cotisation = (RNI × 10%) - 3 000</td></tr>
-          <tr><td>50 001 à 60 000 MAD</td><td style="color:var(--wn);font-family:var(--fm);font-weight:600">20%</td><td>Cotisation = (RNI × 20%) - 8 000</td></tr>
-          <tr><td>60 001 à 80 000 MAD</td><td style="color:var(--wn);font-family:var(--fm);font-weight:600">30%</td><td>Cotisation = (RNI × 30%) - 14 000</td></tr>
-          <tr><td>80 001 à 180 000 MAD</td><td style="color:var(--er);font-family:var(--fm);font-weight:600">34%</td><td>Cotisation = (RNI × 34%) - 17 200</td></tr>
-          <tr><td>Au-delà de 180 000 MAD</td><td style="color:var(--er);font-family:var(--fm);font-weight:600">38%</td><td>Cotisation = (RNI × 38%) - 24 400</td></tr>
+          <tr><td>0 à 30 000 MAD</td><td style="color:var(--ok-xfg);font-family:var(--fm);font-weight:600">0%</td><td>Exonéré</td></tr>
+          <tr><td>30 001 à 50 000 MAD</td><td style="color:var(--gold-xfg);font-family:var(--fm);font-weight:600">10%</td><td>Cotisation = (RNI × 10%) - 3 000</td></tr>
+          <tr><td>50 001 à 60 000 MAD</td><td style="color:var(--wn-xfg);font-family:var(--fm);font-weight:600">20%</td><td>Cotisation = (RNI × 20%) - 8 000</td></tr>
+          <tr><td>60 001 à 80 000 MAD</td><td style="color:var(--wn-xfg);font-family:var(--fm);font-weight:600">30%</td><td>Cotisation = (RNI × 30%) - 14 000</td></tr>
+          <tr><td>80 001 à 180 000 MAD</td><td style="color:var(--er-xfg);font-family:var(--fm);font-weight:600">34%</td><td>Cotisation = (RNI × 34%) - 17 200</td></tr>
+          <tr><td>Au-delà de 180 000 MAD</td><td style="color:var(--er-xfg);font-family:var(--fm);font-weight:600">38%</td><td>Cotisation = (RNI × 38%) - 24 400</td></tr>
         </tbody>
       </table>
-      <div style="font-size:12px;color:var(--sm);margin-top:12px;line-height:1.7;font-family:var(--fm)">
+      <div style="font-size:12px;color:var(--sm-xfg);margin-top:12px;line-height:1.7;font-family:var(--fm)">
         * Abattement forfaitaire pour frais professionnels : 20% (plafonné à 30 000 MAD/an)<br>
         * Déduction charges de famille : 360 MAD/personne/an (max 2 160 MAD/an pour 6 personnes)<br>
         * Crédit d'impôt logement : 500 MAD/mois pour prêt immobilier résidence principale
@@ -341,17 +344,17 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
     <div class="card">
       <div class="card-title">💵 SMIG & SMAG — Valeurs 2025</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
-        <div style="padding:20px;background:var(--b2);border-radius:12px;text-align:center">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm);margin-bottom:6px">SMIG MENSUEL 2025</div>
-          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--gold)">3 111,39</div>
-          <div style="font-size:12px;color:var(--sm)">MAD / mois · 191 h</div>
-          <div style="font-family:var(--fm);font-size:10px;color:var(--ok);margin-top:6px">Horaire : 16,29 MAD</div>
+        <div style="padding:20px;background:var(--b2-xbg);border-radius:12px;text-align:center">
+          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMIG MENSUEL 2025</div>
+          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--gold-xfg)">3 111,39</div>
+          <div style="font-size:12px;color:var(--sm-xfg)">MAD / mois · 191 h</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Horaire : 16,29 MAD</div>
         </div>
-        <div style="padding:20px;background:var(--b2);border-radius:12px;text-align:center">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm);margin-bottom:6px">SMAG JOURNALIER 2025</div>
-          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--ac)">102,48</div>
-          <div style="font-size:12px;color:var(--sm)">MAD / jour (secteur agricole)</div>
-          <div style="font-family:var(--fm);font-size:10px;color:var(--ok);margin-top:6px">Annuel : ~26 645 MAD</div>
+        <div style="padding:20px;background:var(--b2-xbg);border-radius:12px;text-align:center">
+          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMAG JOURNALIER 2025</div>
+          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--ac-xfg)">102,48</div>
+          <div style="font-size:12px;color:var(--sm-xfg)">MAD / jour (secteur agricole)</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Annuel : ~26 645 MAD</div>
         </div>
       </div>
 
@@ -361,7 +364,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
         <tbody>
           <tr><td>Plafond PSC (Courtes)</td><td style="font-family:var(--fm);font-weight:600">6 000 MAD</td><td style="font-family:var(--fm)">72 000 MAD</td><td>Cotisations PSC salarié+patronal</td></tr>
           <tr><td>Plafond PSL (Longues)</td><td style="font-family:var(--fm);font-weight:600">6 000 MAD</td><td style="font-family:var(--fm)">72 000 MAD</td><td>Cotisations retraite salarié+patronal</td></tr>
-          <tr><td>AMO — Pas de plafond</td><td style="color:var(--sm)">—</td><td style="color:var(--sm)">—</td><td>Calculée sur la totalité du salaire brut</td></tr>
+          <tr><td>AMO — Pas de plafond</td><td style="color:var(--sm-xfg)">—</td><td style="color:var(--sm-xfg)">—</td><td>Calculée sur la totalité du salaire brut</td></tr>
           <tr><td>Exonération IR — Indemnités de transport</td><td style="font-family:var(--fm);font-weight:600">1 500 MAD</td><td style="font-family:var(--fm)">18 000 MAD</td><td>Transport domicile-travail</td></tr>
           <tr><td>Exonération IR — Indemnités de repas</td><td style="font-family:var(--fm);font-weight:600">1 440 MAD</td><td style="font-family:var(--fm)">17 280 MAD</td><td>Panier-repas</td></tr>
           <tr><td>Abattement frais professionnels IR</td><td style="font-family:var(--fm)">20%</td><td style="font-family:var(--fm)">Max 30 000 MAD</td><td>Sur revenu brut imposable</td></tr>
@@ -370,12 +373,12 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
     </div>
     <div class="card">
       <div class="card-title">📅 Délais de versement CNSS 2025</div>
-      <div style="font-size:13.5px;color:var(--is);line-height:2">
-        <div style="padding:6px 0;border-bottom:1px solid var(--bd)">🗓 <strong>Déclaration mensuelle CNSS :</strong> avant le 30 du mois suivant (en ligne via DAMANCOM)</div>
-        <div style="padding:6px 0;border-bottom:1px solid var(--bd)">🗓 <strong>Déclaration trimestrielle :</strong> option pour entreprises &lt; 3 salariés — avant le 30 du mois suivant le trimestre</div>
-        <div style="padding:6px 0;border-bottom:1px solid var(--bd)">🗓 <strong>Versement IR salarial :</strong> avant le 31 du mois suivant (DGI — Simpl-Paie ou directement)</div>
-        <div style="padding:6px 0;border-bottom:1px solid var(--bd)">🗓 <strong>TFP :</strong> mensuel avec la masse salariale — base = masse salariale brute mensuelle</div>
-        <div style="padding:6px 0;font-size:12px;color:var(--sm)">⚠ Pénalités de retard CNSS : 3% par mois de retard · IR : 10% (premier mois) + 5%/mois suivant</div>
+      <div style="font-size:13.5px;color:var(--is-xfg);line-height:2">
+        <div style="padding:6px 0;border-bottom:1px solid var(--bd-xbd)">🗓 <strong>Déclaration mensuelle CNSS :</strong> avant le 30 du mois suivant (en ligne via DAMANCOM)</div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--bd-xbd)">🗓 <strong>Déclaration trimestrielle :</strong> option pour entreprises &lt; 3 salariés — avant le 30 du mois suivant le trimestre</div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--bd-xbd)">🗓 <strong>Versement IR salarial :</strong> avant le 31 du mois suivant (DGI — Simpl-Paie ou directement)</div>
+        <div style="padding:6px 0;border-bottom:1px solid var(--bd-xbd)">🗓 <strong>TFP :</strong> mensuel avec la masse salariale — base = masse salariale brute mensuelle</div>
+        <div style="padding:6px 0;font-size:12px;color:var(--sm-xfg)">⚠ Pénalités de retard CNSS : 3% par mois de retard · IR : 10% (premier mois) + 5%/mois suivant</div>
       </div>
     </div>
   </div>
@@ -512,18 +515,18 @@ function genBulletin() {
     <!-- IR -->
     <div class="bul-section">
       <div class="bul-section-title">Impôt sur le revenu (IR) salarial</div>
-      <div class="bul-row"><span class="br-label">Abattement frais professionnels (20%)</span><span class="br-base">Max 2 500 MAD/mois</span><span class="br-montant" style="color:var(--ok)">-${fmt(abattement)} MAD</span></div>
+      <div class="bul-row"><span class="br-label">Abattement frais professionnels (20%)</span><span class="br-base">Max 2 500 MAD/mois</span><span class="br-montant" style="color:var(--ok-xfg)">-${fmt(abattement)} MAD</span></div>
       <div class="bul-row"><span class="br-label">Revenu Net Imposable mensuel</span><span class="br-base">Base IR</span><span class="br-montant">${fmt(rni_mensuel)} MAD</span></div>
       <div class="bul-row negative"><span class="br-label">IR salarial (barème progressif)</span><span class="br-base">RNI annuel : ${fmt(rni_annuel)} MAD</span><span class="br-montant">-${fmt(ir_mensuel)} MAD</span></div>
     </div>
 
     <!-- COÛT EMPLOYEUR INFO -->
-    <div class="bul-section" style="background:rgba(184,134,42,.03)">
+    <div class="bul-section" style="background:rgba(226,169,59,0.04)">
       <div class="bul-section-title">Charges patronales (info employeur)</div>
-      <div class="bul-row"><span class="br-label">CNSS patronal total</span><span class="br-base">PSC + PSL + AMO + AT</span><span class="br-montant" style="color:var(--wn)">${fmt(cnss_pat_psc + cnss_pat_psl + amo_pat + at_pat)} MAD</span></div>
-      <div class="bul-row"><span class="br-label">TFP (1,6%)</span><span class="br-base">Formation professionnelle</span><span class="br-montant" style="color:var(--wn)">${fmt(tfp_pat)} MAD</span></div>
-      ${cimr_pat > 0 ? `<div class="bul-row"><span class="br-label">CIMR Patronal</span><span class="br-base">${(cimrPct*100).toFixed(1)}%</span><span class="br-montant" style="color:var(--wn);">${fmt(cimr_pat)} MAD</span></div>` : ''}
-      <div class="bul-row subtotal"><span class="br-label">Coût total employeur</span><span class="br-base"></span><span class="br-montant" style="color:var(--wn);">${fmt(coutEmployeur)} MAD</span></div>
+      <div class="bul-row"><span class="br-label">CNSS patronal total</span><span class="br-base">PSC + PSL + AMO + AT</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(cnss_pat_psc + cnss_pat_psl + amo_pat + at_pat)} MAD</span></div>
+      <div class="bul-row"><span class="br-label">TFP (1,6%)</span><span class="br-base">Formation professionnelle</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(tfp_pat)} MAD</span></div>
+      ${cimr_pat > 0 ? `<div class="bul-row"><span class="br-label">CIMR Patronal</span><span class="br-base">${(cimrPct*100).toFixed(1)}%</span><span class="br-montant" style="color:var(--wn-xfg);">${fmt(cimr_pat)} MAD</span></div>` : ''}
+      <div class="bul-row subtotal"><span class="br-label">Coût total employeur</span><span class="br-base"></span><span class="br-montant" style="color:var(--wn-xfg);">${fmt(coutEmployeur)} MAD</span></div>
     </div>`;
 
   document.getElementById('b_net').textContent = fmt(netAPayer) + ' MAD';
@@ -541,11 +544,11 @@ let salaries = [
 
 function renderMasseSalaries() {
   document.getElementById('masseSalaries').innerHTML = salaries.map((s, i) => `
-    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:end;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bd)">
+    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:end;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bd-xbd)">
       <div class="fg" style="margin:0"><label>Poste</label><input type="text" value="${s.poste}" oninput="salaries[${i}].poste=this.value"></div>
       <div class="fg" style="margin:0"><label>Nb</label><input type="number" value="${s.nb}" min="1" style="width:60px" oninput="salaries[${i}].nb=parseInt(this.value)||1"></div>
       <div class="fg" style="margin:0"><label>Brut/mois</label><input type="number" value="${s.brut}" min="0" style="width:110px" oninput="salaries[${i}].brut=parseFloat(this.value)||0"></div>
-      <button onclick="removeSalarie(${i})" style="padding:8px 10px;background:rgba(185,28,28,.1);color:var(--er);border:1px solid rgba(185,28,28,.2);border-radius:7px;cursor:pointer;font-size:12px">✕</button>
+      <button onclick="removeSalarie(${i})" style="padding:8px 10px;background:rgba(234,113,113,0.13);color:var(--er-xfg);border:1px solid rgba(234,113,113,0.26);border-radius:7px;cursor:pointer;font-size:12px">✕</button>
     </div>`).join('');
 }
 
@@ -586,16 +589,16 @@ function calcMasse() {
     totalIR      += ir_m * s.nb;
     totalNet     += net * s.nb;
     totalCout    += cout * s.nb;
-    return `<div class="ms-row"><span>${s.nb}× ${s.poste}</span><div style="text-align:right;font-family:var(--fm)"><div style="font-size:11px;color:var(--sm)">Brut ${fmt(b)} × ${s.nb}</div><div style="font-weight:600;color:var(--gold)">${fmt(cout * s.nb)} MAD/mois</div></div></div>`;
+    return `<div class="ms-row"><span>${s.nb}× ${s.poste}</span><div style="text-align:right;font-family:var(--fm)"><div style="font-size:11px;color:var(--sm-xfg)">Brut ${fmt(b)} × ${s.nb}</div><div style="font-weight:600;color:var(--gold-xfg)">${fmt(cout * s.nb)} MAD/mois</div></div></div>`;
   }).join('');
 
   document.getElementById('masseResult').style.display = 'block';
   document.getElementById('masseRows').innerHTML = lignes +
-    `<div style="height:1px;background:var(--bd);margin:12px 0"></div>
-    <div class="ms-row"><span style="color:var(--sm)">Total salaires bruts</span><span style="font-family:var(--fm);color:var(--is)">${fmt(totalBrut)} MAD</span></div>
-    <div class="ms-row"><span style="color:var(--sm)">Total charges patronales</span><span style="font-family:var(--fm);color:var(--wn)">${fmt(totalCNSS_pat)} MAD</span></div>
-    <div class="ms-row"><span style="color:var(--sm)">Total IR salarial</span><span style="font-family:var(--fm);color:var(--er)">${fmt(totalIR)} MAD</span></div>
-    <div class="ms-row"><span style="color:var(--sm)">Total nets à payer</span><span style="font-family:var(--fm);color:var(--ok)">${fmt(totalNet)} MAD</span></div>`;
+    `<div style="height:1px;background:var(--bd-xbg);margin:12px 0"></div>
+    <div class="ms-row"><span style="color:var(--sm-xfg)">Total salaires bruts</span><span style="font-family:var(--fm);color:var(--is-xfg)">${fmt(totalBrut)} MAD</span></div>
+    <div class="ms-row"><span style="color:var(--sm-xfg)">Total charges patronales</span><span style="font-family:var(--fm);color:var(--wn-xfg)">${fmt(totalCNSS_pat)} MAD</span></div>
+    <div class="ms-row"><span style="color:var(--sm-xfg)">Total IR salarial</span><span style="font-family:var(--fm);color:var(--er-xfg)">${fmt(totalIR)} MAD</span></div>
+    <div class="ms-row"><span style="color:var(--sm-xfg)">Total nets à payer</span><span style="font-family:var(--fm);color:var(--ok-xfg)">${fmt(totalNet)} MAD</span></div>`;
   document.getElementById('masseTotalEl').textContent = `Coût total mensuel : ${fmt(totalCout)} MAD`;
   document.getElementById('masseFooter').textContent =
     `Annualisé : ${fmt(totalCout * 12)} MAD · Coût moyen/salarié : ${fmt(totalCout / salaries.reduce((a,s)=>a+s.nb,0))} MAD`;

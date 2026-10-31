@@ -3,62 +3,61 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guide des IDE — Smart-Invest.ia</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#B8862A;--gl:#F0C460;--gp:#FBF3DE;
-  --ink:#0E0E0C;--im:#2A2A24;--is:#4A4A40;--sm:#7A7A70;
-  --bg:#F7F6F1;--b2:#EFEDE6;--wh:#FFFFFE;
-  --ac:#1E4D6B;--ok:#1A6B3C;--er:#B91C1C;--wn:#C05820;
-  --bd:rgba(0,0,0,.09);
-  --ft:'Syne',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'JetBrains Mono',monospace
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#101E1A;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
+  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;
+  --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
+  --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
-.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(14,14,12,.97);backdrop-filter:blur(12px);
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);
   display:flex;align-items:center;justify-content:space-between;padding:0 32px;
-  border-bottom:1px solid rgba(184,134,42,.2)}
+  border-bottom:1px solid rgba(226,169,59,0.26)}
 .hl{display:flex;align-items:center;gap:14px}
-.back{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none}.back:hover{color:var(--gl)}
-.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#fff}.logo span{color:var(--gl)}
-.badge{font-family:var(--fm);font-size:10px;color:var(--gl);background:rgba(184,134,42,.12);
-  border:1px solid rgba(184,134,42,.25);padding:4px 10px;border-radius:100px}
-.disc{font-size:11px;color:rgba(255,255,255,.25);font-family:var(--fm)}
+.back{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none}.back:hover{color:var(--gl-xfg)}
+.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#FFFFFF}.logo span{color:var(--gl-xfg)}
+.badge{font-family:var(--fm);font-size:10px;color:var(--gl-xfg);background:rgba(226,169,59,0.16);
+  border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
+.disc{font-size:11px;color:rgba(255,255,255,0.25);font-family:var(--fm)}
 .page{max-width:1100px;margin:0 auto;padding:32px 32px 80px}
 .page-title{font-family:var(--ft);font-size:26px;font-weight:800;margin-bottom:6px}
-.page-title span{color:var(--gold)}
-.page-sub{font-size:14px;color:var(--sm);margin-bottom:28px;line-height:1.65}
+.page-title span{color:var(--gold-xfg)}
+.page-sub{font-size:14px;color:var(--sm-xfg);margin-bottom:28px;line-height:1.65}
 
-.tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--b2);border-radius:12px;padding:4px;width:fit-content;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--b2-xbg);border-radius:12px;padding:4px;width:fit-content;flex-wrap:wrap}
 .tab{padding:9px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;
-  border:none;background:none;color:var(--sm);transition:all .2s;font-family:var(--fb)}
-.tab.active{background:var(--wh);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  border:none;background:none;color:var(--sm-xfg);transition:all .2s;font-family:var(--fb)}
+.tab.active{background:var(--wh-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
 .tab-panel{display:none}.tab-panel.show{display:block}
 
 /* COULEURS PAR ONGLET */
-.tab:nth-child(1){color:var(--ac)}
-.tab:nth-child(1):hover{background:rgba(30,77,107,.09)}
-.tab:nth-child(1).active{background:var(--ac);color:#fff;box-shadow:0 3px 10px rgba(30,77,107,.35)}
+.tab:nth-child(1){color:var(--ac-xfg)}
+.tab:nth-child(1):hover{background:rgba(79,179,169,0.12)}
+.tab:nth-child(1).active{background:var(--ac-xbg);color:#FFFFFF;box-shadow:0 3px 10px rgba(30,77,107,0.35)}
 
-.tab:nth-child(2){color:var(--gold)}
-.tab:nth-child(2):hover{background:rgba(184,134,42,.1)}
-.tab:nth-child(2).active{background:var(--gold);color:var(--ink);box-shadow:0 3px 10px rgba(184,134,42,.35)}
+.tab:nth-child(2){color:var(--gold-xfg)}
+.tab:nth-child(2):hover{background:rgba(226,169,59,0.13)}
+.tab:nth-child(2).active{background:var(--gold-xbg);color:var(--ink-xfg);box-shadow:0 3px 10px rgba(184,134,42,0.35)}
 
-.tab:nth-child(3){color:var(--ok)}
-.tab:nth-child(3):hover{background:rgba(26,107,60,.09)}
-.tab:nth-child(3).active{background:var(--ok);color:#fff;box-shadow:0 3px 10px rgba(26,107,60,.35)}
+.tab:nth-child(3){color:var(--ok-xfg)}
+.tab:nth-child(3):hover{background:rgba(92,203,146,0.12)}
+.tab:nth-child(3).active{background:var(--ok-xbg);color:#FFFFFF;box-shadow:0 3px 10px rgba(26,107,60,0.35)}
 
-.tab:nth-child(4){color:var(--wn)}
-.tab:nth-child(4):hover{background:rgba(192,88,32,.1)}
-.tab:nth-child(4).active{background:var(--wn);color:#fff;box-shadow:0 3px 10px rgba(192,88,32,.35)}
+.tab:nth-child(4){color:var(--wn-xfg)}
+.tab:nth-child(4):hover{background:rgba(232,156,115,0.13)}
+.tab:nth-child(4).active{background:var(--wn-xbg);color:#FFFFFF;box-shadow:0 3px 10px rgba(192,88,32,0.35)}
 
-.tab:nth-child(5){color:#6B4A9E}
-.tab:nth-child(5):hover{background:rgba(107,74,158,.09)}
-.tab:nth-child(5).active{background:#6B4A9E;color:#fff;box-shadow:0 3px 10px rgba(107,74,158,.35)}
+.tab:nth-child(5){color:#A689D2}
+.tab:nth-child(5):hover{background:rgba(166,137,210,0.12)}
+.tab:nth-child(5).active{background:#473168;color:#FFFFFF;box-shadow:0 3px 10px rgba(107,74,158,0.35)}
 
-.card{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:16px}
+.card{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:14px;padding:22px;margin-bottom:16px}
 .card-title{font-family:var(--ft);font-size:14px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.card-title .ct-badge{font-family:var(--fm);font-size:9px;padding:2px 8px;border-radius:100px;background:var(--gp);color:var(--gold);border:1px solid rgba(184,134,42,.2)}
+.card-title .ct-badge{font-family:var(--fm);font-size:9px;padding:2px 8px;border-radius:100px;background:var(--gp-xbg);color:var(--gold-xfg);border:1px solid rgba(226,169,59,0.26)}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
@@ -66,94 +65,98 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 
 /* ÉTAPES */
 .step-list{display:flex;flex-direction:column;gap:0}
-.step-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--bd);position:relative}
+.step-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--bd-xbd);position:relative}
 .step-item:last-child{border:none}
-.step-num{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--gold-xbg);color:var(--ink-xfg);
   font-family:var(--ft);font-size:14px;font-weight:800;display:flex;align-items:center;
   justify-content:center;flex-shrink:0}
 .step-item::before{content:'';position:absolute;left:16px;top:48px;bottom:-16px;
-  width:2px;background:rgba(184,134,42,.15)}
+  width:2px;background:rgba(226,169,59,0.2)}
 .step-item:last-child::before{display:none}
 .step-body{flex:1}
 .step-title{font-family:var(--ft);font-size:14px;font-weight:800;margin-bottom:4px}
-.step-desc{font-size:13px;color:var(--is);line-height:1.65;margin-bottom:6px}
+.step-desc{font-size:13px;color:var(--is-xfg);line-height:1.65;margin-bottom:6px}
 .step-meta{display:flex;gap:10px;flex-wrap:wrap}
 .step-tag{font-family:var(--fm);font-size:9px;padding:3px 8px;border-radius:100px}
-.tag-time{background:rgba(30,77,107,.1);color:var(--ac)}
-.tag-doc{background:rgba(184,134,42,.1);color:var(--gold)}
-.tag-online{background:rgba(26,107,60,.1);color:var(--ok)}
-.tag-obligatoire{background:rgba(185,28,28,.08);color:var(--er)}
+.tag-time{background:rgba(79,179,169,0.13);color:var(--ac-xfg)}
+.tag-doc{background:rgba(226,169,59,0.13);color:var(--gold-xfg)}
+.tag-online{background:rgba(92,203,146,0.13);color:var(--ok-xfg)}
+.tag-obligatoire{background:rgba(234,113,113,0.1);color:var(--er-xfg)}
 
 /* ELIGIBILITY QUIZ */
-.quiz-card{background:var(--wh);border:2px solid var(--bd);border-radius:14px;padding:22px;
+.quiz-card{background:var(--wh-xbg);border:2px solid var(--bd-xbd);border-radius:14px;padding:22px;
   cursor:pointer;transition:all .2s;margin-bottom:10px}
-.quiz-card:hover{border-color:rgba(184,134,42,.3)}
-.quiz-card.selected{border-color:var(--gold);background:rgba(184,134,42,.04)}
+.quiz-card:hover{border-color:rgba(226,169,59,0.39)}
+.quiz-card.selected{border-color:var(--gold-xbd);background:rgba(226,169,59,0.05)}
 .quiz-q{font-size:14px;font-weight:600;margin-bottom:12px}
 .quiz-options{display:flex;flex-direction:column;gap:8px}
-.quiz-opt{padding:10px 14px;background:var(--b2);border:1.5px solid var(--bd);border-radius:9px;
-  cursor:pointer;transition:all .2s;font-size:13px;color:var(--is)}
-.quiz-opt:hover,.quiz-opt.selected{border-color:var(--gold);background:rgba(184,134,42,.05);color:var(--gold)}
+.quiz-opt{padding:10px 14px;background:var(--b2-xbg);border:1.5px solid var(--bd-xbd);border-radius:9px;
+  cursor:pointer;transition:all .2s;font-size:13px;color:var(--is-xfg)}
+.quiz-opt:hover,.quiz-opt.selected{border-color:var(--gold-xbd);background:rgba(226,169,59,0.07);color:var(--gold-xfg)}
 
 /* AVANTAGES CARDS */
-.avantage-card{background:var(--wh);border:1px solid var(--bd);border-radius:12px;padding:18px;
+.avantage-card{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:12px;padding:18px;
   transition:all .2s}
-.avantage-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.avantage-card:hover{border-color:var(--gold-xbd);transform:translateY(-2px)}
 .av-icon{font-size:26px;margin-bottom:10px}
 .av-title{font-family:var(--ft);font-size:14px;font-weight:800;margin-bottom:6px}
-.av-desc{font-size:12.5px;color:var(--sm);line-height:1.6}
-.av-val{font-family:var(--fm);font-size:11px;color:var(--ok);margin-top:6px}
+.av-desc{font-size:12.5px;color:var(--sm-xfg);line-height:1.6}
+.av-val{font-family:var(--fm);font-size:11px;color:var(--ok-xfg);margin-top:6px}
 
 /* CHECKLIST */
 .checklist{display:flex;flex-direction:column;gap:6px}
-.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--b2);
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--b2-xbg);
   border-radius:8px;cursor:pointer;transition:all .2s}
-.check-item:hover{background:rgba(184,134,42,.07)}
-.check-item.done{background:rgba(26,107,60,.06);border:1px solid rgba(26,107,60,.2)}
-.check-box{width:18px;height:18px;border:1.5px solid var(--bd);border-radius:4px;flex-shrink:0;
+.check-item:hover{background:rgba(226,169,59,0.09)}
+.check-item.done{background:rgba(92,203,146,0.08);border:1px solid rgba(92,203,146,0.26)}
+.check-box{width:18px;height:18px;border:1.5px solid var(--bd-xbd);border-radius:4px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .2s}
-.check-item.done .check-box{background:var(--ok);border-color:var(--ok);color:#fff;font-size:11px}
-.check-text{flex:1;font-size:12.5px;color:var(--is);line-height:1.5}
+.check-item.done .check-box{background:var(--ok-xbg);border-color:var(--ok-xbd);color:#FFFFFF;font-size:11px}
+.check-text{flex:1;font-size:12.5px;color:var(--is-xfg);line-height:1.5}
 .check-text strong{display:block;font-weight:600;margin-bottom:1px}
-.check-tag{font-family:var(--fm);font-size:9px;color:var(--sm);margin-top:2px}
+.check-tag{font-family:var(--fm);font-size:9px;color:var(--sm-xfg);margin-top:2px}
 
 .fg{margin-bottom:14px}
-.fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--is);
+.fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--is-xfg);
   margin-bottom:5px;text-transform:uppercase;font-family:var(--fm)}
-.fg select,.fg input{width:100%;padding:10px 13px;border:1.5px solid var(--bd);border-radius:9px;
-  font-family:var(--fb);font-size:14px;color:var(--ink);background:var(--bg);outline:none;transition:border-color .2s}
-.fg select:focus,.fg input:focus{border-color:var(--gold);background:var(--wh)}
+.fg select,.fg input{width:100%;padding:10px 13px;border:1.5px solid var(--bd-xbd);border-radius:9px;
+  font-family:var(--fb);font-size:14px;color:var(--ink-xfg);background:var(--bg-xbg);outline:none;transition:border-color .2s}
+.fg select:focus,.fg input:focus{border-color:var(--gold-xbd);background:var(--wh-xbg)}
 
-.btn-calc{width:100%;padding:13px;background:var(--gold);color:var(--ink);border:none;
+.btn-calc{width:100%;padding:13px;background:var(--gold-xbg);color:var(--ink-xfg);border:none;
   border-radius:10px;font-family:var(--fb);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
-.btn-calc:hover{background:var(--gl);transform:translateY(-1px)}
+.btn-calc:hover{background:var(--gl-xbg);transform:translateY(-1px)}
 
 /* TABLE STANDARD */
 .std-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.std-table th{padding:8px 12px;background:var(--b2);color:var(--sm);font-family:var(--fm);
-  font-size:9px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--bd);text-align:left}
-.std-table td{padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top;line-height:1.5}
+.std-table th{padding:8px 12px;background:var(--b2-xbg);color:var(--sm-xfg);font-family:var(--fm);
+  font-size:9px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--bd-xbd);text-align:left}
+.std-table td{padding:10px 12px;border-bottom:1px solid var(--bd-xbd);vertical-align:top;line-height:1.5}
 .std-table tr:last-child td{border:none}
-.std-table tr:hover td{background:rgba(184,134,42,.025)}
+.std-table tr:hover td{background:rgba(226,169,59,0.03)}
 .chip{display:inline-block;font-family:var(--fm);font-size:9px;padding:2px 8px;border-radius:100px}
-.chip-ok{background:rgba(26,107,60,.1);color:var(--ok)}
-.chip-warn{background:rgba(192,88,32,.1);color:var(--wn)}
-.chip-blue{background:rgba(30,77,107,.1);color:var(--ac)}
-.chip-red{background:rgba(185,28,28,.1);color:var(--er)}
+.chip-ok{background:rgba(92,203,146,0.13);color:var(--ok-xfg)}
+.chip-warn{background:rgba(232,156,115,0.13);color:var(--wn-xfg)}
+.chip-blue{background:rgba(79,179,169,0.13);color:var(--ac-xfg)}
+.chip-red{background:rgba(234,113,113,0.13);color:var(--er-xfg)}
 
 .alert{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:9px;font-size:13px;margin-bottom:14px;line-height:1.55}
-.alert-info{background:rgba(30,77,107,.06);border:1px solid rgba(30,77,107,.2);border-left:3px solid var(--ac);color:var(--ac)}
-.alert-ok{background:rgba(26,107,60,.06);border:1px solid rgba(26,107,60,.2);border-left:3px solid var(--ok);color:var(--ok)}
-.alert-warn{background:rgba(192,88,32,.07);border:1px solid rgba(192,88,32,.2);border-left:3px solid var(--wn);color:var(--wn)}
+.alert-info{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.26);border-left:3px solid var(--ac-xbd);color:var(--ac-xfg)}
+.alert-ok{background:rgba(92,203,146,0.08);border:1px solid rgba(92,203,146,0.26);border-left:3px solid var(--ok-xbd);color:var(--ok-xfg)}
+.alert-warn{background:rgba(232,156,115,0.09);border:1px solid rgba(232,156,115,0.26);border-left:3px solid var(--wn-xbd);color:var(--wn-xfg)}
 
 /* RESULT BOX */
-.result-box{background:var(--ink);border-radius:14px;padding:22px;color:#fff;margin-top:16px;display:none}
-.rb-title{font-family:var(--ft);font-size:16px;font-weight:800;margin-bottom:12px;color:var(--gl)}
-.rb-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+.result-box{background:var(--ink-xbg);border-radius:14px;padding:22px;color:#FFFFFF;margin-top:16px;display:none}
+.rb-title{font-family:var(--ft);font-size:16px;font-weight:800;margin-bottom:12px;color:var(--gl-xfg)}
+.rb-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px}
 .rb-row:last-child{border:none}
-.rb-label{color:rgba(255,255,255,.5)}
-.rb-val{font-family:var(--fm);color:#fff;font-weight:600}
+.rb-label{color:rgba(255,255,255,0.5)}
+.rb-val{font-family:var(--fm);color:#FFFFFF;font-weight:600}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -252,7 +255,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 
         <div class="card" style="margin-top:16px">
           <div class="card-title">🤝 Accords bilatéraux Maroc</div>
-          <div style="font-size:13px;color:var(--is);line-height:1.8" id="bilateral_info">
+          <div style="font-size:13px;color:var(--is-xfg);line-height:1.8" id="bilateral_info">
             Sélectionnez votre pays d'origine pour voir les accords applicables.
           </div>
         </div>
@@ -442,24 +445,24 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
     <div class="card">
       <div class="card-title">🏦 Comptes en devises / MAD convertible</div>
       <div class="grid2">
-        <div style="padding:16px;background:var(--b2);border-radius:10px">
+        <div style="padding:16px;background:var(--b2-xbg);border-radius:10px">
           <div style="font-family:var(--ft);font-size:13px;font-weight:800;margin-bottom:8px">Compte MAD Convertible (MAD-c)</div>
-          <div style="font-size:12.5px;color:var(--is);line-height:1.8">
+          <div style="font-size:12.5px;color:var(--is-xfg);line-height:1.8">
             <div>✓ Alimenté par apports en devises</div>
             <div>✓ Mouvements débiteurs libres</div>
             <div>✓ Rapatriement libre du solde</div>
             <div>✓ Conversion MAD-c ↔ devises possible</div>
-            <div style="color:var(--sm);margin-top:6px;font-size:11px">Pour les ressortissants étrangers et MRE investissant au Maroc</div>
+            <div style="color:var(--sm-xfg);margin-top:6px;font-size:11px">Pour les ressortissants étrangers et MRE investissant au Maroc</div>
           </div>
         </div>
-        <div style="padding:16px;background:var(--b2);border-radius:10px">
+        <div style="padding:16px;background:var(--b2-xbg);border-radius:10px">
           <div style="font-family:var(--ft);font-size:13px;font-weight:800;margin-bottom:8px">Compte en devises</div>
-          <div style="font-size:12.5px;color:var(--is);line-height:1.8">
+          <div style="font-size:12.5px;color:var(--is-xfg);line-height:1.8">
             <div>✓ Libellé en EUR, USD, GBP, AED...</div>
             <div>✓ Transactions internationales directes</div>
             <div>✓ Pas de conversion obligatoire</div>
             <div>✓ Taux de change au marché</div>
-            <div style="color:var(--sm);margin-top:6px;font-size:11px">Pour sociétés marocaines à capital étranger ou JV</div>
+            <div style="color:var(--sm-xfg);margin-top:6px;font-size:11px">Pour sociétés marocaines à capital étranger ou JV</div>
           </div>
         </div>
       </div>
@@ -492,7 +495,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
       </div>
     </div>
     <div style="text-align:center;margin-top:16px">
-      <button onclick="resetChecklist()" style="padding:9px 18px;background:transparent;border:1.5px solid var(--bd);border-radius:8px;font-family:var(--fb);font-size:12px;color:var(--sm);cursor:pointer">🗑 Réinitialiser la checklist</button>
+      <button onclick="resetChecklist()" style="padding:9px 18px;background:transparent;border:1.5px solid var(--bd-xbd);border-radius:8px;font-family:var(--fb);font-size:12px;color:var(--sm-xfg);cursor:pointer">🗑 Réinitialiser la checklist</button>
     </div>
   </div>
 </div>
@@ -551,12 +554,12 @@ function calcEligibilite() {
   document.getElementById('er_rows').innerHTML = rows.map(r => `
     <div class="rb-row">
       <span class="rb-label">${r.label}</span>
-      <span class="rb-val" style="color:${r.ok?'#4ADE80':'rgba(255,255,255,.5)'}">${r.val}</span>
+      <span class="rb-val" style="color:${r.ok?'#75E69E':'rgba(255,255,255,0.5)'}">${r.val}</span>
     </div>`).join('');
 
   document.getElementById('bilateral_info').innerHTML =
-    (BILATERAL[pays] || BILATERAL.autre).split(' · ').map(s => `<div style="padding:4px 0;border-bottom:1px solid var(--bd)">🔹 ${s}</div>`).join('') +
-    '<div style="font-size:12px;color:var(--sm);margin-top:8px;font-family:var(--fm)">Source: · invest.gov.ma</div>';
+    (BILATERAL[pays] || BILATERAL.autre).split(' · ').map(s => `<div style="padding:4px 0;border-bottom:1px solid var(--bd-xbd)">🔹 ${s}</div>`).join('') +
+    '<div style="font-size:12px;color:var(--sm-xfg);margin-top:8px;font-family:var(--fm)">Source: · invest.gov.ma</div>';
 }
 
 // ── CHECKLIST ────────────────────────────────────────────────

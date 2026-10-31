@@ -3,60 +3,59 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Global MondoScope — Intelligence Stratégique</title>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F5F3EE;--bg2:#EEEBE4;--bg3:#E6E2D8;
-  --wh:#FFFFFF;--wh2:#FAFAF8;
-  --ink:#1A1510;--ink2:#2E2820;--ink3:#504840;--ink4:#7A706A;--ink5:#A89D98;
-  --border:rgba(26,21,16,.1);--border2:rgba(26,21,16,.18);
-  --amber:#C07818;--amber2:#E89830;--amber3:#FBF0DC;--amber4:rgba(192,120,24,.15);
-  --red:#C01820;--red2:#E02830;--red3:#FDECED;--red4:rgba(192,24,32,.14);
-  --green:#1A6830;--green2:#28A048;--green3:#EAF5EC;--green4:rgba(26,104,48,.12);
-  --blue:#1640A0;--blue2:#2860D8;--blue3:#EBF0FB;--blue4:rgba(22,64,160,.12);
-  --teal:#0A7878;--teal3:#E4F6F6;
-  --orange:#C04808;--orange3:#FEF0E8;--orange4:rgba(192,72,8,.12);
-  --ff:'Libre Baskerville',Georgia,serif;
-  --fb:'Outfit',sans-serif;
+  --bg:#0F1815;--bg-xbg:#0F1815;--bg-xfg:#F5F3EE;--bg-xbd:#2A3B36;--bg2:#111C19;--bg2-xbg:#111C19;--bg2-xfg:#EEEBE4;--bg2-xbd:#2A3B36;--bg3:#13201C;--bg3-xbg:#13201C;--bg3-xfg:#E6E2D8;--bg3-xbd:#2A3B36;
+  --wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;--wh2:#0D1512;--wh2-xbg:#0D1512;--wh2-xfg:#FAFAF8;--wh2-xbd:#2A3B36;
+  --ink:#EAF0EC;--ink-xbg:#0C1714;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink2:#D2B389;--ink2-xbg:#2E2820;--ink2-xfg:#D2B389;--ink2-xbd:#BA935E;--ink3:#D2AD89;--ink3-xbg:#504840;--ink3-xfg:#D2AD89;--ink3-xbd:#BA8C5E;--ink4:#D2A489;--ink4-xbg:#57504C;--ink4-xfg:#D2A489;--ink4-xbd:#BA815E;--ink5:#A89D98;--ink5-xbg:#534A46;--ink5-xfg:#A89D98;--ink5-xbd:#BA7B5E;
+  --border:rgba(255,255,255,0.13);--border-xbg:rgba(255,255,255,0.13);--border-xfg:rgba(255,255,255,0.13);--border-xbd:rgba(255,255,255,0.13);--border2:rgba(255,255,255,0.23);--border2-xbg:rgba(255,255,255,0.23);--border2-xfg:rgba(255,255,255,0.23);--border2-xbd:rgba(255,255,255,0.23);
+  --amber:#EBB670;--amber-xbg:#8B5A18;--amber-xfg:#EBB670;--amber-xbd:#DD983C;--amber2:#EBB570;--amber2-xbg:#775222;--amber2-xfg:#EBB570;--amber2-xbd:#DD973C;--amber3:#3A2E18;--amber3-xbg:#3A2E18;--amber3-xfg:#FBF0DC;--amber3-xbd:#DDA43C;--amber4:rgba(235,182,112,0.2);--amber4-xbg:rgba(235,182,112,0.2);--amber4-xfg:rgba(235,182,112,0.2);--amber4-xbd:rgba(235,182,112,0.2);
+  --red:#EB7076;--red-xbg:#8B181E;--red-xfg:#EB7076;--red-xbd:#DD3C44;--red2:#EA7076;--red2-xbg:#772226;--red2-xfg:#EA7076;--red2-xbd:#DD3C43;--red3:#0E1714;--red3-xbg:#0E1714;--red3-xfg:#FDECED;--red3-xbd:#2A3B36;--red4:rgba(235,112,118,0.18);--red4-xbg:rgba(235,112,118,0.18);--red4-xfg:rgba(235,112,118,0.18);--red4-xbd:rgba(235,112,118,0.18);
+  --green:#7CDE98;--green-xbg:#1A6830;--green-xfg:#7CDE98;--green-xbd:#47D16E;--green2:#7CDE97;--green2-xbg:#21833B;--green2-xfg:#7CDE97;--green2-xbd:#47D16C;--green3:#0F1916;--green3-xbg:#0F1916;--green3-xfg:#EAF5EC;--green3-xbd:#2A3B36;--green4:rgba(124,222,152,0.16);--green4-xbg:rgba(124,222,152,0.16);--green4-xfg:rgba(124,222,152,0.16);--green4-xbd:rgba(124,222,152,0.16);
+  --blue:#7095EB;--blue-xbg:#183B8B;--blue-xfg:#7095EB;--blue-xbd:#3C6DDD;--blue2:#7599E6;--blue2-xbg:#223D77;--blue2-xfg:#7599E6;--blue2-xbd:#3D6FDC;--blue3:#0E1815;--blue3-xbg:#0E1815;--blue3-xfg:#EBF0FB;--blue3-xbd:#2A3B36;--blue4:rgba(112,149,235,0.16);--blue4-xbg:rgba(112,149,235,0.16);--blue4-xfg:rgba(112,149,235,0.16);--blue4-xbd:rgba(112,149,235,0.16);
+  --teal:#70EBEB;--teal-xbg:#0A7878;--teal-xfg:#70EBEB;--teal-xbd:#3CDDDD;--teal3:#101A17;--teal3-xbg:#101A17;--teal3-xfg:#E4F6F6;--teal3-xbd:#2A3B36;
+  --orange:#EB9B70;--orange-xbg:#8B4018;--orange-xfg:#EB9B70;--orange-xbd:#DD743C;--orange3:#0E1815;--orange3-xbg:#0E1815;--orange3-xfg:#FEF0E8;--orange3-xbd:#2A3B36;--orange4:rgba(235,155,112,0.16);--orange4-xbg:rgba(235,155,112,0.16);--orange4-xfg:rgba(235,155,112,0.16);--orange4-xbd:rgba(235,155,112,0.16);
+  --ff:'Bricolage Grotesque',Georgia,serif;
+  --fb:'IBM Plex Sans',sans-serif;
   --fm:'JetBrains Mono','Courier New',monospace;
-  --shadow:0 1px 4px rgba(26,21,16,.08);
-  --shadow2:0 2px 12px rgba(26,21,16,.1);
+  --shadow:0 1px 4px rgba(26,21,16,0.08);
+  --shadow2:0 2px 12px rgba(26,21,16,0.1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:15px;scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:var(--bg2)}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-track{background:var(--bg2-xbg)}
+::-webkit-scrollbar-thumb{background:var(--border2-xbg);border-radius:3px}
 
 /* ── MASTHEAD ── */
-.masthead{background:var(--wh);border-bottom:2px solid var(--amber);position:sticky;top:0;z-index:200;box-shadow:var(--shadow)}
+.masthead{background:var(--wh-xbg);border-bottom:2px solid var(--amber-xbd);position:sticky;top:0;z-index:200;box-shadow:var(--shadow)}
 .mast-inner{max-width:1560px;margin:0 auto;display:flex;align-items:center;gap:14px;height:56px;padding:0 20px}
-.logo{font-family:var(--ff);font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;line-height:1.2}
-.logo em{font-style:italic;color:var(--amber)}
-.logo small{display:block;font-family:var(--fm);font-size:8px;color:var(--ink4);font-style:normal;font-weight:400;letter-spacing:.10em;text-transform:uppercase;margin-top:1px}
-.sep{width:1px;height:28px;background:var(--border2);flex-shrink:0}
-.tagline{font-family:var(--fm);font-size:8.5px;color:var(--ink4);letter-spacing:.09em;text-transform:uppercase;line-height:1.65;flex-shrink:0}
+.logo{font-family:var(--ff);font-size:16px;font-weight:700;color:var(--ink-xfg);letter-spacing:-.01em;white-space:nowrap;line-height:1.2}
+.logo em{font-style:italic;color:var(--amber-xfg)}
+.logo small{display:block;font-family:var(--fm);font-size:8px;color:var(--ink4-xfg);font-style:normal;font-weight:400;letter-spacing:.10em;text-transform:uppercase;margin-top:1px}
+.sep{width:1px;height:28px;background:var(--border2-xbg);flex-shrink:0}
+.tagline{font-family:var(--fm);font-size:8.5px;color:var(--ink4-xfg);letter-spacing:.09em;text-transform:uppercase;line-height:1.65;flex-shrink:0}
 .mast-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
-.live{display:flex;align-items:center;gap:5px;font-family:var(--fm);font-size:10px;color:var(--red);letter-spacing:.06em;cursor:pointer;padding:4px 8px;border-radius:100px;border:1px solid transparent;transition:all .18s}
-.live:hover{border-color:var(--red);background:var(--red3)}
-.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red);animation:pp 1.8s ease infinite;flex-shrink:0}
-.live.loading::before{background:var(--amber);animation:pp .6s ease infinite}
+.live{display:flex;align-items:center;gap:5px;font-family:var(--fm);font-size:10px;color:var(--red-xfg);letter-spacing:.06em;cursor:pointer;padding:4px 8px;border-radius:100px;border:1px solid transparent;transition:all .18s}
+.live:hover{border-color:var(--red-xbd);background:var(--red3-xbg)}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red-xbg);animation:pp 1.8s ease infinite;flex-shrink:0}
+.live.loading::before{background:var(--amber-xbg);animation:pp .6s ease infinite}
 @keyframes pp{0%,100%{opacity:1}50%{opacity:.25}}
-.mdate{font-family:var(--fm);font-size:10px;color:var(--ink4)}
+.mdate{font-family:var(--fm);font-size:10px;color:var(--ink4-xfg)}
 .nav-pills{display:flex;gap:3px}
-.npill{font-family:var(--fm);font-size:9px;padding:5px 11px;border:1px solid var(--border2);border-radius:100px;color:var(--ink4);cursor:pointer;letter-spacing:.06em;transition:all .18s;background:none;text-transform:uppercase}
-.npill:hover{border-color:var(--amber);color:var(--amber)}
-.npill.on{background:var(--amber3);border-color:var(--amber);color:var(--amber)}
-.upd-badge{font-family:var(--fm);font-size:8.5px;color:var(--ink5);white-space:nowrap}
+.npill{font-family:var(--fm);font-size:9px;padding:5px 11px;border:1px solid var(--border2-xbd);border-radius:100px;color:var(--ink4-xfg);cursor:pointer;letter-spacing:.06em;transition:all .18s;background:none;text-transform:uppercase}
+.npill:hover{border-color:var(--amber-xbd);color:var(--amber-xfg)}
+.npill.on{background:var(--amber3-xbg);border-color:var(--amber-xbd);color:var(--amber-xfg)}
+.upd-badge{font-family:var(--fm);font-size:8.5px;color:var(--ink5-xfg);white-space:nowrap}
 
 /* ── TICKER ── */
-.ticker{background:var(--ink2);overflow:hidden;height:32px;display:flex;align-items:center}
+.ticker{background:var(--ink2-xbg);overflow:hidden;height:32px;display:flex;align-items:center}
 .ticker-inner{display:flex;animation:tick 110s linear infinite;white-space:nowrap}
 .ticker-inner:hover{animation-play-state:paused}
-.ti{display:inline-flex;align-items:center;gap:7px;padding:0 22px;border-right:1px solid rgba(255,255,255,.1);font-family:var(--fm);font-size:11px;height:32px}
-.ti-sym{color:rgba(255,255,255,.9);font-weight:500}
-.ti-val{color:rgba(255,255,255,.6)}
+.ti{display:inline-flex;align-items:center;gap:7px;padding:0 22px;border-right:1px solid rgba(255,255,255,0.1);font-family:var(--fm);font-size:11px;height:32px}
+.ti-sym{color:rgba(255,255,255,0.9);font-weight:500}
+.ti-val{color:rgba(255,255,255,0.6)}
 .ti-up{color:#5FDB8A}.ti-dn{color:#FF7070}
 @keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
@@ -68,10 +67,10 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 .view-section.hidden{display:none!important}
 
 /* ── ALERT ── */
-.alert{display:flex;align-items:center;gap:10px;padding:9px 16px;margin-bottom:16px;border-radius:6px;border:1px solid var(--amber);background:var(--amber3)}
-.alert-pill{font-family:var(--fm);font-size:8.5px;background:var(--amber);color:var(--wh);padding:3px 9px;border-radius:100px;font-weight:500;flex-shrink:0;letter-spacing:.06em}
-.alert-txt{font-family:var(--fb);font-size:13px;color:var(--amber);font-weight:600;flex:1;transition:opacity .22s}
-.alert-btn{color:var(--amber);cursor:pointer;font-size:18px;padding:0 4px;opacity:.7;transition:opacity .2s;background:none;border:none;line-height:1}
+.alert{display:flex;align-items:center;gap:10px;padding:9px 16px;margin-bottom:16px;border-radius:6px;border:1px solid var(--amber-xbd);background:var(--amber3-xbg)}
+.alert-pill{font-family:var(--fm);font-size:8.5px;background:var(--amber-xbg);color:var(--wh-xfg);padding:3px 9px;border-radius:100px;font-weight:500;flex-shrink:0;letter-spacing:.06em}
+.alert-txt{font-family:var(--fb);font-size:13px;color:var(--amber-xfg);font-weight:600;flex:1;transition:opacity .22s}
+.alert-btn{color:var(--amber-xfg);cursor:pointer;font-size:18px;padding:0 4px;opacity:.7;transition:opacity .2s;background:none;border:none;line-height:1}
 .alert-btn:hover{opacity:1}
 
 /* ── GRIDS ── */
@@ -83,153 +82,153 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 
 /* ── SECTION HEADER ── */
 .sh{display:flex;align-items:center;gap:12px;margin:18px 0 12px}
-.sh::after{content:'';flex:1;height:1px;background:var(--border2)}
-.sh-label{font-family:var(--fm);font-size:9px;color:var(--ink4);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.sh::after{content:'';flex:1;height:1px;background:var(--border2-xbg)}
+.sh-label{font-family:var(--fm);font-size:9px;color:var(--ink4-xfg);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 
 /* ── CARD ── */
-.card{background:var(--wh);border:1px solid var(--border2);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
-.card.amber{border-top:3px solid var(--amber)}
-.card.red{border-top:3px solid var(--red)}
-.card.green{border-top:3px solid var(--green)}
-.card.blue{border-top:3px solid var(--blue)}
-.card.teal{border-top:3px solid var(--teal)}
-.card.orange{border-top:3px solid var(--orange)}
-.card-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--border)}
-.card-title{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:7px}
-.card-sub{font-family:var(--fm);font-size:9px;color:var(--ink5);letter-spacing:.06em;text-transform:uppercase}
+.card{background:var(--wh-xbg);border:1px solid var(--border2-xbd);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.card.amber{border-top:3px solid var(--amber-xbd)}
+.card.red{border-top:3px solid var(--red-xbd)}
+.card.green{border-top:3px solid var(--green-xbd)}
+.card.blue{border-top:3px solid var(--blue-xbd)}
+.card.teal{border-top:3px solid var(--teal-xbd)}
+.card.orange{border-top:3px solid var(--orange-xbd)}
+.card-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--border-xbd)}
+.card-title{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--ink2-xfg);display:flex;align-items:center;gap:7px}
+.card-sub{font-family:var(--fm);font-size:9px;color:var(--ink5-xfg);letter-spacing:.06em;text-transform:uppercase}
 .card-body{padding:13px 15px}
 
 /* ── API STATUS ── */
 .api-tag{font-family:var(--fm);font-size:7.5px;padding:2px 6px;border-radius:3px;letter-spacing:.06em}
-.api-live{background:var(--green4);color:var(--green)}
-.api-sim{background:var(--amber4);color:var(--amber)}
-.api-err{background:var(--red4);color:var(--red)}
+.api-live{background:var(--green4-xbg);color:var(--green-xfg)}
+.api-sim{background:var(--amber4-xbg);color:var(--amber-xfg)}
+.api-err{background:var(--red4-xbg);color:var(--red-xfg)}
 
 /* ── CLOCKS ── */
 .clocks{display:flex;gap:8px;padding:12px 14px;flex-wrap:wrap}
-.clock{flex:1;min-width:70px;text-align:center;padding:9px 6px;background:var(--bg2);border-radius:7px;border:1px solid var(--border);transition:all .2s}
-.clock:hover{border-color:var(--amber);background:var(--amber3)}
-.clock.me{background:var(--amber3);border-color:var(--amber)}
-.ck-city{font-family:var(--fm);font-size:7.5px;color:var(--ink4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-.ck-time{font-family:var(--fm);font-size:18px;font-weight:500;color:var(--ink);line-height:1}
-.ck-tz{font-family:var(--fm);font-size:8px;color:var(--ink5);margin-top:3px}
-.clock.me .ck-time{color:var(--amber)}
+.clock{flex:1;min-width:70px;text-align:center;padding:9px 6px;background:var(--bg2-xbg);border-radius:7px;border:1px solid var(--border-xbd);transition:all .2s}
+.clock:hover{border-color:var(--amber-xbd);background:var(--amber3-xbg)}
+.clock.me{background:var(--amber3-xbg);border-color:var(--amber-xbd)}
+.ck-city{font-family:var(--fm);font-size:7.5px;color:var(--ink4-xfg);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.ck-time{font-family:var(--fm);font-size:18px;font-weight:500;color:var(--ink-xfg);line-height:1}
+.ck-tz{font-family:var(--fm);font-size:8px;color:var(--ink5-xfg);margin-top:3px}
+.clock.me .ck-time{color:var(--amber-xfg)}
 
 /* ── FX TABLE ── */
 .fx{width:100%;border-collapse:collapse}
-.fx th{font-family:var(--fm);font-size:8.5px;color:var(--ink4);padding:5px 10px;text-align:left;border-bottom:1px solid var(--border);letter-spacing:.06em;text-transform:uppercase;background:var(--bg2)}
-.fx td{padding:8px 10px;border-bottom:1px solid var(--border);font-size:12.5px;vertical-align:middle}
+.fx th{font-family:var(--fm);font-size:8.5px;color:var(--ink4-xfg);padding:5px 10px;text-align:left;border-bottom:1px solid var(--border-xbd);letter-spacing:.06em;text-transform:uppercase;background:var(--bg2-xbg)}
+.fx td{padding:8px 10px;border-bottom:1px solid var(--border-xbd);font-size:12.5px;vertical-align:middle}
 .fx tr:last-child td{border-bottom:none}
-.fx tr:hover td{background:var(--amber3)}
-.fx-pair{font-family:var(--fm);font-size:11.5px;font-weight:500;color:var(--ink2)}
+.fx tr:hover td{background:var(--amber3-xbg)}
+.fx-pair{font-family:var(--fm);font-size:11.5px;font-weight:500;color:var(--ink2-xfg)}
 .fx-rate{font-family:var(--fm);font-size:13.5px;font-weight:500;transition:color .4s}
 .fx-chg{font-family:var(--fm);font-size:11px;font-weight:500}
-.up{color:var(--green2)}.dn{color:var(--red2)}
+.up{color:var(--green2-xfg)}.dn{color:var(--red2-xfg)}
 
 /* ── COMMO ── */
-.commo{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;border:1px solid var(--border);background:var(--wh2);margin-bottom:6px;transition:all .15s}
-.commo:hover{background:var(--amber3);border-color:var(--amber)}
+.commo{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;border:1px solid var(--border-xbd);background:var(--wh2-xbg);margin-bottom:6px;transition:all .15s}
+.commo:hover{background:var(--amber3-xbg);border-color:var(--amber-xbd)}
 .commo-ico{font-size:15px;width:22px;flex-shrink:0}
 .commo-name{font-family:var(--fb);font-size:12px;font-weight:500;flex:1}
-.commo-unit{font-family:var(--fm);font-size:8.5px;color:var(--ink4)}
+.commo-unit{font-family:var(--fm);font-size:8.5px;color:var(--ink4-xfg)}
 .commo-val{font-family:var(--fm);font-size:13.5px;font-weight:500;text-align:right;transition:color .4s}
 .commo-chg{font-family:var(--fm);font-size:10.5px;font-weight:500;text-align:right}
-.pbar{height:3px;background:var(--bg3);border-radius:2px;margin-top:3px;width:48px}
+.pbar{height:3px;background:var(--bg3-xbg);border-radius:2px;margin-top:3px;width:48px}
 .pbar-fill{height:100%;border-radius:2px;transition:width .5s}
 
 /* ── INDICES ── */
-.idx-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)}
+.idx-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border-xbd)}
 .idx-row:last-child{border-bottom:none}
 .idx-flag{font-size:15px}
-.idx-name{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink2)}
-.idx-sub{font-family:var(--fm);font-size:8.5px;color:var(--ink4)}
+.idx-name{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink2-xfg)}
+.idx-sub{font-family:var(--fm);font-size:8.5px;color:var(--ink4-xfg)}
 .idx-val{font-family:var(--fm);font-size:14px;font-weight:500;margin-left:auto;text-align:right;transition:color .4s}
 .idx-chg{font-family:var(--fm);font-size:11px;text-align:right}
 
 /* ── MAP ── */
-.map-wrap{background:var(--wh);border:1px solid var(--border2);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
-.map-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--border);background:var(--bg2)}
-.mf{font-family:var(--fm);font-size:8.5px;padding:4px 10px;border:1px solid var(--border2);border-radius:100px;cursor:pointer;background:var(--wh);letter-spacing:.05em;transition:all .18s}
-.mf:hover{border-color:var(--amber)}
-.mf.on.war{background:var(--red4);border-color:var(--red);color:var(--red)}
-.mf.on.tension{background:var(--amber4);border-color:var(--amber);color:var(--amber)}
-.mf.on.watch{background:var(--blue4);border-color:var(--blue);color:var(--blue)}
+.map-wrap{background:var(--wh-xbg);border:1px solid var(--border2-xbd);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.map-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--border-xbd);background:var(--bg2-xbg)}
+.mf{font-family:var(--fm);font-size:8.5px;padding:4px 10px;border:1px solid var(--border2-xbd);border-radius:100px;cursor:pointer;background:var(--wh-xbg);letter-spacing:.05em;transition:all .18s}
+.mf:hover{border-color:var(--amber-xbd)}
+.mf.on.war{background:var(--red4-xbg);border-color:var(--red-xbd);color:var(--red-xfg)}
+.mf.on.tension{background:var(--amber4-xbg);border-color:var(--amber-xbd);color:var(--amber-xfg)}
+.mf.on.watch{background:var(--blue4-xbg);border-color:var(--blue-xbd);color:var(--blue-xfg)}
 .map-svg{display:block;width:100%}
-.map-legend{display:flex;gap:14px;flex-wrap:wrap;padding:7px 14px;border-top:1px solid var(--border);background:var(--wh2)}
-.ml-item{display:flex;align-items:center;gap:4px;font-family:var(--fm);font-size:9px;color:var(--ink4)}
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;padding:7px 14px;border-top:1px solid var(--border-xbd);background:var(--wh2-xbg)}
+.ml-item{display:flex;align-items:center;gap:4px;font-family:var(--fm);font-size:9px;color:var(--ink4-xfg)}
 .ml-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
 /* ── ZONE LIST ── */
-.zone-item{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all .15s}
+.zone-item{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--border-xbd);cursor:pointer;transition:all .15s}
 .zone-item:last-child{border-bottom:none}
-.zone-item:hover{padding-left:6px;background:var(--amber3);padding:9px 6px;border-radius:6px}
+.zone-item:hover{padding-left:6px;background:var(--amber3-xbg);padding:9px 6px;border-radius:6px}
 .zdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
 .zsev{font-family:var(--fm);font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:2px}
-.zname{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink)}
-.zdesc{font-family:var(--fb);font-size:11px;color:var(--ink4);line-height:1.5;margin-top:2px}
+.zname{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink-xfg)}
+.zdesc{font-family:var(--fb);font-size:11px;color:var(--ink4-xfg);line-height:1.5;margin-top:2px}
 .ztag{display:inline-block;font-family:var(--fm);font-size:8px;padding:2px 7px;border-radius:3px;margin-top:4px}
 
 /* ── EVENTS ── */
-.ev{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--border);transition:opacity .2s}
+.ev{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--border-xbd);transition:opacity .2s}
 .ev:last-child{border-bottom:none}
 .ev.filtered-out{display:none}
-.ev-time{font-family:var(--fm);font-size:9px;color:var(--ink5);white-space:nowrap;margin-top:2px;min-width:52px}
+.ev-time{font-family:var(--fm);font-size:9px;color:var(--ink5-xfg);white-space:nowrap;margin-top:2px;min-width:52px}
 .ev-cat{font-family:var(--fm);font-size:8px;padding:2px 7px;border-radius:3px;flex-shrink:0;margin-top:2px;font-weight:500;white-space:nowrap;cursor:pointer;transition:opacity .18s}
 .ev-cat:hover{opacity:.7}
-.cs{background:var(--red4);color:var(--red)}.ce{background:var(--green4);color:var(--green)}
-.cg{background:var(--blue4);color:var(--blue)}.cc{background:var(--amber4);color:var(--amber)}
-.cn{background:var(--orange4);color:var(--orange)}
-.ev-title{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:2px}
-.ev-src{font-family:var(--fm);font-size:9px;color:var(--ink5)}
+.cs{background:var(--red4-xbg);color:var(--red-xfg)}.ce{background:var(--green4-xbg);color:var(--green-xfg)}
+.cg{background:var(--blue4-xbg);color:var(--blue-xfg)}.cc{background:var(--amber4-xbg);color:var(--amber-xfg)}
+.cn{background:var(--orange4-xbg);color:var(--orange-xfg)}
+.ev-title{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink-xfg);line-height:1.35;margin-bottom:2px}
+.ev-src{font-family:var(--fm);font-size:9px;color:var(--ink5-xfg)}
 
 /* ── EVENT FILTER PILLS ── */
 .ev-filters{display:flex;gap:5px;flex-wrap:wrap}
-.ef-pill{font-family:var(--fm);font-size:8px;padding:3px 9px;border-radius:100px;border:1px solid var(--border2);cursor:pointer;transition:all .18s;background:none;color:var(--ink4);letter-spacing:.05em}
-.ef-pill:hover{border-color:var(--amber);color:var(--amber)}
-.ef-pill.active-cs{background:var(--red4);border-color:var(--red);color:var(--red)}
-.ef-pill.active-ce{background:var(--green4);border-color:var(--green);color:var(--green)}
-.ef-pill.active-cg{background:var(--blue4);border-color:var(--blue);color:var(--blue)}
-.ef-pill.active-cc{background:var(--amber4);border-color:var(--amber);color:var(--amber)}
-.ef-pill.active-all{background:var(--bg3);border-color:var(--border2);color:var(--ink3)}
+.ef-pill{font-family:var(--fm);font-size:8px;padding:3px 9px;border-radius:100px;border:1px solid var(--border2-xbd);cursor:pointer;transition:all .18s;background:none;color:var(--ink4-xfg);letter-spacing:.05em}
+.ef-pill:hover{border-color:var(--amber-xbd);color:var(--amber-xfg)}
+.ef-pill.active-cs{background:var(--red4-xbg);border-color:var(--red-xbd);color:var(--red-xfg)}
+.ef-pill.active-ce{background:var(--green4-xbg);border-color:var(--green-xbd);color:var(--green-xfg)}
+.ef-pill.active-cg{background:var(--blue4-xbg);border-color:var(--blue-xbd);color:var(--blue-xfg)}
+.ef-pill.active-cc{background:var(--amber4-xbg);border-color:var(--amber-xbd);color:var(--amber-xfg)}
+.ef-pill.active-all{background:var(--bg3-xbg);border-color:var(--border2-xbd);color:var(--ink3-xfg)}
 
 /* ── BARO ── */
 .baro{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.baro-lbl{font-family:var(--fb);font-size:12px;color:var(--ink3);width:138px;flex-shrink:0}
-.baro-track{flex:1;height:9px;background:var(--bg3);border-radius:5px;overflow:hidden}
+.baro-lbl{font-family:var(--fb);font-size:12px;color:var(--ink3-xfg);width:138px;flex-shrink:0}
+.baro-track{flex:1;height:9px;background:var(--bg3-xbg);border-radius:5px;overflow:hidden}
 .baro-fill{height:100%;border-radius:5px;transition:width .8s}
 .baro-val{font-family:var(--fm);font-size:11px;font-weight:500;width:30px;text-align:right;flex-shrink:0}
 
 /* ── MACRO ── */
-.macro-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
+.macro-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border-xbd)}
 .macro-row:last-child{border-bottom:none}
-.macro-lbl{font-family:var(--fb);font-size:12px;color:var(--ink3)}
+.macro-lbl{font-family:var(--fb);font-size:12px;color:var(--ink3-xfg)}
 .macro-val{font-family:var(--fm);font-size:12.5px;font-weight:500}
 
 /* ── STAT CARDS ── */
-.stat{background:var(--wh);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;text-align:center;box-shadow:var(--shadow)}
+.stat{background:var(--wh-xbg);border:1px solid var(--border2-xbd);border-radius:10px;padding:14px 16px;text-align:center;box-shadow:var(--shadow)}
 .stat-n{font-family:var(--fm);font-size:26px;font-weight:500;line-height:1;margin-bottom:5px}
-.stat-l{font-family:var(--fb);font-size:11px;color:var(--ink4)}
+.stat-l{font-family:var(--fb);font-size:11px;color:var(--ink4-xfg)}
 .stat-d{font-family:var(--fm);font-size:9.5px;margin-top:3px}
 
 /* ── ENERGY SECTION ── */
 .energy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
-.en-card{background:var(--wh2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;transition:all .15s}
-.en-card:hover{border-color:var(--orange);background:var(--orange3)}
+.en-card{background:var(--wh2-xbg);border:1px solid var(--border-xbd);border-radius:8px;padding:12px 14px;transition:all .15s}
+.en-card:hover{border-color:var(--orange-xbd);background:var(--orange3-xbg)}
 .en-ico{font-size:22px;margin-bottom:6px}
-.en-name{font-family:var(--fb);font-size:12px;font-weight:600;color:var(--ink2)}
-.en-unit{font-family:var(--fm);font-size:8px;color:var(--ink5);margin-bottom:4px}
+.en-name{font-family:var(--fb);font-size:12px;font-weight:600;color:var(--ink2-xfg)}
+.en-unit{font-family:var(--fm);font-size:8px;color:var(--ink5-xfg);margin-bottom:4px}
 .en-val{font-family:var(--fm);font-size:20px;font-weight:500;transition:color .4s}
 .en-chg{font-family:var(--fm);font-size:10px;font-weight:500;margin-top:2px}
 
 /* ── CLIMATE SECTION ── */
-.clim-alert{display:flex;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--wh2);margin-bottom:8px;cursor:default;transition:background .15s}
-.clim-alert:hover{background:var(--teal3);border-color:var(--teal)}
+.clim-alert{display:flex;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--border-xbd);background:var(--wh2-xbg);margin-bottom:8px;cursor:default;transition:background .15s}
+.clim-alert:hover{background:var(--teal3-xbg);border-color:var(--teal-xbd)}
 .clim-sev{font-family:var(--fm);font-size:8px;padding:2px 7px;border-radius:3px;flex-shrink:0;margin-top:2px;font-weight:500}
-.clim-sev.high{background:var(--red4);color:var(--red)}
-.clim-sev.med{background:var(--amber4);color:var(--amber)}
-.clim-sev.low{background:var(--green4);color:var(--green)}
-.clim-title{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink)}
-.clim-desc{font-family:var(--fb);font-size:11px;color:var(--ink4);margin-top:2px}
+.clim-sev.high{background:var(--red4-xbg);color:var(--red-xfg)}
+.clim-sev.med{background:var(--amber4-xbg);color:var(--amber-xfg)}
+.clim-sev.low{background:var(--green4-xbg);color:var(--green-xfg)}
+.clim-title{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--ink-xfg)}
+.clim-desc{font-family:var(--fb);font-size:11px;color:var(--ink4-xfg);margin-top:2px}
 
 /* ── SPARK ── */
 .spark-svg{display:block}
@@ -239,7 +238,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 .data-flash{animation:flash .5s ease}
 
 /* ── FOOTER ── */
-.foot{background:var(--ink2);color:rgba(255,255,255,.4);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;font-family:var(--fm);font-size:9.5px;flex-wrap:wrap;gap:10px}
+.foot{background:var(--ink2-xbg);color:rgba(255,255,255,0.4);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;font-family:var(--fm);font-size:9.5px;flex-wrap:wrap;gap:10px}
 
 /* ── ANIM ── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -250,13 +249,17 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 @media(max-width:1200px){.gmap,.gevents{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.energy-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr}.page{padding:12px 12px 40px}.mast-inner{padding:0 12px}.nav-pills{display:none}.energy-grid{grid-template-columns:1fr 1fr}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
 <!-- MASTHEAD -->
 <header class="masthead">
   <div class="mast-inner">
-    <a href="#" style="font-family:var(--fm);font-size:10px;color:var(--ink4);text-decoration:none;padding:4px 10px;border:1px solid var(--border2);border-radius:100px;white-space:nowrap;transition:all .18s;flex-shrink:0" onmouseover="this.style.color='var(--amber)';this.style.borderColor='var(--amber)'" onmouseout="this.style.color='var(--ink4)';this.style.borderColor='var(--border2)'">← Accueil</a>
+    <a href="#" style="font-family:var(--fm);font-size:10px;color:var(--ink4-xfg);text-decoration:none;padding:4px 10px;border:1px solid var(--border2-xbd);border-radius:100px;white-space:nowrap;transition:all .18s;flex-shrink:0" onmouseover="this.style.color='var(--amber-xfg)';this.style.borderColor='var(--amber-xbd)'" onmouseout="this.style.color='var(--ink4-xfg)';this.style.borderColor='var(--border2-xbd)'">← Accueil</a>
     <div class="logo">Global <em>MondoScope</em><small>Votre outil d'intelligence stratégique</small></div>
     <div class="sep"></div>
     <div class="tagline">Marchés · Géopolitique<br>Matières premières · Événements</div>
@@ -323,10 +326,10 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
     <!-- Stats macro -->
     <div class="sh"><span class="sh-label">En chiffres — Économie mondiale</span></div>
     <div class="g4">
-      <div class="stat"><div class="stat-n" style="color:var(--green)">+3.2%</div><div class="stat-l">Croissance PIB mondial</div><div class="stat-d" style="color:var(--green)">Prévision FMI 2026</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--amber)">4.2%</div><div class="stat-l">Inflation mondiale moy.</div><div class="stat-d" style="color:var(--amber)">En baisse vs 2025</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--blue)">5.25%</div><div class="stat-l">Taux directeur Fed</div><div class="stat-d" style="color:var(--blue)">Inchangé — mai 2026</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--teal)">3.65%</div><div class="stat-l">Taux directeur BCE</div><div class="stat-d" style="color:var(--teal)">Après 2 baisses en 2026</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--green-xfg)">+3.2%</div><div class="stat-l">Croissance PIB mondial</div><div class="stat-d" style="color:var(--green-xfg)">Prévision FMI 2026</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--amber-xfg)">4.2%</div><div class="stat-l">Inflation mondiale moy.</div><div class="stat-d" style="color:var(--amber-xfg)">En baisse vs 2025</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--blue-xfg)">5.25%</div><div class="stat-l">Taux directeur Fed</div><div class="stat-d" style="color:var(--blue-xfg)">Inchangé — mai 2026</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--teal-xfg)">3.65%</div><div class="stat-l">Taux directeur BCE</div><div class="stat-d" style="color:var(--teal-xfg)">Après 2 baisses en 2026</div></div>
     </div>
 
     <!-- Indicateurs macro détaillés -->
@@ -348,21 +351,21 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
     <div class="gmap">
       <div class="map-wrap">
         <div class="map-controls">
-          <span style="font-family:var(--fm);font-size:9px;color:var(--ink4);letter-spacing:.06em">AFFICHER :</span>
+          <span style="font-family:var(--fm);font-size:9px;color:var(--ink4-xfg);letter-spacing:.06em">AFFICHER :</span>
           <button class="mf war on" onclick="toggleMapFilter(this,'war')">🔴 Conflits actifs</button>
           <button class="mf tension on" onclick="toggleMapFilter(this,'tension')">🟡 Zones de tension</button>
           <button class="mf watch on" onclick="toggleMapFilter(this,'watch')">🔵 Sous surveillance</button>
-          <span style="margin-left:auto;font-family:var(--fm);font-size:9px;color:var(--ink5)">Cliquer un marqueur pour les détails</span>
+          <span style="margin-left:auto;font-family:var(--fm);font-size:9px;color:var(--ink5-xfg)">Cliquer un marqueur pour les détails</span>
         </div>
-        <div id="mapContainer" style="width:100%;background:#C8DFF0;position:relative;min-height:420px">
-          <div id="mapLoading" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;color:var(--ink4)">Chargement de la carte mondiale…</div>
+        <div id="mapContainer" style="width:100%;background:#182B3A;position:relative;min-height:420px">
+          <div id="mapLoading" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;color:var(--ink4-xfg)">Chargement de la carte mondiale…</div>
           <svg id="worldSvg" style="width:100%;display:block"></svg>
         </div>
         <div class="map-legend">
-          <div class="ml-item"><div class="ml-dot" style="background:var(--red)"></div>Conflit armé actif</div>
-          <div class="ml-item"><div class="ml-dot" style="background:var(--amber)"></div>Zone de tension</div>
-          <div class="ml-item"><div class="ml-dot" style="background:var(--blue)"></div>Sous surveillance</div>
-          <div style="margin-left:auto;font-family:var(--fm);font-size:9px;color:var(--ink5)">Sources : ACLED · ONU · OSCE · ICG</div>
+          <div class="ml-item"><div class="ml-dot" style="background:var(--red-xbg)"></div>Conflit armé actif</div>
+          <div class="ml-item"><div class="ml-dot" style="background:var(--amber-xbg)"></div>Zone de tension</div>
+          <div class="ml-item"><div class="ml-dot" style="background:var(--blue-xbg)"></div>Sous surveillance</div>
+          <div style="margin-left:auto;font-family:var(--fm);font-size:9px;color:var(--ink5-xfg)">Sources : ACLED · ONU · OSCE · ICG</div>
         </div>
       </div>
       <div class="card red">
@@ -373,10 +376,10 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 
     <!-- Stats conflits -->
     <div class="g4">
-      <div class="stat"><div class="stat-n" style="color:var(--red)">58</div><div class="stat-l">Conflits armés actifs</div><div class="stat-d" style="color:var(--red)">↑ +5 vs 2024</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--amber)">122M</div><div class="stat-l">Personnes déplacées</div><div class="stat-d" style="color:var(--amber)">Record historique — HCR 2026</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--blue)">4</div><div class="stat-l">Crises nucléaires actives</div><div class="stat-d" style="color:var(--blue)">Iran · Corée · Russie · Pakistan</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--green)">38</div><div class="stat-l">Missions ONU de paix</div><div class="stat-d" style="color:var(--green)">86 000 casques bleus</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--red-xfg)">58</div><div class="stat-l">Conflits armés actifs</div><div class="stat-d" style="color:var(--red-xfg)">↑ +5 vs 2024</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--amber-xfg)">122M</div><div class="stat-l">Personnes déplacées</div><div class="stat-d" style="color:var(--amber-xfg)">Record historique — HCR 2026</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--blue-xfg)">4</div><div class="stat-l">Crises nucléaires actives</div><div class="stat-d" style="color:var(--blue-xfg)">Iran · Corée · Russie · Pakistan</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--green-xfg)">38</div><div class="stat-l">Missions ONU de paix</div><div class="stat-d" style="color:var(--green-xfg)">86 000 casques bleus</div></div>
     </div>
   </div>
 
@@ -406,10 +409,10 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
       </div>
     </div>
     <div class="g4">
-      <div class="stat"><div class="stat-n" style="color:var(--orange)">89.4</div><div class="stat-l">Pétrole mondial (Mb/j)</div><div class="stat-d" style="color:var(--ink5)">Production OPEP+ + hors OPEP</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--amber)">$88.60</div><div class="stat-l">Brent spot ($/bbl)</div><div class="stat-d" style="color:var(--amber)">Indicatif — ICE Londres</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--green)">38%</div><div class="stat-l">Part des renouvelables</div><div class="stat-d" style="color:var(--green)">Production électrique mondiale</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--blue)">440</div><div class="stat-l">Réacteurs nucléaires actifs</div><div class="stat-d" style="color:var(--blue)">+18 en construction</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--orange-xfg)">89.4</div><div class="stat-l">Pétrole mondial (Mb/j)</div><div class="stat-d" style="color:var(--ink5-xfg)">Production OPEP+ + hors OPEP</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--amber-xfg)">$88.60</div><div class="stat-l">Brent spot ($/bbl)</div><div class="stat-d" style="color:var(--amber-xfg)">Indicatif — ICE Londres</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--green-xfg)">38%</div><div class="stat-l">Part des renouvelables</div><div class="stat-d" style="color:var(--green-xfg)">Production électrique mondiale</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--blue-xfg)">440</div><div class="stat-l">Réacteurs nucléaires actifs</div><div class="stat-d" style="color:var(--blue-xfg)">+18 en construction</div></div>
     </div>
   </div>
 
@@ -437,10 +440,10 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
       </div>
     </div>
     <div class="g4">
-      <div class="stat"><div class="stat-n" style="color:var(--red)">+1.38°C</div><div class="stat-l">Anomalie temp. globale</div><div class="stat-d" style="color:var(--red)">vs préind. — NASA GISS 2026</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--amber)">426 ppm</div><div class="stat-l">CO₂ atmosphérique</div><div class="stat-d" style="color:var(--amber)">Record — NOAA Mauna Loa</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--blue)">-3.1 M km²</div><div class="stat-l">Glace Arctique perdue</div><div class="stat-d" style="color:var(--blue)">vs moyenne 1981-2010</div></div>
-      <div class="stat"><div class="stat-n" style="color:var(--teal)">$340 Md</div><div class="stat-l">Pertes climat 2025</div><div class="stat-d" style="color:var(--teal)">Swiss Re Institute</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--red-xfg)">+1.38°C</div><div class="stat-l">Anomalie temp. globale</div><div class="stat-d" style="color:var(--red-xfg)">vs préind. — NASA GISS 2026</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--amber-xfg)">426 ppm</div><div class="stat-l">CO₂ atmosphérique</div><div class="stat-d" style="color:var(--amber-xfg)">Record — NOAA Mauna Loa</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--blue-xfg)">-3.1 M km²</div><div class="stat-l">Glace Arctique perdue</div><div class="stat-d" style="color:var(--blue-xfg)">vs moyenne 1981-2010</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--teal-xfg)">$340 Md</div><div class="stat-l">Pertes climat 2025</div><div class="stat-d" style="color:var(--teal-xfg)">Swiss Re Institute</div></div>
     </div>
   </div>
 
@@ -654,7 +657,7 @@ function renderFX() {
     return `<tr><td><span class="fx-pair">${f.p}</span></td>
       <td><span class="fx-rate ${up?'up':'dn'}" id="fxr-${f.p.replace(/[\s\/]/g,'')}">${disp}</span></td>
       <td><span class="fx-chg ${up?'up':'dn'}">${up?'▲':'▼'} ${f.c}</span></td>
-      <td>${sparkLine(pts,up)}<div style="font-family:var(--fm);font-size:8px;color:var(--ink5)">${f.rng}</div></td>
+      <td>${sparkLine(pts,up)}<div style="font-family:var(--fm);font-size:8px;color:var(--ink5-xfg)">${f.rng}</div></td>
     </tr>`;
   }).join('');
 }
@@ -684,7 +687,7 @@ function renderCommo() {
       <div style="text-align:right">
         <div class="commo-val ${c.up?'up':'dn'}">${disp}</div>
         <div class="commo-chg ${c.up?'up':'dn'}">${c.up?'▲':'▼'} ${c.c}</div>
-        <div class="pbar"><div class="pbar-fill" style="width:${c.pct}%;background:${c.up?'var(--green2)':'var(--red2)'}"></div></div>
+        <div class="pbar"><div class="pbar-fill" style="width:${c.pct}%;background:${c.up?'var(--green2-xbg)':'var(--red2-xbg)'}"></div></div>
       </div>
     </div>`;
   }).join('');
@@ -838,7 +841,7 @@ function filterEvents(cat, btn, silent=false) {
 // ═══════════════════════════════════════════
 const BARO = [
   {l:'Tensions géopolitiques',v:76,c:'var(--red)'},
-  {l:'Stress énergétique',v:64,c:'#D47810'},
+  {l:'Stress énergétique',v:64,c:'#EBB170'},
   {l:'Instabilité climatique',v:72,c:'var(--teal)'},
   {l:'Risque financier',v:48,c:'var(--amber)'},
   {l:'Commerce mondial',v:36,c:'var(--green)'},
@@ -849,7 +852,7 @@ function baroHtml(items) {
     <div class="baro">
       <div class="baro-lbl">${b.l}</div>
       <div class="baro-track"><div class="baro-fill" style="width:${b.v}%;background:${b.c}"></div></div>
-      <div class="baro-val" style="color:${b.v>65?'var(--red)':b.v>45?'var(--amber)':'var(--green)'}">${b.v}</div>
+      <div class="baro-val" style="color:${b.v>65?'var(--red-xfg)':b.v>45?'var(--amber-xfg)':'var(--green-xfg)'}">${b.v}</div>
     </div>`).join('');
 }
 $('baroBody').innerHTML = baroHtml(BARO);
@@ -857,7 +860,7 @@ $('baroBody').innerHTML = baroHtml(BARO);
 // ── Baromètre financier
 const BARO_FIN = [
   {l:'Stress financier global',v:48,c:'var(--amber)'},
-  {l:'Volatilité marchés (VIX)',v:38,c:'#D47810'},
+  {l:'Volatilité marchés (VIX)',v:38,c:'#EBB170'},
   {l:'Pression USD (DXY)',v:62,c:'var(--blue)'},
   {l:'Appétit pour le risque',v:55,c:'var(--green)'},
 ];
@@ -866,7 +869,7 @@ $('baroFinBody') && ($('baroFinBody').innerHTML = baroHtml(BARO_FIN));
 // ── Baromètre climatique
 const BARO_CLIM = [
   {l:'Anomalies thermiques',v:82,c:'var(--red)'},
-  {l:'Événements extrêmes',v:74,c:'#D47810'},
+  {l:'Événements extrêmes',v:74,c:'#EBB170'},
   {l:'Stress hydrique mondial',v:68,c:'var(--teal)'},
   {l:'Sécurité alimentaire',v:56,c:'var(--amber)'},
   {l:'Émissions GES (trend)',v:70,c:'var(--orange)'},
@@ -892,7 +895,7 @@ const MACRO = [
 $('macroBody').innerHTML = MACRO.map(m => `
   <div class="macro-row">
     <div class="macro-lbl">${m.l}</div>
-    <div class="macro-val" style="color:${m.up===true?'var(--green)':m.up===false?'var(--red2)':'var(--ink2)'}">${m.v}</div>
+    <div class="macro-val" style="color:${m.up===true?'var(--green-xfg)':m.up===false?'var(--red2-xfg)':'var(--ink2-xfg)'}">${m.v}</div>
   </div>`).join('');
 
 // ═══════════════════════════════════════════
@@ -923,7 +926,7 @@ const ENERGY_GEO = [
 $('energyGeoBody') && ($('energyGeoBody').innerHTML = ENERGY_GEO.map(m => `
   <div class="macro-row">
     <div class="macro-lbl">${m.l}</div>
-    <div class="macro-val" style="color:${m.up===true?'var(--green)':m.up===false?'var(--red2)':'var(--ink2)'}">${m.v}</div>
+    <div class="macro-val" style="color:${m.up===true?'var(--green-xfg)':m.up===false?'var(--red2-xfg)':'var(--ink2-xfg)'}">${m.v}</div>
   </div>`).join(''));
 
 const RENEW = [
@@ -934,12 +937,12 @@ const RENEW = [
 $('renewBody') && ($('renewBody').innerHTML = RENEW.map(m => `
   <div class="macro-row">
     <div class="macro-lbl">${m.l}</div>
-    <div class="macro-val" style="color:var(--green)">${m.v}</div>
+    <div class="macro-val" style="color:var(--green-xfg)">${m.v}</div>
   </div>`).join(''));
 
 const ENERGY_STRESS = [
   {l:'Europe de l\'Est',v:72,c:'var(--red)'},
-  {l:'Asie du Sud',v:68,c:'#D47810'},
+  {l:'Asie du Sud',v:68,c:'#EBB170'},
   {l:'Afrique Sub-saharienne',v:84,c:'var(--red)'},
   {l:'Europe occidentale',v:44,c:'var(--amber)'},
   {l:'Amérique du Nord',v:28,c:'var(--green)'},
@@ -974,7 +977,7 @@ const CLIM_STATS = [
 $('climateStats') && ($('climateStats').innerHTML = CLIM_STATS.map(m => `
   <div class="macro-row">
     <div class="macro-lbl">${m.l}</div>
-    <div class="macro-val" style="color:var(--red2)">${m.v}</div>
+    <div class="macro-val" style="color:var(--red2-xfg)">${m.v}</div>
   </div>`).join(''));
 
 const CLIM_ECO = [
@@ -985,7 +988,7 @@ const CLIM_ECO = [
 $('climEcoBody') && ($('climEcoBody').innerHTML = CLIM_ECO.map(m => `
   <div class="macro-row">
     <div class="macro-lbl">${m.l}</div>
-    <div class="macro-val" style="color:${m.up===true?'var(--green)':m.up===false?'var(--red2)':'var(--ink2)'}">${m.v}</div>
+    <div class="macro-val" style="color:${m.up===true?'var(--green-xfg)':m.up===false?'var(--red2-xfg)':'var(--ink2-xfg)'}">${m.v}</div>
   </div>`).join(''));
 
 // ═══════════════════════════════════════════
@@ -998,7 +1001,7 @@ const CONFLICT_POINTS = [
   ['scs',114.0,12.0,'tension','SCS'],['venezuela',-66.0,8.0,'tension','VEN'],
   ['coree',127.0,40.0,'watch','PRK'],['iran',53.5,32.5,'watch','IRN'],
 ];
-const MAP_COLORS = {war:'#C01820',tension:'#C07818',watch:'#1640A0'};
+const MAP_COLORS = {war:'#EB7076',tension:'#EBB670',watch:'#7095EB'};
 
 async function buildMap() {
   try {
@@ -1015,7 +1018,7 @@ async function buildMap() {
     svg.innerHTML = '';
     const ns = 'http://www.w3.org/2000/svg';
     const ocean = document.createElementNS(ns,'rect');
-    ocean.setAttribute('width',W); ocean.setAttribute('height',H); ocean.setAttribute('fill','#C8DFF0');
+    ocean.setAttribute('width',W); ocean.setAttribute('height',H); ocean.setAttribute('fill','#182B3A');
     svg.appendChild(ocean);
     const gratPath = document.createElementNS(ns,'path');
     gratPath.setAttribute('d',path(d3.geoGraticule()()));
@@ -1031,17 +1034,17 @@ async function buildMap() {
     const gLand = document.createElementNS(ns,'g');
     countries.features.forEach(feat => {
       const p = document.createElementNS(ns,'path');
-      p.setAttribute('d',path(feat)); p.setAttribute('fill','#E6DBC8');
-      p.setAttribute('stroke','#B4A07A'); p.setAttribute('stroke-width','0.5');
+      p.setAttribute('d',path(feat)); p.setAttribute('fill','#382D1A');
+      p.setAttribute('stroke','#CAAC72'); p.setAttribute('stroke-width','0.5');
       p.style.transition='fill .15s';
       p.addEventListener('mouseenter',()=>p.setAttribute('fill','#D4C49A'));
-      p.addEventListener('mouseleave',()=>p.setAttribute('fill','#E6DBC8'));
+      p.addEventListener('mouseleave',()=>p.setAttribute('fill','#382D1A'));
       gLand.appendChild(p);
     });
     svg.appendChild(gLand);
     const borders = document.createElementNS(ns,'path');
     borders.setAttribute('d',path(topojson.mesh(world,world.objects.countries,(a,b)=>a!==b)));
-    borders.setAttribute('fill','none'); borders.setAttribute('stroke','#A09070');
+    borders.setAttribute('fill','none'); borders.setAttribute('stroke','#CAAD72');
     borders.setAttribute('stroke-width','0.35'); borders.setAttribute('opacity','0.8');
     svg.appendChild(borders);
     const seaLabels=[['Océan Atlantique',-28,15],['Pacifique Nord',-155,35],['Pacifique Sud',-140,-25],['Océan Indien',75,-15],['Méditerranée',16,36]];
@@ -1051,7 +1054,7 @@ async function buildMap() {
         const t=document.createElementNS(ns,'text');
         t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');
         t.setAttribute('font-family',"'JetBrains Mono'");t.setAttribute('font-size',W<700?'7':'9');
-        t.setAttribute('fill','#5890B0');t.setAttribute('font-style','italic');t.setAttribute('opacity','0.85');
+        t.setAttribute('fill','#89B7D2');t.setAttribute('font-style','italic');t.setAttribute('opacity','0.85');
         t.textContent=lbl;svg.appendChild(t);
       }
     });
@@ -1142,7 +1145,7 @@ function microUpdate() {
       const newVal = f.r > 100 ? f.r.toFixed(2) : f.r > 10 ? f.r.toFixed(3) : f.r.toFixed(4);
       if (el.textContent !== newVal) {
         el.textContent = newVal;
-        el.style.color = drift >= 0 ? 'var(--green2)' : 'var(--red2)';
+        el.style.color = drift >= 0 ? 'var(--green2-xfg)' : 'var(--red2-xfg)';
         setTimeout(() => { el.style.color = ''; }, 800);
       }
     }

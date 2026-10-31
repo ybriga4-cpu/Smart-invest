@@ -72,12 +72,9 @@ function findPage(slug, allowed) {
 }
 
 // ---- Action « contact » ----------------------------------------------------
-// Le site n'a pas de page Contact : par défaut, on reprend l'adresse déjà
-// utilisée par le bouton « Contacter l'équipe » de landing.html.
-// ⚠️ À CONFIRMER : « .ia » n'est pas une extension de domaine existante.
-// Pour corriger sans toucher au code, définir dans Vercel :
-//   CONTACT_URL = mailto:contact@votre-domaine   (ou /une-page-contact.html)
-const CONTACT_URL = process.env.CONTACT_URL || 'mailto:contact@Smart-Invest.ia'
+// Page de contact : contact.html (formulaire -> /api/contact -> email).
+// Pour pointer ailleurs sans toucher au code, définir CONTACT_URL dans Vercel.
+const CONTACT_URL = process.env.CONTACT_URL || '/contact.html'
 
 function contactAction() {
   return { type: 'contact', label: 'Contacter notre équipe d\'experts', url: CONTACT_URL }

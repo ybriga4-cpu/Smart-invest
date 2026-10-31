@@ -4,45 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Système Bancaire Marocain — Guide Professionnel 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy: #0B1F3A;
-  --navy-mid: #162d52;
-  --gold: #C8922A;
-  --gold-light: #E8B84B;
-  --gold-pale: #FDF4E3;
-  --cream: #F8F5F0;
-  --slate: #4A5568;
-  --slate-light: #718096;
-  --border: #E2D9CE;
-  --green-ok: #1A6B45;
-  --green-bg: #EAF4EE;
-  --red-warn: #9B2335;
-  --red-bg: #FDF0F0;
-  --amber-warn: #7D5A00;
-  --amber-bg: #FFF8E6;
-  --card-bg: #FFFFFF;
-  --page-bg: #F8F5F0;
-  --text-primary: #1A1A2E;
-  --text-secondary: #4A5568;
-  --text-muted: #718096;
+  --navy:#76A5E5;--navy-xbg:#0B1F3A;--navy-xfg:#76A5E5;--navy-xbd:#3E81DA;
+  --navy-mid:#7EA2DC;--navy-mid-xbg:#162d52;--navy-mid-xfg:#7EA2DC;--navy-mid-xbd:#4A7DCE;
+  --gold:#DDB25F;--gold-xbg:#775A22;--gold-xfg:#DDB25F;--gold-xbd:#D7A441;
+  --gold-light:#E8B84B;--gold-light-xbg:#775D22;--gold-light-xfg:#E8B84B;--gold-light-xbd:#DDAB3C;
+  --gold-pale:#3A2E18;--gold-pale-xbg:#3A2E18;--gold-pale-xfg:#FDF4E3;--gold-pale-xbd:#DDA53C;
+  --cream:#0E1714;--cream-xbg:#0E1714;--cream-xfg:#F8F5F0;--cream-xbd:#2A3B36;
+  --slate:#89A4D2;--slate-xbg:#444E5F;--slate-xfg:#89A4D2;--slate-xbd:#5E80BA;
+  --slate-light:#89A6D2;--slate-light-xbg:#414A58;--slate-light-xfg:#89A6D2;--slate-light-xbd:#5E84BA;
+  --border:#332A1E;--border-xbg:#332A1E;--border-xfg:#E2D9CE;--border-xbd:#BA915E;
+  --green-ok:#7CDFB0;--green-ok-xbg:#1A6B45;--green-ok-xfg:#7CDFB0;--green-ok-xbd:#46D291;
+  --green-bg:#0F1916;--green-bg-xbg:#0F1916;--green-bg-xfg:#EAF4EE;--green-bg-xbd:#2A3B36;
+  --red-warn:#E17A89;--red-warn-xbg:#851E2E;--red-warn-xfg:#E17A89;--red-warn-xbd:#D5445A;
+  --red-bg:#0D1613;--red-bg-xbg:#0D1613;--red-bg-xfg:#FDF0F0;--red-bg-xbd:#2A3B36;
+  --amber-warn:#E7BE55;--amber-warn-xbg:#7D5A00;--amber-warn-xfg:#E7BE55;--amber-warn-xbd:#DDB03C;
+  --amber-bg:#3A3018;--amber-bg-xbg:#3A3018;--amber-bg-xfg:#FFF8E6;--amber-bg-xbd:#DDB03C;
+  --card-bg:#16231F;--card-bg-xbg:#16231F;--card-bg-xfg:#FFFFFF;--card-bg-xbd:#2A3B36;
+  --page-bg:#0E1714;--page-bg-xbg:#0E1714;--page-bg-xfg:#F8F5F0;--page-bg-xbd:#2A3B36;
+  --text-primary:#8989D2;--text-primary-xbg:#1A1A2E;--text-primary-xfg:#8989D2;--text-primary-xbd:#5E5EBA;
+  --text-secondary:#89A4D2;--text-secondary-xbg:#444E5F;--text-secondary-xfg:#89A4D2;--text-secondary-xbd:#5E80BA;
+  --text-muted:#89A6D2;--text-muted-xbg:#414A58;--text-muted-xfg:#89A6D2;--text-muted-xbd:#5E84BA;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--page-bg);
-  color: var(--text-primary);
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--page-bg-xbg);
+  color: var(--text-primary-xfg);
   font-size: 15px;
   line-height: 1.7;
 }
 
 /* ── HEADER ── */
 .site-header {
-  background: var(--navy);
-  color: white;
+  background: var(--navy-xbg);
+  color: #FFFFFF;
   padding: 0;
   position: sticky;
   top: 0;
@@ -55,7 +54,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 18px 40px;
-  border-bottom: 1px solid rgba(200,146,42,0.3);
+  border-bottom: 1px solid rgba(221,178,95,0.39);
 }
 
 .brand {
@@ -64,25 +63,25 @@ body {
 }
 
 .brand-name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Bricolage Grotesque', serif;
   font-size: 20px;
   font-weight: 700;
-  color: white;
+  color: #FFFFFF;
   letter-spacing: 0.5px;
 }
 
 .brand-sub {
   font-size: 11px;
-  color: var(--gold-light);
+  color: var(--gold-light-xfg);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-top: 1px;
 }
 
 .header-badge {
-  background: rgba(200,146,42,0.15);
-  border: 1px solid rgba(200,146,42,0.4);
-  color: var(--gold-light);
+  background: rgba(221,178,95,0.2);
+  border: 1px solid rgba(215,164,65,0.4);
+  color: var(--gold-light-xfg);
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 12px;
@@ -106,7 +105,7 @@ body {
   border: none;
   color: rgba(255,255,255,0.55);
   padding: 14px 22px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -119,8 +118,8 @@ body {
 .tab-btn:hover { color: rgba(255,255,255,0.85); }
 
 .tab-btn.active {
-  color: var(--gold-light);
-  border-bottom-color: var(--gold);
+  color: var(--gold-light-xfg);
+  border-bottom-color: var(--gold-xbd);
 }
 
 .tab-btn.tab-sim {
@@ -134,14 +133,14 @@ body {
 }
 
 .tab-btn.tab-sim:hover {
-  background: #9B4F28;
+  background: #824221;
   color: #FDECD8;
 }
 
 .tab-btn.tab-sim.active {
-  background: #9B4F28;
+  background: #824221;
   color: #FDECD8;
-  border-bottom-color: #F5A96A;
+  border-bottom-color: #DD853C;
 }
 
 /* ── MAIN ── */
@@ -156,15 +155,15 @@ body {
 
 /* ── SECTION TITLE ── */
 .section-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Bricolage Grotesque', serif;
   font-size: 26px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--navy-xfg);
   margin-bottom: 6px;
 }
 
 .section-lead {
-  color: var(--text-secondary);
+  color: var(--text-secondary-xfg);
   font-size: 15px;
   margin-bottom: 32px;
   max-width: 700px;
@@ -173,7 +172,7 @@ body {
 .gold-bar {
   width: 48px;
   height: 3px;
-  background: var(--gold);
+  background: var(--gold-xbg);
   border-radius: 2px;
   margin: 10px 0 20px;
 }
@@ -187,8 +186,8 @@ body {
 }
 
 .card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+  background: var(--card-bg-xbg);
+  border: 1px solid var(--border-xbd);
   border-radius: 12px;
   padding: 24px;
 }
@@ -196,25 +195,25 @@ body {
 .card-icon {
   width: 40px;
   height: 40px;
-  background: var(--navy);
+  background: var(--navy-xbg);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gold-light);
+  color: var(--gold-light-xfg);
   font-size: 18px;
   margin-bottom: 14px;
 }
 
 .card h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Bricolage Grotesque', serif;
   font-size: 16px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--navy-xfg);
   margin-bottom: 8px;
 }
 
-.card p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.card p { color: var(--text-secondary-xfg); font-size: 14px; line-height: 1.6; }
 
 .tag {
   display: inline-block;
@@ -226,29 +225,29 @@ body {
   margin-top: 10px;
 }
 
-.tag-green { background: var(--green-bg); color: var(--green-ok); }
-.tag-gold { background: var(--gold-pale); color: #7D5A00; }
-.tag-navy { background: #EAF0F8; color: var(--navy-mid); }
-.tag-red { background: var(--red-bg); color: var(--red-warn); }
+.tag-green { background: var(--green-bg-xbg); color: var(--green-ok-xfg); }
+.tag-gold { background: var(--gold-pale-xbg); color: #E7BE55; }
+.tag-navy { background: #0F1816; color: var(--navy-mid-xfg); }
+.tag-red { background: var(--red-bg-xbg); color: var(--red-warn-xfg); }
 
 /* ── RATE TABLE ── */
 .rate-table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 24px;
-  background: white;
+  background: #16231F;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-xbd);
 }
 
-.rate-table thead { background: var(--navy); color: white; }
+.rate-table thead { background: var(--navy-xbg); color: #FFFFFF; }
 .rate-table th { padding: 13px 18px; text-align: left; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; }
-.rate-table td { padding: 13px 18px; font-size: 14px; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+.rate-table td { padding: 13px 18px; font-size: 14px; border-bottom: 1px solid var(--border-xbd); color: var(--text-secondary-xfg); }
 .rate-table tr:last-child td { border-bottom: none; }
-.rate-table tr:hover td { background: var(--cream); }
-.rate-table .val { font-weight: 600; color: var(--navy); }
-.rate-table .cat { color: var(--gold); font-weight: 600; font-size: 12px; }
+.rate-table tr:hover td { background: var(--cream-xbg); }
+.rate-table .val { font-weight: 600; color: var(--navy-xfg); }
+.rate-table .cat { color: var(--gold-xfg); font-weight: 600; font-size: 12px; }
 
 /* ── PROCESS STEPS ── */
 .process-steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 32px; }
@@ -266,8 +265,8 @@ body {
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  background: var(--navy);
-  color: var(--gold-light);
+  background: var(--navy-xbg);
+  color: var(--gold-light-xfg);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -284,14 +283,14 @@ body {
   top: 36px;
   bottom: 0;
   width: 1px;
-  background: var(--border);
+  background: var(--border-xbg);
 }
 
 .step:last-child .step-line { display: none; }
 
 .step-content { flex: 1; padding-top: 6px; }
-.step-content h4 { font-weight: 600; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
-.step-content p { font-size: 14px; color: var(--text-secondary); }
+.step-content h4 { font-weight: 600; color: var(--navy-xfg); font-size: 15px; margin-bottom: 4px; }
+.step-content p { font-size: 14px; color: var(--text-secondary-xfg); }
 
 /* ── ALERT BOXES ── */
 .alert {
@@ -306,21 +305,21 @@ body {
 }
 
 .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-.alert-gold { background: var(--gold-pale); border-color: var(--gold); color: var(--amber-warn); }
-.alert-green { background: var(--green-bg); border-color: var(--green-ok); color: var(--green-ok); }
-.alert-red { background: var(--red-bg); border-color: var(--red-warn); color: var(--red-warn); }
+.alert-gold { background: var(--gold-pale-xbg); border-color: var(--gold-xbd); color: var(--amber-warn-xfg); }
+.alert-green { background: var(--green-bg-xbg); border-color: var(--green-ok-xbd); color: var(--green-ok-xfg); }
+.alert-red { background: var(--red-bg-xbg); border-color: var(--red-warn-xbd); color: var(--red-warn-xfg); }
 
 /* ── SIMULATOR ── */
 .simulator {
-  background: white;
-  border: 1px solid var(--border);
+  background: #16231F;
+  border: 1px solid var(--border-xbd);
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 32px;
 }
 
 .sim-header {
-  background: var(--navy);
+  background: var(--navy-xbg);
   padding: 18px 28px;
   display: flex;
   align-items: center;
@@ -328,19 +327,19 @@ body {
 }
 
 .sim-header h3 {
-  font-family: 'Playfair Display', serif;
-  color: white;
+  font-family: 'Bricolage Grotesque', serif;
+  color: #FFFFFF;
   font-size: 17px;
   font-weight: 600;
 }
 
 .sim-badge {
-  background: rgba(200,146,42,0.2);
-  color: var(--gold-light);
+  background: rgba(221,178,95,0.26);
+  color: var(--gold-light-xfg);
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 11px;
-  border: 1px solid rgba(200,146,42,0.3);
+  border: 1px solid rgba(221,178,95,0.39);
 }
 
 .sim-body { padding: 28px; }
@@ -353,7 +352,7 @@ body {
 .field-label {
   font-size: 12px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-secondary-xfg);
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
@@ -361,29 +360,29 @@ body {
 .field-group input,
 .field-group select {
   padding: 10px 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-xbd);
   border-radius: 8px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   font-size: 14px;
-  color: var(--text-primary);
-  background: var(--cream);
+  color: var(--text-primary-xfg);
+  background: var(--cream-xbg);
   outline: none;
   transition: border 0.2s;
 }
 
 .field-group input:focus,
 .field-group select:focus {
-  border-color: var(--gold);
-  background: white;
+  border-color: var(--gold-xbd);
+  background: #16231F;
 }
 
 .sim-btn {
-  background: var(--navy);
-  color: white;
+  background: var(--navy-xbg);
+  color: #FFFFFF;
   border: none;
   padding: 12px 28px;
   border-radius: 8px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -392,12 +391,12 @@ body {
   letter-spacing: 0.3px;
 }
 
-.sim-btn:hover { background: var(--navy-mid); }
-.sim-btn.gold { background: var(--gold); }
-.sim-btn.gold:hover { background: #B07F22; }
+.sim-btn:hover { background: var(--navy-mid-xbg); }
+.sim-btn.gold { background: var(--gold-xbg); }
+.sim-btn.gold:hover { background: #89631A; }
 
 .result-panel {
-  background: var(--navy);
+  background: var(--navy-xbg);
   border-radius: 10px;
   padding: 24px;
   margin-top: 24px;
@@ -410,15 +409,15 @@ body {
 
 .result-item { text-align: center; }
 .result-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-.result-value { font-size: 22px; font-weight: 600; color: white; }
-.result-value.gold { color: var(--gold-light); }
-.result-value.green { color: #5DD49F; }
+.result-value { font-size: 22px; font-weight: 600; color: #FFFFFF; }
+.result-value.gold { color: var(--gold-light-xfg); }
+.result-value.green { color: #7EDDB3; }
 .result-value.red { color: #FF8A8A; }
 
 .result-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 20px 0; }
 
 .result-detail { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.8; }
-.result-detail strong { color: white; }
+.result-detail strong { color: #FFFFFF; }
 
 /* ── OPT BUTTONS ── */
 .opt-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -430,42 +429,42 @@ body {
   font-weight: 600;
   cursor: pointer;
   border: 1px solid;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   transition: all 0.2s;
 }
 
-.opt-btn-green { background: var(--green-bg); color: var(--green-ok); border-color: var(--green-ok); }
-.opt-btn-gold { background: var(--gold-pale); color: var(--amber-warn); border-color: var(--gold); }
-.opt-btn-navy { background: #EAF0F8; color: var(--navy); border-color: var(--navy-mid); }
+.opt-btn-green { background: var(--green-bg-xbg); color: var(--green-ok-xfg); border-color: var(--green-ok-xbd); }
+.opt-btn-gold { background: var(--gold-pale-xbg); color: var(--amber-warn-xfg); border-color: var(--gold-xbd); }
+.opt-btn-navy { background: #0F1816; color: var(--navy-xfg); border-color: var(--navy-mid-xbd); }
 
 /* ── TAMWILCOM GRID ── */
 .tamwilcom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
 
 .tamwil-card {
-  background: white;
-  border: 1px solid var(--border);
+  background: #16231F;
+  border: 1px solid var(--border-xbd);
   border-radius: 12px;
   padding: 20px;
-  border-top: 4px solid var(--navy);
+  border-top: 4px solid var(--navy-xbd);
 }
 
-.tamwil-card.gold { border-top-color: var(--gold); }
-.tamwil-card.green { border-top-color: var(--green-ok); }
+.tamwil-card.gold { border-top-color: var(--gold-xbd); }
+.tamwil-card.green { border-top-color: var(--green-ok-xbd); }
 
-.tamwil-card h4 { font-weight: 600; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
-.tamwil-card .cover { font-size: 28px; font-weight: 700; color: var(--navy); margin: 8px 0; }
-.tamwil-card .detail { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.tamwil-card h4 { font-weight: 600; color: var(--navy-xfg); font-size: 14px; margin-bottom: 4px; }
+.tamwil-card .cover { font-size: 28px; font-weight: 700; color: var(--navy-xfg); margin: 8px 0; }
+.tamwil-card .detail { font-size: 12px; color: var(--text-muted-xfg); line-height: 1.6; }
 
 /* ── FINANCE ISLAMIQUE ── */
 .schema-box {
-  background: white;
-  border: 1px solid var(--border);
+  background: #16231F;
+  border: 1px solid var(--border-xbd);
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 20px;
 }
 
-.schema-box h4 { font-weight: 600; color: var(--navy); margin-bottom: 12px; font-size: 15px; }
+.schema-box h4 { font-weight: 600; color: var(--navy-xfg); margin-bottom: 12px; font-size: 15px; }
 
 .flow-row {
   display: flex;
@@ -476,44 +475,44 @@ body {
 }
 
 .flow-node {
-  background: var(--navy);
-  color: white;
+  background: var(--navy-xbg);
+  color: #FFFFFF;
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 500;
 }
 
-.flow-node.gold { background: var(--gold); color: white; }
-.flow-node.green { background: var(--green-ok); color: white; }
-.flow-node.light { background: var(--cream); color: var(--navy); border: 1px solid var(--border); }
+.flow-node.gold { background: var(--gold-xbg); color: #FFFFFF; }
+.flow-node.green { background: var(--green-ok-xbg); color: #FFFFFF; }
+.flow-node.light { background: var(--cream-xbg); color: var(--navy-xfg); border: 1px solid var(--border-xbd); }
 
-.flow-arrow { color: var(--gold); font-size: 18px; font-weight: 700; }
+.flow-arrow { color: var(--gold-xfg); font-size: 18px; font-weight: 700; }
 
 /* ── IMPORT MODULE ── */
 .import-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
 
 .import-step {
-  background: white;
-  border: 1px solid var(--border);
+  background: #16231F;
+  border: 1px solid var(--border-xbd);
   border-radius: 12px;
   padding: 20px;
   position: relative;
 }
 
 .import-step .step-num-big {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Bricolage Grotesque', serif;
   font-size: 42px;
   font-weight: 700;
-  color: var(--border);
+  color: var(--border-xfg);
   position: absolute;
   top: 12px;
   right: 16px;
   line-height: 1;
 }
 
-.import-step h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-.import-step p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.import-step h4 { font-size: 14px; font-weight: 600; color: var(--navy-xfg); margin-bottom: 6px; }
+.import-step p { font-size: 13px; color: var(--text-secondary-xfg); line-height: 1.6; }
 
 /* ── TWO COL LAYOUT ── */
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
@@ -526,12 +525,12 @@ body {
   align-items: center;
   gap: 10px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-xbd);
   font-size: 14px;
-  color: var(--text-secondary);
+  color: var(--text-secondary-xfg);
 }
 .exclusion-list li:last-child { border-bottom: none; }
-.exclusion-list .x { color: var(--red-warn); font-weight: 700; font-size: 16px; }
+.exclusion-list .x { color: var(--red-warn-xfg); font-weight: 700; font-size: 16px; }
 
 /* ── CHARTE PRIMES ── */
 .prime-row {
@@ -539,25 +538,25 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-xbd);
 }
 .prime-row:last-child { border-bottom: none; }
-.prime-name { font-size: 14px; color: var(--text-secondary); }
-.prime-pct { font-size: 18px; font-weight: 700; color: var(--gold); }
-.prime-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; margin: 0 16px; }
-.prime-bar { height: 100%; background: var(--gold); border-radius: 3px; }
+.prime-name { font-size: 14px; color: var(--text-secondary-xfg); }
+.prime-pct { font-size: 18px; font-weight: 700; color: var(--gold-xfg); }
+.prime-bar-wrap { flex: 1; height: 6px; background: var(--border-xbg); border-radius: 3px; margin: 0 16px; }
+.prime-bar { height: 100%; background: var(--gold-xbg); border-radius: 3px; }
 
 /* ── ZAI SECTION ── */
 .zai-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.zai-table th, .zai-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border); }
-.zai-table th { background: var(--cream); font-weight: 600; color: var(--navy); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-.zai-table td { color: var(--text-secondary); }
-.zai-table .yes { color: var(--green-ok); font-weight: 600; }
-.zai-table .no { color: var(--red-warn); font-weight: 600; }
+.zai-table th, .zai-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border-xbd); }
+.zai-table th { background: var(--cream-xbg); font-weight: 600; color: var(--navy-xfg); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.zai-table td { color: var(--text-secondary-xfg); }
+.zai-table .yes { color: var(--green-ok-xfg); font-weight: 600; }
+.zai-table .no { color: var(--red-warn-xfg); font-weight: 600; }
 
 /* ── FOOTER ── */
 .site-footer {
-  background: var(--navy);
+  background: var(--navy-xbg);
   color: rgba(255,255,255,0.5);
   text-align: center;
   padding: 24px 40px;
@@ -565,20 +564,20 @@ body {
   margin-top: 60px;
 }
 
-.site-footer strong { color: var(--gold-light); }
+.site-footer strong { color: var(--gold-light-xfg); }
 
 /* ── RANGE SLIDER ── */
 .range-wrap { display: flex; align-items: center; gap: 12px; }
-.range-wrap input[type=range] { flex: 1; accent-color: var(--gold); }
-.range-val { font-weight: 600; color: var(--navy); min-width: 80px; font-size: 14px; text-align: right; }
+.range-wrap input[type=range] { flex: 1; accent-color: var(--gold-xfg); }
+.range-val { font-weight: 600; color: var(--navy-xfg); min-width: 80px; font-size: 14px; text-align: right; }
 
 /* ── CHART CONTAINER ── */
 .chart-wrap { position: relative; height: 260px; margin-top: 20px; }
 
 /* ── CREDOC SCHEMA ── */
 .credoc-schema {
-  background: var(--cream);
-  border: 1px solid var(--border);
+  background: var(--cream-xbg);
+  border: 1px solid var(--border-xbd);
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 20px;
@@ -586,8 +585,8 @@ body {
 
 .credoc-actors { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .credoc-actor {
-  background: var(--navy);
-  color: white;
+  background: var(--navy-xbg);
+  color: #FFFFFF;
   padding: 10px 16px;
   border-radius: 8px;
   font-size: 13px;
@@ -595,13 +594,17 @@ body {
   text-align: center;
   flex: 1;
 }
-.credoc-actor.gold { background: var(--gold); }
+.credoc-actor.gold { background: var(--gold-xbg); }
 
 .credoc-arrows { display: flex; justify-content: space-around; align-items: center; margin: 10px 0; }
-.c-arrow { font-size: 11px; color: var(--text-muted); text-align: center; flex: 1; }
+.c-arrow { font-size: 11px; color: var(--text-muted-xfg); text-align: center; flex: 1; }
 .c-arrow span { display: block; font-size: 20px; }
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -676,7 +679,7 @@ body {
     <div><strong>Note opérationnelle :</strong> Le marché boursier (Bourse de Casablanca) est principalement capté par les grandes capitalisations. Pour les TPME, l'intermédiation bancaire reste <strong>la voie quasi-exclusive</strong> d'accès au financement structuré.</div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);margin-bottom:16px;">Circuit de décision bancaire — 5 étapes</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:18px;color:var(--navy-xfg);margin-bottom:16px;">Circuit de décision bancaire — 5 étapes</h3>
   <div class="process-steps">
     <div class="step">
       <div class="step-num">1</div>
@@ -727,7 +730,7 @@ body {
   <div class="gold-bar"></div>
   <p class="section-lead">Les solutions se structurent en trois compartiments selon la maturité du projet et la nature des besoins.</p>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:14px;">A — Amorçage & Inclusion (Création / TPE)</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin-bottom:14px;">A — Amorçage & Inclusion (Création / TPE)</h3>
   <div class="cards-grid">
     <div class="card">
       <div class="card-icon">🚀</div>
@@ -749,7 +752,7 @@ body {
     </div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin:24px 0 14px;">B — Équipement & Croissance (PME / Investissement)</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin:24px 0 14px;">B — Équipement & Croissance (PME / Investissement)</h3>
   <div class="cards-grid">
     <div class="card">
       <div class="card-icon">🏭</div>
@@ -772,7 +775,7 @@ body {
     </div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin:24px 0 14px;">C — Cycle d'exploitation (Fonds de roulement)</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin:24px 0 14px;">C — Cycle d'exploitation (Fonds de roulement)</h3>
   <div class="cards-grid">
     <div class="card">
       <div class="card-icon">💰</div>
@@ -847,9 +850,9 @@ body {
         <td><span class="tag tag-gold">Variable possible</span></td>
       </tr>
       <tr>
-        <td class="cat" style="color:var(--red-warn);">Plafond légal absolu</td>
+        <td class="cat" style="color:var(--red-warn-xfg);">Plafond légal absolu</td>
         <td>Taux Maximum Conventionnel</td>
-        <td class="val" style="color:var(--red-warn);">13,21 %</td>
+        <td class="val" style="color:var(--red-warn-xfg);">13,21 %</td>
         <td><span class="tag tag-red">TMC — Plafond</span></td>
       </tr>
     </tbody>
@@ -858,7 +861,7 @@ body {
   <div class="two-col">
     <div class="schema-box">
       <h4>Cadre prudentiel — Bâle III</h4>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">Les banques marocaines opèrent sous les normes de Bâle III. Bank Al-Maghrib impose un suivi strict du risque de taux global (Circulaire 7/W/2021) et une classification rigoureuse des créances en souffrance — ce qui explique la rigueur lors de l'analyse des dossiers de crédit.</p>
+      <p style="font-size:14px;color:var(--text-secondary-xfg);line-height:1.7;">Les banques marocaines opèrent sous les normes de Bâle III. Bank Al-Maghrib impose un suivi strict du risque de taux global (Circulaire 7/W/2021) et une classification rigoureuse des créances en souffrance — ce qui explique la rigueur lors de l'analyse des dossiers de crédit.</p>
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
         <span class="tag tag-navy">Bâle III</span>
         <span class="tag tag-navy">Circulaire 7/W/2021</span>
@@ -867,7 +870,7 @@ body {
     </div>
     <div class="schema-box">
       <h4>Délais de paiement — Loi 69-21</h4>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">La réglementation sanctionne les retards au-delà de <strong>60 ou 120 jours</strong> selon le secteur. Les banques scrutent désormais le profil de paiement des clients de l'entreprise demandeuse dans l'analyse du risque d'exploitation.</p>
+      <p style="font-size:14px;color:var(--text-secondary-xfg);line-height:1.7;">La réglementation sanctionne les retards au-delà de <strong>60 ou 120 jours</strong> selon le secteur. Les banques scrutent désormais le profil de paiement des clients de l'entreprise demandeuse dans l'analyse du risque d'exploitation.</p>
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
         <span class="tag tag-red">60 / 120 jours max</span>
         <span class="tag tag-gold">Analyse BFR renforcée</span>
@@ -934,11 +937,11 @@ body {
     <div class="schema-box">
       <h4>Critères d'inclusion obligatoires</h4>
       <ul class="exclusion-list">
-        <li><span style="color:var(--green-ok);font-weight:700;font-size:16px;">✓</span> Entreprise de droit marocain</li>
-        <li><span style="color:var(--green-ok);font-weight:700;font-size:16px;">✓</span> Situation régulière fisc & CNSS</li>
-        <li><span style="color:var(--green-ok);font-weight:700;font-size:16px;">✓</span> CA &lt; 175 MDH (PME)</li>
-        <li><span style="color:var(--green-ok);font-weight:700;font-size:16px;">✓</span> Projet de création / extension / restructuration productive nouvelle</li>
-        <li><span style="color:var(--green-ok);font-weight:700;font-size:16px;">✓</span> Viabilité économique démontrée</li>
+        <li><span style="color:var(--green-ok-xfg);font-weight:700;font-size:16px;">✓</span> Entreprise de droit marocain</li>
+        <li><span style="color:var(--green-ok-xfg);font-weight:700;font-size:16px;">✓</span> Situation régulière fisc & CNSS</li>
+        <li><span style="color:var(--green-ok-xfg);font-weight:700;font-size:16px;">✓</span> CA &lt; 175 MDH (PME)</li>
+        <li><span style="color:var(--green-ok-xfg);font-weight:700;font-size:16px;">✓</span> Projet de création / extension / restructuration productive nouvelle</li>
+        <li><span style="color:var(--green-ok-xfg);font-weight:700;font-size:16px;">✓</span> Viabilité économique démontrée</li>
       </ul>
     </div>
   </div>
@@ -955,7 +958,7 @@ body {
   <div class="gold-bar"></div>
   <p class="section-lead">La Charte renverse la logique d'appui : exit les exonérations fiscales, place aux <strong>primes directes cash</strong> modifiant structurellement l'analyse financière bancaire du projet.</p>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:16px;">Structure des primes (Dispositif principal)</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin-bottom:16px;">Structure des primes (Dispositif principal)</h3>
 
   <div class="schema-box" style="margin-bottom:20px;">
     <div class="prime-row">
@@ -993,16 +996,16 @@ body {
       <div class="prime-bar-wrap"><div class="prime-bar" style="width:3%"></div></div>
       <div class="prime-pct">1 %</div>
     </div>
-    <div style="margin-top:16px;padding-top:16px;border-top:2px solid var(--gold);display:flex;justify-content:space-between;align-items:center;">
-      <div style="font-weight:600;color:var(--navy);">Plafond global cumulé</div>
-      <div style="font-size:24px;font-weight:700;color:var(--gold);">30 % max</div>
+    <div style="margin-top:16px;padding-top:16px;border-top:2px solid var(--gold-xbd);display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-weight:600;color:var(--navy-xfg);">Plafond global cumulé</div>
+      <div style="font-size:24px;font-weight:700;color:var(--gold-xfg);">30 % max</div>
     </div>
   </div>
 
   <div class="two-col">
     <div class="schema-box">
       <h4>Crédit Relais Prime (Bridge Loan)</h4>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">La prime n'est versée qu'<strong>après réalisation</strong> du projet. Les banques ont développé des lignes de "Crédit Relais Prime" pour préfinancer cette prime à taux préférentiel. Remboursement automatique dès le virement étatique (nantissement de la subvention).</p>
+      <p style="font-size:14px;color:var(--text-secondary-xfg);line-height:1.7;">La prime n'est versée qu'<strong>après réalisation</strong> du projet. Les banques ont développé des lignes de "Crédit Relais Prime" pour préfinancer cette prime à taux préférentiel. Remboursement automatique dès le virement étatique (nantissement de la subvention).</p>
       <div class="alert alert-green" style="margin-top:12px;">
         <span>✓</span>
         <div style="font-size:13px;">Cela permet de couvrir l'apport personnel requis grâce à la prime future — "Effet de levier territorial".</div>
@@ -1010,7 +1013,7 @@ body {
     </div>
     <div class="schema-box">
       <h4>Impact sur l'analyse bancaire</h4>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">La prime <strong>améliore mécaniquement le ratio Dette/EBITDA</strong>, facilite le passage en comité de crédit, et réduit le besoin de financement par dette à long terme. En Zone B, le levier territorial peut couvrir la quasi-totalité de l'apport personnel requis.</p>
+      <p style="font-size:14px;color:var(--text-secondary-xfg);line-height:1.7;">La prime <strong>améliore mécaniquement le ratio Dette/EBITDA</strong>, facilite le passage en comité de crédit, et réduit le besoin de financement par dette à long terme. En Zone B, le levier territorial peut couvrir la quasi-totalité de l'apport personnel requis.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
         <span class="tag tag-gold">↓ Ratio dette/EBITDA</span>
         <span class="tag tag-green">↑ Scoring crédit</span>
@@ -1018,14 +1021,14 @@ body {
     </div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin:24px 0 16px;">Exemple : Unité industrielle 10 MDH — Zone B</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin:24px 0 16px;">Exemple : Unité industrielle 10 MDH — Zone B</h3>
   <table class="rate-table">
     <thead><tr><th>Source de financement</th><th>Montant (MAD)</th><th>Part</th><th>Observations</th></tr></thead>
     <tbody>
       <tr><td>Apport Fonds Propres</td><td class="val">2 500 000</td><td>25 %</td><td>Minimum requis crédibilité bancaire</td></tr>
       <tr><td>Crédit Équipement MLT</td><td class="val">5 200 000</td><td>52 %</td><td>Taux estimé 5,00 % · 7 ans</td></tr>
       <tr><td>Crédit Relais Prime État</td><td class="val">2 300 000</td><td>23 %</td><td>Remboursable à réception de la prime</td></tr>
-      <tr style="background:var(--gold-pale);"><td><strong>TOTAL PROJET</strong></td><td><strong>10 000 000</strong></td><td><strong>100 %</strong></td><td>Primes Charte = 23 % · Soit 2 300 000 MAD</td></tr>
+      <tr style="background:var(--gold-pale-xbg);"><td><strong>TOTAL PROJET</strong></td><td><strong>10 000 000</strong></td><td><strong>100 %</strong></td><td>Primes Charte = 23 % · Soit 2 300 000 MAD</td></tr>
     </tbody>
   </table>
   <div class="alert alert-gold">
@@ -1040,32 +1043,32 @@ body {
   <div class="gold-bar"></div>
   <p class="section-lead">L'importation de matériel industriel fait intervenir trois réglementations interdépendantes : droit douanier, techniques bancaires de commerce international et IGOC 2026.</p>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:16px;">Régime douanier — Optimisation fiscale</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin-bottom:16px;">Régime douanier — Optimisation fiscale</h3>
   <div class="two-col">
     <div class="schema-box">
       <h4>Exonération TVA importation — Art. 123-22° CGI</h4>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">Projets ≥ 50 MDH : exonération automatique TVA 20 % à l'importation sur 36 mois. Pour les projets &lt; 50 MDH : demande de franchise via appui Maroc PME ou nouvelle unité industrielle. Sinon, TVA décaissée mais récupérable au prorata.</p>
+      <p style="font-size:14px;color:var(--text-secondary-xfg);line-height:1.7;">Projets ≥ 50 MDH : exonération automatique TVA 20 % à l'importation sur 36 mois. Pour les projets &lt; 50 MDH : demande de franchise via appui Maroc PME ou nouvelle unité industrielle. Sinon, TVA décaissée mais récupérable au prorata.</p>
       <span class="tag tag-green">36 mois exonération · ≥ 50 MDH</span>
     </div>
     <div class="schema-box">
       <h4>Droit de douane réduit — 2,5 % ad valorem</h4>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">Taux réduit ADII sur quasi-totalité des biens d'équipement et matériels industriels (contre 40 % droit commun). Procédure : demande avant arrivée marchandises + facture proforma + descriptif technique chaîne de production.</p>
+      <p style="font-size:14px;color:var(--text-secondary-xfg);line-height:1.7;">Taux réduit ADII sur quasi-totalité des biens d'équipement et matériels industriels (contre 40 % droit commun). Procédure : demande avant arrivée marchandises + facture proforma + descriptif technique chaîne de production.</p>
       <span class="tag tag-gold">2,5 % vs 40 % droit commun</span>
     </div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin:24px 0 16px;">Crédit Documentaire (Credoc)</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin:24px 0 16px;">Crédit Documentaire (Credoc)</h3>
   <div class="credoc-schema">
     <div class="credoc-actors">
       <div class="credoc-actor">Fournisseur<br><small>Étranger</small></div>
-      <div style="font-size:22px;color:var(--gold);font-weight:700;">⇄</div>
+      <div style="font-size:22px;color:var(--gold-xfg);font-weight:700;">⇄</div>
       <div class="credoc-actor gold">Banque<br><small>Étrangère</small></div>
-      <div style="font-size:22px;color:var(--gold);font-weight:700;">⇄</div>
+      <div style="font-size:22px;color:var(--gold-xfg);font-weight:700;">⇄</div>
       <div class="credoc-actor gold">Banque<br><small>Maroc</small></div>
-      <div style="font-size:22px;color:var(--gold);font-weight:700;">⇄</div>
+      <div style="font-size:22px;color:var(--gold-xfg);font-weight:700;">⇄</div>
       <div class="credoc-actor">Entreprise<br><small>Maroc</small></div>
     </div>
-    <div style="margin-top:16px;font-size:13px;color:var(--text-secondary);line-height:1.8;">
+    <div style="margin-top:16px;font-size:13px;color:var(--text-secondary-xfg);line-height:1.8;">
       <strong>1. Émission :</strong> L'entreprise demande à sa banque d'ouvrir un Credoc irrévocable et confirmé. &nbsp;·&nbsp;
       <strong>2. Blocage :</strong> La banque utilise la ligne d'équipement comme couverture. &nbsp;·&nbsp;
       <strong>3. Réalisation :</strong> Fournisseur expédie + remet documents (Facture, B/L, Certificat d'origine). &nbsp;·&nbsp;
@@ -1073,7 +1076,7 @@ body {
     </div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin:24px 0 16px;">IGOC 2026 — Règles clés des changes</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin:24px 0 16px;">IGOC 2026 — Règles clés des changes</h3>
   <div class="import-steps">
     <div class="import-step">
       <div class="step-num-big">1</div>
@@ -1348,7 +1351,7 @@ body {
   <div class="gold-bar"></div>
   <p class="section-lead">Finance participative, subventions Maroc PME, financement vert et zones d'accélération industrielle.</p>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin-bottom:16px;">1 — Finance participative (Fenêtres Mourabaha)</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin-bottom:16px;">1 — Finance participative (Fenêtres Mourabaha)</h3>
   <div class="two-col">
     <div class="schema-box">
       <h4>Mécanisme Mourabaha Investissement</h4>
@@ -1364,20 +1367,20 @@ body {
         <div class="flow-arrow">→</div>
         <div class="flow-node light">Revente + marge à l'entrepreneur</div>
       </div>
-      <p style="font-size:13px;color:var(--text-muted);margin-top:12px;">La banque n'octroie pas un crédit d'argent (le prêt à intérêt est proscrit) — elle achète directement l'actif et le revend avec une marge convenue à l'avance, étalée en mensualités. Acteurs : Umnia Bank, Bank Assafa...</p>
+      <p style="font-size:13px;color:var(--text-muted-xfg);margin-top:12px;">La banque n'octroie pas un crédit d'argent (le prêt à intérêt est proscrit) — elle achète directement l'actif et le revend avec une marge convenue à l'avance, étalée en mensualités. Acteurs : Umnia Bank, Bank Assafa...</p>
     </div>
     <div class="schema-box">
       <h4>Points d'attention — Mourabaha</h4>
       <ul class="exclusion-list">
-        <li><span style="color:var(--gold);font-weight:700;">→</span> TVA intégrée dans le coût global de revente (mécanisme différent de la récupération classique)</li>
-        <li><span style="color:var(--gold);font-weight:700;">→</span> Garantie "Daama" Tamwilcom disponible — mêmes quotités 60-70 %</li>
-        <li><span style="color:var(--gold);font-weight:700;">→</span> Marge bénéficiaire fixée à l'avance — pas de révision de taux (avantage de prévisibilité)</li>
-        <li><span style="color:var(--gold);font-weight:700;">→</span> Éligible aux primes Charte de l'Investissement dans les mêmes conditions</li>
+        <li><span style="color:var(--gold-xfg);font-weight:700;">→</span> TVA intégrée dans le coût global de revente (mécanisme différent de la récupération classique)</li>
+        <li><span style="color:var(--gold-xfg);font-weight:700;">→</span> Garantie "Daama" Tamwilcom disponible — mêmes quotités 60-70 %</li>
+        <li><span style="color:var(--gold-xfg);font-weight:700;">→</span> Marge bénéficiaire fixée à l'avance — pas de révision de taux (avantage de prévisibilité)</li>
+        <li><span style="color:var(--gold-xfg);font-weight:700;">→</span> Éligible aux primes Charte de l'Investissement dans les mêmes conditions</li>
       </ul>
     </div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin:28px 0 16px;">2 — Subventions Maroc PME (Programmes Tatwir)</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin:28px 0 16px;">2 — Subventions Maroc PME (Programmes Tatwir)</h3>
   <div class="tamwilcom-grid">
     <div class="tamwil-card green">
       <h4>Tatwir Croissance</h4>
@@ -1403,12 +1406,12 @@ body {
     <div><strong>Conseil professionnel :</strong> Si le projet est industriel de modernisation/extension, déposer le dossier Maroc PME <strong>en parallèle</strong> de la demande bancaire. Une subvention Tatwir de 20 % réduit mécaniquement le besoin de crédit et améliore le scoring bancaire.</div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin:28px 0 16px;">3 — Finance verte (Morseff / GEEF)</h3>
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin:28px 0 16px;">3 — Finance verte (Morseff / GEEF)</h3>
   <div class="two-col">
     <div class="schema-box">
       <h4>Green Economy Financing Facility</h4>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">Crédits bancaires dédiés à l'achat de matériel moins énergivore ou à l'installation de panneaux solaires photovoltaïques pour l'autoconsommation industrielle. Lignes internationales EDFI, BERD, AFD.</p>
-      <ul style="margin-top:12px;font-size:13px;color:var(--text-secondary);padding-left:16px;line-height:1.8;">
+      <p style="font-size:14px;color:var(--text-secondary-xfg);line-height:1.7;">Crédits bancaires dédiés à l'achat de matériel moins énergivore ou à l'installation de panneaux solaires photovoltaïques pour l'autoconsommation industrielle. Lignes internationales EDFI, BERD, AFD.</p>
+      <ul style="margin-top:12px;font-size:13px;color:var(--text-secondary-xfg);padding-left:16px;line-height:1.8;">
         <li>Subvention directe de 10 % à 15 % du montant du crédit</li>
         <li>Versée sous forme de don après vérification expert indépendant</li>
         <li>Taux inférieur de 50 à 100 points de base au taux marché</li>
@@ -1420,29 +1423,29 @@ body {
     </div>
     <div class="schema-box">
       <h4>Contexte CBAM — Taxe carbone UE</h4>
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">Face au mécanisme d'ajustement carbone aux frontières européen (CBAM), les entreprises exportatrices marocaines vers l'UE ont un intérêt économique direct à décarboner leur production. Les lignes Morseff constituent un levier financier immédiatement mobilisable.</p>
+      <p style="font-size:14px;color:var(--text-secondary-xfg);line-height:1.7;">Face au mécanisme d'ajustement carbone aux frontières européen (CBAM), les entreprises exportatrices marocaines vers l'UE ont un intérêt économique direct à décarboner leur production. Les lignes Morseff constituent un levier financier immédiatement mobilisable.</p>
       <div class="alert alert-gold" style="margin-top:12px;">
         <span>⚠️</span>
-        <div style="font-size:12px;color:var(--amber-warn);">Applicabilité CBAM progressive dès 2026. Anticiper la transition énergétique pour maintenir la compétitivité à l'export vers l'UE.</div>
+        <div style="font-size:12px;color:var(--amber-warn-xfg);">Applicabilité CBAM progressive dès 2026. Anticiper la transition énergétique pour maintenir la compétitivité à l'export vers l'UE.</div>
       </div>
     </div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);margin:28px 0 16px;">4 — Zones d'Accélération Industrielle (ZAI)</h3>
-  <table style="width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:20px;">
+  <h3 style="font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--navy-xfg);margin:28px 0 16px;">4 — Zones d'Accélération Industrielle (ZAI)</h3>
+  <table style="width:100%;border-collapse:collapse;background:#16231F;border-radius:12px;overflow:hidden;border:1px solid var(--border-xbd);margin-bottom:20px;">
     <thead>
-      <tr style="background:var(--navy);color:white;">
+      <tr style="background:var(--navy-xbg);color:#FFFFFF;">
         <th style="padding:13px 18px;text-align:left;font-size:13px;font-weight:500;">Critère</th>
         <th style="padding:13px 18px;text-align:center;font-size:13px;font-weight:500;">Régime standard</th>
         <th style="padding:13px 18px;text-align:center;font-size:13px;font-weight:500;">Zone ZAI</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td style="padding:12px 18px;border-bottom:1px solid var(--border);font-size:14px;">TVA</td><td style="text-align:center;border-bottom:1px solid var(--border);font-size:14px;color:var(--red-warn);">20 %</td><td style="text-align:center;border-bottom:1px solid var(--border);font-size:14px;color:var(--green-ok);font-weight:600;">0 % d'office</td></tr>
-      <tr><td style="padding:12px 18px;border-bottom:1px solid var(--border);font-size:14px;">IS — 5 premières années</td><td style="text-align:center;border-bottom:1px solid var(--border);font-size:14px;color:var(--red-warn);">Régime standard</td><td style="text-align:center;border-bottom:1px solid var(--border);font-size:14px;color:var(--green-ok);font-weight:600;">0 % pendant 5 ans</td></tr>
-      <tr><td style="padding:12px 18px;border-bottom:1px solid var(--border);font-size:14px;">Statut de change</td><td style="text-align:center;border-bottom:1px solid var(--border);font-size:14px;">Résident · Contrôle des changes</td><td style="text-align:center;border-bottom:1px solid var(--border);font-size:14px;color:var(--green-ok);font-weight:600;">Non-résident · Comptes devises libres</td></tr>
-      <tr><td style="padding:12px 18px;border-bottom:1px solid var(--border);font-size:14px;">Risque de change</td><td style="text-align:center;border-bottom:1px solid var(--border);font-size:14px;">À couvrir (Forward nécessaire)</td><td style="text-align:center;border-bottom:1px solid var(--border);font-size:14px;color:var(--green-ok);font-weight:600;">Nul (coûts et revenus en même devise)</td></tr>
-      <tr><td style="padding:12px 18px;font-size:14px;">Financement bancaire</td><td style="text-align:center;font-size:14px;">Crédit en MAD</td><td style="text-align:center;font-size:14px;color:var(--green-ok);font-weight:600;">Crédit EUR/USD via unités offshore</td></tr>
+      <tr><td style="padding:12px 18px;border-bottom:1px solid var(--border-xbd);font-size:14px;">TVA</td><td style="text-align:center;border-bottom:1px solid var(--border-xbd);font-size:14px;color:var(--red-warn-xfg);">20 %</td><td style="text-align:center;border-bottom:1px solid var(--border-xbd);font-size:14px;color:var(--green-ok-xfg);font-weight:600;">0 % d'office</td></tr>
+      <tr><td style="padding:12px 18px;border-bottom:1px solid var(--border-xbd);font-size:14px;">IS — 5 premières années</td><td style="text-align:center;border-bottom:1px solid var(--border-xbd);font-size:14px;color:var(--red-warn-xfg);">Régime standard</td><td style="text-align:center;border-bottom:1px solid var(--border-xbd);font-size:14px;color:var(--green-ok-xfg);font-weight:600;">0 % pendant 5 ans</td></tr>
+      <tr><td style="padding:12px 18px;border-bottom:1px solid var(--border-xbd);font-size:14px;">Statut de change</td><td style="text-align:center;border-bottom:1px solid var(--border-xbd);font-size:14px;">Résident · Contrôle des changes</td><td style="text-align:center;border-bottom:1px solid var(--border-xbd);font-size:14px;color:var(--green-ok-xfg);font-weight:600;">Non-résident · Comptes devises libres</td></tr>
+      <tr><td style="padding:12px 18px;border-bottom:1px solid var(--border-xbd);font-size:14px;">Risque de change</td><td style="text-align:center;border-bottom:1px solid var(--border-xbd);font-size:14px;">À couvrir (Forward nécessaire)</td><td style="text-align:center;border-bottom:1px solid var(--border-xbd);font-size:14px;color:var(--green-ok-xfg);font-weight:600;">Nul (coûts et revenus en même devise)</td></tr>
+      <tr><td style="padding:12px 18px;font-size:14px;">Financement bancaire</td><td style="text-align:center;font-size:14px;">Crédit en MAD</td><td style="text-align:center;font-size:14px;color:var(--green-ok-xfg);font-weight:600;">Crédit EUR/USD via unités offshore</td></tr>
     </tbody>
   </table>
   <div class="alert alert-gold">

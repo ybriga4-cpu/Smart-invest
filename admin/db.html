@@ -4,155 +4,156 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ma Base de Données — Smart-Invest.ia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#B8862A;--gold-light:#F0C460;--gold-pale:#FBF3DE;
-  --ink:#0E0E0C;--ink-mid:#2A2A24;--ink-soft:#4A4A40;--smoke:#7A7A70;
-  --bg:#F7F6F1;--bg2:#EFEDE6;--white:#FFFFFE;--accent:#1E4D6B;--success:#1A6B3C;
-  --danger:#8B1A1A;--warn:#7A5510;
-  --border:rgba(0,0,0,0.09);
-  --font-title:'Syne',sans-serif;--font-body:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gold-light:#E2A93B;--gold-light-xbg:#1D6A64;--gold-light-xfg:#E2A93B;--gold-light-xbd:#E2A93B;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#E2A93B;--gold-pale-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;--ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;--smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#0F4C4A;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#1F7A4D;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
+  --danger:#E57676;--danger-xbg:#891A1A;--danger-xfg:#E57676;--danger-xbd:#DB3E3E;--warn:#E7B455;--warn-xbg:#7A5510;--warn-xfg:#E7B455;--warn-xbd:#DDA43C;
+  --border:rgba(255,255,255,0.08);--border-xbg:rgba(255,255,255,0.08);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.08);
+  --font-title:'Bricolage Grotesque',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-body);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
 
 /* ── HEADER ── */
-.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(14,14,12,.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(184,134,42,.2)}
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(226,169,59,0.26)}
 .header-left{display:flex;align-items:center;gap:16px}
-.back-btn{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
-.back-btn:hover{color:var(--gold-light)}
-.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white)}
-.logo span{color:var(--gold-light)}
-.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light);background:rgba(184,134,42,.12);border:1px solid rgba(184,134,42,.25);padding:4px 10px;border-radius:100px}
+.back-btn{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color .2s}
+.back-btn:hover{color:var(--gold-light-xfg)}
+.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white-xfg)}
+.logo span{color:var(--gold-light-xfg)}
+.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light-xfg);background:rgba(226,169,59,0.16);border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
 .header-user{display:flex;align-items:center;gap:10px}
-.user-avatar{width:32px;height:32px;border-radius:50%;background:rgba(184,134,42,.2);border:1px solid rgba(184,134,42,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--gold-light);cursor:pointer}
-.plan-pill{font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:100px;background:rgba(184,134,42,.15);color:var(--gold-light);border:1px solid rgba(184,134,42,.3)}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:rgba(226,169,59,0.26);border:1px solid rgba(226,169,59,0.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--gold-light-xfg);cursor:pointer}
+.plan-pill{font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:100px;background:rgba(226,169,59,0.2);color:var(--gold-light-xfg);border:1px solid rgba(226,169,59,0.39)}
 
 /* ── PAGE ── */
 .page{max-width:1200px;margin:0 auto;padding:28px 32px 80px}
 
 /* ── TABS ── */
-.tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--bg2);border-radius:12px;padding:4px;width:fit-content;flex-wrap:wrap}
-.tab{padding:9px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--smoke);transition:all .2s;font-family:var(--font-body);display:flex;align-items:center;gap:6px;white-space:nowrap}
-.tab.active{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.tab-count{font-family:var(--font-mono);font-size:10px;background:rgba(184,134,42,.15);color:var(--gold);padding:1px 6px;border-radius:100px}
+.tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--bg2-xbg);border-radius:12px;padding:4px;width:fit-content;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--smoke-xfg);transition:all .2s;font-family:var(--font-body);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tab.active{background:var(--white-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.tab-count{font-family:var(--font-mono);font-size:10px;background:rgba(226,169,59,0.2);color:var(--gold-xfg);padding:1px 6px;border-radius:100px}
 
 .t-panel{display:none}
 .t-panel.active{display:block}
 
 /* ── KPI BAR ── */
 .kpi-row{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
-.kpi{flex:1;min-width:110px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.kpi{flex:1;min-width:110px;background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:12px;padding:14px 16px}
 .kpi-n{font-family:var(--font-title);font-size:24px;font-weight:800;line-height:1;margin-bottom:4px}
-.kpi-l{font-size:11px;color:var(--smoke);line-height:1.4}
+.kpi-l{font-size:11px;color:var(--smoke-xfg);line-height:1.4}
 
 /* ── CARD ── */
-.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+.card{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:16px;padding:24px;margin-bottom:20px}
 .card-title{font-family:var(--font-title);font-size:17px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
-.card-sub{font-size:13px;color:var(--smoke);margin-bottom:20px;line-height:1.5}
+.card-sub{font-size:13px;color:var(--smoke-xfg);margin-bottom:20px;line-height:1.5}
 
 /* ── FORM ── */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 @media(max-width:700px){.form-grid,.form-grid-3{grid-template-columns:1fr}}
 .field{margin-bottom:14px}
-.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:5px}
-.field .hint{font-family:var(--font-mono);font-size:10px;color:var(--smoke);margin-top:3px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft-xfg);margin-bottom:5px}
+.field .hint{font-family:var(--font-mono);font-size:10px;color:var(--smoke-xfg);margin-top:3px}
 input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{
-  width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:9px;
-  font-family:var(--font-body);font-size:13px;color:var(--ink);background:var(--bg);
+  width:100%;padding:9px 13px;border:1.5px solid var(--border-xbd);border-radius:9px;
+  font-family:var(--font-body);font-size:13px;color:var(--ink-xfg);background:var(--bg-xbg);
   outline:none;transition:border-color .2s;resize:vertical
 }
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-xbd)}
 
 /* ── BUTTONS ── */
 .btn{padding:10px 20px;border-radius:10px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;border:none;display:inline-flex;align-items:center;gap:6px}
-.btn-gold{background:var(--gold);color:var(--ink)}
-.btn-gold:hover{background:var(--gold-light)}
-.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--smoke)}
-.btn-outline:hover{border-color:var(--gold);color:var(--ink)}
-.btn-danger{background:rgba(139,26,26,.08);border:1.5px solid rgba(139,26,26,.2);color:var(--danger)}
-.btn-danger:hover{background:rgba(139,26,26,.15)}
+.btn-gold{background:var(--gold-xbg);color:var(--ink-xfg)}
+.btn-gold:hover{background:var(--gold-light-xbg)}
+.btn-outline{background:transparent;border:1.5px solid var(--border-xbd);color:var(--smoke-xfg)}
+.btn-outline:hover{border-color:var(--gold-xbd);color:var(--ink-xfg)}
+.btn-danger{background:rgba(229,118,118,0.1);border:1.5px solid rgba(229,118,118,0.26);color:var(--danger-xfg)}
+.btn-danger:hover{background:rgba(229,118,118,0.2)}
 .btn-sm{padding:6px 12px;font-size:12px;border-radius:7px}
 
 /* ── PROJECTS TABLE / CARDS ── */
 .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:20px}
-.proj-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:18px 20px;cursor:pointer;transition:all .25s;position:relative}
-.proj-card:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(184,134,42,.1);transform:translateY(-1px)}
-.proj-card.selected{border-color:var(--gold);border-width:2px;background:var(--gold-pale)}
+.proj-card{background:var(--white-xbg);border:1.5px solid var(--border-xbd);border-radius:14px;padding:18px 20px;cursor:pointer;transition:all .25s;position:relative}
+.proj-card:hover{border-color:var(--gold-xbd);box-shadow:0 4px 16px rgba(184,134,42,0.1);transform:translateY(-1px)}
+.proj-card.selected{border-color:var(--gold-xbd);border-width:2px;background:var(--gold-pale-xbg)}
 .proj-name{font-family:var(--font-title);font-size:15px;font-weight:700;margin-bottom:4px}
-.proj-meta{font-family:var(--font-mono);font-size:10px;color:var(--smoke);margin-bottom:10px}
+.proj-meta{font-family:var(--font-mono);font-size:10px;color:var(--smoke-xfg);margin-bottom:10px}
 .proj-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
-.proj-stat{background:var(--bg2);border-radius:7px;padding:7px 9px;text-align:center}
-.proj-stat-n{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--ink)}
-.proj-stat-l{font-size:9px;color:var(--smoke);margin-top:1px}
+.proj-stat{background:var(--bg2-xbg);border-radius:7px;padding:7px 9px;text-align:center}
+.proj-stat-n{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--ink-xfg)}
+.proj-stat-l{font-size:9px;color:var(--smoke-xfg);margin-top:1px}
 .proj-actions{display:flex;gap:7px}
 .status-badge{font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:100px;display:inline-block}
-.status-idee{background:rgba(122,85,16,.1);color:var(--warn);border:1px solid rgba(122,85,16,.2)}
-.status-etude{background:rgba(30,77,107,.1);color:var(--accent);border:1px solid rgba(30,77,107,.2)}
-.status-creation{background:rgba(184,134,42,.1);color:var(--gold);border:1px solid rgba(184,134,42,.2)}
-.status-actif{background:rgba(26,107,60,.1);color:var(--success);border:1px solid rgba(26,107,60,.2)}
+.status-idee{background:rgba(231,180,85,0.13);color:var(--warn-xfg);border:1px solid rgba(231,180,85,0.26)}
+.status-etude{background:rgba(79,179,169,0.13);color:var(--accent-xfg);border:1px solid rgba(79,179,169,0.26)}
+.status-creation{background:rgba(226,169,59,0.13);color:var(--gold-xfg);border:1px solid rgba(226,169,59,0.26)}
+.status-actif{background:rgba(92,203,146,0.13);color:var(--success-xfg);border:1px solid rgba(92,203,146,0.26)}
 
 /* ── SIMULATIONS ── */
 .sim-table{width:100%;border-collapse:collapse;font-size:13px}
-.sim-table th{text-align:left;padding:8px 10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--smoke);border-bottom:2px solid var(--border)}
-.sim-table td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.sim-table th{text-align:left;padding:8px 10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--smoke-xfg);border-bottom:2px solid var(--border-xbd)}
+.sim-table td{padding:9px 10px;border-bottom:1px solid var(--border-xbd);vertical-align:middle}
 .sim-table tr:last-child td{border-bottom:none}
-.sim-table tr:hover td{background:var(--bg)}
+.sim-table tr:hover td{background:var(--bg-xbg)}
 .module-chip{font-family:var(--font-mono);font-size:10px;padding:2px 8px;border-radius:4px;display:inline-block}
 
 /* ── AI CONVERSATIONS ── */
 .conv-list{display:flex;flex-direction:column;gap:10px}
-.conv-item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .2s}
-.conv-item:hover{border-color:rgba(184,134,42,.4)}
+.conv-item{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .2s}
+.conv-item:hover{border-color:rgba(226,169,59,0.4)}
 .conv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
 .conv-title{font-size:13px;font-weight:600}
-.conv-date{font-family:var(--font-mono);font-size:10px;color:var(--smoke)}
-.conv-preview{font-size:12px;color:var(--smoke);line-height:1.5}
+.conv-date{font-family:var(--font-mono);font-size:10px;color:var(--smoke-xfg)}
+.conv-preview{font-size:12px;color:var(--smoke-xfg);line-height:1.5}
 .conv-tags{display:flex;gap:5px;margin-top:8px}
-.conv-tag{font-family:var(--font-mono);font-size:10px;background:var(--bg2);color:var(--smoke);border:1px solid var(--border);padding:2px 7px;border-radius:100px}
-.conv-quota{background:var(--ink);border-radius:12px;padding:14px 18px;color:var(--white);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.quota-label{font-size:13px;color:rgba(255,255,255,.6)}
-.quota-bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:0 14px;overflow:hidden}
-.quota-fill{height:100%;border-radius:3px;background:var(--gold-light);transition:width .5s}
+.conv-tag{font-family:var(--font-mono);font-size:10px;background:var(--bg2-xbg);color:var(--smoke-xfg);border:1px solid var(--border-xbd);padding:2px 7px;border-radius:100px}
+.conv-quota{background:var(--ink-xbg);border-radius:12px;padding:14px 18px;color:var(--white-xfg);display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.quota-label{font-size:13px;color:rgba(255,255,255,0.6)}
+.quota-bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,0.1);margin:0 14px;overflow:hidden}
+.quota-fill{height:100%;border-radius:3px;background:var(--gold-light-xbg);transition:width .5s}
 
 /* ── DOCUMENTS ── */
 .doc-table{width:100%;border-collapse:collapse}
-.doc-table th{text-align:left;padding:8px 10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--smoke);border-bottom:2px solid var(--border)}
-.doc-table td{padding:8px 10px;border-bottom:1px solid var(--border);font-size:12.5px;vertical-align:middle}
+.doc-table th{text-align:left;padding:8px 10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--smoke-xfg);border-bottom:2px solid var(--border-xbd)}
+.doc-table td{padding:8px 10px;border-bottom:1px solid var(--border-xbd);font-size:12.5px;vertical-align:middle}
 .doc-table tr:last-child td{border-bottom:none}
 .doc-status{font-family:var(--font-mono);font-size:10px;padding:2px 8px;border-radius:100px;display:inline-block}
-.doc-a-obtenir{background:rgba(139,26,26,.08);color:var(--danger);border:1px solid rgba(139,26,26,.15)}
-.doc-en-cours{background:rgba(184,134,42,.1);color:var(--gold);border:1px solid rgba(184,134,42,.2)}
-.doc-obtenu{background:rgba(26,107,60,.1);color:var(--success);border:1px solid rgba(26,107,60,.2)}
-.doc-expire{background:rgba(0,0,0,.05);color:var(--smoke);border:1px solid var(--border)}
+.doc-a-obtenir{background:rgba(229,118,118,0.1);color:var(--danger-xfg);border:1px solid rgba(229,118,118,0.2)}
+.doc-en-cours{background:rgba(226,169,59,0.13);color:var(--gold-xfg);border:1px solid rgba(226,169,59,0.26)}
+.doc-obtenu{background:rgba(92,203,146,0.13);color:var(--success-xfg);border:1px solid rgba(92,203,146,0.26)}
+.doc-expire{background:rgba(255,255,255,0.05);color:var(--smoke-xfg);border:1px solid var(--border-xbd)}
 
 /* ── EMPTY STATE ── */
 .empty{text-align:center;padding:48px 20px}
 .empty-icon{font-size:40px;margin-bottom:16px;opacity:.3}
-.empty-title{font-family:var(--font-title);font-size:18px;font-weight:700;margin-bottom:8px;color:var(--ink-soft)}
-.empty-sub{font-size:13px;color:var(--smoke);margin-bottom:20px;line-height:1.6;max-width:360px;margin-left:auto;margin-right:auto}
+.empty-title{font-family:var(--font-title);font-size:18px;font-weight:700;margin-bottom:8px;color:var(--ink-soft-xfg)}
+.empty-sub{font-size:13px;color:var(--smoke-xfg);margin-bottom:20px;line-height:1.6;max-width:360px;margin-left:auto;margin-right:auto}
 
 /* ── MODAL ── */
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal{background:var(--white);border-radius:16px;padding:28px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--white-xbg);border-radius:16px;padding:28px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto}
 .modal-title{font-family:var(--font-title);font-size:20px;font-weight:700;margin-bottom:20px}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border-xbd)}
 
 .source-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
-.source-badge{font-family:var(--font-mono);font-size:10px;background:rgba(184,134,42,.1);border:1px solid rgba(184,134,42,.2);color:var(--gold);padding:3px 9px;border-radius:4px}
+.source-badge{font-family:var(--font-mono);font-size:10px;background:rgba(226,169,59,0.13);border:1px solid rgba(226,169,59,0.26);color:var(--gold-xfg);padding:3px 9px;border-radius:4px}
 
 /* ── SUPABASE PHASE 2 BANNER ── */
-.phase2-banner{background:linear-gradient(135deg,rgba(30,77,107,.08),rgba(184,134,42,.06));border:1px solid rgba(30,77,107,.2);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;gap:12px;align-items:center;font-size:12px;color:var(--ink-soft);line-height:1.6}
+.phase2-banner{background:linear-gradient(135deg,rgba(79,179,169,0.1),rgba(226,169,59,0.08));border:1px solid rgba(79,179,169,0.26);border-left:4px solid var(--accent-xbd);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;gap:12px;align-items:center;font-size:12px;color:var(--ink-soft-xfg);line-height:1.6}
 </style>
 <script src="../lib/auth.js"></script>
 <script src="../lib/guard.js" data-plan="pro"></script>
 <script src="../lib/upgrade-modal.js"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 <script>
@@ -168,11 +169,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 </script>
 
 
-  <div id="owner-bar-db" style="display:none;background:#0E0E0C;border-bottom:2px solid #B8862A;
+  <div id="owner-bar-db" style="display:none;background:#08100F;border-bottom:2px solid #E2A93B;
     padding:6px 32px;font-family:'JetBrains Mono',monospace;font-size:11px;
-    color:#F0C460;display:flex;align-items:center;gap:12px">
+    color:#E2A93B;display:flex;align-items:center;gap:12px">
     <span>⚡ MODE OWNER</span>
-    <span style="color:rgba(240,196,96,.5);font-size:10px">Toutes restrictions levées · Session permanente</span>
+    <span style="color:rgba(226,169,59,0.5);font-size:10px">Toutes restrictions levées · Session permanente</span>
   </div>
 <header class="header">
   <div class="header-left">
@@ -196,11 +197,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 
   <!-- KPI ROW -->
   <div class="kpi-row" id="kpiRow">
-    <div class="kpi"><div class="kpi-n" id="kpiProjects" style="color:var(--gold)">0</div><div class="kpi-l">Projets actifs</div></div>
-    <div class="kpi"><div class="kpi-n" id="kpiSimulations" style="color:var(--accent)">0</div><div class="kpi-l">Simulations sauvegardées</div></div>
-    <div class="kpi"><div class="kpi-n" id="kpiAI" style="color:var(--success)">0</div><div class="kpi-l">Conversations IA</div></div>
-    <div class="kpi"><div class="kpi-n" id="kpiDocs" style="color:var(--smoke)">0</div><div class="kpi-l">Documents trackés</div></div>
-    <div class="kpi"><div class="kpi-n" id="kpiQuota" style="color:var(--gold-light)">0/100</div><div class="kpi-l">Crédits IA aujourd'hui</div></div>
+    <div class="kpi"><div class="kpi-n" id="kpiProjects" style="color:var(--gold-xfg)">0</div><div class="kpi-l">Projets actifs</div></div>
+    <div class="kpi"><div class="kpi-n" id="kpiSimulations" style="color:var(--accent-xfg)">0</div><div class="kpi-l">Simulations sauvegardées</div></div>
+    <div class="kpi"><div class="kpi-n" id="kpiAI" style="color:var(--success-xfg)">0</div><div class="kpi-l">Conversations IA</div></div>
+    <div class="kpi"><div class="kpi-n" id="kpiDocs" style="color:var(--smoke-xfg)">0</div><div class="kpi-l">Documents trackés</div></div>
+    <div class="kpi"><div class="kpi-n" id="kpiQuota" style="color:var(--gold-light-xfg)">0/100</div><div class="kpi-l">Crédits IA aujourd'hui</div></div>
   </div>
 
   <!-- TABS -->
@@ -218,7 +219,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
       <div>
         <div style="font-size:16px;font-weight:600">Mes projets d'investissement</div>
-        <div style="font-size:12px;color:var(--smoke);margin-top:2px">Workspace complet · données persistées localement</div>
+        <div style="font-size:12px;color:var(--smoke-xfg);margin-top:2px">Workspace complet · données persistées localement</div>
       </div>
       <button class="btn btn-gold" onclick="openNewProject()">+ Nouveau projet</button>
     </div>
@@ -236,7 +237,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
       <div>
         <div style="font-size:16px;font-weight:600">Historique des simulations</div>
-        <div style="font-size:12px;color:var(--smoke)">Résultats IS · IR · TVA · TNB · Charte · Coûts — par projet</div>
+        <div style="font-size:12px;color:var(--smoke-xfg)">Résultats IS · IR · TVA · TNB · Charte · Coûts — par projet</div>
       </div>
       <a href="../simulateur_fiscal.html" class="btn btn-outline">→ Nouveau calcul</a>
     </div>
@@ -265,12 +266,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
     <div id="aiQuotaBar" class="conv-quota">
       <div class="quota-label">Crédits IA aujourd'hui</div>
       <div class="quota-bar"><div class="quota-fill" id="quotaFill" style="width:0%"></div></div>
-      <div style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--gold-light)" id="quotaText">0 / 100</div>
+      <div style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--gold-light-xfg)" id="quotaText">0 / 100</div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
       <div>
         <div style="font-size:16px;font-weight:600">Conversations IA sauvegardées</div>
-        <div style="font-size:12px;color:var(--smoke)">Contexte projet injecté automatiquement · Historique 90 jours (Pro)</div>
+        <div style="font-size:12px;color:var(--smoke-xfg)">Contexte projet injecté automatiquement · Historique 90 jours (Pro)</div>
       </div>
       <a href="../assistant.html" class="btn btn-gold">+ Nouvelle conversation</a>
     </div>
@@ -291,7 +292,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
       <div>
         <div style="font-size:16px;font-weight:600">Checklist documents CRI & juridiques</div>
-        <div style="font-size:12px;color:var(--smoke)">Statut de chaque pièce par projet — À obtenir · En cours · Obtenu · Expiré</div>
+        <div style="font-size:12px;color:var(--smoke-xfg)">Statut de chaque pièce par projet — À obtenir · En cours · Obtenu · Expiré</div>
       </div>
       <button class="btn btn-gold" onclick="openNewDoc()">+ Ajouter un document</button>
     </div>
@@ -376,9 +377,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
         </div>
       </div>
 
-      <div style="background:var(--ink);border-radius:12px;padding:16px 20px;margin-top:4px;color:var(--white)">
-        <div style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Contexte IA injecté automatiquement</div>
-        <div id="aiContextPreview" style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.7;font-family:var(--font-mono)">Complétez votre profil ci-dessus...</div>
+      <div style="background:var(--ink-xbg);border-radius:12px;padding:16px 20px;margin-top:4px;color:var(--white-xfg)">
+        <div style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Contexte IA injecté automatiquement</div>
+        <div id="aiContextPreview" style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.7;font-family:var(--font-mono)">Complétez votre profil ci-dessus...</div>
       </div>
     </div>
   </div>
@@ -390,31 +391,31 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
       <div class="card-sub">Exportez, importez ou réinitialisez vos données locales. Phase 2 : synchronisation cloud Supabase.</div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px">
-        <div style="background:var(--bg2);border-radius:10px;padding:16px">
+        <div style="background:var(--bg2-xbg);border-radius:10px;padding:16px">
           <div style="font-size:13px;font-weight:600;margin-bottom:6px">💾 Export JSON complet</div>
-          <div style="font-size:12px;color:var(--smoke);margin-bottom:12px;line-height:1.5">Téléchargez l'intégralité de vos données (projets, simulations, conversations, documents) en JSON.</div>
+          <div style="font-size:12px;color:var(--smoke-xfg);margin-bottom:12px;line-height:1.5">Téléchargez l'intégralité de vos données (projets, simulations, conversations, documents) en JSON.</div>
           <button class="btn btn-sm btn-gold" onclick="exportAll()">Exporter tout</button>
         </div>
-        <div style="background:var(--bg2);border-radius:10px;padding:16px">
+        <div style="background:var(--bg2-xbg);border-radius:10px;padding:16px">
           <div style="font-size:13px;font-weight:600;margin-bottom:6px">📥 Import JSON</div>
-          <div style="font-size:12px;color:var(--smoke);margin-bottom:12px;line-height:1.5">Restaurez des données précédemment exportées depuis un autre appareil.</div>
+          <div style="font-size:12px;color:var(--smoke-xfg);margin-bottom:12px;line-height:1.5">Restaurez des données précédemment exportées depuis un autre appareil.</div>
           <label class="btn btn-sm btn-outline" style="cursor:pointer">Importer
             <input type="file" accept=".json" style="display:none" onchange="importAll(event)">
           </label>
         </div>
-        <div style="background:var(--bg2);border-radius:10px;padding:16px">
+        <div style="background:var(--bg2-xbg);border-radius:10px;padding:16px">
           <div style="font-size:13px;font-weight:600;margin-bottom:6px">🧹 Réinitialisation</div>
-          <div style="font-size:12px;color:var(--smoke);margin-bottom:12px;line-height:1.5">Supprimez toutes les données locales. Action irréversible.</div>
+          <div style="font-size:12px;color:var(--smoke-xfg);margin-bottom:12px;line-height:1.5">Supprimez toutes les données locales. Action irréversible.</div>
           <button class="btn btn-sm btn-danger" onclick="clearAll()">Tout effacer</button>
         </div>
-        <div style="background:linear-gradient(135deg,rgba(30,77,107,.08),rgba(184,134,42,.05));border:1px solid rgba(30,77,107,.2);border-radius:10px;padding:16px">
-          <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--accent)">☁️ Phase 2 — Supabase</div>
-          <div style="font-size:12px;color:var(--smoke);margin-bottom:8px;line-height:1.5">Sync cloud, multi-appareils, partage équipe, backups automatiques.</div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);padding:4px 10px;background:rgba(30,77,107,.1);border-radius:6px;display:inline-block">Bientôt disponible</div>
+        <div style="background:linear-gradient(135deg,rgba(79,179,169,0.1),rgba(226,169,59,0.07));border:1px solid rgba(79,179,169,0.26);border-radius:10px;padding:16px">
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--accent-xfg)">☁️ Phase 2 — Supabase</div>
+          <div style="font-size:12px;color:var(--smoke-xfg);margin-bottom:8px;line-height:1.5">Sync cloud, multi-appareils, partage équipe, backups automatiques.</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent-xfg);padding:4px 10px;background:rgba(79,179,169,0.13);border-radius:6px;display:inline-block">Bientôt disponible</div>
         </div>
       </div>
 
-      <div style="background:var(--bg2);border-radius:10px;padding:16px;font-family:var(--font-mono);font-size:11px;color:var(--smoke);line-height:1.8" id="storageStats">
+      <div style="background:var(--bg2-xbg);border-radius:10px;padding:16px;font-family:var(--font-mono);font-size:11px;color:var(--smoke-xfg);line-height:1.8" id="storageStats">
         Calcul du stockage...
       </div>
 
@@ -735,8 +736,8 @@ function renderProjects() {
           <div class="proj-stat-l">Score ESG</div>
         </div>
       </div>
-      ${p.zai_cible ? `<div style="font-size:11px;color:var(--accent);font-family:var(--font-mono);margin-bottom:8px">📍 ${p.zai_cible}</div>` : ''}
-      ${p.notes ? `<div style="font-size:12px;color:var(--smoke);line-height:1.5;margin-bottom:10px">${p.notes.slice(0,90)}${p.notes.length>90?'…':''}</div>` : ''}
+      ${p.zai_cible ? `<div style="font-size:11px;color:var(--accent-xfg);font-family:var(--font-mono);margin-bottom:8px">📍 ${p.zai_cible}</div>` : ''}
+      ${p.notes ? `<div style="font-size:12px;color:var(--smoke-xfg);line-height:1.5;margin-bottom:10px">${p.notes.slice(0,90)}${p.notes.length>90?'…':''}</div>` : ''}
       <div class="proj-actions" onclick="event.stopPropagation()">
         <a href="../dashboard_projets.html" class="btn btn-sm btn-outline">📊 Dashboard</a>
         <a href="../simulateur_fiscal.html" class="btn btn-sm btn-outline">🧮 Simuler</a>
@@ -748,7 +749,7 @@ function renderProjects() {
 /* ── SIMULATIONS ── */
 function getSims() { return load(DB_KEYS.sims) || []; }
 function saveSims(arr) { save(DB_KEYS.sims, arr); }
-const MODULE_COLORS = {IS:'#1A6B3C',IR:'#1E4D6B',TVA:'#B8862A',TNB:'#8B1A1A',Charte:'#7A5510',Coûts:'#4A4A40'};
+const MODULE_COLORS = {IS:'#5CCB92',IR:'#4FB3A9',TVA:'#E2A93B',TNB:'#E57676',Charte:'#E7B455',Coûts:'#D3DDD8'};
 
 function addSampleSim() {
   const projects = getProjects();
@@ -785,11 +786,11 @@ function renderSims() {
     const res = s.results_json || {};
     const keyResult = res.is_du ? fmtMAD(res.is_du) : res.tva_due ? fmtMAD(res.tva_due) : '—';
     return `<tr>
-      <td>${proj ? proj.nom_projet : '<em style="color:var(--smoke)">Sans projet</em>'}</td>
-      <td><span class="module-chip" style="background:${MODULE_COLORS[s.module_source]||'#4A4A40'}22;color:${MODULE_COLORS[s.module_source]||'#4A4A40'};border:1px solid ${MODULE_COLORS[s.module_source]||'#4A4A40'}44">${s.module_source}</span></td>
+      <td>${proj ? proj.nom_projet : '<em style="color:var(--smoke-xfg)">Sans projet</em>'}</td>
+      <td><span class="module-chip" style="background:${MODULE_COLORS[s.module_source]||'#24332F'}22;color:${MODULE_COLORS[s.module_source]||'#D3DDD8'};border:1px solid ${MODULE_COLORS[s.module_source]||'#3E544D'}44">${s.module_source}</span></td>
       <td>${s.label || '—'}</td>
       <td style="font-family:var(--font-mono);font-size:12px;font-weight:600">${keyResult}</td>
-      <td style="color:var(--smoke);font-size:12px">${fmt(s.created_at)}</td>
+      <td style="color:var(--smoke-xfg);font-size:12px">${fmt(s.created_at)}</td>
       <td><button class="btn btn-sm btn-danger" onclick="deleteSim('${s.sim_id}')">🗑</button></td>
     </tr>`;
   }).join('');
@@ -907,11 +908,11 @@ function renderDocs() {
     const [cls, label] = statusMap[d.status_doc] || ['doc-a-obtenir','À obtenir'];
     return `<tr>
       <td style="font-weight:600">${d.nom_fichier}</td>
-      <td style="color:var(--smoke)">${d.type}</td>
-      <td>${proj ? proj.nom_projet : '<em style="color:var(--smoke)">—</em>'}</td>
+      <td style="color:var(--smoke-xfg)">${d.type}</td>
+      <td>${proj ? proj.nom_projet : '<em style="color:var(--smoke-xfg)">—</em>'}</td>
       <td><span class="doc-status ${cls}">${label}</span></td>
       <td style="font-family:var(--font-mono);font-size:11px">${d.date_expiration ? fmt(d.date_expiration) : '—'}</td>
-      <td style="color:var(--smoke);font-size:12px">${d.notes||'—'}</td>
+      <td style="color:var(--smoke-xfg);font-size:12px">${d.notes||'—'}</td>
       <td><button class="btn btn-sm btn-danger" onclick="deleteDoc('${d.doc_id}')">🗑</button></td>
     </tr>`;
   }).join('');

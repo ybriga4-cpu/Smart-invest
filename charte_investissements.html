@@ -3,88 +3,89 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Levier Financier & Charte d'Investissement — Smart-Invest.ia</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesp:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-
 <style>
-:root{--gold:#B8862A;--gl:#F0C460;--gp:#FBF3DE;--ink:#0E0E0C;--im:#2A2A24;--is:#4A4A40;--sm:#7A7A70;--bg:#F7F6F1;--b2:#EFEDE6;--wh:#FFFFFE;--ac:#1E4D6B;--ok:#1A6B3C;--wn:#C05820;--er:#B91C1C;--bd:rgba(0,0,0,.09);--ft:'Syne',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'JetBrains Mono',monospace}
+:root{--gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;--ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#101E1A;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;--bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;--ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;--bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);--ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
-.hd{position:sticky;top:0;z-index:100;height:56px;background:rgba(14,14,12,.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(184,134,42,.2)}
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
+.hd{position:sticky;top:0;z-index:100;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(226,169,59,0.26)}
 .hl{display:flex;align-items:center;gap:12px}
-.back{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none}.back:hover{color:var(--gl)}
-.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:var(--wh)}.logo span{color:var(--gl)}
-.badge{font-family:var(--fm);font-size:10px;padding:3px 9px;border-radius:100px;color:var(--gl);background:rgba(184,134,42,.12);border:1px solid rgba(184,134,42,.25)}
+.back{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none}.back:hover{color:var(--gl-xfg)}
+.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:var(--wh-xfg)}.logo span{color:var(--gl-xfg)}
+.badge{font-family:var(--fm);font-size:10px;padding:3px 9px;border-radius:100px;color:var(--gl-xfg);background:rgba(226,169,59,0.16);border:1px solid rgba(226,169,59,0.33)}
 .hnav{display:flex;gap:6px}
-.hnav a{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.4);text-decoration:none;padding:4px 10px;border:1px solid rgba(255,255,255,.08);border-radius:6px;transition:all .2s}
-.hnav a:hover,.hnav a.active{color:var(--gl);border-color:rgba(184,134,42,.3);background:rgba(184,134,42,.08)}
-.tabs{display:flex;gap:3px;background:var(--im);border-bottom:1px solid rgba(255,255,255,.05);position:sticky;top:56px;z-index:90;overflow-x:auto}
-.tab{padding:12px 20px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:rgba(255,255,255,.45);transition:all .2s;font-family:var(--fb);border-bottom:3px solid transparent;white-space:nowrap}
-.tab:hover{color:rgba(255,255,255,.8)}.tab.active{color:var(--gl);border-bottom-color:var(--gold)}
+.hnav a{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,0.4);text-decoration:none;padding:4px 10px;border:1px solid rgba(255,255,255,0.08);border-radius:6px;transition:all .2s}
+.hnav a:hover,.hnav a.active{color:var(--gl-xfg);border-color:rgba(226,169,59,0.39);background:rgba(226,169,59,0.1)}
+.tabs{display:flex;gap:3px;background:var(--im-xbg);border-bottom:1px solid rgba(255,255,255,0.05);position:sticky;top:56px;z-index:90;overflow-x:auto}
+.tab{padding:12px 20px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:rgba(255,255,255,0.45);transition:all .2s;font-family:var(--fb);border-bottom:3px solid transparent;white-space:nowrap}
+.tab:hover{color:rgba(255,255,255,0.8)}.tab.active{color:var(--gl-xfg);border-bottom-color:var(--gold-xbd)}
 .tab-body{display:none;padding:28px 24px 80px;max-width:1200px;margin:0 auto}.tab-body.show{display:block}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px}
-.card{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:20px}
+.card{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:14px;padding:20px}
 .card-title{font-family:var(--ft);font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.card-sub{font-size:11px;color:var(--sm);font-family:var(--fm);margin-bottom:12px}
-.fg{margin-bottom:12px}.fg label{display:block;font-size:12px;font-weight:600;color:var(--is);margin-bottom:4px}
-.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;border:1.5px solid var(--bd);border-radius:8px;font-family:var(--fb);font-size:13px;color:var(--ink);background:var(--bg);outline:none;transition:border-color .2s}
-.fg input:focus,.fg select:focus{border-color:var(--gold)}.fg .hn{font-size:10px;color:var(--sm);margin-top:3px;font-family:var(--fm)}
+.card-sub{font-size:11px;color:var(--sm-xfg);font-family:var(--fm);margin-bottom:12px}
+.fg{margin-bottom:12px}.fg label{display:block;font-size:12px;font-weight:600;color:var(--is-xfg);margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;border:1.5px solid var(--bd-xbd);border-radius:8px;font-family:var(--fb);font-size:13px;color:var(--ink-xfg);background:var(--bg-xbg);outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus{border-color:var(--gold-xbd)}.fg .hn{font-size:10px;color:var(--sm-xfg);margin-top:3px;font-family:var(--fm)}
 .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .btn{padding:9px 18px;border-radius:9px;border:none;cursor:pointer;font-family:var(--fb);font-size:13px;font-weight:600;transition:all .2s}
-.btn-g{background:var(--gold);color:var(--ink)}.btn-g:hover{background:var(--gl)}
-.btn-h{background:var(--b2);color:var(--is);border:1px solid var(--bd)}.btn-h:hover{border-color:var(--gold)}
-.btn-ink{background:var(--ink);color:var(--gl)}.btn-ink:hover{background:var(--im)}
+.btn-g{background:var(--gold-xbg);color:var(--ink-xfg)}.btn-g:hover{background:var(--gl-xbg)}
+.btn-h{background:var(--b2-xbg);color:var(--is-xfg);border:1px solid var(--bd-xbd)}.btn-h:hover{border-color:var(--gold-xbd)}
+.btn-ink{background:var(--ink-xbg);color:var(--gl-xfg)}.btn-ink:hover{background:var(--im-xbg)}
 table.dt{width:100%;border-collapse:collapse;font-size:12.5px}
-table.dt th{background:var(--ink);color:var(--gl);font-family:var(--fm);font-size:10px;padding:9px 12px;text-align:left}
-table.dt td{padding:8px 12px;border-bottom:1px solid var(--bd);vertical-align:middle}
-table.dt tr:hover td{background:var(--gp)}
-.kpi{background:var(--wh);border:1px solid var(--bd);border-radius:12px;padding:16px;text-align:center;transition:all .2s}
-.kpi:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+table.dt th{background:var(--ink-xbg);color:var(--gl-xfg);font-family:var(--fm);font-size:10px;padding:9px 12px;text-align:left}
+table.dt td{padding:8px 12px;border-bottom:1px solid var(--bd-xbd);vertical-align:middle}
+table.dt tr:hover td{background:var(--gp-xbg)}
+.kpi{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:12px;padding:16px;text-align:center;transition:all .2s}
+.kpi:hover{border-color:var(--gold-xbd);transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,0.06)}
 .kpi-num{font-family:var(--ft);font-size:22px;font-weight:800;line-height:1;margin-bottom:4px}
-.kpi-label{font-size:11px;color:var(--sm);font-family:var(--fm)}
+.kpi-label{font-size:11px;color:var(--sm-xfg);font-family:var(--fm)}
 .chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--fm);font-size:11px;padding:4px 10px;border-radius:100px}
-.chip-ok{background:rgba(26,107,60,.1);color:var(--ok)}.chip-warn{background:rgba(192,88,32,.1);color:var(--wn)}.chip-bad{background:rgba(185,28,28,.1);color:var(--er)}
+.chip-ok{background:rgba(92,203,146,0.13);color:var(--ok-xfg)}.chip-warn{background:rgba(232,156,115,0.13);color:var(--wn-xfg)}.chip-bad{background:rgba(234,113,113,0.13);color:var(--er-xfg)}
 .pill{display:inline-block;font-family:var(--fm);font-size:9px;padding:2px 7px;border-radius:100px}
-.pill-g{background:rgba(26,107,60,.1);color:var(--ok)}.pill-y{background:rgba(184,134,42,.1);color:var(--gold)}.pill-r{background:rgba(185,28,28,.1);color:var(--er)}.pill-b{background:rgba(30,77,107,.1);color:var(--ac)}
+.pill-g{background:rgba(92,203,146,0.13);color:var(--ok-xfg)}.pill-y{background:rgba(226,169,59,0.13);color:var(--gold-xfg)}.pill-r{background:rgba(234,113,113,0.13);color:var(--er-xfg)}.pill-b{background:rgba(79,179,169,0.13);color:var(--ac-xfg)}
 /* PRIME ITEMS */
-.prime-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:9px;border:1px solid var(--bd);margin-bottom:8px;transition:all .2s}
-.prime-item.active{border-color:rgba(184,134,42,.3);background:var(--gp)}
+.prime-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:9px;border:1px solid var(--bd-xbd);margin-bottom:8px;transition:all .2s}
+.prime-item.active{border-color:rgba(226,169,59,0.39);background:var(--gp-xbg)}
 .prime-item.inactive{opacity:.5}
 .pi-label{font-size:13px;font-weight:600;flex:1}
-.pi-rate{font-family:var(--fm);font-size:12px;color:var(--gold);margin:0 12px}
-.pi-amount{font-family:var(--fm);font-size:13px;font-weight:700;color:var(--ok)}
+.pi-rate{font-family:var(--fm);font-size:12px;color:var(--gold-xfg);margin:0 12px}
+.pi-amount{font-family:var(--fm);font-size:13px;font-weight:700;color:var(--ok-xfg)}
 .toggle{position:relative;width:42px;height:22px;cursor:pointer;flex-shrink:0}
 .toggle input{opacity:0;width:0;height:0;position:absolute}
-.toggle-slider{position:absolute;inset:0;background:#DDD;border-radius:11px;transition:.3s}
-.toggle-slider::before{content:'';position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-input:checked+.toggle-slider{background:var(--ok)}
+.toggle-slider{position:absolute;inset:0;background:#14211D;border-radius:11px;transition:.3s}
+.toggle-slider::before{content:'';position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:#16231F;border-radius:50%;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+input:checked+.toggle-slider{background:var(--ok-xbg)}
 input:checked+.toggle-slider::before{transform:translateX(20px)}
 /* TRANCHE BAR */
 .tranche-bar{display:flex;gap:4px;margin-bottom:4px}
-.tranche{border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;font-weight:700;color:white;padding:8px 4px;transition:all .3s}
+.tranche{border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;font-weight:700;color:#FFFFFF;padding:8px 4px;transition:all .3s}
 /* FOREX */
-.forex-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd);border-radius:9px;margin-bottom:8px}
+.forex-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd-xbd);border-radius:9px;margin-bottom:8px}
 .forex-flag{font-size:20px}
-.forex-pair{font-family:var(--fm);font-size:12px;font-weight:700;color:var(--ac);width:90px}
+.forex-pair{font-family:var(--fm);font-size:12px;font-weight:700;color:var(--ac-xfg);width:90px}
 .forex-rate{font-family:var(--fm);font-size:14px;font-weight:800;width:70px;text-align:right}
 .forex-var{font-family:var(--fm);font-size:11px;width:60px;text-align:right}
 .forex-input{width:100px!important;padding:5px 8px!important;font-size:12px!important}
 /* ROI */
-.roi-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.roi-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd-xbd);font-size:13px}
 .roi-row:last-child{border-bottom:none}
-.roi-key{color:var(--is)}.roi-val{font-family:var(--fm);font-weight:700}
+.roi-key{color:var(--is-xfg)}.roi-val{font-family:var(--fm);font-weight:700}
 /* CHECKLIST */
-.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:12.5px}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd-xbd);font-size:12.5px}
 .check-item:last-child{border-bottom:none}
 .check-icon{font-size:16px;flex-shrink:0;margin-top:1px}
 /* DISCLAIMER */
-.disclaimer{background:rgba(30,77,107,.06);border:1px solid rgba(30,77,107,.15);border-radius:10px;padding:14px;font-size:12px;color:var(--sm);line-height:1.7;margin-top:20px}
+.disclaimer{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.2);border-radius:10px;padding:14px;font-size:12px;color:var(--sm-xfg);line-height:1.7;margin-top:20px}
 @media print{.hd,.tabs,.hnav,.btn{display:none!important}.tab-body{display:block!important;padding:0}}
 </style>
 
 
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 <header class="hd">
@@ -161,15 +162,15 @@ input:checked+.toggle-slider::before{transform:translateX(20px)}
     <div>
       <div class="card" style="margin-bottom:14px">
         <div class="card-title">📊 Assiette Primable (MIP)</div>
-        <div id="mipCalc" style="font-size:13px;line-height:2;color:var(--is)"></div>
+        <div id="mipCalc" style="font-size:13px;line-height:2;color:var(--is-xfg)"></div>
       </div>
       <div class="card">
         <div class="card-title">🏆 Détail des primes applicables</div>
         <div id="primesList"></div>
-        <div style="margin-top:14px;padding:14px;background:var(--ink);border-radius:10px">
-          <div style="font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Prime totale estimée</div>
-          <div style="font-family:var(--ft);font-size:28px;font-weight:800;color:var(--gl)" id="primeTotal">—</div>
-          <div style="font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.4);margin-top:4px" id="primePct">Soit — % du MIP</div>
+        <div style="margin-top:14px;padding:14px;background:var(--ink-xbg);border-radius:10px">
+          <div style="font-family:var(--fm);font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Prime totale estimée</div>
+          <div style="font-family:var(--ft);font-size:28px;font-weight:800;color:var(--gl-xfg)" id="primeTotal">—</div>
+          <div style="font-family:var(--fm);font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px" id="primePct">Soit — % du MIP</div>
         </div>
         <button class="btn btn-ink" onclick="window.print()" style="width:100%;margin-top:12px">📄 Exporter simulation PDF</button>
       </div>
@@ -196,25 +197,25 @@ input:checked+.toggle-slider::before{transform:translateX(20px)}
         <div class="forex-row">
           <div class="forex-flag">🇪🇺</div>
           <div class="forex-pair">EUR / MAD</div>
-          <div class="fg" style="flex:1;margin:0;margin-right:8px"><input type="number" class="forex-input" id="fx_eur_ref" value="10.90" placeholder="Taux référence" oninput="calcForex()" style="width:100%;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none"></div>
-          <div class="fg" style="flex:1;margin:0;margin-right:8px"><input type="number" class="forex-input" id="fx_eur_act" value="11.05" placeholder="Taux actuel" oninput="calcForex()" style="width:100%;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none"></div>
-          <div class="fg" style="flex:1;margin:0"><input type="number" class="forex-input" id="fx_eur_amt" value="800000" placeholder="Montant EUR" oninput="calcForex()" style="width:100%;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none"></div>
+          <div class="fg" style="flex:1;margin:0;margin-right:8px"><input type="number" class="forex-input" id="fx_eur_ref" value="10.90" placeholder="Taux référence" oninput="calcForex()" style="width:100%;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none"></div>
+          <div class="fg" style="flex:1;margin:0;margin-right:8px"><input type="number" class="forex-input" id="fx_eur_act" value="11.05" placeholder="Taux actuel" oninput="calcForex()" style="width:100%;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none"></div>
+          <div class="fg" style="flex:1;margin:0"><input type="number" class="forex-input" id="fx_eur_amt" value="800000" placeholder="Montant EUR" oninput="calcForex()" style="width:100%;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none"></div>
         </div>
         <div class="forex-row">
           <div class="forex-flag">🇺🇸</div>
           <div class="forex-pair">USD / MAD</div>
-          <input type="number" id="fx_usd_ref" value="9.95" placeholder="Taux référence" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none">
-          <input type="number" id="fx_usd_act" value="10.12" placeholder="Taux actuel" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none">
-          <input type="number" id="fx_usd_amt" value="300000" placeholder="Montant USD" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none">
+          <input type="number" id="fx_usd_ref" value="9.95" placeholder="Taux référence" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none">
+          <input type="number" id="fx_usd_act" value="10.12" placeholder="Taux actuel" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none">
+          <input type="number" id="fx_usd_amt" value="300000" placeholder="Montant USD" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none">
         </div>
         <div class="forex-row">
           <div class="forex-flag">🇨🇳</div>
           <div class="forex-pair">CNY / MAD</div>
-          <input type="number" id="fx_cny_ref" value="1.38" placeholder="Taux référence" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none">
-          <input type="number" id="fx_cny_act" value="1.41" placeholder="Taux actuel" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none">
-          <input type="number" id="fx_cny_amt" value="500000" placeholder="Montant CNY" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg);outline:none">
+          <input type="number" id="fx_cny_ref" value="1.38" placeholder="Taux référence" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none">
+          <input type="number" id="fx_cny_act" value="1.41" placeholder="Taux actuel" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none">
+          <input type="number" id="fx_cny_amt" value="500000" placeholder="Montant CNY" oninput="calcForex()" style="flex:1;padding:5px 8px;border:1px solid var(--bd-xbd);border-radius:5px;font-family:var(--fm);font-size:12px;background:var(--bg-xbg);outline:none">
         </div>
-        <div style="font-size:11px;color:var(--sm);font-family:var(--fm);margin-top:6px">Taux référence = taux du Business Plan initial · Taux actuel = taux de marché au jour du calcul (Office des Changes)</div>
+        <div style="font-size:11px;color:var(--sm-xfg);font-family:var(--fm);margin-top:6px">Taux référence = taux du Business Plan initial · Taux actuel = taux de marché au jour du calcul (Office des Changes)</div>
       </div>
       <div class="fg" style="margin-top:14px"><label>Taux de couverture / Hedging (%)</label>
         <input type="number" id="fx_hedge" value="0" min="0" max="100" oninput="calcForex()">
@@ -224,8 +225,8 @@ input:checked+.toggle-slider::before{transform:translateX(20px)}
     <div class="card">
       <div class="card-title">📊 Impact change sur budget (MAD)</div>
       <div id="forexResult"></div>
-      <div class="card" style="margin-top:14px;background:var(--bg)">
-        <svg id="forexSvg" width="100%" height="180" viewBox="0 0 420 160" style="background:var(--wh);border-radius:8px;border:1px solid var(--bd)"></svg>
+      <div class="card" style="margin-top:14px;background:var(--bg-xbg)">
+        <svg id="forexSvg" width="100%" height="180" viewBox="0 0 420 160" style="background:var(--wh-xbg);border-radius:8px;border:1px solid var(--bd-xbd)"></svg>
       </div>
     </div>
   </div>
@@ -268,11 +269,11 @@ input:checked+.toggle-slider::before{transform:translateX(20px)}
   </div>
   <div class="card">
     <div class="card-title">📊 Graphique Break-even — Seuil de rentabilité</div>
-    <svg id="beSvg" width="100%" height="250" viewBox="0 0 900 220" style="background:var(--bg);border-radius:10px;border:1px solid var(--bd)"></svg>
+    <svg id="beSvg" width="100%" height="250" viewBox="0 0 900 220" style="background:var(--bg-xbg);border-radius:10px;border:1px solid var(--bd-xbd)"></svg>
     <div style="display:flex;gap:14px;margin-top:8px;font-family:var(--fm);font-size:10px">
-      <span style="color:var(--ac)">── Revenus cumulés</span>
-      <span style="color:var(--er)">── Coûts totaux</span>
-      <span style="color:var(--ok)">⬆ Break-even</span>
+      <span style="color:var(--ac-xfg)">── Revenus cumulés</span>
+      <span style="color:var(--er-xfg)">── Coûts totaux</span>
+      <span style="color:var(--ok-xfg)">⬆ Break-even</span>
     </div>
   </div>
 </div>
@@ -360,11 +361,11 @@ function calcPrimes() {
   const MIP = hors_foncier + plafond_foncier;
 
   document.getElementById('mipCalc').innerHTML=`
-    <div style="font-size:12px;background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--bd)">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Investissement total HT :</span><span style="font-family:var(--fm);color:var(--ac)">${fmtMAD(invTotal)}</span></div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>— Foncier (déduction) :</span><span style="font-family:var(--fm);color:var(--er)">−${fmtMAD(invFoncier)}</span></div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>+ Foncier privé plafonné à 20% :</span><span style="font-family:var(--fm);color:var(--ok)">+${fmtMAD(plafond_foncier)}</span></div>
-      <div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid var(--bd);padding-top:6px;margin-top:4px"><span style="font-family:var(--ft)">MIP — Montant Investissement Primable :</span><span style="font-family:var(--fm);font-size:15px;color:var(--gold)">${fmtMAD(MIP)}</span></div>
+    <div style="font-size:12px;background:var(--bg-xbg);padding:12px;border-radius:8px;border:1px solid var(--bd-xbd)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Investissement total HT :</span><span style="font-family:var(--fm);color:var(--ac-xfg)">${fmtMAD(invTotal)}</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>— Foncier (déduction) :</span><span style="font-family:var(--fm);color:var(--er-xfg)">−${fmtMAD(invFoncier)}</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>+ Foncier privé plafonné à 20% :</span><span style="font-family:var(--fm);color:var(--ok-xfg)">+${fmtMAD(plafond_foncier)}</span></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid var(--bd-xbd);padding-top:6px;margin-top:4px"><span style="font-family:var(--ft)">MIP — Montant Investissement Primable :</span><span style="font-family:var(--fm);font-size:15px;color:var(--gold-xfg)">${fmtMAD(MIP)}</span></div>
     </div>`;
 
   // ── PRIMES ──
@@ -391,10 +392,10 @@ function calcPrimes() {
     <div class="prime-item ${p.active?'active':'inactive'}">
       <div style="flex:1">
         <div class="pi-label">${p.label}</div>
-        <div style="font-size:11px;color:var(--sm)">${p.sublabel}</div>
+        <div style="font-size:11px;color:var(--sm-xfg)">${p.sublabel}</div>
       </div>
       <div class="pi-rate">×${(p.rate*100).toFixed(0)}%</div>
-      <div class="pi-amount" style="color:${p.active?'var(--ok)':'var(--sm)'}">
+      <div class="pi-amount" style="color:${p.active?'var(--ok-xfg)':'var(--sm-xfg)'}">
         ${p.active?fmtMAD(Math.round(MIP*p.rate)):'Non éligible'}
       </div>
       <span style="margin-left:8px;font-size:16px">${p.active?'✅':'⭕'}</span>
@@ -411,15 +412,15 @@ function calcPrimes() {
   const t40 = Math.round(totalPrime*0.40);
   const t30b = Math.round(totalPrime*0.30);
   document.getElementById('tranchesViz').innerHTML=`
-    <div style="margin-bottom:12px;font-size:12.5px;color:var(--is)">Prime totale de <strong>${fmtMAD(totalPrime)}</strong> versée en 3 tranches conditionnelles :</div>
+    <div style="margin-bottom:12px;font-size:12.5px;color:var(--is-xfg)">Prime totale de <strong>${fmtMAD(totalPrime)}</strong> versée en 3 tranches conditionnelles :</div>
     <div class="tranche-bar">
-      <div class="tranche" style="flex:3;background:var(--ac)">1ère tranche<br>30% — ${fmtMAD(t30)}</div>
-      <div style="width:3px;background:var(--bg)"></div>
-      <div class="tranche" style="flex:4;background:var(--gold)">2ème tranche<br>40% — ${fmtMAD(t40)}</div>
-      <div style="width:3px;background:var(--bg)"></div>
-      <div class="tranche" style="flex:3;background:var(--ok)">3ème tranche<br>30% — ${fmtMAD(t30b)}</div>
+      <div class="tranche" style="flex:3;background:var(--ac-xbg)">1ère tranche<br>30% — ${fmtMAD(t30)}</div>
+      <div style="width:3px;background:var(--bg-xbg)"></div>
+      <div class="tranche" style="flex:4;background:var(--gold-xbg)">2ème tranche<br>40% — ${fmtMAD(t40)}</div>
+      <div style="width:3px;background:var(--bg-xbg)"></div>
+      <div class="tranche" style="flex:3;background:var(--ok-xbg)">3ème tranche<br>30% — ${fmtMAD(t30b)}</div>
     </div>
-    <div style="display:flex;gap:8px;margin-top:8px;font-size:11px;color:var(--sm);font-family:var(--fm)">
+    <div style="display:flex;gap:8px;margin-top:8px;font-size:11px;color:var(--sm-xfg);font-family:var(--fm)">
       <span>Tranche 1 : Début réalisation</span><span>·</span>
       <span>Tranche 2 : 50% investissement réalisé</span><span>·</span>
       <span>Tranche 3 : Fin de réalisation</span>
@@ -450,13 +451,13 @@ function calcForex() {
       <td style="font-family:var(--fm)">${c.act}</td>
       <td style="font-family:var(--fm)">${madRef.toLocaleString('fr-FR')}</td>
       <td style="font-family:var(--fm)">${madAct.toLocaleString('fr-FR')}</td>
-      <td style="font-family:var(--fm);font-weight:700;color:${impact>0?'var(--er)':'var(--ok)'}">${impact>0?'+':''}${impact.toLocaleString('fr-FR',{maximumFractionDigits:0})}</td>
+      <td style="font-family:var(--fm);font-weight:700;color:${impact>0?'var(--er-xfg)':'var(--ok-xfg)'}">${impact>0?'+':''}${impact.toLocaleString('fr-FR',{maximumFractionDigits:0})}</td>
     </tr>`).join('')}</tbody></table>
-    <div style="margin-top:12px;padding:12px;background:${totalImpact>0?'rgba(185,28,28,.06)':'rgba(26,107,60,.06)'};border:1px solid ${totalImpact>0?'rgba(185,28,28,.2)':'rgba(26,107,60,.2)'};border-radius:8px">
-      <div style="font-size:13px;font-weight:600;color:${totalImpact>0?'var(--er)':'var(--ok)'}">
+    <div style="margin-top:12px;padding:12px;background:${totalImpact>0?'rgba(234,113,113,0.08)':'rgba(92,203,146,0.08)'};border:1px solid ${totalImpact>0?'rgba(234,113,113,0.26)':'rgba(92,203,146,0.26)'};border-radius:8px">
+      <div style="font-size:13px;font-weight:600;color:${totalImpact>0?'var(--er-xfg)':'var(--ok-xfg)'}">
         Impact net de change (après couverture ${hedge}%) : ${totalImpact>0?'+':''}${fmtMAD(Math.round(totalImpact))}
       </div>
-      <div style="font-size:11px;color:var(--sm);margin-top:4px;font-family:var(--fm)">
+      <div style="font-size:11px;color:var(--sm-xfg);margin-top:4px;font-family:var(--fm)">
         ${totalImpact>0?`⚠ Surcoût de ${fmtMAD(Math.abs(totalImpact))} à provisionner dans l'EAC (Page 1)`:`✅ Gain de change de ${fmtMAD(Math.abs(totalImpact))} — économie sur budget`}
       </div>
     </div>`;
@@ -471,13 +472,13 @@ function drawForexChart(rows) {
   rows.forEach(({c,madRef,madAct},i)=>{
     const x=PL+i*(2*barW+gap+20);
     const h1=(madRef/max)*(H-PT-PB), h2=(madAct/max)*(H-PT-PB);
-    s+=`<rect x="${x}" y="${PT+H-PB-h1}" width="${barW}" height="${h1}" rx="3" fill="#1E4D6B" opacity=".8"/>
-    <rect x="${x+barW+5}" y="${PT+H-PB-h2}" width="${barW}" height="${h2}" rx="3" fill="${madAct>madRef?'#B91C1C':'#1A6B3C'}" opacity=".8"/>
-    <text x="${x+barW}" y="${H-PB+14}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="9" fill="#7A7A70">${c.flag} ${c.name}</text>
-    <text x="${x+barW/2}" y="${PT+H-PB-h1-4}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="7" fill="#1E4D6B">Réf</text>
-    <text x="${x+barW+5+barW/2}" y="${PT+H-PB-h2-4}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="7" fill="${madAct>madRef?'#B91C1C':'#1A6B3C'}">Act.</text>`;
+    s+=`<rect x="${x}" y="${PT+H-PB-h1}" width="${barW}" height="${h1}" rx="3" fill="#0F4C4A" opacity=".8"/>
+    <rect x="${x+barW+5}" y="${PT+H-PB-h2}" width="${barW}" height="${h2}" rx="3" fill="${madAct>madRef?'#8B1818':'#1F7A4D'}" opacity=".8"/>
+    <text x="${x+barW}" y="${H-PB+14}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="9" fill="#9DB0A8">${c.flag} ${c.name}</text>
+    <text x="${x+barW/2}" y="${PT+H-PB-h1-4}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="7" fill="#4FB3A9">Réf</text>
+    <text x="${x+barW+5+barW/2}" y="${PT+H-PB-h2-4}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="7" fill="${madAct>madRef?'#EA7171':'#5CCB92'}">Act.</text>`;
   });
-  svg.innerHTML=`<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#DDD" stroke-width="1"/><line x1="${PL}" y1="${H-PB}" x2="${W}" y2="${H-PB}" stroke="#DDD" stroke-width="1"/>${s}`;
+  svg.innerHTML=`<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#14211D" stroke-width="1"/><line x1="${PL}" y1="${H-PB}" x2="${W}" y2="${H-PB}" stroke="#14211D" stroke-width="1"/>${s}`;
 }
 
 // ══ ROI ══
@@ -506,8 +507,8 @@ function calcROI() {
 
   document.getElementById('roiResult').innerHTML=`
     <div class="grid2" style="margin-bottom:14px">
-      <div class="kpi gold" style="text-align:center;padding:14px;border:1px solid var(--bd);border-radius:10px"><div class="kpi-num" style="color:var(--gold);font-family:var(--ft);font-size:22px;font-weight:800">${roi.toFixed(1)}%</div><div class="kpi-label">ROI sans primes</div></div>
-      <div class="kpi ok" style="text-align:center;padding:14px;border:1px solid rgba(26,107,60,.2);border-radius:10px;background:rgba(26,107,60,.04)"><div class="kpi-num" style="color:var(--ok);font-family:var(--ft);font-size:22px;font-weight:800">${roiWithPrime.toFixed(1)}%</div><div class="kpi-label">ROI net des primes d'État</div></div>
+      <div class="kpi gold" style="text-align:center;padding:14px;border:1px solid var(--bd-xbd);border-radius:10px"><div class="kpi-num" style="color:var(--gold-xfg);font-family:var(--ft);font-size:22px;font-weight:800">${roi.toFixed(1)}%</div><div class="kpi-label">ROI sans primes</div></div>
+      <div class="kpi ok" style="text-align:center;padding:14px;border:1px solid rgba(92,203,146,0.26);border-radius:10px;background:rgba(92,203,146,0.05)"><div class="kpi-num" style="color:var(--ok-xfg);font-family:var(--ft);font-size:22px;font-weight:800">${roiWithPrime.toFixed(1)}%</div><div class="kpi-label">ROI net des primes d'État</div></div>
     </div>
     ${[
       ['EBITDA (Résultat brut)',fmtMAD(ebitda),ebitda>=0?'var(--ok)':'var(--er)'],
@@ -536,14 +537,14 @@ function drawBEChart(ca, charges, inv, amort, breakeven) {
   const beYear=inv/(ca-charges);
   const beX=tx(beYear), beY=ty(ca*beYear);
   svg.innerHTML=`
-    ${[0,.25,.5,.75,1].map(f=>`<line x1="${PL}" y1="${ty(maxV*f)}" x2="${W-PR}" y2="${ty(maxV*f)}" stroke="rgba(0,0,0,.04)" stroke-width="1"/><text x="${PL-5}" y="${ty(maxV*f)+4}" text-anchor="end" font-family="'JetBrains Mono'" font-size="8" fill="#999">${(maxV*f/1000000).toFixed(0)}M</text>`).join('')}
-    <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#DDD" stroke-width="1.5"/>
-    <line x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke="#DDD" stroke-width="1.5"/>
-    <path d="${revPts}" fill="none" stroke="#1E4D6B" stroke-width="2.5"/>
-    <path d="${costPts}" fill="none" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="6,3"/>
-    <circle cx="${beX}" cy="${beY}" r="7" fill="#1A6B3C" stroke="white" stroke-width="2"/>
-    <text x="${beX+12}" y="${beY-8}" font-family="'JetBrains Mono'" font-size="9" fill="#1A6B3C" font-weight="700">Break-even : An ${beYear.toFixed(1)}</text>
-    ${Array.from({length:Math.min(years,10)},(_,i)=>`<text x="${tx(i*Math.floor(years/10))}" y="${H-PB+14}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="#999">A${i*Math.floor(years/10)}</text>`).join('')}`;
+    ${[0,.25,.5,.75,1].map(f=>`<line x1="${PL}" y1="${ty(maxV*f)}" x2="${W-PR}" y2="${ty(maxV*f)}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><text x="${PL-5}" y="${ty(maxV*f)+4}" text-anchor="end" font-family="'JetBrains Mono'" font-size="8" fill="#9DB0A8">${(maxV*f/1000000).toFixed(0)}M</text>`).join('')}
+    <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#14211D" stroke-width="1.5"/>
+    <line x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke="#14211D" stroke-width="1.5"/>
+    <path d="${revPts}" fill="none" stroke="#4FB3A9" stroke-width="2.5"/>
+    <path d="${costPts}" fill="none" stroke="#EA7171" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <circle cx="${beX}" cy="${beY}" r="7" fill="#5CCB92" stroke="white" stroke-width="2"/>
+    <text x="${beX+12}" y="${beY-8}" font-family="'JetBrains Mono'" font-size="9" fill="#5CCB92" font-weight="700">Break-even : An ${beYear.toFixed(1)}</text>
+    ${Array.from({length:Math.min(years,10)},(_,i)=>`<text x="${tx(i*Math.floor(years/10))}" y="${H-PB+14}" text-anchor="middle" font-family="'JetBrains Mono'" font-size="8" fill="#9DB0A8">A${i*Math.floor(years/10)}</text>`).join('')}`;
 }
 
 // ══ TRANCHES DÉTAIL ══
@@ -552,9 +553,9 @@ function renderTranches() {
   const delay=+document.getElementById('t_delay').value||8;
   const start=new Date(document.getElementById('t_start').value||'2025-03-01');
   const tranches=[
-    {n:1,pct:0.30,label:'1ère Tranche',cond:'Début de réalisation du projet (attestation CRI)',docs:['Attestation de début de travaux','Relevé bancaire de blocage de fonds propres','Attestation situation fiscale'],color:'var(--ac)'},
-    {n:2,pct:0.40,label:'2ème Tranche',cond:'50% de l\'investissement réalisé et certifié',docs:['Rapport d\'audit d\'avancement (50%)','Pièces justificatives de dépenses','Attestation emplois créés à mi-parcours'],color:'var(--gold)'},
-    {n:3,pct:0.30,label:'3ème Tranche',cond:'Fin de réalisation et mise en service',docs:['Certificat de conformité / Réception définitive','Bilan emplois créés final','Attestation CNSS des salariés','Audit fiscal de clôture'],color:'var(--ok)'},
+    {n:1,pct:0.30,label:'1ère Tranche',cond:'Début de réalisation du projet (attestation CRI)',docs:['Attestation de début de travaux','Relevé bancaire de blocage de fonds propres','Attestation situation fiscale'],color:'var(--ac-xfg)'},
+    {n:2,pct:0.40,label:'2ème Tranche',cond:'50% de l\'investissement réalisé et certifié',docs:['Rapport d\'audit d\'avancement (50%)','Pièces justificatives de dépenses','Attestation emplois créés à mi-parcours'],color:'var(--gold-xfg)'},
+    {n:3,pct:0.30,label:'3ème Tranche',cond:'Fin de réalisation et mise en service',docs:['Certificat de conformité / Réception définitive','Bilan emplois créés final','Attestation CNSS des salariés','Audit fiscal de clôture'],color:'var(--ok-xfg)'},
   ];
   let el=document.getElementById('tranchesDetail');
   el.innerHTML=tranches.map((t,i)=>{
@@ -564,15 +565,15 @@ function renderTranches() {
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
         <div>
           <div style="font-family:var(--ft);font-size:17px;font-weight:800;color:${t.color};margin-bottom:4px">${t.label} — ${(t.pct*100).toFixed(0)}%</div>
-          <div style="font-family:var(--fm);font-size:11px;color:var(--sm);margin-bottom:8px">📅 Date estimée : ${dt.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})}</div>
-          <div style="font-size:13px;color:var(--is)"><strong>Condition :</strong> ${t.cond}</div>
+          <div style="font-family:var(--fm);font-size:11px;color:var(--sm-xfg);margin-bottom:8px">📅 Date estimée : ${dt.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})}</div>
+          <div style="font-size:13px;color:var(--is-xfg)"><strong>Condition :</strong> ${t.cond}</div>
           <div style="margin-top:10px"><div style="font-size:12px;font-weight:600;margin-bottom:6px">Documents requis :</div>
-            ${t.docs.map(d=>`<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--is);margin-bottom:4px">📄 ${d}</div>`).join('')}
+            ${t.docs.map(d=>`<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--is-xfg);margin-bottom:4px">📄 ${d}</div>`).join('')}
           </div>
         </div>
         <div style="text-align:right;flex-shrink:0">
           <div style="font-family:var(--ft);font-size:26px;font-weight:800;color:${t.color}">${fmtMAD(amt)}</div>
-          <div style="font-size:11px;color:var(--sm);font-family:var(--fm);margin-top:3px">${(t.pct*100).toFixed(0)}% de ${fmtMAD(prime)}</div>
+          <div style="font-size:11px;color:var(--sm-xfg);font-family:var(--fm);margin-top:3px">${(t.pct*100).toFixed(0)}% de ${fmtMAD(prime)}</div>
         </div>
       </div>
     </div>`;
@@ -605,20 +606,20 @@ function renderChecklist() {
   const type=document.getElementById('d_montant').value;
   const data=CHECKLISTS[type]||CHECKLISTS.medium;
   document.getElementById('checklist').innerHTML=`
-    <div style="margin-bottom:12px;font-size:13px;color:var(--ac);font-weight:600">${data.title}</div>
-    <div style="font-family:var(--fm);font-size:11px;color:var(--sm);margin-bottom:12px">⏱ Délai moyen : ${data.delai}</div>
+    <div style="margin-bottom:12px;font-size:13px;color:var(--ac-xfg);font-weight:600">${data.title}</div>
+    <div style="font-family:var(--fm);font-size:11px;color:var(--sm-xfg);margin-bottom:12px">⏱ Délai moyen : ${data.delai}</div>
     ${data.docs.map((d,i)=>`<div class="check-item">
-      <input type="checkbox" id="chk${i}" style="accent-color:var(--gold);width:16px;height:16px;flex-shrink:0;margin-top:2px">
+      <input type="checkbox" id="chk${i}" style="accent-color:var(--gold-xfg);width:16px;height:16px;flex-shrink:0;margin-top:2px">
       <label for="chk${i}" style="cursor:pointer">${d}</label>
     </div>`).join('')}`;
 
   document.getElementById('circuitDossier').innerHTML=`
     <div style="font-family:var(--ft);font-size:15px;font-weight:700;margin-bottom:14px">Circuit d'instruction</div>
     ${data.circuit.map((step,i)=>`<div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
-      <div style="width:28px;height:28px;border-radius:50%;background:${i===0?'var(--gold)':i===data.circuit.length-1?'var(--ok)':'var(--ac)'};color:white;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:700;flex-shrink:0">${i+1}</div>
+      <div style="width:28px;height:28px;border-radius:50%;background:${i===0?'var(--gold-xbg)':i===data.circuit.length-1?'var(--ok-xbg)':'var(--ac-xbg)'};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:700;flex-shrink:0">${i+1}</div>
       <div style="flex:1;padding-top:4px">
         <div style="font-size:13px;font-weight:600">${step}</div>
-        ${i<data.circuit.length-1?`<div style="width:2px;height:12px;background:var(--bd);margin:4px 0 0 0;margin-left:-22px;margin-top:6px"></div>`:''}
+        ${i<data.circuit.length-1?`<div style="width:2px;height:12px;background:var(--bd-xbg);margin:4px 0 0 0;margin-left:-22px;margin-top:6px"></div>`:''}
       </div>
     </div>`).join('')}`;
 }

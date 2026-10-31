@@ -4,183 +4,182 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Smart-Invest.IA — Suite documentaire complète</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:#0f1117;--ink2:#3a3d4a;--ink3:#6b6f7e;
-  --paper:#f7f6f2;--paper2:#eeecea;--paper3:#e3e0db;
-  --gold:#B8922A;--gold-h:#D4A940;--gold-pale:#FBF5E6;--gold-bd:rgba(184,146,42,.25);--gold-dim:rgba(184,146,42,.12);
-  --orange:#c8410a;--orange2:#e8572a;
-  --teal:#0d6e6e;--teal2:#0f8080;--teal-bg:rgba(13,110,110,.08);
-  --blue:#1A3A9A;--blue2:#2550cc;--blue-bg:rgba(26,58,154,.08);
-  --purple:#6d28d9;--purple2:#7c3aed;--purple-bg:rgba(109,40,217,.08);
-  --green:#1E7A4A;--green2:#15a356;--green-bg:#EBF7EE;--green-bd:#B0DDB8;
-  --red:#b91c1c;--red2:#dc2626;--red-bg:rgba(185,28,28,.08);
-  --slate:#334155;--slate2:#475569;--slate-bg:rgba(51,65,85,.08);
-  --border:rgba(15,17,23,0.11);--border2:rgba(15,17,23,0.06);
+  --ink:#EAF0EC;--ink-xbg:#0C1613;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink2:#8996D2;--ink2-xbg:#3a3d4a;--ink2-xfg:#8996D2;--ink2-xbd:#5E70BA;--ink3:#8998D2;--ink3-xbg:#464953;--ink3-xfg:#8998D2;--ink3-xbd:#5E72BA;
+  --paper:#0E1714;--paper-xbg:#0E1714;--paper-xfg:#f7f6f2;--paper-xbd:#2A3B36;--paper2:#101B17;--paper2-xbg:#101B17;--paper2-xfg:#eeecea;--paper2-xbd:#2A3B36;--paper3:#13201C;--paper3-xbg:#13201C;--paper3-xfg:#e3e0db;--paper3-xbd:#2A3B36;
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gold-h:#DBB861;--gold-h-xbg:#775E22;--gold-h-xfg:#DBB861;--gold-h-xbd:#D5AB44;--gold-pale:#0F1916;--gold-pale-xbg:#0F1916;--gold-pale-xfg:#FBF5E6;--gold-pale-xbd:#2A3B36;--gold-bd:rgba(226,169,59,0.33);--gold-bd-xbg:rgba(226,169,59,0.33);--gold-bd-xfg:rgba(226,169,59,0.33);--gold-bd-xbd:rgba(226,169,59,0.33);--gold-dim:rgba(226,169,59,0.16);--gold-dim-xbg:rgba(226,169,59,0.16);--gold-dim-xfg:rgba(226,169,59,0.16);--gold-dim-xbd:rgba(226,169,59,0.16);
+  --orange:#EB9470;--orange-xbg:#8B3A18;--orange-xfg:#EB9470;--orange-xbd:#DD6A3C;--orange2:#EB8D70;--orange2-xbg:#773622;--orange2-xfg:#EB8D70;--orange2-xbd:#DD623C;
+  --teal:#70EBEB;--teal-xbg:#0d6e6e;--teal-xfg:#70EBEB;--teal-xbd:#3CDDDD;--teal2:#70EBEB;--teal2-xbg:#0f8080;--teal2-xfg:#70EBEB;--teal2-xbd:#3CDDDD;--teal-bg:rgba(112,235,235,0.1);--teal-bg-xbg:rgba(112,235,235,0.1);--teal-bg-xfg:rgba(112,235,235,0.1);--teal-bg-xbd:rgba(112,235,235,0.1);
+  --blue:#7390E7;--blue-xbg:#18358B;--blue-xfg:#7390E7;--blue-xbd:#3C64DD;--blue2:#7592E6;--blue2-xbg:#223877;--blue2-xfg:#7592E6;--blue2-xbd:#3D66DC;--blue-bg:rgba(115,144,231,0.1);--blue-bg-xbg:rgba(115,144,231,0.1);--blue-bg-xfg:rgba(115,144,231,0.1);--blue-bg-xbd:rgba(115,144,231,0.1);
+  --purple:#A174E6;--purple-xbg:#432277;--purple-xfg:#A174E6;--purple-xbd:#7B3CDD;--purple2:#9D70EB;--purple2-xbg:#412277;--purple2-xfg:#9D70EB;--purple2-xbd:#773CDD;--purple-bg:rgba(161,116,230,0.1);--purple-bg-xbg:rgba(161,116,230,0.1);--purple-bg-xfg:rgba(161,116,230,0.1);--purple-bg-xbd:rgba(161,116,230,0.1);
+  --green:#7CDFAB;--green-xbg:#1E7A4A;--green-xfg:#7CDFAB;--green-xbd:#47D289;--green2:#70EBA8;--green2-xbg:#188B4D;--green2-xfg:#70EBA8;--green2-xbd:#3CDD85;--green-bg:#0F1816;--green-bg-xbg:#0F1816;--green-bg-xfg:#EBF7EE;--green-bg-xbd:#2A3B36;--green-bd:#B0DDB8;--green-bd-xbg:#2E6B39;--green-bd-xfg:#B0DDB8;--green-bd-xbd:#5EBA6F;
+  --red:#EA7171;--red-xbg:#8B1818;--red-xfg:#EA7171;--red-xbd:#DD3C3C;--red2:#E87272;--red2-xbg:#772222;--red2-xfg:#E87272;--red2-xbd:#DD3C3C;--red-bg:rgba(234,113,113,0.1);--red-bg-xbg:rgba(234,113,113,0.1);--red-bg-xfg:rgba(234,113,113,0.1);--red-bg-xbd:rgba(234,113,113,0.1);
+  --slate:#89A7D2;--slate-xbg:#334155;--slate-xfg:#89A7D2;--slate-xbd:#5E84BA;--slate2:#89A7D2;--slate2-xbg:#424F61;--slate2-xfg:#89A7D2;--slate2-xbd:#5E84BA;--slate-bg:rgba(137,167,210,0.1);--slate-bg-xbg:rgba(137,167,210,0.1);--slate-bg-xfg:rgba(137,167,210,0.1);--slate-bg-xbd:rgba(137,167,210,0.1);
+  --border:rgba(255,255,255,0.14);--border-xbg:rgba(255,255,255,0.14);--border-xfg:rgba(255,255,255,0.14);--border-xbd:rgba(255,255,255,0.14);--border2:rgba(255,255,255,0.08);--border2-xbg:rgba(255,255,255,0.08);--border2-xfg:rgba(255,255,255,0.08);--border2-xbd:rgba(255,255,255,0.08);
   --radius:8px;--radius2:12px;--radius3:16px;
-  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.05);
-  --sh-md:0 4px 20px rgba(0,0,0,.1);
+  --shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 12px rgba(0,0,0,0.05);
+  --sh-md:0 4px 20px rgba(255,255,255,0.09);
 }
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:var(--paper);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:var(--ink-xfg);background:var(--paper-xbg);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
 
 /* ═══ HEADER ═══ */
-.app-header{background:rgba(247,246,242,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;gap:12px;height:54px;position:sticky;top:0;z-index:300;box-shadow:var(--shadow)}
-.logo-mark{width:28px;height:28px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logo-mark svg{fill:#fff}
-.logo-txt{font-family:'DM Serif Display',serif;font-size:15px;color:var(--ink);line-height:1.1;white-space:nowrap}
-.logo-txt span{display:block;font-size:8.5px;font-family:'IBM Plex Mono',monospace;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase}
-.logo-tagline{font-size:13px!important;font-family:'DM Sans',sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--ink2)!important;font-weight:500}
-.hdr-sep{width:1px;height:24px;background:var(--border);flex-shrink:0}
-.hdr-count{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3);white-space:nowrap}
-.hdr-count strong{color:var(--gold)}
+.app-header{background:rgba(22,35,31,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-xbd);padding:0 1.5rem;display:flex;align-items:center;gap:12px;height:54px;position:sticky;top:0;z-index:300;box-shadow:var(--shadow)}
+.logo-mark{width:28px;height:28px;background:var(--gold-xbg);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{fill:#16231F}
+.logo-txt{font-family:'Bricolage Grotesque',serif;font-size:15px;color:var(--ink-xfg);line-height:1.1;white-space:nowrap}
+.logo-txt span{display:block;font-size:8.5px;font-family:'JetBrains Mono',monospace;color:var(--ink3-xfg);letter-spacing:.1em;text-transform:uppercase}
+.logo-tagline{font-size:13px!important;font-family:'IBM Plex Sans',sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--ink2-xfg)!important;font-weight:500}
+.hdr-sep{width:1px;height:24px;background:var(--border-xbg);flex-shrink:0}
+.hdr-count{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink3-xfg);white-space:nowrap}
+.hdr-count strong{color:var(--gold-xfg)}
 .hdr-right{margin-left:auto;display:flex;gap:6px;align-items:center}
-.btn-hdr{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:var(--radius);border:1px solid var(--border);background:none;color:var(--ink2);cursor:pointer;transition:all .15s;white-space:nowrap}
-.btn-hdr:hover{background:var(--paper3)}
-.btn-hdr.primary{background:var(--gold);color:#fff;border-color:var(--gold)}
-.btn-hdr.primary:hover{background:var(--gold-h)}
-.btn-entreprise{background:var(--gold-dim)!important;border-color:var(--gold-bd)!important;color:var(--gold)!important;font-weight:700}
-.btn-entreprise:hover{background:var(--gold-pale)!important}
+.btn-hdr{font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:700;padding:5px 12px;border-radius:var(--radius);border:1px solid var(--border-xbd);background:none;color:var(--ink2-xfg);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-hdr:hover{background:var(--paper3-xbg)}
+.btn-hdr.primary{background:var(--gold-xbg);color:#FFFFFF;border-color:var(--gold-xbd)}
+.btn-hdr.primary:hover{background:var(--gold-h-xbg)}
+.btn-entreprise{background:var(--gold-dim-xbg)!important;border-color:var(--gold-bd-xbd)!important;color:var(--gold-xfg)!important;font-weight:700}
+.btn-entreprise:hover{background:var(--gold-pale-xbg)!important}
 
 /* ═══ LAYOUT ═══ */
 .app-body{display:grid;grid-template-columns:400px 1fr;min-height:calc(100vh - 54px)}
-.panel-form{background:var(--paper);border-right:1px solid var(--border);overflow-y:auto;height:calc(100vh - 54px);position:sticky;top:54px}
-.panel-preview{background:var(--paper2);overflow-y:auto;height:calc(100vh - 54px);display:flex;flex-direction:column}
+.panel-form{background:var(--paper-xbg);border-right:1px solid var(--border-xbd);overflow-y:auto;height:calc(100vh - 54px);position:sticky;top:54px}
+.panel-preview{background:var(--paper2-xbg);overflow-y:auto;height:calc(100vh - 54px);display:flex;flex-direction:column}
 
 /* ═══ FORM PANEL ═══ */
-.form-section{padding:1rem 1.3rem;border-bottom:1px solid var(--border2)}
-.section-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.8rem;display:flex;align-items:center;gap:8px}
-.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.form-section{padding:1rem 1.3rem;border-bottom:1px solid var(--border2-xbd)}
+.section-label{font-family:'Bricolage Grotesque',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3-xfg);margin-bottom:.8rem;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border-xbg)}
 .field-row{display:grid;gap:7px;margin-bottom:7px}
 .field-row.cols2{grid-template-columns:1fr 1fr}
 .field-row.cols3{grid-template-columns:1fr 1fr 1fr}
 .field-group{display:flex;flex-direction:column;gap:3px}
-label{font-size:10.5px;font-weight:500;color:var(--ink3)}
-input,select,textarea{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:6px 9px;width:100%;transition:border-color .15s,box-shadow .15s;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
+label{font-size:10.5px;font-weight:500;color:var(--ink3-xfg)}
+input,select,textarea{font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--ink-xfg);background:#16231F;border:1px solid var(--border-xbd);border-radius:var(--radius);padding:6px 9px;width:100%;transition:border-color .15s,box-shadow .15s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-xbd);box-shadow:0 0 0 3px var(--gold-dim)}
 textarea{resize:vertical;min-height:56px}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6f7e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:26px}
 
 /* ═══ ITEMS TABLE ═══ */
 .items-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:7px}
-.items-table th{text-align:left;padding:5px 4px;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--border);white-space:nowrap}
-.items-table td{padding:3px 3px;vertical-align:middle;border-bottom:1px solid var(--border2)}
+.items-table th{text-align:left;padding:5px 4px;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3-xfg);border-bottom:1px solid var(--border-xbd);white-space:nowrap}
+.items-table td{padding:3px 3px;vertical-align:middle;border-bottom:1px solid var(--border2-xbd)}
 .items-table input{padding:4px 5px;font-size:11.5px;border-radius:5px}
-.btn-icon{background:none;border:none;cursor:pointer;padding:3px;border-radius:4px;color:var(--ink3);transition:color .15s,background .15s;font-size:12px;line-height:1}
-.btn-icon:hover{color:var(--red);background:var(--red-bg)}
-.total-bar{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;padding:7px 0;border-top:1px solid var(--border);font-weight:500}
-.total-bar span{color:var(--ink3);font-weight:400}
-.btn-add{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;color:var(--teal);background:var(--teal-bg);border:1px dashed rgba(13,110,110,.3);border-radius:var(--radius);padding:6px 12px;cursor:pointer;width:100%;justify-content:center;transition:all .15s}
-.btn-add:hover{background:rgba(13,110,110,.14);border-color:var(--teal)}
+.btn-icon{background:none;border:none;cursor:pointer;padding:3px;border-radius:4px;color:var(--ink3-xfg);transition:color .15s,background .15s;font-size:12px;line-height:1}
+.btn-icon:hover{color:var(--red-xfg);background:var(--red-bg-xbg)}
+.total-bar{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;padding:7px 0;border-top:1px solid var(--border-xbd);font-weight:500}
+.total-bar span{color:var(--ink3-xfg);font-weight:400}
+.btn-add{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;color:var(--teal-xfg);background:var(--teal-bg-xbg);border:1px dashed rgba(112,235,235,0.39);border-radius:var(--radius);padding:6px 12px;cursor:pointer;width:100%;justify-content:center;transition:all .15s}
+.btn-add:hover{background:rgba(112,235,235,0.18);border-color:var(--teal-xbd)}
 
 /* ═══ BUTTONS ═══ */
-.btn{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn{font-family:'Bricolage Grotesque',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .btn-sm{padding:5px 11px;font-size:10.5px}
 
 
 /* ═══ PREVIEW HEADER — 2 LIGNES ═══ */
-.preview-header{background:var(--paper);border-bottom:2px solid var(--border);padding:0;flex-shrink:0}
+.preview-header{background:var(--paper-xbg);border-bottom:2px solid var(--border-xbd);padding:0;flex-shrink:0}
 .tabs-row{display:flex;align-items:center;gap:6px;padding:5px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .tabs-row::-webkit-scrollbar{display:none}
-.tabs-row-1{border-bottom:1px solid var(--border2)}
-.tabs-row-2{background:rgba(26,58,154,.03)}
+.tabs-row-1{border-bottom:1px solid var(--border2-xbd)}
+.tabs-row-2{background:rgba(115,144,231,0.04)}
 
 /* Pill de groupe */
-.tabs-group-pill{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.03);border:1px solid var(--border);border-radius:10px;padding:3px 4px;border-left:3px solid var(--grp)}
-.tg-label{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grp);padding:0 6px;white-space:nowrap;opacity:.9}
+.tabs-group-pill{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,0.03);border:1px solid var(--border-xbd);border-radius:10px;padding:3px 4px;border-left:3px solid var(--grp)}
+.tg-label{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grp);padding:0 6px;white-space:nowrap;opacity:.9}
 
 /* Tuiles / onglets */
-.doc-tab{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;padding:6px 12px;border:1px solid transparent;border-radius:7px;cursor:pointer;transition:all .15s;color:var(--tc,var(--ink3));background:none;white-space:nowrap;display:flex;align-items:center;gap:4px}
-.doc-tab:hover{background:var(--tbg);border-color:color-mix(in srgb, var(--tc) 30%, transparent)}
-.doc-tab.active{background:var(--tc);color:#fff;border-color:var(--tc);box-shadow:0 2px 8px color-mix(in srgb, var(--tc) 35%, transparent)}
+.doc-tab{font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:700;padding:6px 12px;border:1px solid transparent;border-radius:7px;cursor:pointer;transition:all .15s;color:var(--tc-xfg,var(--ink3-xfg));background:none;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.doc-tab:hover{background:var(--tbg);border-color:color-mix(in srgb, var(--tc-xbd) 30%, transparent)}
+.doc-tab.active{background:var(--tc-xbg);color:#FFFFFF;border-color:var(--tc-xbd);box-shadow:0 2px 8px color-mix(in srgb, var(--tc) 35%, transparent)}
 
 /* ═══ PREVIEW CONTENT ═══ */
 .preview-body{flex:1;overflow-y:auto;padding:1.3rem}
 .doc-preview{display:none}
 .doc-preview.active{display:block}
-.doc-sheet{background:#fff;border:1px solid var(--border);border-radius:var(--radius2);padding:2.2rem;box-shadow:var(--shadow);max-width:800px;margin:0 auto;font-size:12.5px;line-height:1.5}
+.doc-sheet{background:#16231F;border:1px solid var(--border-xbd);border-radius:var(--radius2);padding:2.2rem;box-shadow:var(--shadow);max-width:800px;margin:0 auto;font-size:12.5px;line-height:1.5}
 
 /* ═══ DOC INTERNALS ═══ */
-.doc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.8rem;padding-bottom:1.3rem;border-bottom:2px solid var(--gold)}
+.doc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.8rem;padding-bottom:1.3rem;border-bottom:2px solid var(--gold-xbd)}
 .doc-company{max-width:54%;display:flex;align-items:flex-start;gap:10px}
 .doc-logo-img{max-height:48px;max-width:110px;object-fit:contain;flex-shrink:0}
-.doc-logo-ph{width:38px;height:38px;border-radius:5px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.doc-logo-ph svg{fill:#fff}
-.doc-company-name{font-family:'DM Serif Display',serif;font-size:17px;color:var(--ink);margin-bottom:2px}
-.doc-company-details{font-size:10.5px;color:var(--ink3);line-height:1.8}
+.doc-logo-ph{width:38px;height:38px;border-radius:5px;background:var(--gold-xbg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.doc-logo-ph svg{fill:#16231F}
+.doc-company-name{font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--ink-xfg);margin-bottom:2px}
+.doc-company-details{font-size:10.5px;color:var(--ink3-xfg);line-height:1.8}
 .doc-title-block{text-align:right}
-.doc-title{font-family:'DM Serif Display',serif;font-size:20px;font-style:italic;margin-bottom:5px}
-.doc-meta{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink3);line-height:1.8}
-.doc-meta strong{color:var(--ink)}
+.doc-title{font-family:'Bricolage Grotesque',serif;font-size:20px;font-style:italic;margin-bottom:5px}
+.doc-meta{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink3-xfg);line-height:1.8}
+.doc-meta strong{color:var(--ink-xfg)}
 
 .doc-parties{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-.doc-party{background:var(--paper2);border-radius:var(--radius);padding:.65rem .85rem}
-.doc-party-label{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;display:flex;align-items:center;gap:5px}
-.doc-party-label::after{content:'';flex:1;height:1px;background:var(--border)}
-.doc-party-name{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px}
-.doc-party-addr{font-size:10.5px;color:var(--ink2);line-height:1.7}
+.doc-party{background:var(--paper2-xbg);border-radius:var(--radius);padding:.65rem .85rem}
+.doc-party-label{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3-xfg);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.doc-party-label::after{content:'';flex:1;height:1px;background:var(--border-xbg)}
+.doc-party-name{font-family:'Bricolage Grotesque',sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-xfg);margin-bottom:2px}
+.doc-party-addr{font-size:10.5px;color:var(--ink2-xfg);line-height:1.7}
 
 .doc-info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
-.doc-info-cell{background:var(--paper2);border-radius:var(--radius);padding:.45rem .65rem}
-.doc-info-cell-label{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
-.doc-info-cell-val{font-size:11.5px;font-weight:500;color:var(--ink)}
+.doc-info-cell{background:var(--paper2-xbg);border-radius:var(--radius);padding:.45rem .65rem}
+.doc-info-cell-label{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3-xfg);margin-bottom:2px}
+.doc-info-cell-val{font-size:11.5px;font-weight:500;color:var(--ink-xfg)}
 
 .doc-table{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:11.5px}
-.doc-table th{background:var(--ink);color:#fff;padding:7px 9px;text-align:left;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.doc-table td{padding:6px 9px;border-bottom:1px solid var(--paper3)}
-.doc-table tr:nth-child(even) td{background:var(--paper2)}
+.doc-table th{background:var(--ink-xbg);color:#FFFFFF;padding:7px 9px;text-align:left;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.doc-table td{padding:6px 9px;border-bottom:1px solid var(--paper3-xbd)}
+.doc-table tr:nth-child(even) td{background:var(--paper2-xbg)}
 .doc-table .num{text-align:right}
 
 .doc-totals{display:flex;justify-content:flex-end;margin-bottom:1rem}
 .doc-totals-box{width:240px}
-.doc-total-row{display:flex;justify-content:space-between;padding:4px 0;font-size:11.5px;border-bottom:1px solid var(--border2)}
-.doc-total-row.grand{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--gold);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:7px 0;margin-top:3px}
+.doc-total-row{display:flex;justify-content:space-between;padding:4px 0;font-size:11.5px;border-bottom:1px solid var(--border2-xbd)}
+.doc-total-row.grand{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:13px;color:var(--gold-xfg);border-top:2px solid var(--gold-xbd);border-bottom:2px solid var(--gold-xbd);padding:7px 0;margin-top:3px}
 
-.doc-footer{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
-.doc-footer-block-label{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
-.doc-sig-line{border-bottom:1px solid var(--ink3);height:46px;margin-bottom:3px}
-.doc-sig-text{font-size:9.5px;color:var(--ink3)}
-.doc-colophon{margin-top:1.2rem;padding:9px 11px;background:var(--teal-bg);border-left:3px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;font-size:9.5px;color:var(--ink3);line-height:1.7}
+.doc-footer{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--border-xbd)}
+.doc-footer-block-label{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3-xfg);margin-bottom:5px}
+.doc-sig-line{border-bottom:1px solid var(--ink3-xbd);height:46px;margin-bottom:3px}
+.doc-sig-text{font-size:9.5px;color:var(--ink3-xfg)}
+.doc-colophon{margin-top:1.2rem;padding:9px 11px;background:var(--teal-bg-xbg);border-left:3px solid var(--teal-xbd);border-radius:0 var(--radius) var(--radius) 0;font-size:9.5px;color:var(--ink3-xfg);line-height:1.7}
 
 /* CERT ORIGINE */
-.cert-border{border:4px double var(--gold);padding:1.8rem;border-radius:4px}
-.cert-state{text-align:center;margin-bottom:1.3rem;padding-bottom:.9rem;border-bottom:2px solid var(--gold)}
-.cert-state-name{font-family:'DM Serif Display',serif;font-size:15px;color:var(--gold);margin-bottom:3px}
+.cert-border{border:4px double var(--gold-xbd);padding:1.8rem;border-radius:4px}
+.cert-state{text-align:center;margin-bottom:1.3rem;padding-bottom:.9rem;border-bottom:2px solid var(--gold-xbd)}
+.cert-state-name{font-family:'Bricolage Grotesque',serif;font-size:15px;color:var(--gold-xfg);margin-bottom:3px}
 .cert-table{width:100%;border-collapse:collapse;font-size:11px;margin:.9rem 0}
-.cert-table th,.cert-table td{border:1px solid var(--border);padding:5px 7px;vertical-align:top}
-.cert-table th{background:var(--paper2);font-weight:600;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
-.cert-declaration{font-size:11px;font-style:italic;color:var(--ink2);margin:.9rem 0;padding:9px 11px;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper2)}
+.cert-table th,.cert-table td{border:1px solid var(--border-xbd);padding:5px 7px;vertical-align:top}
+.cert-table th{background:var(--paper2-xbg);font-weight:600;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
+.cert-declaration{font-size:11px;font-style:italic;color:var(--ink2-xfg);margin:.9rem 0;padding:9px 11px;border:1px solid var(--border-xbd);border-radius:var(--radius);background:var(--paper2-xbg)}
 
 /* ═══ MON ENTREPRISE ═══ */
 .ent-panel{max-width:640px;margin:0 auto}
-.ent-header{text-align:center;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border)}
-.ent-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--ink);margin-bottom:6px}
-.ent-alert{color:#b91c1c;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
-.ent-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius2);padding:1.3rem;box-shadow:var(--shadow);margin-bottom:.9rem}
-.ent-card-title{font-family:'Syne',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border2)}
-.logo-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:1.3rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--paper);position:relative}
-.logo-zone:hover,.logo-zone.has-logo{border-color:var(--gold-bd);background:var(--gold-pale)}
+.ent-header{text-align:center;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border-xbd)}
+.ent-title{font-family:'Bricolage Grotesque',serif;font-size:22px;color:var(--ink-xfg);margin-bottom:6px}
+.ent-alert{color:#EA7171;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.ent-card{background:#16231F;border:1px solid var(--border-xbd);border-radius:var(--radius2);padding:1.3rem;box-shadow:var(--shadow);margin-bottom:.9rem}
+.ent-card-title{font-family:'Bricolage Grotesque',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3-xfg);margin-bottom:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border2-xbd)}
+.logo-zone{border:2px dashed var(--border-xbd);border-radius:var(--radius);padding:1.3rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--paper-xbg);position:relative}
+.logo-zone:hover,.logo-zone.has-logo{border-color:var(--gold-bd-xbd);background:var(--gold-pale-xbg)}
 .logo-zone-inner img{max-height:70px;max-width:180px;object-fit:contain;margin-bottom:.4rem}
-.logo-hint{font-size:11px;color:var(--ink3)}
-.logo-hint strong{color:var(--gold)}
-.save-status{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink3);padding:7px 11px;border-radius:var(--radius);background:var(--paper2);border:1px solid var(--border2)}
-.sdot{width:7px;height:7px;border-radius:50%;background:var(--ink3);transition:background .3s;flex-shrink:0}
-.sdot.ok{background:var(--green)}.sdot.no{background:var(--orange)}
+.logo-hint{font-size:11px;color:var(--ink3-xfg)}
+.logo-hint strong{color:var(--gold-xfg)}
+.save-status{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink3-xfg);padding:7px 11px;border-radius:var(--radius);background:var(--paper2-xbg);border:1px solid var(--border2-xbd)}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--ink3-xbg);transition:background .3s;flex-shrink:0}
+.sdot.ok{background:var(--green-xbg)}.sdot.no{background:var(--orange-xbg)}
 
 /* TOAST */
-.toast{position:fixed;bottom:1.4rem;right:1.4rem;background:var(--ink);color:#fff;font-size:12px;font-family:'Syne',sans-serif;font-weight:600;padding:9px 16px;border-radius:var(--radius2);box-shadow:var(--sh-md);z-index:9999;opacity:0;transform:translateY(6px);transition:all .22s;pointer-events:none}
+.toast{position:fixed;bottom:1.4rem;right:1.4rem;background:var(--ink-xbg);color:#FFFFFF;font-size:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;padding:9px 16px;border-radius:var(--radius2);box-shadow:var(--sh-md);z-index:9999;opacity:0;transform:translateY(6px);transition:all .22s;pointer-events:none}
 .toast.show{opacity:1;transform:translateY(0)}
-.toast.ok{background:var(--green)}
+.toast.ok{background:var(--green-xbg)}
 
 
 /* ═══ DOC ACTION BAR ═══ */
-.doc-action-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--paper2);border-top:1px solid var(--border);border-radius:0 0 var(--radius2) var(--radius2);margin-top:1.4rem}
-.doc-action-bar .btn-print{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
-.doc-action-bar .btn-pdf{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff}
+.doc-action-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--paper2-xbg);border-top:1px solid var(--border-xbd);border-radius:0 0 var(--radius2) var(--radius2);margin-top:1.4rem}
+.doc-action-bar .btn-print{font-family:'Bricolage Grotesque',sans-serif;font-size:11.5px;font-weight:700;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.doc-action-bar .btn-pdf{font-family:'Bricolage Grotesque',sans-serif;font-size:11.5px;font-weight:700;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;background:var(--ink-xbg);color:#FFFFFF}
 .doc-action-bar .btn-pdf:hover{opacity:.85}
-.doc-action-bar .doc-action-label{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-left:auto}
+.doc-action-bar .doc-action-label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3-xfg);margin-left:auto}
 /* PRINT */
 @media print{
   .app-header,.panel-form,.preview-header,.form-actions{display:none!important}
@@ -197,6 +196,10 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
   .panel-form,.panel-preview{height:auto;position:static}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -357,25 +360,25 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     <div class="tabs-row tabs-row-1">
       <div class="tabs-group-pill" style="--grp:#c8410a">
         <span class="tg-label">Commercial</span>
-        <button class="doc-tab grp-commercial active" onclick="switchTab('facture',this)" style="--tc:#c8410a;--tbg:rgba(200,65,10,.1)">Facture</button>
-        <button class="doc-tab grp-commercial" onclick="switchTab('proforma',this)" style="--tc:#e8572a;--tbg:rgba(232,87,42,.1)">Pro Forma</button>
-        <button class="doc-tab grp-commercial" onclick="switchTab('bon_cde',this)" style="--tc:#a33208;--tbg:rgba(163,50,8,.1)">Bon de cde</button>
-        <button class="doc-tab grp-commercial" onclick="switchTab('avoir',this)" style="--tc:#c84a0a;--tbg:rgba(200,74,10,.1)">Avoir</button>
+        <button class="doc-tab grp-commercial active" onclick="switchTab('facture',this)" style="--tc:#EB9470;--tc-xbg:#8B3A18;--tc-xfg:#EB9470;--tc-xbd:#DD6A3C;--tbg:rgba(200,65,10,.1)">Facture</button>
+        <button class="doc-tab grp-commercial" onclick="switchTab('proforma',this)" style="--tc:#EB8D70;--tc-xbg:#773622;--tc-xfg:#EB8D70;--tc-xbd:#DD623C;--tbg:rgba(232,87,42,.1)">Pro Forma</button>
+        <button class="doc-tab grp-commercial" onclick="switchTab('bon_cde',this)" style="--tc:#EB9170;--tc-xbg:#8B3718;--tc-xfg:#EB9170;--tc-xbd:#DD673C;--tbg:rgba(163,50,8,.1)">Bon de cde</button>
+        <button class="doc-tab grp-commercial" onclick="switchTab('avoir',this)" style="--tc:#EB9970;--tc-xbg:#8B3F18;--tc-xfg:#EB9970;--tc-xbd:#DD723C;--tbg:rgba(200,74,10,.1)">Avoir</button>
       </div>
       <div class="tabs-group-pill" style="--grp:#0d6e6e">
         <span class="tg-label">Logistique</span>
-        <button class="doc-tab grp-logistique" onclick="switchTab('packing',this)" style="--tc:#0d6e6e;--tbg:rgba(13,110,110,.1)">Packing List</button>
-        <button class="doc-tab grp-logistique" onclick="switchTab('cmr',this)" style="--tc:#0f8080;--tbg:rgba(15,128,128,.1)">CMR</button>
+        <button class="doc-tab grp-logistique" onclick="switchTab('packing',this)" style="--tc:#70EBEB;--tc-xbg:#0d6e6e;--tc-xfg:#70EBEB;--tc-xbd:#3CDDDD;--tbg:rgba(13,110,110,.1)">Packing List</button>
+        <button class="doc-tab grp-logistique" onclick="switchTab('cmr',this)" style="--tc:#70EBEB;--tc-xbg:#0f8080;--tc-xfg:#70EBEB;--tc-xbd:#3CDDDD;--tbg:rgba(15,128,128,.1)">CMR</button>
       </div>
     </div>
     <!-- Ligne 2 : Douane -->
     <div class="tabs-row tabs-row-2">
       <div class="tabs-group-pill" style="--grp:#1A3A9A">
         <span class="tg-label">Douane</span>
-        <button class="doc-tab grp-douane" onclick="switchTab('certif',this)" style="--tc:#1A3A9A;--tbg:rgba(26,58,154,.1)">Cert. Origine</button>
-        <button class="doc-tab grp-douane" onclick="switchTab('eur1',this)" style="--tc:#2550cc;--tbg:rgba(37,80,204,.1)">EUR.1 / EUR-MED</button>
-        <button class="doc-tab grp-douane" onclick="switchTab('dv1',this)" style="--tc:#0e2d7a;--tbg:rgba(14,45,122,.1)">Décl. valeur DV1</button>
-        <button class="doc-tab grp-douane" onclick="switchTab('at',this)" style="--tc:#334155;--tbg:rgba(51,65,85,.1)">Adm. Temporaire</button>
+        <button class="doc-tab grp-douane" onclick="switchTab('certif',this)" style="--tc:#7390E7;--tc-xbg:#18358B;--tc-xfg:#7390E7;--tc-xbd:#3C64DD;--tbg:rgba(26,58,154,.1)">Cert. Origine</button>
+        <button class="doc-tab grp-douane" onclick="switchTab('eur1',this)" style="--tc:#7592E6;--tc-xbg:#223877;--tc-xfg:#7592E6;--tc-xbd:#3D66DC;--tbg:rgba(37,80,204,.1)">EUR.1 / EUR-MED</button>
+        <button class="doc-tab grp-douane" onclick="switchTab('dv1',this)" style="--tc:#7093EB;--tc-xbg:#0e2d7a;--tc-xfg:#7093EB;--tc-xbd:#3C6ADD;--tbg:rgba(14,45,122,.1)">Décl. valeur DV1</button>
+        <button class="doc-tab grp-douane" onclick="switchTab('at',this)" style="--tc:#89A7D2;--tc-xbg:#334155;--tc-xfg:#89A7D2;--tc-xbd:#5E84BA;--tbg:rgba(51,65,85,.1)">Adm. Temporaire</button>
       </div>
     </div>
   </div>
@@ -422,8 +425,8 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
             </div>
           </div>
           <div style="display:flex;gap:7px;margin-top:.6rem">
-            <button class="btn btn-sm" style="background:var(--gold);color:#fff" onclick="document.getElementById('logo-input').click()">Changer</button>
-            <button class="btn btn-sm" style="background:var(--red);color:#fff" onclick="removeLogo()">Supprimer</button>
+            <button class="btn btn-sm" style="background:var(--gold-xbg);color:#FFFFFF" onclick="document.getElementById('logo-input').click()">Changer</button>
+            <button class="btn btn-sm" style="background:var(--red-xbg);color:#FFFFFF" onclick="removeLogo()">Supprimer</button>
           </div>
         </div>
         <!-- Identité -->
@@ -468,9 +471,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
         </div>
         <!-- Actions -->
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <button class="btn" style="background:#1E7A4A;color:#fff;font-size:13px;padding:10px 20px" onclick="saveCompany()">💾 Sauvegarder</button>
-          <button class="btn btn-sm" style="background:#1A3A9A;color:#fff" onclick="applyCompanyToForm()">↻ Appliquer au formulaire</button>
-          <button class="btn btn-sm" style="background:#b91c1c;color:#fff" onclick="clearCompany()">✕ Effacer</button>
+          <button class="btn" style="background:#1E7A4A;color:#FFFFFF;font-size:13px;padding:10px 20px" onclick="saveCompany()">💾 Sauvegarder</button>
+          <button class="btn btn-sm" style="background:#18358B;color:#FFFFFF" onclick="applyCompanyToForm()">↻ Appliquer au formulaire</button>
+          <button class="btn btn-sm" style="background:#8B1818;color:#FFFFFF" onclick="clearCompany()">✕ Effacer</button>
           <div class="save-status"><div class="sdot" id="sdot"></div><span id="slabel">Chargement…</span></div>
         </div>
       </div>
@@ -525,7 +528,7 @@ function handleLogo(e){
 }
 function updateLogoZone(){
   const z=document.getElementById('logo-zone-inner'),lz=document.getElementById('logo-zone');
-  if(companyLogo){z.innerHTML=`<img src="${companyLogo}" style="max-height:70px;max-width:180px;object-fit:contain;margin-bottom:.4rem"><div class="logo-hint" style="color:var(--green)">✓ Logo chargé</div>`;lz.classList.add('has-logo');}
+  if(companyLogo){z.innerHTML=`<img src="${companyLogo}" style="max-height:70px;max-width:180px;object-fit:contain;margin-bottom:.4rem"><div class="logo-hint" style="color:var(--green-xfg)">✓ Logo chargé</div>`;lz.classList.add('has-logo');}
   else{z.innerHTML=`<div style="font-size:26px;margin-bottom:.3rem">🖼</div><div class="logo-hint">Cliquez pour uploader<br><strong>PNG, JPG, SVG</strong></div>`;lz.classList.remove('has-logo');}
 }
 function removeLogo(){companyLogo=null;document.getElementById('logo-input').value='';updateLogoZone();markUnsaved();render();}
@@ -636,50 +639,50 @@ function totalsBox(dev,mont){
     <div class="doc-total-row grand"><span>TOTAL ${dev}</span><strong>${fmt(mont,2)} ${dev}</strong></div>
   </div></div>`;
 }
-function sigBlock(){return`<div class="doc-footer"><div>${g('observations')?'<div class="doc-footer-block-label">Observations</div><div style="font-size:11px;color:var(--ink2);white-space:pre-line">'+esc(g('observations'))+'</div>':'<div style="font-size:11px;color:var(--ink3)">Document établi sous la responsabilité de l\'expéditeur.</div>'}</div><div><div class="doc-footer-block-label">Signature &amp; cachet — ${esc(g('lieu_sig')||'')}</div><div class="doc-sig-line"></div><div class="doc-sig-text">${esc(g('signataire'))||'Nom, Titre'} — ${esc(g('exp_nom'))||''}</div></div></div>`;}
-function noItems(cols){return`<tr><td colspan="${cols}" style="color:#aaa;text-align:center;padding:14px">Aucun article saisi</td></tr>`;}
-function lettresBlock(mont,dev){return`<div style="margin-bottom:.9rem;padding:9px 11px;background:var(--gold-dim);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:11.5px;color:#3a2e1a"><strong>En lettres :</strong> ${montantLettres(mont,dev)}</div>`;}
+function sigBlock(){return`<div class="doc-footer"><div>${g('observations')?'<div class="doc-footer-block-label">Observations</div><div style="font-size:11px;color:var(--ink2-xfg);white-space:pre-line">'+esc(g('observations'))+'</div>':'<div style="font-size:11px;color:var(--ink3-xfg)">Document établi sous la responsabilité de l\'expéditeur.</div>'}</div><div><div class="doc-footer-block-label">Signature &amp; cachet — ${esc(g('lieu_sig')||'')}</div><div class="doc-sig-line"></div><div class="doc-sig-text">${esc(g('signataire'))||'Nom, Titre'} — ${esc(g('exp_nom'))||''}</div></div></div>`;}
+function noItems(cols){return`<tr><td colspan="${cols}" style="color:#9DB0A8;text-align:center;padding:14px">Aucun article saisi</td></tr>`;}
+function lettresBlock(mont,dev){return`<div style="margin-bottom:.9rem;padding:9px 11px;background:var(--gold-dim-xbg);border-left:3px solid var(--gold-xbd);border-radius:0 8px 8px 0;font-size:11.5px;color:#CAA972"><strong>En lettres :</strong> ${montantLettres(mont,dev)}</div>`;}
 
 /* ═══ RENDERERS ═══ */
 function renderFacture(){
   const dev=g('devise'),mont=totM();
   document.getElementById('sheet-facture').innerHTML=`
-  <div class="doc-top">${headerBlock()}${titleBlock('Facture Commerciale','#c8410a','<br>Paiement : <strong>'+esc(g('paiement'))+'</strong>')}</div>
+  <div class="doc-top">${headerBlock()}${titleBlock('Facture Commerciale','#EB9470','<br>Paiement : <strong>'+esc(g('paiement'))+'</strong>')}</div>
   ${partiesBlock()}${infoRow6()}
   ${itemsTableHTML(dev)}${totalsBox(dev,mont)}${lettresBlock(mont,dev)}${sigBlock()}
   <div class="doc-colophon">Facture commerciale — valeur déclarée en douane. Réglementation Office des Changes Maroc.</div>
-  ${actionBar("facture","#c8410a","Facture Commerciale")}`;
+  ${actionBar("facture","#EB9470","Facture Commerciale")}`;
 }
 function renderProforma(){
   const dev=g('devise'),mont=totM();
   document.getElementById('sheet-proforma').innerHTML=`
-  <div class="doc-top">${headerBlock()}${titleBlock('Facture Pro Forma','#e8572a','<br>Validité : <strong>30 jours</strong>')}</div>
+  <div class="doc-top">${headerBlock()}${titleBlock('Facture Pro Forma','#EB8D70','<br>Validité : <strong>30 jours</strong>')}</div>
   ${partiesBlock()}${infoRow6()}
   ${itemsTableHTML(dev)}${totalsBox(dev,mont)}${lettresBlock(mont,dev)}${sigBlock()}
-  <div style="margin-bottom:.9rem;padding:9px 11px;background:rgba(232,87,42,.06);border-left:3px solid #e8572a;border-radius:0 8px 8px 0;font-size:11px;color:#6b3a2a"><strong>Note :</strong> Document pro forma émis à titre indicatif pour faciliter les démarches administratives et douanières. Il ne constitue pas une facture commerciale définitive.</div>
-  ${actionBar("proforma","#e8572a","Facture Pro Forma")}`;
+  <div style="margin-bottom:.9rem;padding:9px 11px;background:rgba(235,141,112,0.08);border-left:3px solid #DD623C;border-radius:0 8px 8px 0;font-size:11px;color:#D29B89"><strong>Note :</strong> Document pro forma émis à titre indicatif pour faciliter les démarches administratives et douanières. Il ne constitue pas une facture commerciale définitive.</div>
+  ${actionBar("proforma","#EB8D70","Facture Pro Forma")}`;
 }
 function renderBonCde(){
   const dev=g('devise'),mont=totM();
   document.getElementById('sheet-bon_cde').innerHTML=`
-  <div class="doc-top">${headerBlock()}${titleBlock('Bon de Commande','#c8410a','<br>Validité : <strong>30 jours</strong>')}</div>
+  <div class="doc-top">${headerBlock()}${titleBlock('Bon de Commande','#EB9470','<br>Validité : <strong>30 jours</strong>')}</div>
   <div class="doc-parties">
     <div class="doc-party"><div class="doc-party-label">Acheteur / Donneur d'ordre</div><div class="doc-party-name">${esc(g('exp_nom'))||'—'}</div><div class="doc-party-addr">${esc(g('exp_adresse'))||'—'}<br>${esc(g('exp_ville'))} ${esc(g('exp_pays'))}</div></div>
     <div class="doc-party"><div class="doc-party-label">Fournisseur / Vendeur</div><div class="doc-party-name">${esc(g('dest_nom'))||'—'}</div><div class="doc-party-addr">${(g('dest_adresse')||'').replace(/\n/g,'<br>')||'—'}</div></div>
   </div>
   ${infoRow6()}${itemsTableHTML(dev)}${totalsBox(dev,mont)}
   <div class="doc-footer">
-    <div><div class="doc-footer-block-label">Conditions de livraison</div><div style="font-size:11px;color:var(--ink2)">${esc(g('incoterm'))} — ${esc(g('port_dep'))||'—'}<br>Transport : ${esc(g('transport'))}<br>Paiement : ${esc(g('paiement'))} — ${esc(g('delai_pmt'))||'—'}</div></div>
+    <div><div class="doc-footer-block-label">Conditions de livraison</div><div style="font-size:11px;color:var(--ink2-xfg)">${esc(g('incoterm'))} — ${esc(g('port_dep'))||'—'}<br>Transport : ${esc(g('transport'))}<br>Paiement : ${esc(g('paiement'))} — ${esc(g('delai_pmt'))||'—'}</div></div>
     <div><div class="doc-footer-block-label">Signature acheteur</div><div class="doc-sig-line"></div><div class="doc-sig-text">${esc(g('signataire'))||'Nom, Titre'} — ${esc(g('exp_nom'))||''}</div></div>
   </div>
-  ${actionBar("bon_cde","#c8410a","Bon de Commande")}`;
+  ${actionBar("bon_cde","#EB9470","Bon de Commande")}`;
 }
 function renderAvoir(){
   const dev=g('devise'),mont=totM();
   document.getElementById('sheet-avoir').innerHTML=`
-  <div class="doc-top">${headerBlock()}${titleBlock('Note de Crédit / Avoir','#e8572a','<br>Réf. facture : <strong>—</strong>')}</div>
+  <div class="doc-top">${headerBlock()}${titleBlock('Note de Crédit / Avoir','#EB8D70','<br>Réf. facture : <strong>—</strong>')}</div>
   ${partiesBlock()}
-  <div style="margin-bottom:1rem;padding:10px 12px;background:rgba(232,87,42,.06);border:1px solid rgba(232,87,42,.2);border-radius:var(--radius);font-size:11.5px">
+  <div style="margin-bottom:1rem;padding:10px 12px;background:rgba(235,141,112,0.08);border:1px solid rgba(235,141,112,0.26);border-radius:var(--radius);font-size:11.5px">
     <strong>Motif :</strong> ${esc(g('observations'))||'À préciser — retour marchandise / erreur de facturation / remise commerciale'}
   </div>
   ${itemsTableHTML(dev,false)}
@@ -688,27 +691,27 @@ function renderAvoir(){
     <div class="doc-total-row grand"><span>TOTAL AVOIR ${dev}</span><strong>${fmt(mont,2)} ${dev}</strong></div>
   </div></div>
   ${sigBlock()}
-  ${actionBar("avoir","#e8572a","Note de Crédit")}`;
+  ${actionBar("avoir","#EB8D70","Note de Crédit")}`;
 }
 function renderPacking(){
   const num=g('doc_num');
   const rows=items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.desc)||'—'}</td><td>${esc(it.hs)||'—'}</td><td class="num">${fmt(+it.qty,0)}</td><td>${esc(it.unit)}</td><td class="num">${fmt(+it.pnet,3)}</td><td class="num">${fmt(+it.pbrut,3)}</td><td class="num">${it.colis||1}</td><td>${esc(it.dims)||'—'}</td></tr>`).join('');
   document.getElementById('sheet-packing').innerHTML=`
-  <div class="doc-top">${headerBlock()}${titleBlock('Packing List','#0d6e6e')}</div>
+  <div class="doc-top">${headerBlock()}${titleBlock('Packing List','#70EBEB')}</div>
   ${partiesBlock()}${infoRow6()}
-  ${g('marques')?`<div style="margin-bottom:.9rem;padding:7px 11px;background:var(--paper2);border-radius:var(--radius);font-size:11.5px"><strong>Marques &amp; numéros :</strong> ${esc(g('marques'))}</div>`:''}
+  ${g('marques')?`<div style="margin-bottom:.9rem;padding:7px 11px;background:var(--paper2-xbg);border-radius:var(--radius);font-size:11.5px"><strong>Marques &amp; numéros :</strong> ${esc(g('marques'))}</div>`:''}
   <table class="doc-table"><thead><tr><th>#</th><th style="width:26%">Description</th><th>Code HS</th><th class="num">Qté</th><th>Unité</th><th class="num">P.net (kg)</th><th class="num">P.brut (kg)</th><th class="num">Colis</th><th>Dims (cm)</th></tr></thead>
   <tbody>${rows||noItems(9)}</tbody>
-  <tfoot><tr><td colspan="5" style="font-weight:700;background:var(--paper2);font-size:10px;text-transform:uppercase;letter-spacing:.05em">Totaux</td><td class="num" style="font-weight:700;background:var(--paper2)">${fmt(totPN(),3)}</td><td class="num" style="font-weight:700;background:var(--paper2)">${fmt(totPB(),3)}</td><td class="num" style="font-weight:700;background:var(--paper2)">${totC()}</td><td style="background:var(--paper2)"></td></tr></tfoot>
+  <tfoot><tr><td colspan="5" style="font-weight:700;background:var(--paper2-xbg);font-size:10px;text-transform:uppercase;letter-spacing:.05em">Totaux</td><td class="num" style="font-weight:700;background:var(--paper2-xbg)">${fmt(totPN(),3)}</td><td class="num" style="font-weight:700;background:var(--paper2-xbg)">${fmt(totPB(),3)}</td><td class="num" style="font-weight:700;background:var(--paper2-xbg)">${totC()}</td><td style="background:var(--paper2-xbg)"></td></tr></tfoot>
   </table>
   <div class="doc-info-row"><div class="doc-info-cell"><div class="doc-info-cell-label">Poids net total</div><div class="doc-info-cell-val">${fmt(totPN(),3)} kg</div></div><div class="doc-info-cell"><div class="doc-info-cell-label">Poids brut total</div><div class="doc-info-cell-val">${fmt(totPB(),3)} kg</div></div><div class="doc-info-cell"><div class="doc-info-cell-label">Nombre de colis</div><div class="doc-info-cell-val">${totC()} colis</div></div></div>
   ${sigBlock()}
-  ${actionBar("packing","#0d6e6e","Packing List")}`;
+  ${actionBar("packing","#70EBEB","Packing List")}`;
 }
 function renderCMR(){
   document.getElementById('sheet-cmr').innerHTML=`
-  <div class="doc-top">${headerBlock()}<div class="doc-title-block"><div class="doc-title" style="color:#0f8080">Lettre de Voiture CMR</div><div class="doc-meta">N° <strong>${esc(g('doc_num'))||'—'}</strong><br>Date : <strong>${df(g('doc_date'))||'—'}</strong></div></div></div>
-  <div style="background:#fff3e0;border:1px solid #ffcc80;border-radius:var(--radius);padding:8px 12px;font-size:10.5px;color:#5d3a00;margin-bottom:1rem"><strong>Convention relative au contrat de transport international de marchandises par route</strong><br>Conforme à la Convention CMR signée à Genève le 19 mai 1956</div>
+  <div class="doc-top">${headerBlock()}<div class="doc-title-block"><div class="doc-title" style="color:#70EBEB">Lettre de Voiture CMR</div><div class="doc-meta">N° <strong>${esc(g('doc_num'))||'—'}</strong><br>Date : <strong>${df(g('doc_date'))||'—'}</strong></div></div></div>
+  <div style="background:#3A2D18;border:1px solid #DD9C3C;border-radius:var(--radius);padding:8px 12px;font-size:10.5px;color:#E7B055;margin-bottom:1rem"><strong>Convention relative au contrat de transport international de marchandises par route</strong><br>Conforme à la Convention CMR signée à Genève le 19 mai 1956</div>
   ${partiesBlock()}
   <div class="doc-parties">
     <div class="doc-party"><div class="doc-party-label">Transporteur (case 16)</div><div class="doc-party-name">${esc(g('transporteur'))||'—'}</div><div class="doc-party-addr">Plaque véhicule : <strong>${esc(g('plaque_veh'))||'—'}</strong></div></div>
@@ -716,7 +719,7 @@ function renderCMR(){
   </div>
   <table class="doc-table"><thead><tr><th style="width:35%">Désignation (case 6)</th><th>Code HS</th><th class="num">Colis (case 8)</th><th class="num">Poids brut kg (case 11)</th><th>Marques (case 7)</th></tr></thead>
   <tbody>${items.map(it=>`<tr><td>${esc(it.desc)||'—'}</td><td>${esc(it.hs)||'—'}</td><td class="num">${it.colis||1}</td><td class="num">${fmt(+it.pbrut,3)}</td><td>${esc(g('marques'))||'—'}</td></tr>`).join('')||noItems(5)}</tbody>
-  <tfoot><tr><td style="font-weight:700;background:var(--paper2)">Totaux</td><td style="background:var(--paper2)"></td><td class="num" style="font-weight:700;background:var(--paper2)">${totC()}</td><td class="num" style="font-weight:700;background:var(--paper2)">${fmt(totPB(),3)}</td><td style="background:var(--paper2)"></td></tr></tfoot></table>
+  <tfoot><tr><td style="font-weight:700;background:var(--paper2-xbg)">Totaux</td><td style="background:var(--paper2-xbg)"></td><td class="num" style="font-weight:700;background:var(--paper2-xbg)">${totC()}</td><td class="num" style="font-weight:700;background:var(--paper2-xbg)">${fmt(totPB(),3)}</td><td style="background:var(--paper2-xbg)"></td></tr></tfoot></table>
   <div class="doc-info-row" style="grid-template-columns:repeat(4,1fr)">
     <div class="doc-info-cell"><div class="doc-info-cell-label">Poids brut total</div><div class="doc-info-cell-val">${fmt(totPB(),3)} kg</div></div>
     <div class="doc-info-cell"><div class="doc-info-cell-label">Nombre de colis</div><div class="doc-info-cell-val">${totC()}</div></div>
@@ -729,14 +732,14 @@ function renderCMR(){
     <div><div class="doc-footer-block-label">Destinataire (case 24)</div><div class="doc-sig-line"></div><div class="doc-sig-text">${esc(g('dest_nom'))||'—'}</div></div>
   </div>
   <div class="doc-colophon">Ce document est établi en 3 exemplaires originaux (expéditeur, transporteur, destinataire). Il tient lieu de preuve du contrat de transport.</div>
-  ${actionBar("cmr","#0f8080","Lettre de Voiture CMR")}`;
+  ${actionBar("cmr","#70EBEB","Lettre de Voiture CMR")}`;
 }
 function renderCertif(){
   const origine=g('pays_origine')||'Maroc';
   const rows=items.map(it=>`<tr><td>${esc(it.desc)||'—'}</td><td>${esc(it.hs)||'—'}</td><td>${fmt(+it.qty,0)} ${esc(it.unit)}</td><td>${fmt(+it.pbrut,3)} kg</td><td style="text-align:center;font-weight:500">${esc(origine)}</td></tr>`).join('');
   document.getElementById('sheet-certif').innerHTML=`
   <div class="cert-border">
-    <div class="cert-state"><div class="cert-state-name">Royaume du Maroc — Certificat d'Origine</div><div style="font-size:11px;color:var(--ink3)">Chambre de Commerce, d'Industrie et de Services (CCIS)<br>Conforme aux normes internationales du commerce</div></div>
+    <div class="cert-state"><div class="cert-state-name">Royaume du Maroc — Certificat d'Origine</div><div style="font-size:11px;color:var(--ink3-xfg)">Chambre de Commerce, d'Industrie et de Services (CCIS)<br>Conforme aux normes internationales du commerce</div></div>
     <div class="doc-parties" style="margin-bottom:1rem">
       <div class="doc-party"><div class="doc-party-label">Exportateur (case 1)</div><div class="doc-party-name">${esc(g('exp_nom'))||'—'}</div><div class="doc-party-addr">${g('exp_adresse')?esc(g('exp_adresse'))+'<br>':''}${esc(g('exp_ville'))} ${esc(g('exp_pays'))}${g('exp_ice')?'<br><strong>ICE</strong> '+esc(g('exp_ice')):''}</div></div>
       <div class="doc-party"><div class="doc-party-label">Destinataire (case 2)</div><div class="doc-party-name">${esc(g('dest_nom'))||'—'}</div><div class="doc-party-addr">${(g('dest_adresse')||'').replace(/\n/g,'<br>')||'—'}</div></div>
@@ -752,21 +755,21 @@ function renderCertif(){
     <div class="cert-declaration"><strong>Déclaration exportateur (case 12) :</strong><br>Le soussigné déclare que les marchandises décrites ci-dessus sont originaires du <strong>${esc(origine)}</strong> au sens des règles d'origine applicables, et que les renseignements fournis sont exacts et véridiques.</div>
     <div class="doc-footer">
       <div><div class="doc-footer-block-label">Signature exportateur (case 13)</div><div class="doc-sig-line" style="height:56px"></div><div class="doc-sig-text">${esc(g('signataire'))||'Nom, Titre'} — ${df(g('doc_date'))||'—'}</div></div>
-      <div><div class="doc-footer-block-label">Visa CCIS / Autorité compétente (case 14)</div><div class="doc-sig-line" style="height:56px;border-color:var(--gold)"></div><div class="doc-sig-text" style="color:var(--gold)">Cachet &amp; signature de l'organisme certificateur</div></div>
+      <div><div class="doc-footer-block-label">Visa CCIS / Autorité compétente (case 14)</div><div class="doc-sig-line" style="height:56px;border-color:var(--gold-xbd)"></div><div class="doc-sig-text" style="color:var(--gold-xfg)">Cachet &amp; signature de l'organisme certificateur</div></div>
     </div>
     <div class="doc-colophon">Certif. conforme aux règles d'origine. Peut être requis pour préférences tarifaires (Accord d'Agadir, UE-Maroc, ZLECAf, etc.)</div>
   </div>
-  ${actionBar("certif","#1A3A9A","Certificat d'Origine")}`;
+  ${actionBar("certif","#7390E7","Certificat d'Origine")}`;
 }
 function renderEUR1(){
   const origine=g('pays_origine')||'Maroc';
   const rows=items.map(it=>`<tr><td>${esc(it.desc)||'—'}</td><td>${esc(it.hs)||'—'}</td><td class="num">${fmt(+it.qty,0)} ${esc(it.unit)}</td><td class="num">${fmt(+it.pbrut,3)}</td><td class="num">${fmt((+it.qty)*(+it.pu),2)}</td></tr>`).join('');
   document.getElementById('sheet-eur1').innerHTML=`
-  <div style="border:3px solid #1A3A9A;padding:1.8rem;border-radius:4px">
-    <div style="text-align:center;margin-bottom:1.3rem;padding-bottom:1rem;border-bottom:2px solid #1A3A9A">
-      <div style="font-family:'DM Serif Display',serif;font-size:16px;color:#1A3A9A;margin-bottom:3px">CERTIFICAT DE CIRCULATION DES MARCHANDISES</div>
-      <div style="font-size:13px;font-weight:700;color:#2550cc;letter-spacing:.1em">EUR.1 / EUR-MED</div>
-      <div style="font-size:10.5px;color:var(--ink3);margin-top:4px">Accord d'association UE-Maroc / Accord d'Agadir / Conventions Pan-Euro-Méditerranéennes</div>
+  <div style="border:3px solid #3C64DD;padding:1.8rem;border-radius:4px">
+    <div style="text-align:center;margin-bottom:1.3rem;padding-bottom:1rem;border-bottom:2px solid #3C64DD">
+      <div style="font-family:'Bricolage Grotesque',serif;font-size:16px;color:#7390E7;margin-bottom:3px">CERTIFICAT DE CIRCULATION DES MARCHANDISES</div>
+      <div style="font-size:13px;font-weight:700;color:#7592E6;letter-spacing:.1em">EUR.1 / EUR-MED</div>
+      <div style="font-size:10.5px;color:var(--ink3-xfg);margin-top:4px">Accord d'association UE-Maroc / Accord d'Agadir / Conventions Pan-Euro-Méditerranéennes</div>
     </div>
     <div class="doc-parties" style="margin-bottom:1rem">
       <div class="doc-party"><div class="doc-party-label">Exportateur (case 1)</div><div class="doc-party-name">${esc(g('exp_nom'))||'—'}</div><div class="doc-party-addr">${esc(g('exp_adresse'))||'—'}<br>${esc(g('exp_ville'))} ${esc(g('exp_pays'))}${g('exp_ice')?'<br>ICE : '+esc(g('exp_ice')):''}</div></div>
@@ -782,18 +785,18 @@ function renderEUR1(){
     <tbody>${rows||noItems(5)}</tbody></table>
     <div class="cert-declaration"><strong>Déclaration de l'exportateur (case 11) :</strong><br>Le soussigné, exportateur des marchandises décrites ci-dessus, déclare que ces marchandises remplissent les conditions requises pour l'obtention du présent certificat, qu'elles sont originaires du <strong>${esc(origine)}</strong> et que les renseignements fournis sont exacts.</div>
     <div class="doc-footer">
-      <div><div class="doc-footer-block-label">Visa de l'autorité douanière (case 12) — ADII Maroc</div><div class="doc-sig-line" style="height:56px;border-color:#1A3A9A"></div><div class="doc-sig-text" style="color:#1A3A9A">Cachet &amp; visa de l'Administration des Douanes et Impôts Indirects</div></div>
+      <div><div class="doc-footer-block-label">Visa de l'autorité douanière (case 12) — ADII Maroc</div><div class="doc-sig-line" style="height:56px;border-color:#3C64DD"></div><div class="doc-sig-text" style="color:#7390E7">Cachet &amp; visa de l'Administration des Douanes et Impôts Indirects</div></div>
       <div><div class="doc-footer-block-label">Déclaration exportateur (case 11)</div><div class="doc-sig-line" style="height:56px"></div><div class="doc-sig-text">${esc(g('signataire'))||'Nom, Titre'} — ${df(g('doc_date'))||'—'} — ${esc(g('lieu_sig'))||'—'}</div></div>
     </div>
     <div class="doc-colophon">Le présent certificat EUR.1 / EUR-MED est émis conformément aux dispositions du Protocole relatif à la définition de la notion de « produits originaires » et aux méthodes de coopération administrative.</div>
   </div>
-  ${actionBar("eur1","#2550cc","EUR.1 / EUR-MED")}`;
+  ${actionBar("eur1","#7592E6","EUR.1 / EUR-MED")}`;
 }
 function renderDV1(){
   const dev=g('devise'),mont=totM();
   document.getElementById('sheet-dv1').innerHTML=`
-  <div class="doc-top">${headerBlock()}<div class="doc-title-block"><div class="doc-title" style="color:#1A3A9A;font-size:17px">Déclaration de Valeur en Douane</div><div class="doc-meta" style="font-size:10px">Formulaire DV1 / Annexe 28 CDA<br>N° : <strong>${esc(g('doc_num'))||'—'}</strong><br>Date : <strong>${df(g('doc_date'))||'—'}</strong></div></div></div>
-  <div style="background:var(--blue-bg);border:1px solid rgba(26,58,154,.2);border-radius:var(--radius);padding:10px 14px;font-size:11px;margin-bottom:1rem;color:#1A3A9A"><strong>Base légale :</strong> Accord sur la valeur en douane de l'OMC (Art. VII GATT) — Méthode 1 : Valeur transactionnelle</div>
+  <div class="doc-top">${headerBlock()}<div class="doc-title-block"><div class="doc-title" style="color:#7390E7;font-size:17px">Déclaration de Valeur en Douane</div><div class="doc-meta" style="font-size:10px">Formulaire DV1 / Annexe 28 CDA<br>N° : <strong>${esc(g('doc_num'))||'—'}</strong><br>Date : <strong>${df(g('doc_date'))||'—'}</strong></div></div></div>
+  <div style="background:var(--blue-bg-xbg);border:1px solid rgba(115,144,231,0.26);border-radius:var(--radius);padding:10px 14px;font-size:11px;margin-bottom:1rem;color:#7390E7"><strong>Base légale :</strong> Accord sur la valeur en douane de l'OMC (Art. VII GATT) — Méthode 1 : Valeur transactionnelle</div>
   ${partiesBlock()}
   <div class="doc-info-row" style="grid-template-columns:repeat(4,1fr)">
     <div class="doc-info-cell"><div class="doc-info-cell-label">Incoterm</div><div class="doc-info-cell-val">${esc(g('incoterm'))||'—'}</div></div>
@@ -808,21 +811,21 @@ function renderDV1(){
     <div class="doc-info-cell"><div class="doc-info-cell-label">Fret (à compléter)</div><div class="doc-info-cell-val">—</div></div>
     <div class="doc-info-cell"><div class="doc-info-cell-label">Assurance (à compléter)</div><div class="doc-info-cell-val">—</div></div>
   </div>
-  <div style="margin-bottom:1rem;padding:10px 14px;background:var(--paper2);border:1px solid var(--border);border-radius:var(--radius);font-size:11.5px">
-    <div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:6px">Valeur en douane (CAF / CIF)</div>
-    <div style="font-size:15px;font-weight:700;color:#1A3A9A">= Valeur transaction + Fret + Assurance<br>≈ <strong>${fmt(mont,2)} ${dev}</strong> (valeur transactionnelle)</div>
+  <div style="margin-bottom:1rem;padding:10px 14px;background:var(--paper2-xbg);border:1px solid var(--border-xbd);border-radius:var(--radius);font-size:11.5px">
+    <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3-xfg);margin-bottom:6px">Valeur en douane (CAF / CIF)</div>
+    <div style="font-size:15px;font-weight:700;color:#7390E7">= Valeur transaction + Fret + Assurance<br>≈ <strong>${fmt(mont,2)} ${dev}</strong> (valeur transactionnelle)</div>
   </div>
   <div class="doc-footer">
-    <div><div class="doc-footer-block-label">Déclaration de l'importateur / déclarant</div><div style="font-size:11px;color:var(--ink2)">Je soussigné certifie l'exactitude des informations fournies et que le prix payé ou à payer est conforme à la valeur transactionnelle déclarée.</div></div>
+    <div><div class="doc-footer-block-label">Déclaration de l'importateur / déclarant</div><div style="font-size:11px;color:var(--ink2-xfg)">Je soussigné certifie l'exactitude des informations fournies et que le prix payé ou à payer est conforme à la valeur transactionnelle déclarée.</div></div>
     <div><div class="doc-footer-block-label">Signature &amp; cachet</div><div class="doc-sig-line"></div><div class="doc-sig-text">${esc(g('signataire'))||'Nom, Titre'} — ${df(g('doc_date'))||'—'}</div></div>
   </div>
   <div class="doc-colophon">Formulaire DV1 conforme au Code des Douanes et Accises (ADII Maroc) et à l'Accord OMC sur l'évaluation en douane.</div>
-  ${actionBar("dv1","#1A3A9A","Déclaration Valeur DV1")}`;
+  ${actionBar("dv1","#7390E7","Déclaration Valeur DV1")}`;
 }
 function renderAT(){
   document.getElementById('sheet-at').innerHTML=`
-  <div class="doc-top">${headerBlock()}<div class="doc-title-block"><div class="doc-title" style="color:#334155;font-size:17px">Demande d'Admission Temporaire</div><div class="doc-meta" style="font-size:10px">Régime AT — Art. 153 et s. Code des Douanes<br>N° : <strong>${esc(g('doc_num'))||'—'}</strong><br>Date : <strong>${df(g('doc_date'))||'—'}</strong></div></div></div>
-  <div style="background:var(--slate-bg);border:1px solid rgba(51,65,85,.2);border-radius:var(--radius);padding:10px 14px;font-size:11px;margin-bottom:1rem;color:#334155"><strong>Régime AT :</strong> Permet l'introduction temporaire en franchise de droits et taxes de marchandises destinées à être réexportées en l'état ou après transformation. Durée maximale légale : 6 mois renouvelables.</div>
+  <div class="doc-top">${headerBlock()}<div class="doc-title-block"><div class="doc-title" style="color:#89A7D2;font-size:17px">Demande d'Admission Temporaire</div><div class="doc-meta" style="font-size:10px">Régime AT — Art. 153 et s. Code des Douanes<br>N° : <strong>${esc(g('doc_num'))||'—'}</strong><br>Date : <strong>${df(g('doc_date'))||'—'}</strong></div></div></div>
+  <div style="background:var(--slate-bg-xbg);border:1px solid rgba(137,167,210,0.26);border-radius:var(--radius);padding:10px 14px;font-size:11px;margin-bottom:1rem;color:#89A7D2"><strong>Régime AT :</strong> Permet l'introduction temporaire en franchise de droits et taxes de marchandises destinées à être réexportées en l'état ou après transformation. Durée maximale légale : 6 mois renouvelables.</div>
   ${partiesBlock()}
   <div class="doc-info-row" style="grid-template-columns:repeat(4,1fr)">
     <div class="doc-info-cell"><div class="doc-info-cell-label">Bureau douanier</div><div class="doc-info-cell-val">${esc(g('at_bureau'))||'—'}</div></div>
@@ -832,16 +835,16 @@ function renderAT(){
   </div>
   <table class="doc-table"><thead><tr><th style="width:35%">Désignation marchandise</th><th>Code HS</th><th class="num">Qté</th><th>Unité</th><th class="num">Valeur déclarée ${g('devise')}</th><th>Usage prévu</th></tr></thead>
   <tbody>${items.map(it=>`<tr><td>${esc(it.desc)||'—'}</td><td>${esc(it.hs)||'—'}</td><td class="num">${fmt(+it.qty,0)}</td><td>${esc(it.unit)}</td><td class="num">${fmt((+it.qty)*(+it.pu),2)}</td><td>Réexportation en l'état</td></tr>`).join('')||noItems(6)}</tbody></table>
-  <div style="margin-bottom:1rem;padding:10px 14px;background:var(--paper2);border:1px solid var(--border);border-radius:var(--radius);font-size:11.5px">
-    <div style="font-family:'Syne',sans-serif;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:6px">Engagement de l'opérateur</div>
-    <div style="font-size:11.5px;color:var(--ink2)">Je soussigné m'engage à réexporter les marchandises ci-dessus décrites dans le délai accordé et à me conformer aux conditions du régime d'admission temporaire tel que prévu par le Code des Douanes et Accises du Royaume du Maroc.</div>
+  <div style="margin-bottom:1rem;padding:10px 14px;background:var(--paper2-xbg);border:1px solid var(--border-xbd);border-radius:var(--radius);font-size:11.5px">
+    <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3-xfg);margin-bottom:6px">Engagement de l'opérateur</div>
+    <div style="font-size:11.5px;color:var(--ink2-xfg)">Je soussigné m'engage à réexporter les marchandises ci-dessus décrites dans le délai accordé et à me conformer aux conditions du régime d'admission temporaire tel que prévu par le Code des Douanes et Accises du Royaume du Maroc.</div>
   </div>
   <div class="doc-footer">
-    <div><div class="doc-footer-block-label">Visa du bureau douanier</div><div class="doc-sig-line" style="border-color:#334155"></div><div class="doc-sig-text" style="color:#334155">Cachet &amp; signature ADII — ${esc(g('at_bureau'))||'—'}</div></div>
+    <div><div class="doc-footer-block-label">Visa du bureau douanier</div><div class="doc-sig-line" style="border-color:#5E84BA"></div><div class="doc-sig-text" style="color:#89A7D2">Cachet &amp; signature ADII — ${esc(g('at_bureau'))||'—'}</div></div>
     <div><div class="doc-footer-block-label">Signature du demandeur</div><div class="doc-sig-line"></div><div class="doc-sig-text">${esc(g('signataire'))||'Nom, Titre'} — ${df(g('doc_date'))||'—'} — ${esc(g('lieu_sig'))||'—'}</div></div>
   </div>
   <div class="doc-colophon">Demande établie conformément aux dispositions du Code des Douanes et Accises (Dahir du 9 octobre 1977) et des instructions de l'ADII. La caution ou la garantie peut être exigée par le bureau.</div>
-  ${actionBar("at","#334155","Demande Admission Temporaire")}`;
+  ${actionBar("at","#89A7D2","Demande Admission Temporaire")}`;
 }
 
 
@@ -883,7 +886,7 @@ function downloadPDF(tab, filename){
   const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
     ${styles}
     <style>
-      body{margin:0;padding:1.5cm 2cm;background:#fff;font-family:'DM Sans',sans-serif}
+      body{margin:0;padding:1.5cm 2cm;background:#16231F;font-family:'IBM Plex Sans',sans-serif}
       .doc-action-bar{display:none!important}
       .doc-sheet{box-shadow:none!important;border:none!important;border-radius:0!important;padding:0!important;max-width:100%!important}
     </style>

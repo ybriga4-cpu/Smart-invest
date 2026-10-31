@@ -6,30 +6,30 @@
 <title>Conditions Générales d'Utilisation & Politique de confidentialité — Smart-Invest.ia</title>
 <style>
   :root {
-    --gold: #96690F;
-    --gold-light: #B8862A;
-    --gold-pale: #FBF3DE;
-    --ink: #1A1A16;
-    --ink-mid: #2E2E28;
-    --ink-soft: #4A4A40;
-    --smoke: #6A6A60;
-    --bg: #F4F2EB;
-    --bg2: #EAE7DE;
-    --white: #FFFFFE;
-    --accent: #1E4D6B;
-    --border: rgba(0,0,0,0.10);
+    --gold:#4FB3A9;--gold-xbg:#1D6A64;--gold-xfg:#4FB3A9;--gold-xbd:#4FB3A9;
+    --gold-light:#E2A93B;--gold-light-xbg:#1D6A64;--gold-light-xfg:#E2A93B;--gold-light-xbd:#E2A93B;
+    --gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#E2A93B;--gold-pale-xbd:#2F4A43;
+    --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;
+    --ink-mid:#EAF0EC;--ink-mid-xbg:#11201B;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;
+    --ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;
+    --smoke:#B7C6BF;--smoke-xbg:#24332F;--smoke-xfg:#B7C6BF;--smoke-xbd:#2A3B36;
+    --bg:#0E1716;--bg-xbg:#0E1716;--bg-xfg:#EAF0EC;--bg-xbd:#2A3B36;
+    --bg2:#121E1B;--bg2-xbg:#121E1B;--bg2-xfg:#EAE7DE;--bg2-xbd:#2A3B36;
+    --white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;
+    --accent:#4FB3A9;--accent-xbg:#0F4C4A;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;
+    --border:rgba(255,255,255,0.09);--border-xbg:rgba(255,255,255,0.09);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.09);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-xbg);
+    color: var(--ink-xfg);
     line-height: 1.7;
   }
   header {
-    background: var(--ink);
-    color: var(--gold-pale);
+    background: var(--ink-xbg);
+    color: var(--gold-pale-xfg);
     padding: 28px 24px;
     text-align: center;
   }
@@ -40,7 +40,7 @@
   }
   header .updated {
     font-size: 12px;
-    color: var(--smoke);
+    color: var(--smoke-xfg);
     margin-top: 6px;
   }
   .container {
@@ -49,40 +49,40 @@
     padding: 40px 24px 100px;
   }
   .toc {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--white-xbg);
+    border: 1px solid var(--border-xbd);
     border-radius: 10px;
     padding: 16px 20px;
     margin-bottom: 40px;
     font-size: 14px;
   }
-  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a { color: var(--accent-xfg); text-decoration: none; }
   .toc a:hover { text-decoration: underline; }
   section { margin-bottom: 48px; }
   h1 { font-size: 24px; margin: 0 0 8px; }
   h2 {
     font-size: 19px;
-    color: var(--ink);
-    border-bottom: 2px solid var(--gold-pale);
+    color: var(--ink-xfg);
+    border-bottom: 2px solid var(--gold-pale-xbd);
     padding-bottom: 8px;
     margin-top: 40px;
   }
-  h3 { font-size: 15px; color: var(--ink-mid); margin-top: 24px; }
-  p, li { font-size: 14.5px; color: var(--ink-soft); }
+  h3 { font-size: 15px; color: var(--ink-mid-xfg); margin-top: 24px; }
+  p, li { font-size: 14.5px; color: var(--ink-soft-xfg); }
   .warning-box {
-    background: var(--gold-pale);
-    border-left: 4px solid var(--gold);
+    background: var(--gold-pale-xbg);
+    border-left: 4px solid var(--gold-xbd);
     border-radius: 6px;
     padding: 18px 20px;
     margin: 20px 0;
   }
-  .warning-box p { color: var(--ink-mid); margin: 0 0 10px; }
+  .warning-box p { color: var(--ink-mid-xfg); margin: 0 0 10px; }
   .warning-box p:last-child { margin-bottom: 0; }
-  .warning-box strong { color: var(--ink); }
+  .warning-box strong { color: var(--ink-xfg); }
   a.back {
     display: inline-block;
     margin-bottom: 24px;
-    color: var(--accent);
+    color: var(--accent-xfg);
     text-decoration: none;
     font-size: 13px;
   }
@@ -90,10 +90,14 @@
   footer {
     text-align: center;
     font-size: 12px;
-    color: var(--smoke);
+    color: var(--smoke-xfg);
     padding: 24px;
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 

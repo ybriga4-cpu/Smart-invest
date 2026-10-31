@@ -4,69 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lean Six Sigma — Control Cockpit · Smart-Invest.ia</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ════════════════════════════════════════
    LEAN SIX SIGMA — CONTROL COCKPIT
    Smart-Invest.ia · Design System v2
 ════════════════════════════════════════ */
 :root{
-  --gold:#96690F; --gold-l:#B8862A; --gold-p:#FBF3DE;
-  --ink:#1A1A16; --ink-mid:#2E2E28; --ink-soft:#4A4A40; --smoke:#6A6A60;
-  --bg:#F4F2EB; --bg2:#EAE7DE; --bg3:#EEEBE2;
-  --wh:#FFFFFE; --acc:#1E4D6B; --ok:#1A6B3C; --er:#9A2A2A;
-  --bd:rgba(0,0,0,.10); --bd-g:rgba(184,134,42,.20); --bd-g2:rgba(184,134,42,.35);
-  --go:#1A6B3C; --warn:#96690F; --stop:#9A2A2A;
-  --go-bg:rgba(26,107,60,.08); --warn-bg:rgba(150,105,15,.08); --stop-bg:rgba(154,42,42,.08);
-  --ft:'Syne',sans-serif; --fb:'Space Grotesk',sans-serif; --fm:'JetBrains Mono',monospace;
+  --gold:#4FB3A9;--gold-xbg:#1D6A64;--gold-xfg:#4FB3A9;--gold-xbd:#4FB3A9; --gold-l:#E2A93B;--gold-l-xbg:#1D6A64;--gold-l-xfg:#E2A93B;--gold-l-xbd:#E2A93B; --gold-p:#1D332E;--gold-p-xbg:#1D332E;--gold-p-xfg:#E2A93B;--gold-p-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D; --ink-mid:#EAF0EC;--ink-mid-xbg:#11201B;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D; --ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D; --smoke:#B7C6BF;--smoke-xbg:#24332F;--smoke-xfg:#B7C6BF;--smoke-xbd:#2A3B36;
+  --bg:#0E1716;--bg-xbg:#0E1716;--bg-xfg:#EAF0EC;--bg-xbd:#2A3B36; --bg2:#121E1B;--bg2-xbg:#121E1B;--bg2-xfg:#EAE7DE;--bg2-xbd:#2A3B36; --bg3:#111C19;--bg3-xbg:#111C19;--bg3-xfg:#EEEBE2;--bg3-xbd:#2A3B36;
+  --wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36; --acc:#4FB3A9;--acc-xbg:#0F4C4A;--acc-xfg:#4FB3A9;--acc-xbd:#4FB3A9; --ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92; --er:#DC7F7F;--er-xbg:#802323;--er-xfg:#DC7F7F;--er-xbd:#CE4B4B;
+  --bd:rgba(255,255,255,0.09);--bd-xbg:rgba(255,255,255,0.09);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.09); --bd-g:rgba(226,169,59,0.26);--bd-g-xbg:rgba(226,169,59,0.26);--bd-g-xfg:rgba(226,169,59,0.26);--bd-g-xbd:rgba(226,169,59,0.26); --bd-g2:rgba(226,169,59,0.45);--bd-g2-xbg:rgba(226,169,59,0.45);--bd-g2-xfg:rgba(226,169,59,0.45);--bd-g2-xbd:rgba(226,169,59,0.45);
+  --go:#5CCB92;--go-xbg:#1F7A4D;--go-xfg:#5CCB92;--go-xbd:#5CCB92; --warn:#4FB3A9;--warn-xbg:#1D6A64;--warn-xfg:#4FB3A9;--warn-xbd:#4FB3A9; --stop:#DC7F7F;--stop-xbg:#802323;--stop-xfg:#DC7F7F;--stop-xbd:#CE4B4B;
+  --go-bg:rgba(92,203,146,0.1);--go-bg-xbg:rgba(92,203,146,0.1);--go-bg-xfg:rgba(92,203,146,0.1);--go-bg-xbd:rgba(92,203,146,0.1); --warn-bg:rgba(79,179,169,0.1);--warn-bg-xbg:rgba(79,179,169,0.1);--warn-bg-xfg:rgba(79,179,169,0.1);--warn-bg-xbd:rgba(79,179,169,0.1); --stop-bg:rgba(220,127,127,0.1);--stop-bg-xbg:rgba(220,127,127,0.1);--stop-bg-xfg:rgba(220,127,127,0.1);--stop-bg-xbd:rgba(220,127,127,0.1);
+  --ft:'Bricolage Grotesque',sans-serif; --fb:'IBM Plex Sans',sans-serif; --fm:'JetBrains Mono',monospace;
   --r:.3s cubic-bezier(.23,1,.32,1); --sw:230px;
   /* SVG color constants (used in JS) */
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;display:flex;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;display:flex;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 
 /* ════ SIDEBAR (dark — ink) ════ */
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sw);background:var(--ink);display:flex;flex-direction:column;z-index:100;border-right:1px solid rgba(184,134,42,.15)}
-.sb-head{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
-.sb-logo{font-family:var(--ft);font-size:19px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1;margin-bottom:2px}
-.sb-logo em{color:var(--gold-l);font-style:normal}
-.sb-sub{font-family:var(--fm);font-size:8px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.16em}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sw);background:var(--ink-xbg);display:flex;flex-direction:column;z-index:100;border-right:1px solid rgba(226,169,59,0.2)}
+.sb-head{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.sb-logo{font-family:var(--ft);font-size:19px;font-weight:800;color:#FFFFFF;letter-spacing:-.01em;line-height:1;margin-bottom:2px}
+.sb-logo em{color:var(--gold-l-xfg);font-style:normal}
+.sb-sub{font-family:var(--fm);font-size:8px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:.16em}
 
 /* verdict pill */
-.sb-cockpit{margin:10px 10px 0;padding:14px;border-radius:8px;border:1px solid rgba(184,134,42,.2);background:rgba(184,134,42,.06);cursor:pointer;transition:all .2s}
-.sb-cockpit:hover{border-color:rgba(184,134,42,.4);background:rgba(184,134,42,.1)}
-.svp-lbl{font-family:var(--fm);font-size:7px;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.3);margin-bottom:3px}
-.svp-score{font-family:var(--ft);font-size:42px;line-height:.9;color:var(--gold-l);transition:color .5s}
-.svp-txt{font-family:var(--ft);font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.5);margin-top:3px;transition:color .5s}
-.svp-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
-.svp-fill{height:100%;border-radius:2px;transition:width 1s var(--r),background .5s;background:var(--gold-l)}
+.sb-cockpit{margin:10px 10px 0;padding:14px;border-radius:8px;border:1px solid rgba(226,169,59,0.26);background:rgba(226,169,59,0.08);cursor:pointer;transition:all .2s}
+.sb-cockpit:hover{border-color:rgba(226,169,59,0.4);background:rgba(226,169,59,0.13)}
+.svp-lbl{font-family:var(--fm);font-size:7px;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,0.3);margin-bottom:3px}
+.svp-score{font-family:var(--ft);font-size:42px;line-height:.9;color:var(--gold-l-xfg);transition:color .5s}
+.svp-txt{font-family:var(--ft);font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,0.5);margin-top:3px;transition:color .5s}
+.svp-bar{height:3px;border-radius:2px;background:rgba(255,255,255,0.1);margin-top:8px;overflow:hidden}
+.svp-fill{height:100%;border-radius:2px;transition:width 1s var(--r),background .5s;background:var(--gold-l-xbg)}
 
 .sb-nav{flex:1;padding:10px 8px;overflow-y:auto}
-.sb-sec{font-family:var(--fm);font-size:7px;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.25);padding:10px 8px 4px}
-.sb-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer;transition:all .18s;font-size:13px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:1px;border:1px solid transparent}
-.sb-item:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.85)}
-.sb-item.active{background:rgba(184,134,42,.15);color:var(--gold-l);border-color:rgba(184,134,42,.25)}
+.sb-sec{font-family:var(--fm);font-size:7px;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,0.25);padding:10px 8px 4px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer;transition:all .18s;font-size:13px;font-weight:500;color:rgba(255,255,255,0.5);margin-bottom:1px;border:1px solid transparent}
+.sb-item:hover{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.85)}
+.sb-item.active{background:rgba(226,169,59,0.2);color:var(--gold-l-xfg);border-color:rgba(226,169,59,0.33)}
 .sb-icon{font-size:14px;width:20px;text-align:center;flex-shrink:0}
-.sb-foot{padding:10px 8px;border-top:1px solid rgba(255,255,255,.07);display:flex;gap:6px}
-.sb-fbt{flex:1;padding:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:6px;cursor:pointer;font-size:13px;transition:all .18s;text-align:center;color:rgba(255,255,255,.4)}
-.sb-fbt:hover{border-color:rgba(184,134,42,.4);color:var(--gold-l);background:rgba(184,134,42,.1)}
+.sb-foot{padding:10px 8px;border-top:1px solid rgba(255,255,255,0.07);display:flex;gap:6px}
+.sb-fbt{flex:1;padding:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;cursor:pointer;font-size:13px;transition:all .18s;text-align:center;color:rgba(255,255,255,0.4)}
+.sb-fbt:hover{border-color:rgba(226,169,59,0.4);color:var(--gold-l-xfg);background:rgba(226,169,59,0.13)}
 
 /* ════ MAIN ════ */
 .main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
 
 /* ════ PROJECT BAR ════ */
-.proj-bar{height:52px;background:var(--wh);border-bottom:1px solid var(--bd-g);display:flex;align-items:center;padding:0 28px;position:sticky;top:0;z-index:50;gap:0;box-shadow:0 1px 10px rgba(0,0,0,.05)}
-.pb-f{display:flex;flex-direction:column;gap:1px;padding:0 16px;border-right:1px solid rgba(0,0,0,.07)}
+.proj-bar{height:52px;background:var(--wh-xbg);border-bottom:1px solid var(--bd-g-xbd);display:flex;align-items:center;padding:0 28px;position:sticky;top:0;z-index:50;gap:0;box-shadow:0 1px 10px rgba(0,0,0,0.05)}
+.pb-f{display:flex;flex-direction:column;gap:1px;padding:0 16px;border-right:1px solid rgba(255,255,255,0.06)}
 .pb-f:first-child{padding-left:0}
-.pb-lbl{font-family:var(--fm);font-size:7px;text-transform:uppercase;letter-spacing:.18em;color:var(--smoke)}
-.pb-inp{background:transparent;border:none;outline:none;font-family:var(--fb);font-size:13px;font-weight:500;color:var(--ink);min-width:110px;transition:color .2s}
-.pb-inp::placeholder{color:var(--smoke);font-style:italic;font-weight:300;opacity:.7}
-.pb-inp:focus{color:var(--gold)}
-.pb-sel{background:transparent;border:none;outline:none;font-family:var(--fb);font-size:12px;color:var(--smoke);cursor:pointer}
-.pb-sel option{background:var(--wh);color:var(--ink)}
+.pb-lbl{font-family:var(--fm);font-size:7px;text-transform:uppercase;letter-spacing:.18em;color:var(--smoke-xfg)}
+.pb-inp{background:transparent;border:none;outline:none;font-family:var(--fb);font-size:13px;font-weight:500;color:var(--ink-xfg);min-width:110px;transition:color .2s}
+.pb-inp::placeholder{color:var(--smoke-xfg);font-style:italic;font-weight:300;opacity:.7}
+.pb-inp:focus{color:var(--gold-xfg)}
+.pb-sel{background:transparent;border:none;outline:none;font-family:var(--fb);font-size:12px;color:var(--smoke-xfg);cursor:pointer}
+.pb-sel option{background:var(--wh-xbg);color:var(--ink-xfg)}
 .pb-sp{flex:1}
-.pb-badge{font-family:var(--fm);font-size:8px;padding:5px 12px;border-radius:100px;background:var(--gold-p);color:var(--gold);border:1px solid rgba(184,134,42,.25);letter-spacing:.07em;text-transform:uppercase}
+.pb-badge{font-family:var(--fm);font-size:8px;padding:5px 12px;border-radius:100px;background:var(--gold-p-xbg);color:var(--gold-xfg);border:1px solid rgba(226,169,59,0.33);letter-spacing:.07em;text-transform:uppercase}
 
 /* ════ CONTENT ════ */
 .content{padding:28px;flex:1}
@@ -76,8 +75,8 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 
 /* ════ PANEL HEADER ════ */
 .ph{margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.ph-title{font-family:var(--ft);font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink)}
-.ph-sub{font-size:12px;color:var(--smoke);margin-top:5px;line-height:1.6;font-style:italic}
+.ph-title{font-family:var(--ft);font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink-xfg)}
+.ph-sub{font-size:12px;color:var(--smoke-xfg);margin-top:5px;line-height:1.6;font-style:italic}
 .ph-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
 
 /* ════ GRID ════ */
@@ -87,125 +86,129 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
 
 /* ════ CARD ════ */
-.card{background:var(--wh);border:1px solid var(--bd-g);border-radius:12px;padding:22px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,.04)}
-.card-t{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.18em;color:var(--smoke);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.card{background:var(--wh-xbg);border:1px solid var(--bd-g-xbd);border-radius:12px;padding:22px;margin-bottom:14px;box-shadow:0 1px 8px rgba(0,0,0,0.04)}
+.card-t{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.18em;color:var(--smoke-xfg);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--bd-xbd);display:flex;align-items:center;justify-content:space-between}
 .card-t-left{display:flex;align-items:center;gap:8px}
 
 /* ════ EXPORT BUTTON ════ */
-.btn-export{display:inline-flex;align-items:center;gap:5px;font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:4px;border:1px solid var(--bd-g);background:var(--gold-p);color:var(--gold);cursor:pointer;transition:all .18s;white-space:nowrap}
-.btn-export:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-.btn-export-svg{background:rgba(30,77,107,.08);color:var(--acc);border-color:rgba(30,77,107,.2)}
-.btn-export-svg:hover{background:var(--acc);color:#fff}
+.btn-export{display:inline-flex;align-items:center;gap:5px;font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:4px;border:1px solid var(--bd-g-xbd);background:var(--gold-p-xbg);color:var(--gold-xfg);cursor:pointer;transition:all .18s;white-space:nowrap}
+.btn-export:hover{background:var(--gold-xbg);color:#FFFFFF;border-color:var(--gold-xbd)}
+.btn-export-svg{background:rgba(79,179,169,0.1);color:var(--acc-xfg);border-color:rgba(79,179,169,0.26)}
+.btn-export-svg:hover{background:var(--acc-xbg);color:#FFFFFF}
 .export-grp{display:flex;gap:6px;align-items:center}
 
 /* ════ FORM ════ */
 .fg{margin-bottom:12px}
-.fg label{display:block;font-size:11px;font-weight:500;color:var(--ink-soft);margin-bottom:5px;letter-spacing:.01em}
-.fg input,.fg select,.fg textarea{width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--bd);border-radius:7px;color:var(--ink);font-family:var(--fb);font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold-l);box-shadow:0 0 0 3px rgba(184,134,42,.1)}
-.fg input::placeholder,.fg textarea::placeholder{color:var(--smoke);font-style:italic;opacity:.7}
-.fg select option{background:var(--wh);color:var(--ink)}
-.fg .hint{font-family:var(--fm);font-size:9px;color:var(--smoke);margin-top:3px}
+.fg label{display:block;font-size:11px;font-weight:500;color:var(--ink-soft-xfg);margin-bottom:5px;letter-spacing:.01em}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 12px;background:var(--bg-xbg);border:1px solid var(--bd-xbd);border-radius:7px;color:var(--ink-xfg);font-family:var(--fb);font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold-l-xbd);box-shadow:0 0 0 3px rgba(184,134,42,0.1)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--smoke-xfg);font-style:italic;opacity:.7}
+.fg select option{background:var(--wh-xbg);color:var(--ink-xfg)}
+.fg .hint{font-family:var(--fm);font-size:9px;color:var(--smoke-xfg);margin-top:3px}
 .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fg-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 
 /* ════ BUTTON ════ */
 .btn{padding:9px 18px;border-radius:7px;border:none;cursor:pointer;font-family:var(--fm);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:all .18s}
 .btn:active{transform:translateY(1px)}
-.btn-g{background:var(--gold-l);color:#fff}.btn-g:hover{background:var(--gold);transform:translateY(-1px);box-shadow:0 4px 14px rgba(184,134,42,.3)}
-.btn-ghost{background:var(--bg);color:var(--ink-soft);border:1px solid var(--bd)}.btn-ghost:hover{border-color:var(--bd-g2);color:var(--gold)}
+.btn-g{background:var(--gold-l-xbg);color:#FFFFFF}.btn-g:hover{background:var(--gold-xbg);transform:translateY(-1px);box-shadow:0 4px 14px rgba(184,134,42,0.3)}
+.btn-ghost{background:var(--bg-xbg);color:var(--ink-soft-xfg);border:1px solid var(--bd-xbd)}.btn-ghost:hover{border-color:var(--bd-g2-xbd);color:var(--gold-xfg)}
 
 /* ════ KPI ════ */
-.kpi{background:var(--wh);border:1px solid var(--bd-g);border-radius:10px;padding:14px;text-align:center;transition:all .2s}
-.kpi:hover{border-color:var(--gold-l);box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.kpi-n{font-family:var(--ft);font-size:30px;line-height:1;margin-bottom:3px;color:var(--ink)}
-.kpi-l{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--smoke)}
+.kpi{background:var(--wh-xbg);border:1px solid var(--bd-g-xbd);border-radius:10px;padding:14px;text-align:center;transition:all .2s}
+.kpi:hover{border-color:var(--gold-l-xbd);box-shadow:0 4px 14px rgba(0,0,0,0.06)}
+.kpi-n{font-family:var(--ft);font-size:30px;line-height:1;margin-bottom:3px;color:var(--ink-xfg)}
+.kpi-l{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--smoke-xfg)}
 
 /* ════ TABLE ════ */
 table.dt{width:100%;border-collapse:collapse;font-size:12px}
-table.dt th{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:var(--smoke);padding:10px 12px;text-align:left;border-bottom:2px solid var(--bd-g);background:var(--bg3)}
-table.dt td{padding:9px 12px;border-bottom:1px solid var(--bd);color:var(--ink-soft);vertical-align:middle}
-table.dt tr:hover td{background:var(--gold-p)}
+table.dt th{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:var(--smoke-xfg);padding:10px 12px;text-align:left;border-bottom:2px solid var(--bd-g-xbd);background:var(--bg3-xbg)}
+table.dt td{padding:9px 12px;border-bottom:1px solid var(--bd-xbd);color:var(--ink-soft-xfg);vertical-align:middle}
+table.dt tr:hover td{background:var(--gold-p-xbg)}
 
 /* ════ CHIP ════ */
 .chip{display:inline-flex;align-items:center;gap:3px;font-family:var(--fm);font-size:8px;padding:3px 8px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
-.chip-go{background:var(--go-bg);color:var(--go);border:1px solid rgba(26,107,60,.2)}
-.chip-warn{background:var(--warn-bg);color:var(--warn);border:1px solid rgba(150,105,15,.2)}
-.chip-stop{background:var(--stop-bg);color:var(--stop);border:1px solid rgba(154,42,42,.2)}
-.chip-info{background:rgba(30,77,107,.08);color:var(--acc);border:1px solid rgba(30,77,107,.2)}
+.chip-go{background:var(--go-bg-xbg);color:var(--go-xfg);border:1px solid rgba(92,203,146,0.26)}
+.chip-warn{background:var(--warn-bg-xbg);color:var(--warn-xfg);border:1px solid rgba(79,179,169,0.26)}
+.chip-stop{background:var(--stop-bg-xbg);color:var(--stop-xfg);border:1px solid rgba(220,127,127,0.26)}
+.chip-info{background:rgba(79,179,169,0.1);color:var(--acc-xfg);border:1px solid rgba(79,179,169,0.26)}
 
 /* ════ RPN BAR ════ */
-.rpn-trk{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-top:4px}
+.rpn-trk{height:5px;background:var(--bg2-xbg);border-radius:3px;overflow:hidden;margin-top:4px}
 .rpn-fill{height:100%;border-radius:3px;transition:width .5s var(--r)}
 
 /* ════ EMPTY ════ */
-.empty{padding:48px 24px;text-align:center;color:var(--smoke)}
+.empty{padding:48px 24px;text-align:center;color:var(--smoke-xfg)}
 .empty-ico{font-size:28px;margin-bottom:10px;opacity:.35}
 .empty-txt{font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.14em}
 .empty-sub{font-size:12px;margin-top:6px;opacity:.7}
 
 /* ════ SIGMA SCALE ════ */
-.sig-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:7px;margin-bottom:4px;background:var(--bg3);border:1px solid var(--bd)}
-.sig-trk{flex:1;height:5px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.sig-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:7px;margin-bottom:4px;background:var(--bg3-xbg);border:1px solid var(--bd-xbd)}
+.sig-trk{flex:1;height:5px;background:var(--bg2-xbg);border-radius:3px;overflow:hidden}
 .sig-fill{height:100%;border-radius:3px}
 
 /* ════ DMAIC STEPS ════ */
-.dmaic-step{border-left:3px solid;padding:18px 22px;border-radius:0 10px 10px 0;margin-bottom:10px;background:var(--wh);border-top:1px solid var(--bd-g);border-right:1px solid var(--bd-g);border-bottom:1px solid var(--bd-g);box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.dmaic-step{border-left:3px solid;padding:18px 22px;border-radius:0 10px 10px 0;margin-bottom:10px;background:var(--wh-xbg);border-top:1px solid var(--bd-g-xbd);border-right:1px solid var(--bd-g-xbd);border-bottom:1px solid var(--bd-g-xbd);box-shadow:0 1px 6px rgba(0,0,0,0.03)}
 .dmaic-step h3{font-family:var(--ft);font-size:18px;letter-spacing:.03em;margin-bottom:8px}
-.dmaic-step p{font-size:13px;color:var(--ink-soft);line-height:1.7}
-.dmaic-step ul{margin:8px 0 0 16px;font-size:12px;color:var(--smoke);line-height:2}
+.dmaic-step p{font-size:13px;color:var(--ink-soft-xfg);line-height:1.7}
+.dmaic-step ul{margin:8px 0 0 16px;font-size:12px;color:var(--smoke-xfg);line-height:2}
 
 /* ════ ACTION ROW ════ */
-.act-row{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--bd);border-radius:7px;margin-bottom:5px;background:var(--wh);transition:all .18s}
-.act-row:hover{border-color:var(--bd-g2);background:var(--gold-p)}
+.act-row{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--bd-xbd);border-radius:7px;margin-bottom:5px;background:var(--wh-xbg);transition:all .18s}
+.act-row:hover{border-color:var(--bd-g2-xbd);background:var(--gold-p-xbg)}
 .act-row.done{opacity:.45}
 
 /* ════ CONTROL COCKPIT HERO ════ */
-.vh{background:var(--wh);border:1px solid var(--bd-g);border-radius:14px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.05)}
-.vh::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;transition:background .5s;background:var(--bd-g)}
-.vh.neutral::before{background:linear-gradient(90deg,var(--bd-g),rgba(184,134,42,.35))}
-.vh.go::before{background:linear-gradient(90deg,var(--go),rgba(26,107,60,.4))}
-.vh.warn::before{background:linear-gradient(90deg,var(--warn),rgba(150,105,15,.4))}
-.vh.stop::before{background:linear-gradient(90deg,var(--stop),rgba(154,42,42,.4))}
+.vh{background:var(--wh-xbg);border:1px solid var(--bd-g-xbd);border-radius:14px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.05)}
+.vh::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;transition:background .5s;background:var(--bd-g-xbg)}
+.vh.neutral::before{background:linear-gradient(90deg,var(--bd-g-xbg),rgba(226,169,59,0.45))}
+.vh.go::before{background:linear-gradient(90deg,var(--go-xbg),rgba(31,122,77,0.4))}
+.vh.warn::before{background:linear-gradient(90deg,var(--warn-xbg),rgba(29,106,100,0.4))}
+.vh.stop::before{background:linear-gradient(90deg,var(--stop-xbg),rgba(128,35,35,0.4))}
 .vh-grid{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
 .vh-score-row{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
-.vh-score{font-family:var(--ft);font-size:96px;line-height:.85;letter-spacing:-.03em;transition:color .5s;color:var(--ink)}
-.vh-max{font-family:var(--fm);font-size:16px;color:var(--smoke);align-self:flex-end;padding-bottom:14px}
-.vh-verdict{font-family:var(--ft);font-size:28px;letter-spacing:.08em;margin-bottom:6px;transition:color .5s;color:var(--ink)}
-.vh-sub{font-size:12.5px;color:var(--smoke);line-height:1.7}
-.vh-gauge{height:6px;background:var(--bg2);border-radius:3px;margin:16px 0 6px;overflow:hidden;border:1px solid var(--bd)}
-.vh-fill{height:100%;border-radius:3px;transition:width 1.2s var(--r),background .5s;background:var(--gold-l)}
-.vh-lbls{display:flex;justify-content:space-between;font-family:var(--fm);font-size:8px;color:var(--smoke)}
-.vh-cta{font-family:var(--fm);font-size:8px;color:var(--smoke);margin-top:8px;text-transform:uppercase;letter-spacing:.1em;font-style:italic}
+.vh-score{font-family:var(--ft);font-size:96px;line-height:.85;letter-spacing:-.03em;transition:color .5s;color:var(--ink-xfg)}
+.vh-max{font-family:var(--fm);font-size:16px;color:var(--smoke-xfg);align-self:flex-end;padding-bottom:14px}
+.vh-verdict{font-family:var(--ft);font-size:28px;letter-spacing:.08em;margin-bottom:6px;transition:color .5s;color:var(--ink-xfg)}
+.vh-sub{font-size:12.5px;color:var(--smoke-xfg);line-height:1.7}
+.vh-gauge{height:6px;background:var(--bg2-xbg);border-radius:3px;margin:16px 0 6px;overflow:hidden;border:1px solid var(--bd-xbd)}
+.vh-fill{height:100%;border-radius:3px;transition:width 1.2s var(--r),background .5s;background:var(--gold-l-xbg)}
+.vh-lbls{display:flex;justify-content:space-between;font-family:var(--fm);font-size:8px;color:var(--smoke-xfg)}
+.vh-cta{font-family:var(--fm);font-size:8px;color:var(--smoke-xfg);margin-top:8px;text-transform:uppercase;letter-spacing:.1em;font-style:italic}
 
 /* ════ PILIERS ════ */
-.pilier{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px 13px;cursor:pointer;transition:all .22s;position:relative}
-.pilier:hover{border-color:var(--bd-g2);background:var(--gold-p);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.07)}
-.pilier.active{border-color:var(--gold-l);background:var(--gold-p);box-shadow:0 4px 14px rgba(184,134,42,.12)}
+.pilier{background:var(--bg-xbg);border:1px solid var(--bd-xbd);border-radius:10px;padding:14px 13px;cursor:pointer;transition:all .22s;position:relative}
+.pilier:hover{border-color:var(--bd-g2-xbd);background:var(--gold-p-xbg);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.07)}
+.pilier.active{border-color:var(--gold-l-xbd);background:var(--gold-p-xbg);box-shadow:0 4px 14px rgba(184,134,42,0.12)}
 .p-ico{font-size:18px;margin-bottom:6px}
-.p-nm{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:var(--smoke);margin-bottom:8px;line-height:1.4;min-height:22px}
-.p-sc{font-family:var(--ft);font-size:32px;margin-bottom:2px;transition:color .4s;color:var(--ink)}
-.p-bar{height:3px;background:var(--bg2);border-radius:2px;margin-top:6px;overflow:hidden}
+.p-nm{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:var(--smoke-xfg);margin-bottom:8px;line-height:1.4;min-height:22px}
+.p-sc{font-family:var(--ft);font-size:32px;margin-bottom:2px;transition:color .4s;color:var(--ink-xfg)}
+.p-bar{height:3px;background:var(--bg2-xbg);border-radius:2px;margin-top:6px;overflow:hidden}
 .p-bf{height:100%;border-radius:2px;transition:width .8s var(--r)}
-.p-wt{font-family:var(--fm);font-size:7px;color:var(--smoke);margin-top:4px}
-.p-hint{font-size:9px;color:var(--gold);font-style:italic;margin-top:4px}
+.p-wt{font-family:var(--fm);font-size:7px;color:var(--smoke-xfg);margin-top:4px}
+.p-hint{font-size:9px;color:var(--gold-xfg);font-style:italic;margin-top:4px}
 
 /* ════ PILIER EDIT ════ */
-.p-edit{background:var(--gold-p);border:1px solid var(--bd-g2);border-radius:12px;padding:22px;margin-bottom:20px;animation:fadeIn .2s ease}
-.pe-t{font-family:var(--ft);font-size:22px;letter-spacing:.03em;margin-bottom:4px;color:var(--ink)}
-.pe-sub{font-size:12px;color:var(--smoke);margin-bottom:18px}
+.p-edit{background:var(--gold-p-xbg);border:1px solid var(--bd-g2-xbd);border-radius:12px;padding:22px;margin-bottom:20px;animation:fadeIn .2s ease}
+.pe-t{font-family:var(--ft);font-size:22px;letter-spacing:.03em;margin-bottom:4px;color:var(--ink-xfg)}
+.pe-sub{font-size:12px;color:var(--smoke-xfg);margin-bottom:18px}
 
 /* ════ SCROLLBAR ════ */
 ::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:var(--bg2)}
-::-webkit-scrollbar-thumb{background:var(--gold-l);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+::-webkit-scrollbar-track{background:var(--bg2-xbg)}
+::-webkit-scrollbar-thumb{background:var(--gold-l-xbg);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-xbg)}
 
 @media(max-width:900px){.vh-grid{grid-template-columns:1fr}.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
 
 /* ════ PRINT STYLES ════ */
 @media print{.sidebar,.proj-bar,.ph-actions,.btn-export,.btn-export-svg,.sb-foot{display:none!important}.main{margin-left:0}.content{padding:0}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -281,7 +284,7 @@ table.dt tr:hover td{background:var(--gold-p)}
       <div class="vh neutral" id="vhCard">
         <div class="vh-grid">
           <div>
-            <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.16em;color:var(--smoke);margin-bottom:10px">— Verdict décisionnel —</div>
+            <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.16em;color:var(--smoke-xfg);margin-bottom:10px">— Verdict décisionnel —</div>
             <div class="vh-score-row">
               <div class="vh-score" id="vhScore">—</div>
               <div class="vh-max">/100</div>
@@ -293,7 +296,7 @@ table.dt tr:hover td{background:var(--gold-p)}
             <div class="vh-cta" id="vhCta">— Renseignez les piliers pour démarrer —</div>
           </div>
           <div>
-            <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--smoke);margin-bottom:10px">5 piliers — cliquer pour évaluer</div>
+            <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--smoke-xfg);margin-bottom:10px">5 piliers — cliquer pour évaluer</div>
             <div class="g5 mb20" id="piliersGrid" style="margin-bottom:14px"></div>
           </div>
         </div>
@@ -356,10 +359,10 @@ table.dt tr:hover td{background:var(--gold-p)}
         <div style="overflow-x:auto">
           <table class="dt">
             <thead><tr><th>Mode de défaillance</th><th>Phase</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Criticité</th><th>Impact MAD</th><th>Provision EMV</th><th>Action corrective</th><th>Responsable</th><th></th></tr></thead>
-            <tbody id="fmeaTable"><tr><td colspan="12" style="text-align:center;padding:32px;color:var(--smoke);font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em">Aucun risque enregistré</td></tr></tbody>
+            <tbody id="fmeaTable"><tr><td colspan="12" style="text-align:center;padding:32px;color:var(--smoke-xfg);font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em">Aucun risque enregistré</td></tr></tbody>
           </table>
         </div>
-        <div style="margin-top:12px;padding:12px;background:var(--bg3);border:1px solid var(--bd-g);border-radius:7px;font-size:12px;color:var(--smoke)" id="fmeaSummary">Commencez par saisir les risques identifiés.</div>
+        <div style="margin-top:12px;padding:12px;background:var(--bg3-xbg);border:1px solid var(--bd-g-xbd);border-radius:7px;font-size:12px;color:var(--smoke-xfg)" id="fmeaSummary">Commencez par saisir les risques identifiés.</div>
       </div>
     </div>
 
@@ -382,7 +385,7 @@ table.dt tr:hover td{background:var(--gold-p)}
         </div>
         <div class="card">
           <div class="card-t"><div class="card-t-left"><span>▦</span> Diagramme de Pareto</div></div>
-          <svg id="paretoSvg" width="100%" height="220" viewBox="0 0 480 200" style="background:var(--bg3);border-radius:8px;border:1px solid var(--bd-g)"></svg>
+          <svg id="paretoSvg" width="100%" height="220" viewBox="0 0 480 200" style="background:var(--bg3-xbg);border-radius:8px;border:1px solid var(--bd-g-xbd)"></svg>
           <div style="margin-top:12px" id="paretoAnalysis"></div>
         </div>
       </div>
@@ -412,7 +415,7 @@ table.dt tr:hover td{background:var(--gold-p)}
       </div>
       <div class="card" id="ishiCard">
         <div class="card-t"><div class="card-t-left"><span>◈</span> Diagramme en arêtes de poisson</div></div>
-        <svg id="ishiSvg" width="100%" height="360" viewBox="0 0 900 360" style="background:var(--bg3);border-radius:8px;border:1px solid var(--bd-g)"></svg>
+        <svg id="ishiSvg" width="100%" height="360" viewBox="0 0 900 360" style="background:var(--bg3-xbg);border-radius:8px;border:1px solid var(--bd-g-xbd)"></svg>
       </div>
       <div class="g5" id="ishiCats"></div>
     </div>
@@ -423,14 +426,14 @@ table.dt tr:hover td{background:var(--gold-p)}
         <div><div class="ph-title">CYCLE DMAIC</div><div class="ph-sub">Définir · Mesurer · Analyser · Améliorer · Contrôler</div></div>
         <div class="ph-actions"><button class="btn-export" onclick="printDMAIC()">⬇ PDF Cycle DMAIC</button></div>
       </div>
-      <div class="dmaic-step" style="border-color:var(--acc)" id="dmaic-define">
-        <h3 style="color:var(--acc)">D — DÉFINIR le problème</h3>
+      <div class="dmaic-step" style="border-color:var(--acc-xbd)" id="dmaic-define">
+        <h3 style="color:var(--acc-xfg)">D — DÉFINIR le problème</h3>
         <p>Délimitez clairement le périmètre, les parties prenantes et la Voix du Client (VOC).</p>
         <ul><li>Charte du projet d'amélioration (Problem Statement)</li><li>Cartographie SIPOC des flux critiques</li><li>Définition des CTQ (Critical To Quality)</li></ul>
         <div class="fg" style="margin-top:14px"><label>Problem Statement</label><textarea id="d_ps" rows="2" placeholder="Ex : Le processus de livraison génère un surcoût moyen de X% et retarde la mise en service de Y mois…"></textarea></div>
       </div>
-      <div class="dmaic-step" style="border-color:var(--gold-l)" id="dmaic-measure">
-        <h3 style="color:var(--gold)">M — MESURER la situation actuelle</h3>
+      <div class="dmaic-step" style="border-color:var(--gold-l-xbd)" id="dmaic-measure">
+        <h3 style="color:var(--gold-xfg)">M — MESURER la situation actuelle</h3>
         <p>Quantifiez le problème avec des données réelles avant toute action corrective.</p>
         <ul><li>Taux de défauts, coût de la non-qualité (CoQ)</li><li>Écart PV/EV depuis le Cockpit de Management</li><li>Fréquence des incidents / retards</li></ul>
         <div class="fg-row" style="margin-top:14px">
@@ -439,14 +442,14 @@ table.dt tr:hover td{background:var(--gold-p)}
         </div>
         <div id="dmaicSigma"></div>
       </div>
-      <div class="dmaic-step" style="border-color:var(--ok)" id="dmaic-analyze">
-        <h3 style="color:var(--ok)">A — ANALYSER les causes racines</h3>
+      <div class="dmaic-step" style="border-color:var(--ok-xbd)" id="dmaic-analyze">
+        <h3 style="color:var(--ok-xfg)">A — ANALYSER les causes racines</h3>
         <p>Utilisez les outils Pareto et Ishikawa (accessibles via le menu) pour identifier et valider les causes profondes.</p>
         <div class="fg" style="margin-top:14px"><label>5 Pourquoi — Synthèse de l'analyse</label>
           <textarea id="a_cause" rows="3" placeholder="Pourquoi 1: …&#10;Pourquoi 2: …&#10;Cause racine identifiée : …"></textarea></div>
       </div>
-      <div class="dmaic-step" style="border-color:#7A3560" id="dmaic-improve">
-        <h3 style="color:#7A3560">I — AMÉLIORER par des solutions ciblées</h3>
+      <div class="dmaic-step" style="border-color:#BA5E98" id="dmaic-improve">
+        <h3 style="color:#D289B6">I — AMÉLIORER par des solutions ciblées</h3>
         <p>Concevoir, tester et mettre en œuvre les solutions sur la cause racine identifiée.</p>
         <div class="fg-row" style="margin-top:14px">
           <div class="fg"><label>Action d'amélioration</label><input type="text" id="imp_a" placeholder="Décrivez l'action…"></div>
@@ -458,8 +461,8 @@ table.dt tr:hover td{background:var(--gold-p)}
         </div>
         <div id="improveList"></div>
       </div>
-      <div class="dmaic-step" style="border-color:var(--stop)" id="dmaic-control">
-        <h3 style="color:var(--stop)">C — CONTRÔLER et pérenniser</h3>
+      <div class="dmaic-step" style="border-color:var(--stop-xbd)" id="dmaic-control">
+        <h3 style="color:var(--stop-xfg)">C — CONTRÔLER et pérenniser</h3>
         <p>Mettre en place des mécanismes de surveillance pour maintenir les gains obtenus dans le temps.</p>
         <ul><li>Carte de contrôle SPC (accessible via menu ⌇)</li><li>Plan de contrôle et procédures documentées</li><li>Transfert des connaissances à l'équipe opérationnelle</li></ul>
       </div>
@@ -513,11 +516,11 @@ table.dt tr:hover td{background:var(--gold-p)}
       </div>
       <div class="card" id="spcCard" style="display:none">
         <div class="card-t"><div class="card-t-left"><span>📈</span> Carte de contrôle</div><button class="btn-export" onclick="printSPC()">⬇ PDF</button></div>
-        <svg id="spcSvg" width="100%" height="260" viewBox="0 0 920 240" style="background:var(--bg3);border-radius:8px;border:1px solid var(--bd-g)"></svg>
-        <div style="display:flex;gap:14px;margin-top:10px;font-family:var(--fm);font-size:9px;flex-wrap:wrap;color:var(--smoke)">
-          <span style="color:var(--acc)">— Valeur mesurée</span>
-          <span style="color:var(--stop)">-- UCL / LCL (±3σ)</span>
-          <span style="color:var(--ok)">— Cible μ</span>
+        <svg id="spcSvg" width="100%" height="260" viewBox="0 0 920 240" style="background:var(--bg3-xbg);border-radius:8px;border:1px solid var(--bd-g-xbd)"></svg>
+        <div style="display:flex;gap:14px;margin-top:10px;font-family:var(--fm);font-size:9px;flex-wrap:wrap;color:var(--smoke-xfg)">
+          <span style="color:var(--acc-xfg)">— Valeur mesurée</span>
+          <span style="color:var(--stop-xfg)">-- UCL / LCL (±3σ)</span>
+          <span style="color:var(--ok-xfg)">— Cible μ</span>
           <span>● Point hors limites</span>
         </div>
         <div style="margin-top:12px" id="spcAnalysis"></div>
@@ -589,11 +592,11 @@ table.dt tr:hover td{background:var(--gold-p)}
 <script>
 // ══ COLORS (aligned with Smart-Invest.ia palette) ══
 const C={
-  gold:'#B8862A',goldD:'#96690F',goldP:'#FBF3DE',
-  ink:'#1A1A16',soft:'#4A4A40',smoke:'#6A6A60',
-  bg:'#F4F2EB',bg2:'#EAE7DE',bg3:'#EEEBE2',wh:'#FFFFFE',
-  acc:'#1E4D6B',ok:'#1A6B3C',er:'#9A2A2A',
-  warn:'#96690F',bd:'rgba(0,0,0,.10)',bdg:'rgba(184,134,42,.20)'
+  gold:'#E2A93B',goldD:'#4FB3A9',goldP:'#1D332E',
+  ink:'#EAF0EC',soft:'#D3DDD8',smoke:'#B7C6BF',
+  bg:'#0E1716',bg2:'#121E1B',bg3:'#111C19',wh:'#16231F',
+  acc:'#4FB3A9',ok:'#5CCB92',er:'#DC7F7F',
+  warn:'#4FB3A9',bd:'rgba(255,255,255,0.09)',bdg:'rgba(226,169,59,0.26)'
 };
 
 // ══ STATE ══
@@ -629,7 +632,7 @@ function renderPiliers(){
   const grid=document.getElementById('piliersGrid');
   grid.innerHTML=piliers.map((p,i)=>{
     const h=p.score!==null;
-    const col=h?(p.score>=70?C.ok:p.score>=40?C.goldD:C.er):'#9A9A90';
+    const col=h?(p.score>=70?C.ok:p.score>=40?C.goldD:C.er):'#9DB0A8';
     return`<div class="pilier${h?' active':''}" onclick="openPilier(${i})">
       <div class="p-ico">${p.icon}</div>
       <div class="p-nm">${p.name}</div>
@@ -668,7 +671,7 @@ function previewPilier(i){
   const cls=v>=70?'chip-go':v>=40?'chip-warn':'chip-stop';
   const lbl=v>=70?'BON ✓':v>=40?'ACCEPTABLE ⚡':'INSUFFISANT ✗';
   document.getElementById(`pPrev_${i}`).innerHTML=
-    `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--wh);border:1px solid var(--bd-g);border-radius:7px">
+    `<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--wh-xbg);border:1px solid var(--bd-g-xbd);border-radius:7px">
       <span style="font-family:var(--ft);font-size:32px;color:${col}">${v}</span>
       <span class="chip ${cls}">${lbl}</span>
     </div>`;
@@ -699,7 +702,7 @@ function updateVerdictHero(){
 function updateSidebarVerdict(){
   const sc=calcVerdictScore();
   const es=document.getElementById('sbScore'),et=document.getElementById('sbTxt'),ef=document.getElementById('sbFill');
-  if(sc===null){es.textContent='—';es.style.color=C.gold;et.textContent='AUCUNE DONNÉE';et.style.color='rgba(255,255,255,.35)';ef.style.width='0%';ef.style.background=C.gold;return;}
+  if(sc===null){es.textContent='—';es.style.color=C.gold;et.textContent='AUCUNE DONNÉE';et.style.color='rgba(255,255,255,0.35)';ef.style.width='0%';ef.style.background=C.gold;return;}
   const col=sc>=70?C.ok:sc>=40?C.goldD:C.er;
   es.textContent=sc;es.style.color=sc>=70?C.gold:sc>=40?C.gold:C.er;
   et.textContent=sc>=70?'GO':sc>=40?'ALERTE':'STOP';
@@ -722,17 +725,17 @@ function renderFMEA(){
   const crit=fmeaData.filter(f=>f.RPN>100).length,warn=fmeaData.filter(f=>f.RPN>=50&&f.RPN<=100).length;
   document.getElementById('fmeaCrit').textContent=crit+' critique'+(crit!==1?'s':'');
   document.getElementById('fmeaWarn').textContent=warn+' modéré'+(warn!==1?'s':'');
-  if(!fmeaData.length){document.getElementById('fmeaTable').innerHTML=`<tr><td colspan="12" style="text-align:center;padding:32px;color:var(--smoke);font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em">Aucun risque enregistré</td></tr>`;document.getElementById('fmeaDash').innerHTML=`<div class="empty"><div class="empty-ico">⚠</div><div class="empty-txt">Registre vide</div></div>`;document.getElementById('fmeaSummary').textContent='Commencez par saisir les risques identifiés.';return;}
+  if(!fmeaData.length){document.getElementById('fmeaTable').innerHTML=`<tr><td colspan="12" style="text-align:center;padding:32px;color:var(--smoke-xfg);font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em">Aucun risque enregistré</td></tr>`;document.getElementById('fmeaDash').innerHTML=`<div class="empty"><div class="empty-ico">⚠</div><div class="empty-txt">Registre vide</div></div>`;document.getElementById('fmeaSummary').textContent='Commencez par saisir les risques identifiés.';return;}
   document.getElementById('fmeaTable').innerHTML=s.map((f,i)=>{
     const cls=f.RPN>100?'chip-stop':f.RPN>=50?'chip-warn':'chip-go';const lbl=f.RPN>100?'CRITIQUE':f.RPN>=50?'MODÉRÉ':'FAIBLE';
-    return`<tr><td style="font-weight:500;color:var(--ink)">${f.mode}</td><td style="font-size:11px">${f.phase}</td>
+    return`<tr><td style="font-weight:500;color:var(--ink-xfg)">${f.mode}</td><td style="font-size:11px">${f.phase}</td>
       <td style="font-family:var(--fm)">${f.S}</td><td style="font-family:var(--fm)">${f.O}</td><td style="font-family:var(--fm)">${f.D}</td>
       <td><strong style="font-family:var(--ft);font-size:16px;color:${f.RPN>100?C.er:f.RPN>=50?C.goldD:C.ok}">${f.RPN}</strong><div class="rpn-trk"><div class="rpn-fill" style="width:${(f.RPN/1000)*100}%;background:${f.RPN>100?C.er:f.RPN>=50?C.goldD:C.ok}"></div></div></td>
       <td><span class="chip ${cls}">${lbl}</span></td>
       <td style="font-family:var(--fm);font-size:11px">${f.fin?f.fin.toLocaleString('fr-FR')+' MAD':'—'}</td>
       <td style="font-family:var(--fm);font-size:11px">${f.emv?f.emv.toLocaleString('fr-FR')+' MAD':'—'}</td>
       <td style="font-size:11px">${f.action}</td><td style="font-size:11px">${f.resp}</td>
-      <td><button onclick="removeFMEA(${fmeaData.indexOf(fmeaData.find((x,j)=>j===i))})" style="background:none;border:none;cursor:pointer;color:var(--smoke);font-size:14px">✕</button></td></tr>`;
+      <td><button onclick="removeFMEA(${fmeaData.indexOf(fmeaData.find((x,j)=>j===i))})" style="background:none;border:none;cursor:pointer;color:var(--smoke-xfg);font-size:14px">✕</button></td></tr>`;
   }).join('');
   const totalEMV=fmeaData.reduce((s,f)=>s+f.emv,0),maxRPN=Math.max(...fmeaData.map(f=>f.RPN));
   document.getElementById('fmeaDash').innerHTML=`
@@ -741,7 +744,7 @@ function renderFMEA(){
       <div class="kpi"><div class="kpi-n" style="color:${C.goldD}">${warn}</div><div class="kpi-l">RPN 50–100</div></div>
       <div class="kpi"><div class="kpi-n">${maxRPN}</div><div class="kpi-l">RPN max</div></div>
     </div>
-    <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--smoke);margin-bottom:4px">Provision totale EMV</div>
+    <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--smoke-xfg);margin-bottom:4px">Provision totale EMV</div>
     <div style="font-family:var(--ft);font-size:30px;color:${totalEMV>500000?C.er:C.goldD}">${totalEMV.toLocaleString('fr-FR')} MAD</div>`;
   document.getElementById('fmeaSummary').innerHTML=`${fmeaData.length} risque(s) analysé(s). ${crit>0?`<strong style="color:${C.er}">${crit} risque(s) critique(s) — action immédiate requise (RPN > 100).</strong>`:'Aucun risque critique identifié.'} Provision EMV totale : <strong>${totalEMV.toLocaleString('fr-FR')} MAD</strong>.`;
 }
@@ -757,12 +760,12 @@ function addPareto(){
 function renderPareto(){
   const s=[...paretoData].sort((a,b)=>b.f-a.f),total=s.reduce((t,x)=>t+x.f,0);
   document.getElementById('paretoList').innerHTML=s.map((x,i)=>`
-    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px">
-      <span style="font-family:var(--ft);font-size:16px;color:var(--smoke);min-width:20px">${i+1}</span>
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd-xbd);font-size:12px">
+      <span style="font-family:var(--ft);font-size:16px;color:var(--smoke-xfg);min-width:20px">${i+1}</span>
       <span style="flex:1">${x.c}</span>
-      <span style="font-family:var(--fm);font-size:11px;color:var(--ink-soft)">${x.f}</span>
-      <button onclick="paretoData.splice(${i},1);renderPareto()" style="background:none;border:none;cursor:pointer;color:var(--smoke)">✕</button>
-    </div>`).join('')||'<div style="color:var(--smoke);font-family:var(--fm);font-size:10px;text-align:center;padding:16px">Aucune donnée</div>';
+      <span style="font-family:var(--fm);font-size:11px;color:var(--ink-soft-xfg)">${x.f}</span>
+      <button onclick="paretoData.splice(${i},1);renderPareto()" style="background:none;border:none;cursor:pointer;color:var(--smoke-xfg)">✕</button>
+    </div>`).join('')||'<div style="color:var(--smoke-xfg);font-family:var(--fm);font-size:10px;text-align:center;padding:16px">Aucune donnée</div>';
   const svg=document.getElementById('paretoSvg');
   if(!s.length){svg.innerHTML=`<text x="240" y="100" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="${C.smoke}" opacity=".5">— AUCUNE DONNÉE —</text>`;document.getElementById('paretoAnalysis').innerHTML='';return;}
   const W=480,H=200,PL=40,PR=30,PT=10,PB=40,bW=(W-PL-PR)/s.length-3;
@@ -780,11 +783,11 @@ function renderPareto(){
     <text x="${W-PR+2}" y="${y80+4}" font-family="JetBrains Mono" font-size="8" fill="${C.er}">80%</text>`;
   svg.innerHTML=svg_s;
   let c80=0,n80=0;s.forEach(x=>{if(c80/total<0.8){c80+=x.f;n80++;}});
-  document.getElementById('paretoAnalysis').innerHTML=`<div style="padding:12px;background:var(--gold-p);border:1px solid var(--bd-g);border-radius:7px;font-size:12px;color:var(--smoke)"><strong style="color:var(--gold)">${n80} cause(s)</strong> sur ${s.length} représentent <strong>80%</strong> des occurrences. Focalisez vos actions sur : <strong style="color:var(--ink)">${s.slice(0,n80).map(x=>x.c).join(', ')}</strong></div>`;
+  document.getElementById('paretoAnalysis').innerHTML=`<div style="padding:12px;background:var(--gold-p-xbg);border:1px solid var(--bd-g-xbd);border-radius:7px;font-size:12px;color:var(--smoke-xfg)"><strong style="color:var(--gold-xfg)">${n80} cause(s)</strong> sur ${s.length} représentent <strong>80%</strong> des occurrences. Focalisez vos actions sur : <strong style="color:var(--ink-xfg)">${s.slice(0,n80).map(x=>x.c).join(', ')}</strong></div>`;
 }
 
 // ══ ISHIKAWA ══
-const IM={mo:{l:'Main d\'œuvre',col:C.acc,x:200,y:80},ma:{l:'Matières',col:C.goldD,x:200,y:280},me:{l:'Méthodes',col:'#7A3560',x:450,y:80},mc:{l:'Machines',col:C.er,x:450,y:280},mi:{l:'Milieu',col:C.ok,x:680,y:80}};
+const IM={mo:{l:'Main d\'œuvre',col:C.acc,x:200,y:80},ma:{l:'Matières',col:C.goldD,x:200,y:280},me:{l:'Méthodes',col:'#D289B6',x:450,y:80},mc:{l:'Machines',col:C.er,x:450,y:280},mi:{l:'Milieu',col:C.ok,x:680,y:80}};
 function addIshi(){
   const cat=document.getElementById('ishi_cat').value,cause=document.getElementById('ishi_cause').value.trim();
   if(!cause){alert('Saisissez une cause');return;}
@@ -805,14 +808,14 @@ function renderIshi(){
     s+=`<line x1="${m.x}" y1="${bY}" x2="${MX}" y2="${MY}" stroke="${m.col}" stroke-width="1.5" opacity=".5"/>`;
     s+=`<rect x="${m.x-52}" y="${m.y-(isTop?16:0)}" width="104" height="16" rx="3" fill="${m.col}" opacity=".12"/>`;
     s+=`<text x="${m.x}" y="${m.y+(isTop?-4:12)}" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="${m.col}" font-weight="600">${m.l}</text>`;
-    ishiData[k].forEach((c,i)=>{const cy=isTop?m.y-30-i*14:m.y+14+i*14;s+=`<text x="${m.x}" y="${cy}" text-anchor="middle" font-family="Space Grotesk" font-size="10" fill="${C.soft}">${c.substring(0,15)}</text>`;});
+    ishiData[k].forEach((c,i)=>{const cy=isTop?m.y-30-i*14:m.y+14+i*14;s+=`<text x="${m.x}" y="${cy}" text-anchor="middle" font-family="IBM Plex Sans" font-size="10" fill="${C.soft}">${c.substring(0,15)}</text>`;});
     if(!ishiData[k].length)s+=`<text x="${m.x}" y="${isTop?m.y-28:m.y+26}" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="${C.smoke}" font-style="italic">aucune cause</text>`;
   });
   svg.innerHTML=s;
   document.getElementById('ishiCats').innerHTML=Object.entries(IM).map(([k,m])=>`
-    <div style="background:var(--wh);border:1px solid var(--bd-g);border-radius:10px;padding:14px">
-      <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:${m.col};margin-bottom:8px;border-bottom:1px solid var(--bd);padding-bottom:6px">${m.l} (${ishiData[k].length})</div>
-      ${ishiData[k].length?ishiData[k].map((c,i)=>`<div style="display:flex;align-items:center;gap:6px;font-size:11px;padding:4px 0;border-bottom:1px solid var(--bd)"><span style="flex:1">${c}</span><button onclick="ishiData['${k}'].splice(${i},1);renderIshi()" style="background:none;border:none;cursor:pointer;color:var(--smoke)">✕</button></div>`).join(''):'<div style="font-size:11px;color:var(--smoke);font-style:italic">Aucune cause saisie</div>'}
+    <div style="background:var(--wh-xbg);border:1px solid var(--bd-g-xbd);border-radius:10px;padding:14px">
+      <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:${m.col};margin-bottom:8px;border-bottom:1px solid var(--bd-xbd);padding-bottom:6px">${m.l} (${ishiData[k].length})</div>
+      ${ishiData[k].length?ishiData[k].map((c,i)=>`<div style="display:flex;align-items:center;gap:6px;font-size:11px;padding:4px 0;border-bottom:1px solid var(--bd-xbd)"><span style="flex:1">${c}</span><button onclick="ishiData['${k}'].splice(${i},1);renderIshi()" style="background:none;border:none;cursor:pointer;color:var(--smoke-xfg)">✕</button></div>`).join(''):'<div style="font-size:11px;color:var(--smoke-xfg);font-style:italic">Aucune cause saisie</div>'}
     </div>`).join('');
 }
 
@@ -837,12 +840,12 @@ function renderImprove(){
   const el=document.getElementById('improveList');
   el.innerHTML=improveActions.length?improveActions.map((x,i)=>`
     <div class="act-row ${x.done?'done':''}">
-      <input type="checkbox" ${x.done?'checked':''} onchange="improveActions[${i}].done=this.checked;renderImprove()" style="accent-color:var(--gold-l);width:14px;height:14px;flex-shrink:0">
+      <input type="checkbox" ${x.done?'checked':''} onchange="improveActions[${i}].done=this.checked;renderImprove()" style="accent-color:var(--gold-l-xfg);width:14px;height:14px;flex-shrink:0">
       <span style="flex:1;font-size:12.5px;${x.done?'text-decoration:line-through;':''}">${x.a}</span>
-      <span style="font-family:var(--fm);font-size:10px;color:var(--smoke)">${x.o||'—'}</span>
-      <span style="font-family:var(--fm);font-size:10px;color:var(--gold)">${x.d||''}</span>
-      <button onclick="improveActions.splice(${i},1);renderImprove()" style="background:none;border:none;cursor:pointer;color:var(--smoke)">✕</button>
-    </div>`).join(''):'<div style="font-size:12px;color:var(--smoke);font-style:italic">Aucune action ajoutée.</div>';
+      <span style="font-family:var(--fm);font-size:10px;color:var(--smoke-xfg)">${x.o||'—'}</span>
+      <span style="font-family:var(--fm);font-size:10px;color:var(--gold-xfg)">${x.d||''}</span>
+      <button onclick="improveActions.splice(${i},1);renderImprove()" style="background:none;border:none;cursor:pointer;color:var(--smoke-xfg)">✕</button>
+    </div>`).join(''):'<div style="font-size:12px;color:var(--smoke-xfg);font-style:italic">Aucune action ajoutée.</div>';
 }
 
 // ══ SIGMA ══
@@ -860,12 +863,12 @@ function calcSigmaTab(){
 }
 function sigmaFromDPMO(d){if(d<=3.4)return 6;if(d<=230)return 5;if(d<=6210)return 4;if(d<=66800)return 3;if(d<=308700)return 2;return 1;}
 function renderSigmaScale(){
-  const lvls=[{s:1,dpmo:691000,pct:30.85,lbl:'Insuffisant',col:'#B91C1C'},{s:2,dpmo:308700,pct:69.15,lbl:'Faible',col:'#EF4444'},{s:3,dpmo:66800,pct:93.32,lbl:'Moyen',col:'#F97316'},{s:4,dpmo:6210,pct:99.38,lbl:'Bon',col:C.goldD},{s:5,dpmo:230,pct:99.977,lbl:'Excellent',col:C.ok},{s:6,dpmo:3.4,pct:99.9997,lbl:'World Class',col:'#155724'}];
+  const lvls=[{s:1,dpmo:691000,pct:30.85,lbl:'Insuffisant',col:'#EA7171'},{s:2,dpmo:308700,pct:69.15,lbl:'Faible',col:'#EF4444'},{s:3,dpmo:66800,pct:93.32,lbl:'Moyen',col:'#EBA270'},{s:4,dpmo:6210,pct:99.38,lbl:'Bon',col:C.goldD},{s:5,dpmo:230,pct:99.977,lbl:'Excellent',col:C.ok},{s:6,dpmo:3.4,pct:99.9997,lbl:'World Class',col:'#7CDF92'}];
   document.getElementById('sigmaScale').innerHTML=lvls.map(l=>`<div class="sig-row">
     <div style="font-family:var(--fm);font-weight:700;font-size:14px;color:${l.col};width:30px">σ${l.s}</div>
     <div class="sig-trk"><div class="sig-fill" style="width:${l.pct}%;background:${l.col};opacity:.75"></div></div>
     <div style="font-family:var(--fm);font-size:10px;min-width:52px;text-align:right;color:${l.col}">${l.pct}%</div>
-    <div style="font-size:11px;color:var(--smoke);min-width:80px;text-align:right">${l.dpmo.toLocaleString('fr-FR')}</div>
+    <div style="font-size:11px;color:var(--smoke-xfg);min-width:80px;text-align:right">${l.dpmo.toLocaleString('fr-FR')}</div>
     <span class="chip" style="background:transparent;border:1px solid ${l.col};color:${l.col}">${l.lbl}</span>
   </div>`).join('');
 }
@@ -900,11 +903,11 @@ function renderSPC(force){
   for(let i=0;i<n;i+=tick)s+=`<text x="${tx(i).toFixed(0)}" y="${H-PB+16}" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="${C.smoke}">M${i+1}</text>`;
   svg.innerHTML=s;
   const mean=(ms.reduce((a,b)=>a+b,0)/n).toFixed(1);
-  document.getElementById('spcAnalysis').innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;background:var(--bg3);border:1px solid var(--bd-g);border-radius:7px">
+  document.getElementById('spcAnalysis').innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;background:var(--bg3-xbg);border:1px solid var(--bd-g-xbd);border-radius:7px">
     <span class="chip ${out===0?'chip-go':out<=2?'chip-warn':'chip-stop'}">${out===0?'Processus stable':out<=2?`${out} pts hors limites`:`⚠ ${out} dérives — action requise`}</span>
-    <span style="font-family:var(--fm);font-size:10px;color:var(--smoke)">Moyenne : <strong style="color:var(--ink)">${mean}</strong> (cible : ${target})</span>
-    <span style="font-family:var(--fm);font-size:10px;color:var(--smoke)">Taux dérive : <strong style="color:${out>0?C.er:C.ok}">${(out/n*100).toFixed(1)}%</strong></span>
-    <span style="font-family:var(--fm);font-size:10px;color:var(--smoke)">${n} mesures</span>
+    <span style="font-family:var(--fm);font-size:10px;color:var(--smoke-xfg)">Moyenne : <strong style="color:var(--ink-xfg)">${mean}</strong> (cible : ${target})</span>
+    <span style="font-family:var(--fm);font-size:10px;color:var(--smoke-xfg)">Taux dérive : <strong style="color:${out>0?C.er:C.ok}">${(out/n*100).toFixed(1)}%</strong></span>
+    <span style="font-family:var(--fm);font-size:10px;color:var(--smoke-xfg)">${n} mesures</span>
   </div>`;
 }
 
@@ -919,8 +922,8 @@ function calcBA(){
     <div class="kpi"><div class="kpi-n" style="color:${C.er}">${coqAv.toLocaleString('fr-FR')} MAD</div><div class="kpi-l">CoQ mensuel Avant</div></div>
     <div class="kpi"><div class="kpi-n" style="color:${C.ok}">${coqAp.toLocaleString('fr-FR')} MAD</div><div class="kpi-l">CoQ mensuel Après</div></div>
   </div>
-  <div style="padding:16px;background:var(--gold-p);border:1px solid var(--bd-g);border-radius:10px;margin-bottom:12px;text-align:center">
-    <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:var(--smoke);margin-bottom:4px">Gain net sur ${hz} mois</div>
+  <div style="padding:16px;background:var(--gold-p-xbg);border:1px solid var(--bd-g-xbd);border-radius:10px;margin-bottom:12px;text-align:center">
+    <div style="font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:var(--smoke-xfg);margin-bottom:4px">Gain net sur ${hz} mois</div>
     <div style="font-family:var(--ft);font-size:42px;color:${gain>=(cout||0)?C.ok:C.er}">${gain.toLocaleString('fr-FR')} MAD</div>
   </div>
   <div class="g2">
@@ -947,13 +950,13 @@ function renderActions(){
   const pO={high:0,med:1,low:2},pC={high:'chip-stop',med:'chip-warn',low:'chip-go'},pL={high:'HAUTE',med:'MOY',low:'BASSE'};
   document.getElementById('actList').innerHTML=[...globalActions].sort((a,b)=>pO[a.prio]-pO[b.prio]).map(a=>`
     <div class="act-row ${a.done?'done':''}">
-      <input type="checkbox" ${a.done?'checked':''} onchange="globalActions.find(x=>x.id===${a.id}).done=this.checked;renderActions()" style="accent-color:var(--gold-l);width:14px;height:14px;flex-shrink:0">
+      <input type="checkbox" ${a.done?'checked':''} onchange="globalActions.find(x=>x.id===${a.id}).done=this.checked;renderActions()" style="accent-color:var(--gold-l-xfg);width:14px;height:14px;flex-shrink:0">
       <span class="chip ${pC[a.prio]}">${pL[a.prio]}</span>
-      <span style="flex:1;font-size:12.5px;${a.done?'text-decoration:line-through;color:var(--smoke);':''}">${a.t}</span>
-      <span style="font-family:var(--fm);font-size:9px;color:var(--smoke)">${a.cat||'—'}</span>
-      <span style="font-family:var(--fm);font-size:10px;color:var(--ink-soft)">${a.o||'—'}</span>
-      <span style="font-family:var(--fm);font-size:10px;color:var(--gold)">${a.d||''}</span>
-      <button onclick="deleteAction(${a.id})" style="background:none;border:none;cursor:pointer;color:var(--smoke)">✕</button>
+      <span style="flex:1;font-size:12.5px;${a.done?'text-decoration:line-through;color:var(--smoke-xfg);':''}">${a.t}</span>
+      <span style="font-family:var(--fm);font-size:9px;color:var(--smoke-xfg)">${a.cat||'—'}</span>
+      <span style="font-family:var(--fm);font-size:10px;color:var(--ink-soft-xfg)">${a.o||'—'}</span>
+      <span style="font-family:var(--fm);font-size:10px;color:var(--gold-xfg)">${a.d||''}</span>
+      <button onclick="deleteAction(${a.id})" style="background:none;border:none;cursor:pointer;color:var(--smoke-xfg)">✕</button>
     </div>`).join('');
 }
 
@@ -976,33 +979,32 @@ function printBase(title,bodyHTML,landscape=false){
   W.document.write(`<!DOCTYPE html><html lang="fr"><head>
   <meta charset="UTF-8">
   <title>${title} — ${p.nom}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root{--gold:#B8862A;--goldD:#96690F;--goldP:#FBF3DE;--ink:#1A1A16;--soft:#4A4A40;--smoke:#6A6A60;--bg:#F4F2EB;--bg2:#EAE7DE;--bg3:#EEEBE2;--wh:#FFFFFE;--ok:#1A6B3C;--er:#9A2A2A;--acc:#1E4D6B;--bd:rgba(0,0,0,.10);--bdg:rgba(184,134,42,.2)}
+    :root{--gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--goldD:#4FB3A9;--goldD-xbg:#1D6A64;--goldD-xfg:#4FB3A9;--goldD-xbd:#4FB3A9;--goldP:#1D332E;--goldP-xbg:#1D332E;--goldP-xfg:#E2A93B;--goldP-xbd:#2F4A43;--ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--soft:#D3DDD8;--soft-xbg:#24332F;--soft-xfg:#D3DDD8;--soft-xbd:#3E544D;--smoke:#B7C6BF;--smoke-xbg:#24332F;--smoke-xfg:#B7C6BF;--smoke-xbd:#2A3B36;--bg:#0E1716;--bg-xbg:#0E1716;--bg-xfg:#EAF0EC;--bg-xbd:#2A3B36;--bg2:#121E1B;--bg2-xbg:#121E1B;--bg2-xfg:#EAE7DE;--bg2-xbd:#2A3B36;--bg3:#111C19;--bg3-xbg:#111C19;--bg3-xfg:#EEEBE2;--bg3-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--er:#DC7F7F;--er-xbg:#802323;--er-xfg:#DC7F7F;--er-xbd:#CE4B4B;--acc:#4FB3A9;--acc-xbg:#0F4C4A;--acc-xfg:#4FB3A9;--acc-xbd:#4FB3A9;--bd:rgba(255,255,255,0.09);--bd-xbg:rgba(255,255,255,0.09);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.09);--bdg:rgba(226,169,59,0.26);--bdg-xbg:rgba(226,169,59,0.26);--bdg-xfg:rgba(226,169,59,0.26);--bdg-xbd:rgba(226,169,59,0.26)}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Space Grotesk',sans-serif;background:#fff;color:var(--ink);padding:24px 28px;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13px}
-    .ph{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:3px solid var(--gold);margin-bottom:20px}
-    .ph-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--ink)}
-    .ph-logo em{color:var(--gold);font-style:normal}
-    .ph-meta{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--smoke);text-align:right;line-height:1.7}
-    .ph-meta strong{color:var(--ink)}
-    h1{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:4px;color:var(--ink)}
-    h2{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin:16px 0 10px;color:var(--goldD)}
-    .badge{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--goldP);color:var(--goldD);border:1px solid var(--bdg);padding:3px 10px;border-radius:100px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.08em}
+    body{font-family:'IBM Plex Sans',sans-serif;background:#16231F;color:var(--ink-xfg);padding:24px 28px;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13px}
+    .ph{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:3px solid var(--gold-xbd);margin-bottom:20px}
+    .ph-logo{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800;color:var(--ink-xfg)}
+    .ph-logo em{color:var(--gold-xfg);font-style:normal}
+    .ph-meta{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--smoke-xfg);text-align:right;line-height:1.7}
+    .ph-meta strong{color:var(--ink-xfg)}
+    h1{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;margin-bottom:4px;color:var(--ink-xfg)}
+    h2{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;margin:16px 0 10px;color:var(--goldD-xfg)}
+    .badge{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--goldP-xbg);color:var(--goldD-xfg);border:1px solid var(--bdg-xbd);padding:3px 10px;border-radius:100px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.08em}
     table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:16px}
-    th{font-family:'JetBrains Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--smoke);padding:8px 10px;text-align:left;background:var(--bg3);border-bottom:2px solid var(--bdg)}
-    td{padding:7px 10px;border-bottom:1px solid var(--bd);color:var(--soft);vertical-align:middle}
-    tr:nth-child(even) td{background:var(--bg)}
+    th{font-family:'JetBrains Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:var(--smoke-xfg);padding:8px 10px;text-align:left;background:var(--bg3-xbg);border-bottom:2px solid var(--bdg-xbd)}
+    td{padding:7px 10px;border-bottom:1px solid var(--bd-xbd);color:var(--soft-xfg);vertical-align:middle}
+    tr:nth-child(even) td{background:var(--bg-xbg)}
     .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-    .kpi{background:var(--bg3);border:1px solid var(--bdg);border-radius:8px;padding:12px;text-align:center}
-    .kpi-n{font-family:'Syne',sans-serif;font-size:28px;line-height:1;margin-bottom:2px}
-    .kpi-l{font-family:'JetBrains Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--smoke)}
+    .kpi{background:var(--bg3-xbg);border:1px solid var(--bdg-xbd);border-radius:8px;padding:12px;text-align:center}
+    .kpi-n{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;line-height:1;margin-bottom:2px}
+    .kpi-l{font-family:'JetBrains Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--smoke-xfg)}
     .chip{display:inline-flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:8px;padding:2px 7px;border-radius:100px;text-transform:uppercase;font-weight:500;border:1px solid}
-    .chip-go{background:rgba(26,107,60,.08);color:#1A6B3C;border-color:rgba(26,107,60,.2)}
-    .chip-warn{background:rgba(150,105,15,.08);color:#96690F;border-color:rgba(150,105,15,.2)}
-    .chip-stop{background:rgba(154,42,42,.08);color:#9A2A2A;border-color:rgba(154,42,42,.2)}
-    .pf{padding:14px;background:var(--goldP);border:1px solid var(--bdg);border-radius:8px;margin-bottom:10px}
-    .rpn-bar{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-top:3px}
+    .chip-go{background:rgba(92,203,146,0.1);color:#5CCB92;border-color:rgba(92,203,146,0.26)}
+    .chip-warn{background:rgba(79,179,169,0.1);color:#4FB3A9;border-color:rgba(79,179,169,0.26)}
+    .chip-stop{background:rgba(220,127,127,0.1);color:#DC7F7F;border-color:rgba(220,127,127,0.26)}
+    .pf{padding:14px;background:var(--goldP-xbg);border:1px solid var(--bdg-xbd);border-radius:8px;margin-bottom:10px}
+    .rpn-bar{height:5px;background:var(--bg2-xbg);border-radius:3px;overflow:hidden;margin-top:3px}
     .rpn-fill{height:100%;border-radius:3px}
     svg{max-width:100%;height:auto}
     @page{margin:12mm;size:${landscape?'A4 landscape':'A4 portrait'}}
@@ -1010,7 +1012,7 @@ function printBase(title,bodyHTML,landscape=false){
   </style>
 </head><body>
   <div class="ph">
-    <div><div class="ph-logo">Smart-<em>Invest</em>.ia</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--smoke)">Lean Six Sigma · Control Cockpit</div></div>
+    <div><div class="ph-logo">Smart-<em>Invest</em>.ia</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--smoke-xfg)">Lean Six Sigma · Control Cockpit</div></div>
     <div class="ph-meta"><strong>${title}</strong><br>Projet : ${p.nom} · ${p.secteur}<br>Responsable : ${p.resp} · Phase : ${p.phase}<br>Exporté le ${p.date}</div>
   </div>
   <div class="badge">Smart-Invest.ia · ${title}</div>
@@ -1026,10 +1028,10 @@ function printCockpit(){
     <td style="font-weight:500">${p.icon} ${p.name}</td>
     <td style="text-align:center;font-family:'JetBrains Mono',monospace">${p.weight}%</td>
     <td style="text-align:center"><span class="chip ${!p.score?'chip-warn':p.score>=70?'chip-go':p.score>=40?'chip-warn':'chip-stop'}">${p.score!==null?p.score:'—'}</span></td>
-    <td><div class="rpn-bar"><div class="rpn-fill" style="width:${p.score||0}%;background:${!p.score?'#ccc':p.score>=70?'#1A6B3C':p.score>=40?'#96690F':'#9A2A2A'}"></div></div></td>
+    <td><div class="rpn-bar"><div class="rpn-fill" style="width:${p.score||0}%;background:${!p.score?'#182924':p.score>=70?'#1F7A4D':p.score>=40?'#1D6A64':'#802323'}"></div></div></td>
     <td>${p.desc}</td>
   </tr>`).join('');
-  const col=sc===null?'#888':sc>=70?'#1A6B3C':sc>=40?'#96690F':'#9A2A2A';
+  const col=sc===null?'#888':sc>=70?'#5CCB92':sc>=40?'#4FB3A9':'#DC7F7F';
   const lbl=sc===null?'En attente':sc>=70?'GO — PROCÉDER':sc>=40?'ALERTE — RÉVISER':'STOP — NE PAS ENGAGER';
   printBase('Control Cockpit',`
     <h1>Control Cockpit — Évaluation LSS</h1>
@@ -1052,7 +1054,7 @@ function printFMEA(){
     <td style="text-align:center;font-family:'JetBrains Mono',monospace">${f.S}</td>
     <td style="text-align:center;font-family:'JetBrains Mono',monospace">${f.O}</td>
     <td style="text-align:center;font-family:'JetBrains Mono',monospace">${f.D}</td>
-    <td style="text-align:center"><strong style="font-family:'Syne',sans-serif;font-size:16px;color:${f.RPN>100?'#9A2A2A':f.RPN>=50?'#96690F':'#1A6B3C'}">${f.RPN}</strong></td>
+    <td style="text-align:center"><strong style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;color:${f.RPN>100?'#DC7F7F':f.RPN>=50?'#4FB3A9':'#5CCB92'}">${f.RPN}</strong></td>
     <td><span class="chip ${f.RPN>100?'chip-stop':f.RPN>=50?'chip-warn':'chip-go'}">${f.RPN>100?'CRITIQUE':f.RPN>=50?'MODÉRÉ':'FAIBLE'}</span></td>
     <td style="font-family:'JetBrains Mono',monospace;font-size:10px">${f.fin?f.fin.toLocaleString('fr-FR')+' MAD':'—'}</td>
     <td style="font-family:'JetBrains Mono',monospace;font-size:10px">${f.emv?f.emv.toLocaleString('fr-FR')+' MAD':'—'}</td>
@@ -1062,10 +1064,10 @@ function printFMEA(){
   printBase('Registre FMEA',`
     <h1>Registre FMEA — Analyse des risques</h1>
     <div class="kpi-row">
-      <div class="kpi"><div class="kpi-n" style="color:#9A2A2A">${crit}</div><div class="kpi-l">RPN Critiques &gt;100</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#DC7F7F">${crit}</div><div class="kpi-l">RPN Critiques &gt;100</div></div>
       <div class="kpi"><div class="kpi-n">${s.filter(f=>f.RPN>=50&&f.RPN<=100).length}</div><div class="kpi-l">RPN Modérés</div></div>
       <div class="kpi"><div class="kpi-n">${s.length}</div><div class="kpi-l">Total risques</div></div>
-      <div class="kpi"><div class="kpi-n" style="color:#96690F">${totalEMV.toLocaleString('fr-FR')}</div><div class="kpi-l">Provision EMV (MAD)</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#4FB3A9">${totalEMV.toLocaleString('fr-FR')}</div><div class="kpi-l">Provision EMV (MAD)</div></div>
     </div>
     <h2>Registre complet</h2>
     <table><thead><tr><th>Mode de défaillance</th><th>Phase</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Criticité</th><th>Impact MAD</th><th>Provision EMV</th><th>Action corrective</th><th>Responsable</th></tr></thead><tbody>${rows}</tbody></table>`,true);
@@ -1078,17 +1080,17 @@ function printFMEADash(){
   printBase('Dashboard Risques FMEA',`
     <h1>Dashboard Risques — FMEA</h1>
     <div class="kpi-row">
-      <div class="kpi"><div class="kpi-n" style="color:#9A2A2A">${crit.length}</div><div class="kpi-l">RPN Critiques</div></div>
-      <div class="kpi"><div class="kpi-n" style="color:#96690F">${warn.length}</div><div class="kpi-l">RPN Modérés</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#DC7F7F">${crit.length}</div><div class="kpi-l">RPN Critiques</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#4FB3A9">${warn.length}</div><div class="kpi-l">RPN Modérés</div></div>
       <div class="kpi"><div class="kpi-n">${Math.max(...s.map(f=>f.RPN))}</div><div class="kpi-l">RPN Maximum</div></div>
       <div class="kpi"><div class="kpi-n">${total.toLocaleString('fr-FR')}</div><div class="kpi-l">Provision EMV MAD</div></div>
     </div>
     ${crit.length?`<h2>Risques critiques (RPN &gt; 100) — Action immédiate requise</h2>
     <table><thead><tr><th>Mode</th><th>Phase</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Action</th><th>Responsable</th></tr></thead>
-    <tbody>${crit.map(f=>`<tr><td style="font-weight:500;color:#9A2A2A">${f.mode}</td><td>${f.phase}</td><td>${f.S}</td><td>${f.O}</td><td>${f.D}</td><td><strong style="color:#9A2A2A">${f.RPN}</strong></td><td>${f.action}</td><td>${f.resp}</td></tr>`).join('')}</tbody></table>`:''}
+    <tbody>${crit.map(f=>`<tr><td style="font-weight:500;color:#DC7F7F">${f.mode}</td><td>${f.phase}</td><td>${f.S}</td><td>${f.O}</td><td>${f.D}</td><td><strong style="color:#DC7F7F">${f.RPN}</strong></td><td>${f.action}</td><td>${f.resp}</td></tr>`).join('')}</tbody></table>`:''}
     ${warn.length?`<h2>Risques modérés (RPN 50–100)</h2>
     <table><thead><tr><th>Mode</th><th>Phase</th><th>RPN</th><th>Action</th></tr></thead>
-    <tbody>${warn.map(f=>`<tr><td>${f.mode}</td><td>${f.phase}</td><td style="color:#96690F">${f.RPN}</td><td>${f.action}</td></tr>`).join('')}</tbody></table>`:''}
+    <tbody>${warn.map(f=>`<tr><td>${f.mode}</td><td>${f.phase}</td><td style="color:#4FB3A9">${f.RPN}</td><td>${f.action}</td></tr>`).join('')}</tbody></table>`:''}
   `);
 }
 
@@ -1102,7 +1104,7 @@ function printPareto(){
   printBase('Diagramme Pareto 80/20',`
     <h1>Analyse Pareto — Règle 80/20</h1>
     <div class="pf"><strong>${n} cause(s)</strong> sur ${s.length} représentent 80% des occurrences. <em>Concentrez vos actions sur : ${s.slice(0,n).map(x=>x.c).join(', ')}.</em></div>
-    <div style="text-align:center;margin:16px 0"><svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;height:220px;background:#F4F2EB;border-radius:8px">${svgStr.replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg></div>
+    <div style="text-align:center;margin:16px 0"><svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;height:220px;background:#0E1716;border-radius:8px">${svgStr.replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg></div>
     <h2>Tableau des causes</h2>
     <table><thead><tr><th>Cause</th><th>Fréquence</th><th>Part (%)</th></tr></thead><tbody>${rows}</tbody></table>`);
 }
@@ -1115,7 +1117,7 @@ function printIshikawa(){
   printBase('Diagramme Ishikawa 5M',`
     <h1>Diagramme Ishikawa — 5M</h1>
     <div class="pf"><strong>Effet analysé :</strong> ${effet}</div>
-    <div style="text-align:center;margin:16px 0"><svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:280px;background:#F4F2EB;border-radius:8px">${svgStr.replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg></div>
+    <div style="text-align:center;margin:16px 0"><svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:280px;background:#0E1716;border-radius:8px">${svgStr.replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg></div>
     <h2>Causes par catégorie</h2>
     <table><thead><tr><th>Catégorie (M)</th><th>Causes identifiées</th></tr></thead><tbody>${cats}</tbody></table>`,true);
 }
@@ -1129,7 +1131,7 @@ function printDMAIC(){
     <h1>Rapport Cycle DMAIC</h1>
     <h2>D — Définir</h2><div class="pf">${ps||'—'}</div>
     <h2>M — Mesurer</h2>
-    ${sigma?`<div class="kpi-row"><div class="kpi"><div class="kpi-n" style="color:${sigma>=4?'#1A6B3C':sigma>=3?'#96690F':'#9A2A2A'}">σ ${sigma.toFixed(1)}</div><div class="kpi-l">Niveau Sigma</div></div><div class="kpi"><div class="kpi-n">${dpmo.toLocaleString('fr-FR')}</div><div class="kpi-l">DPMO</div></div></div>`:'<div class="pf">Données de mesure non renseignées.</div>'}
+    ${sigma?`<div class="kpi-row"><div class="kpi"><div class="kpi-n" style="color:${sigma>=4?'#5CCB92':sigma>=3?'#4FB3A9':'#DC7F7F'}">σ ${sigma.toFixed(1)}</div><div class="kpi-l">Niveau Sigma</div></div><div class="kpi"><div class="kpi-n">${dpmo.toLocaleString('fr-FR')}</div><div class="kpi-l">DPMO</div></div></div>`:'<div class="pf">Données de mesure non renseignées.</div>'}
     <h2>A — Analyser (5 Pourquoi)</h2><div class="pf" style="white-space:pre-line">${ac||'—'}</div>
     <h2>I — Améliorer — Plan d\'actions</h2>
     ${imps?`<table><thead><tr><th>Action</th><th>Responsable</th><th>Délai</th><th>Statut</th></tr></thead><tbody>${imps}</tbody></table>`:'<div class="pf">Aucune action renseignée.</div>'}
@@ -1141,13 +1143,13 @@ function printSigma(){
   const lvls=[{s:1,dpmo:691000,pct:30.85,lbl:'Insuffisant'},{s:2,dpmo:308700,pct:69.15,lbl:'Faible'},{s:3,dpmo:66800,pct:93.32,lbl:'Moyen'},{s:4,dpmo:6210,pct:99.38,lbl:'Bon'},{s:5,dpmo:230,pct:99.977,lbl:'Excellent'},{s:6,dpmo:3.4,pct:99.9997,lbl:'World Class'}];
   const hasCalc=N>0&&D>0;
   const dpmo=hasCalc?(D/(N*O))*1e6:null,sigma=dpmo?sigmaFromDPMO(dpmo):null;
-  const scaleRows=lvls.map(l=>`<tr><td style="font-weight:700;color:${l.s<=2?'#9A2A2A':l.s<=3?'#F97316':l.s<=4?'#96690F':'#1A6B3C'}">σ ${l.s}</td><td>${l.lbl}</td><td style="font-family:'JetBrains Mono',monospace">${l.dpmo.toLocaleString('fr-FR')}</td><td style="font-family:'JetBrains Mono',monospace">${l.pct}%</td></tr>`).join('');
+  const scaleRows=lvls.map(l=>`<tr><td style="font-weight:700;color:${l.s<=2?'#DC7F7F':l.s<=3?'#EBA270':l.s<=4?'#4FB3A9':'#5CCB92'}">σ ${l.s}</td><td>${l.lbl}</td><td style="font-family:'JetBrains Mono',monospace">${l.dpmo.toLocaleString('fr-FR')}</td><td style="font-family:'JetBrains Mono',monospace">${l.pct}%</td></tr>`).join('');
   printBase('Niveaux Sigma',`
     <h1>Rapport Niveaux Sigma</h1>
     ${hasCalc?`<div class="kpi-row">
-      <div class="kpi"><div class="kpi-n" style="color:${sigma>=4?'#1A6B3C':sigma>=3?'#96690F':'#9A2A2A'}">σ ${sigma.toFixed(1)}</div><div class="kpi-l">Niveau calculé</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:${sigma>=4?'#5CCB92':sigma>=3?'#4FB3A9':'#DC7F7F'}">σ ${sigma.toFixed(1)}</div><div class="kpi-l">Niveau calculé</div></div>
       <div class="kpi"><div class="kpi-n">${Math.round(dpmo).toLocaleString('fr-FR')}</div><div class="kpi-l">DPMO</div></div>
-      <div class="kpi"><div class="kpi-n" style="color:#1A6B3C">${((1-D/(N*O))*100).toFixed(3)}%</div><div class="kpi-l">Conformité</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#5CCB92">${((1-D/(N*O))*100).toFixed(3)}%</div><div class="kpi-l">Conformité</div></div>
       <div class="kpi"><div class="kpi-n">${N.toLocaleString('fr-FR')}</div><div class="kpi-l">Unités analysées</div></div>
     </div>`:''}
     <h2>Échelle de référence Six Sigma</h2>
@@ -1163,8 +1165,8 @@ function printSPC(){
   printBase('Carte de Contrôle SPC',`
     <h1>Carte de Contrôle — Statistical Process Control</h1>
     <div class="pf"><strong>Indicateur :</strong> ${ind} · <strong>Cible μ :</strong> ${t} · <strong>Tolérance ±:</strong> ${tol}</div>
-    <div style="text-align:center;margin:16px 0"><svg viewBox="0 0 920 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:240px;background:#F4F2EB;border-radius:8px">${svgStr.replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg></div>
-    <div style="padding:12px;background:#EEEBE2;border-radius:7px;font-size:12px">${an}</div>`,true);
+    <div style="text-align:center;margin:16px 0"><svg viewBox="0 0 920 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:240px;background:#0E1716;border-radius:8px">${svgStr.replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg></div>
+    <div style="padding:12px;background:#111C19;border-radius:7px;font-size:12px">${an}</div>`,true);
 }
 
 function printAvApres(){
@@ -1175,16 +1177,16 @@ function printAvApres(){
   printBase('Simulation Avant / Après',`
     <h1>Simulation Avant / Après — ROI Qualité</h1>
     <div class="kpi-row">
-      <div class="kpi"><div class="kpi-n" style="color:#9A2A2A">${av}%</div><div class="kpi-l">Taux défauts Avant</div></div>
-      <div class="kpi"><div class="kpi-n" style="color:#1A6B3C">${ap}%</div><div class="kpi-l">Taux défauts Après</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#DC7F7F">${av}%</div><div class="kpi-l">Taux défauts Avant</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#5CCB92">${ap}%</div><div class="kpi-l">Taux défauts Après</div></div>
       <div class="kpi"><div class="kpi-n">${hz}</div><div class="kpi-l">Horizon (mois)</div></div>
-      ${roi!==null?`<div class="kpi"><div class="kpi-n" style="color:${+roi>0?'#1A6B3C':'#9A2A2A'}">${roi}%</div><div class="kpi-l">ROI</div></div>`:''}
+      ${roi!==null?`<div class="kpi"><div class="kpi-n" style="color:${+roi>0?'#5CCB92':'#DC7F7F'}">${roi}%</div><div class="kpi-l">ROI</div></div>`:''}
     </div>
     <table><thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead><tbody>
       <tr><td>Coût unitaire non-conformité</td><td style="font-family:'JetBrains Mono',monospace">${cu.toLocaleString('fr-FR')} MAD</td></tr>
       <tr><td>Volume mensuel</td><td style="font-family:'JetBrains Mono',monospace">${vol} unités</td></tr>
       <tr><td>Coût de mise en œuvre</td><td style="font-family:'JetBrains Mono',monospace">${cout.toLocaleString('fr-FR')} MAD</td></tr>
-      <tr><td>Gain net estimé</td><td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${gain>=(cout||0)?'#1A6B3C':'#9A2A2A'}">${gain.toLocaleString('fr-FR')} MAD</td></tr>
+      <tr><td>Gain net estimé</td><td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${gain>=(cout||0)?'#5CCB92':'#DC7F7F'}">${gain.toLocaleString('fr-FR')} MAD</td></tr>
     </tbody></table>`);
 }
 
@@ -1201,7 +1203,7 @@ function printActions(){
   printBase('Plan d\'Actions',`
     <h1>Plan d'Actions — Suivi Global</h1>
     <div class="kpi-row">
-      <div class="kpi"><div class="kpi-n" style="color:#1A6B3C">${done}</div><div class="kpi-l">Terminées</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:#5CCB92">${done}</div><div class="kpi-l">Terminées</div></div>
       <div class="kpi"><div class="kpi-n">${globalActions.length-done}</div><div class="kpi-l">En cours</div></div>
       <div class="kpi"><div class="kpi-n">${globalActions.filter(a=>a.prio==='high'&&!a.done).length}</div><div class="kpi-l">Priorité haute</div></div>
       <div class="kpi"><div class="kpi-n">${Math.round(done/globalActions.length*100)}%</div><div class="kpi-l">Avancement</div></div>
@@ -1214,16 +1216,16 @@ function exportAllPDF(){
   const sc=calcVerdictScore();
   printBase('Rapport Complet LSS',`
     <h1>Rapport Lean Six Sigma — Control Cockpit</h1>
-    <div style="padding:12px;background:var(--goldP);border:1px solid var(--bdg);border-radius:8px;margin-bottom:16px;font-size:12px">
+    <div style="padding:12px;background:var(--goldP-xbg);border:1px solid var(--bdg-xbd);border-radius:8px;margin-bottom:16px;font-size:12px">
       Projet : <strong>${p.nom}</strong> · Secteur : ${p.secteur} · Responsable : ${p.resp} · Phase : ${p.phase}
     </div>
     <div class="kpi-row">
-      <div class="kpi"><div class="kpi-n" style="color:${sc===null?'#888':sc>=70?'#1A6B3C':sc>=40?'#96690F':'#9A2A2A'}">${sc!==null?sc:'—'}</div><div class="kpi-l">Score Control Cockpit</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:${sc===null?'#9DB0A8':sc>=70?'#5CCB92':sc>=40?'#4FB3A9':'#DC7F7F'}">${sc!==null?sc:'—'}</div><div class="kpi-l">Score Control Cockpit</div></div>
       <div class="kpi"><div class="kpi-n">${fmeaData.length}</div><div class="kpi-l">Risques FMEA</div></div>
       <div class="kpi"><div class="kpi-n">${fmeaData.filter(f=>f.RPN>100).length}</div><div class="kpi-l">RPN Critiques</div></div>
       <div class="kpi"><div class="kpi-n">${globalActions.length}</div><div class="kpi-l">Actions enregistrées</div></div>
     </div>
-    <p style="color:var(--smoke);font-size:12px;font-style:italic">Pour un export détaillé par outil (FMEA, Pareto, Ishikawa…), utilisez les boutons ⬇ PDF dans chaque section.</p>`);
+    <p style="color:var(--smoke-xfg);font-size:12px;font-style:italic">Pour un export détaillé par outil (FMEA, Pareto, Ishikawa…), utilisez les boutons ⬇ PDF dans chaque section.</p>`);
 }
 
 // ══ SVG DOWNLOAD ══

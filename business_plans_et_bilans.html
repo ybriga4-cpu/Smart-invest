@@ -3,154 +3,157 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Business Plan & Bilan Financier — Smart-Invest.ia</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#B8862A;--gl:#F0C460;--gp:#FBF3DE;
-  --ink:#0E0E0C;--im:#2A2A24;--is:#4A4A40;--sm:#7A7A70;
-  --bg:#F7F6F1;--b2:#EFEDE6;--wh:#FFFFFE;
-  --ac:#1E4D6B;--ok:#1A6B3C;--er:#B91C1C;--wn:#C05820;
-  --bd:rgba(0,0,0,.09);
-  --ft:'Syne',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'JetBrains Mono',monospace
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#101E1A;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
+  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;
+  --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
+  --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
 
-.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(14,14,12,.97);backdrop-filter:blur(12px);
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);
   display:flex;align-items:center;justify-content:space-between;padding:0 32px;
-  border-bottom:1px solid rgba(184,134,42,.2)}
+  border-bottom:1px solid rgba(226,169,59,0.26)}
 .hl{display:flex;align-items:center;gap:14px}
-.back{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none}.back:hover{color:var(--gl)}
-.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#fff}.logo span{color:var(--gl)}
-.badge{font-family:var(--fm);font-size:10px;color:var(--gl);background:rgba(184,134,42,.12);
-  border:1px solid rgba(184,134,42,.25);padding:4px 10px;border-radius:100px}
-.disc{font-size:11px;color:rgba(255,255,255,.25);font-family:var(--fm)}
+.back{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none}.back:hover{color:var(--gl-xfg)}
+.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#FFFFFF}.logo span{color:var(--gl-xfg)}
+.badge{font-family:var(--fm);font-size:10px;color:var(--gl-xfg);background:rgba(226,169,59,0.16);
+  border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
+.disc{font-size:11px;color:rgba(255,255,255,0.25);font-family:var(--fm)}
 
 .page{max-width:1160px;margin:0 auto;padding:28px 28px 80px}
 .page-title{font-family:var(--ft);font-size:24px;font-weight:800;margin-bottom:4px}
-.page-title span{color:var(--gold)}
-.page-sub{font-size:13px;color:var(--sm);margin-bottom:22px}
+.page-title span{color:var(--gold-xfg)}
+.page-sub{font-size:13px;color:var(--sm-xfg);margin-bottom:22px}
 
-.tabs{display:flex;gap:3px;margin-bottom:24px;background:var(--b2);border-radius:12px;padding:4px;flex-wrap:wrap}
+.tabs{display:flex;gap:3px;margin-bottom:24px;background:var(--b2-xbg);border-radius:12px;padding:4px;flex-wrap:wrap}
 .tab{padding:8px 15px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;
-  border:none;background:none;color:var(--sm);transition:all .18s;font-family:var(--fb);white-space:nowrap}
-.tab.active{background:var(--wh);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  border:none;background:none;color:var(--sm-xfg);transition:all .18s;font-family:var(--fb);white-space:nowrap}
+.tab.active{background:var(--wh-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
 .tab-panel{display:none}.tab-panel.show{display:block}
 
 .sim-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 @media(max-width:900px){.sim-panel{grid-template-columns:1fr}}
 .wide-panel{max-width:100%}
 
-.card{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
+.card{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:14px;padding:20px;margin-bottom:14px}
 .card-title{font-family:var(--ft);font-size:13.5px;font-weight:800;margin-bottom:13px;display:flex;align-items:center;gap:8px}
 
 .fg{margin-bottom:10px}
-.fg label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--is);
+.fg label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--is-xfg);
   margin-bottom:4px;text-transform:uppercase;font-family:var(--fm)}
-.fg input,.fg select{width:100%;padding:9px 12px;border:1.5px solid var(--bd);border-radius:8px;
-  font-family:var(--fb);font-size:13.5px;color:var(--ink);background:var(--bg);outline:none;transition:border-color .18s}
-.fg input:focus,.fg select:focus{border-color:var(--gold);background:var(--wh)}
-.fg .hint{font-size:10.5px;color:var(--sm);margin-top:3px;font-family:var(--fm)}
+.fg input,.fg select{width:100%;padding:9px 12px;border:1.5px solid var(--bd-xbd);border-radius:8px;
+  font-family:var(--fb);font-size:13.5px;color:var(--ink-xfg);background:var(--bg-xbg);outline:none;transition:border-color .18s}
+.fg input:focus,.fg select:focus{border-color:var(--gold-xbd);background:var(--wh-xbg)}
+.fg .hint{font-size:10.5px;color:var(--sm-xfg);margin-top:3px;font-family:var(--fm)}
 .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fg-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.fg input[readonly]{background:rgba(184,134,42,.07);border-color:rgba(184,134,42,.3);color:var(--is);cursor:default}
+.fg input[readonly]{background:rgba(226,169,59,0.09);border-color:rgba(226,169,59,0.39);color:var(--is-xfg);cursor:default}
 
 .sync-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--fm);font-size:9.5px;
-  background:rgba(26,107,60,.08);border:1px solid rgba(26,107,60,.2);color:var(--ok);
+  background:rgba(92,203,146,0.1);border:1px solid rgba(92,203,146,0.26);color:var(--ok-xfg);
   padding:3px 8px;border-radius:100px;margin-left:8px}
-.sync-off{background:rgba(192,88,32,.08);border-color:rgba(192,88,32,.2);color:var(--wn)}
+.sync-off{background:rgba(232,156,115,0.1);border-color:rgba(232,156,115,0.26);color:var(--wn-xfg)}
 
 .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
 .kpi-grid-4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.kpi-grid-4{grid-template-columns:repeat(2,1fr)}}
-.kpi-box{background:var(--b2);border-radius:10px;padding:13px;text-align:center;border:1px solid var(--bd)}
+.kpi-box{background:var(--b2-xbg);border-radius:10px;padding:13px;text-align:center;border:1px solid var(--bd-xbd)}
 .kpi-n{font-family:var(--ft);font-size:20px;font-weight:800;line-height:1;margin-bottom:3px}
-.kpi-l{font-size:10.5px;color:var(--sm)}
+.kpi-l{font-size:10.5px;color:var(--sm-xfg)}
 .kpi-d{font-size:9.5px;margin-top:2px;font-family:var(--fm)}
 
 .prev-table{width:100%;border-collapse:collapse;font-size:11.5px}
-.prev-table th{padding:7px 10px;background:var(--ink);color:rgba(255,255,255,.7);font-family:var(--fm);
-  font-size:9px;letter-spacing:.07em;text-transform:uppercase;border:1px solid rgba(255,255,255,.04);text-align:right}
+.prev-table th{padding:7px 10px;background:var(--ink-xbg);color:rgba(255,255,255,0.7);font-family:var(--fm);
+  font-size:9px;letter-spacing:.07em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.04);text-align:right}
 .prev-table th:first-child{text-align:left}
-.prev-table td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:right;vertical-align:middle;font-family:var(--fm)}
-.prev-table td:first-child{text-align:left;font-size:12px;color:var(--is);font-family:var(--fb)}
-.prev-table tr:hover td{background:rgba(184,134,42,.025)}
-.prev-table .section-row td{background:rgba(184,134,42,.07);font-weight:700;font-family:var(--ft);
-  font-size:10.5px;color:var(--gold);letter-spacing:.04em;padding:5px 10px}
-.prev-table .total-row td{background:var(--ink);color:#fff;font-weight:700;font-family:var(--ft);font-size:11.5px}
-.prev-table .sub-row td{font-size:11px;color:var(--sm)}
+.prev-table td{padding:8px 10px;border-bottom:1px solid var(--bd-xbd);text-align:right;vertical-align:middle;font-family:var(--fm)}
+.prev-table td:first-child{text-align:left;font-size:12px;color:var(--is-xfg);font-family:var(--fb)}
+.prev-table tr:hover td{background:rgba(226,169,59,0.03)}
+.prev-table .section-row td{background:rgba(226,169,59,0.09);font-weight:700;font-family:var(--ft);
+  font-size:10.5px;color:var(--gold-xfg);letter-spacing:.04em;padding:5px 10px}
+.prev-table .total-row td{background:var(--ink-xbg);color:#FFFFFF;font-weight:700;font-family:var(--ft);font-size:11.5px}
+.prev-table .sub-row td{font-size:11px;color:var(--sm-xfg)}
 
-.chart-bars{display:flex;align-items:flex-end;gap:5px;height:110px;padding:6px 0;border-bottom:1px solid var(--bd)}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:110px;padding:6px 0;border-bottom:1px solid var(--bd-xbd)}
 .chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
 .chart-bar{width:100%;border-radius:3px 3px 0 0;transition:height .45s;min-height:3px;position:relative}
 .chart-bar:hover::after{content:attr(data-val);position:absolute;top:-20px;left:50%;transform:translateX(-50%);
-  background:var(--ink);color:#fff;font-family:var(--fm);font-size:9px;padding:2px 5px;border-radius:3px;white-space:nowrap;z-index:10}
-.chart-label{font-family:var(--fm);font-size:9px;color:var(--sm);text-align:center}
+  background:var(--ink-xbg);color:#FFFFFF;font-family:var(--fm);font-size:9px;padding:2px 5px;border-radius:3px;white-space:nowrap;z-index:10}
+.chart-label{font-family:var(--fm);font-size:9px;color:var(--sm-xfg);text-align:center}
 
 .ratio-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;
-  border-bottom:1px solid var(--bd);font-size:12.5px;gap:8px}
+  border-bottom:1px solid var(--bd-xbd);font-size:12.5px;gap:8px}
 .ratio-row:last-child{border:none}
 .ratio-val{font-family:var(--ft);font-size:15px;font-weight:800;white-space:nowrap}
 .ratio-interp{font-family:var(--fm);font-size:9px;padding:2px 7px;border-radius:100px;white-space:nowrap}
-.ri-ok{background:rgba(26,107,60,.1);color:var(--ok)}
-.ri-warn{background:rgba(192,88,32,.1);color:var(--wn)}
-.ri-bad{background:rgba(185,28,28,.1);color:var(--er)}
-.ri-neutral{background:var(--b2);color:var(--sm)}
+.ri-ok{background:rgba(92,203,146,0.13);color:var(--ok-xfg)}
+.ri-warn{background:rgba(232,156,115,0.13);color:var(--wn-xfg)}
+.ri-bad{background:rgba(234,113,113,0.13);color:var(--er-xfg)}
+.ri-neutral{background:var(--b2-xbg);color:var(--sm-xfg)}
 
-.btn-calc{width:100%;padding:12px;background:var(--gold);color:var(--ink);border:none;
+.btn-calc{width:100%;padding:12px;background:var(--gold-xbg);color:var(--ink-xfg);border:none;
   border-radius:9px;font-family:var(--fb);font-size:13.5px;font-weight:700;cursor:pointer;transition:all .18s}
-.btn-calc:hover{background:var(--gl);transform:translateY(-1px)}
-.btn-export{padding:8px 16px;background:transparent;border:1.5px solid var(--bd);
-  border-radius:7px;font-family:var(--fb);font-size:12px;color:var(--is);cursor:pointer;transition:all .18s}
-.btn-export:hover{border-color:var(--gold);color:var(--gold)}
+.btn-calc:hover{background:var(--gl-xbg);transform:translateY(-1px)}
+.btn-export{padding:8px 16px;background:transparent;border:1.5px solid var(--bd-xbd);
+  border-radius:7px;font-family:var(--fb);font-size:12px;color:var(--is-xfg);cursor:pointer;transition:all .18s}
+.btn-export:hover{border-color:var(--gold-xbd);color:var(--gold-xfg)}
 
 .alert{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:8px;font-size:12.5px;margin-bottom:12px;line-height:1.55}
-.alert-info{background:rgba(30,77,107,.06);border:1px solid rgba(30,77,107,.2);border-left:3px solid var(--ac);color:var(--ac)}
-.alert-ok{background:rgba(26,107,60,.06);border:1px solid rgba(26,107,60,.2);border-left:3px solid var(--ok);color:var(--ok)}
-.alert-warn{background:rgba(192,88,32,.07);border:1px solid rgba(192,88,32,.2);border-left:3px solid var(--wn);color:var(--wn)}
-.alert-err{background:rgba(185,28,28,.07);border:1px solid rgba(185,28,28,.2);border-left:3px solid var(--er);color:var(--er)}
+.alert-info{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.26);border-left:3px solid var(--ac-xbd);color:var(--ac-xfg)}
+.alert-ok{background:rgba(92,203,146,0.08);border:1px solid rgba(92,203,146,0.26);border-left:3px solid var(--ok-xbd);color:var(--ok-xfg)}
+.alert-warn{background:rgba(232,156,115,0.09);border:1px solid rgba(232,156,115,0.26);border-left:3px solid var(--wn-xbd);color:var(--wn-xfg)}
+.alert-err{background:rgba(234,113,113,0.09);border:1px solid rgba(234,113,113,0.26);border-left:3px solid var(--er-xbd);color:var(--er-xfg)}
 
 /* Sensitivity table */
 .sens-table{width:100%;border-collapse:collapse;font-size:11px}
-.sens-table th{padding:6px 8px;background:var(--b2);font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--bd)}
-.sens-table td{padding:7px 8px;border:1px solid var(--bd);text-align:center;font-family:var(--fm)}
-.sens-table td.pivot{background:rgba(184,134,42,.15);font-weight:700}
+.sens-table th{padding:6px 8px;background:var(--b2-xbg);font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--bd-xbd)}
+.sens-table td{padding:7px 8px;border:1px solid var(--bd-xbd);text-align:center;font-family:var(--fm)}
+.sens-table td.pivot{background:rgba(226,169,59,0.2);font-weight:700}
 
 /* Scenario cards */
 .scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
 @media(max-width:900px){.scen-grid{grid-template-columns:1fr}}
-.scen-card{border-radius:13px;padding:18px;border:1px solid var(--bd)}
-.scen-pessimiste{background:rgba(185,28,28,.04);border-color:rgba(185,28,28,.2)}
-.scen-base{background:rgba(184,134,42,.05);border-color:rgba(184,134,42,.3)}
-.scen-optimiste{background:rgba(26,107,60,.04);border-color:rgba(26,107,60,.2)}
+.scen-card{border-radius:13px;padding:18px;border:1px solid var(--bd-xbd)}
+.scen-pessimiste{background:rgba(234,113,113,0.05);border-color:rgba(234,113,113,0.26)}
+.scen-base{background:rgba(226,169,59,0.07);border-color:rgba(226,169,59,0.39)}
+.scen-optimiste{background:rgba(92,203,146,0.05);border-color:rgba(92,203,146,0.26)}
 .scen-title{font-family:var(--ft);font-size:13px;font-weight:800;margin-bottom:2px}
-.scen-sub{font-size:10.5px;color:var(--sm);margin-bottom:12px;font-family:var(--fm)}
-.scen-stat{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:12px}
+.scen-sub{font-size:10.5px;color:var(--sm-xfg);margin-bottom:12px;font-family:var(--fm)}
+.scen-stat{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd-xbd);font-size:12px}
 .scen-stat:last-child{border:none;font-weight:700;padding-top:8px}
 .scen-val{font-family:var(--fm);font-weight:600}
 
 /* Toggle */
-.toggle-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--is)}
+.toggle-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--is-xfg)}
 .toggle{position:relative;width:36px;height:20px;flex-shrink:0}
 .toggle input{opacity:0;width:0;height:0}
-.toggle-slider{position:absolute;inset:0;background:var(--bd);border-radius:20px;cursor:pointer;transition:.2s}
+.toggle-slider{position:absolute;inset:0;background:var(--bd-xbg);border-radius:20px;cursor:pointer;transition:.2s}
 .toggle-slider:before{content:'';position:absolute;height:14px;width:14px;left:3px;bottom:3px;
-  background:white;border-radius:50%;transition:.2s}
-.toggle input:checked + .toggle-slider{background:var(--ok)}
+  background:#16231F;border-radius:50%;transition:.2s}
+.toggle input:checked + .toggle-slider{background:var(--ok-xbg)}
 .toggle input:checked + .toggle-slider:before{transform:translateX(16px)}
 
 /* Progress bar */
-.pbar-wrap{height:6px;background:var(--b2);border-radius:3px;margin:3px 0 8px}
+.pbar-wrap{height:6px;background:var(--b2-xbg);border-radius:3px;margin:3px 0 8px}
 .pbar{height:100%;border-radius:3px;transition:width .5s}
 
 /* IS info badge */
-.is-badge{font-family:var(--fm);font-size:9.5px;background:rgba(30,77,107,.08);color:var(--ac);
-  border:1px solid rgba(30,77,107,.2);padding:3px 8px;border-radius:6px;margin-top:4px;display:inline-block}
+.is-badge{font-family:var(--fm);font-size:9.5px;background:rgba(79,179,169,0.1);color:var(--ac-xfg);
+  border:1px solid rgba(79,179,169,0.26);padding:3px 8px;border-radius:6px;margin-top:4px;display:inline-block}
 
 /* Cashflow chart line */
 .cf-chart{position:relative;height:80px;margin:8px 0}
-.cf-zero{position:absolute;left:0;right:0;border-top:1px dashed rgba(0,0,0,.15)}
+.cf-zero{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,0.14)}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -294,7 +297,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
               <div class="hint">Jours de stock moyen</div>
             </div>
           </div>
-          <div id="bfr_preview" style="font-size:12px;color:var(--sm);font-family:var(--fm)"></div>
+          <div id="bfr_preview" style="font-size:12px;color:var(--sm-xfg);font-family:var(--fm)"></div>
         </div>
 
         <button class="btn-calc" onclick="calcAll()">📊 Actualiser le prévisionnel</button>
@@ -303,19 +306,19 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
       <!-- RÉSULTATS CDR -->
       <div>
         <div class="kpi-grid kpi-grid-4" id="kpiGrid">
-          <div class="kpi-box"><div class="kpi-n" id="k_ca5" style="color:var(--gold)">—</div><div class="kpi-l">CA An 5</div></div>
-          <div class="kpi-box"><div class="kpi-n" id="k_rnc5" style="color:var(--ok)">—</div><div class="kpi-l">Résultat net An 5</div></div>
-          <div class="kpi-box"><div class="kpi-n" id="k_marge5" style="color:var(--ac)">—</div><div class="kpi-l">Marge nette An 5</div></div>
-          <div class="kpi-box"><div class="kpi-n" id="k_pr" style="color:var(--wn)">—</div><div class="kpi-l">Point mort (CA)</div></div>
+          <div class="kpi-box"><div class="kpi-n" id="k_ca5" style="color:var(--gold-xfg)">—</div><div class="kpi-l">CA An 5</div></div>
+          <div class="kpi-box"><div class="kpi-n" id="k_rnc5" style="color:var(--ok-xfg)">—</div><div class="kpi-l">Résultat net An 5</div></div>
+          <div class="kpi-box"><div class="kpi-n" id="k_marge5" style="color:var(--ac-xfg)">—</div><div class="kpi-l">Marge nette An 5</div></div>
+          <div class="kpi-box"><div class="kpi-n" id="k_pr" style="color:var(--wn-xfg)">—</div><div class="kpi-l">Point mort (CA)</div></div>
         </div>
 
         <div class="card">
           <div class="card-title">📊 Évolution CA &amp; Résultat net</div>
           <div class="chart-bars" id="chartBars"></div>
           <div style="display:flex;gap:14px;margin-top:7px;font-family:var(--fm);font-size:9.5px">
-            <span><span style="display:inline-block;width:9px;height:9px;background:var(--gold);border-radius:2px;margin-right:3px"></span>CA</span>
-            <span><span style="display:inline-block;width:9px;height:9px;background:var(--ok);border-radius:2px;margin-right:3px"></span>Résultat net</span>
-            <span><span style="display:inline-block;width:9px;height:9px;background:var(--ac);border-radius:2px;margin-right:3px"></span>EBITDA</span>
+            <span><span style="display:inline-block;width:9px;height:9px;background:var(--gold-xbg);border-radius:2px;margin-right:3px"></span>CA</span>
+            <span><span style="display:inline-block;width:9px;height:9px;background:var(--ok-xbg);border-radius:2px;margin-right:3px"></span>Résultat net</span>
+            <span><span style="display:inline-block;width:9px;height:9px;background:var(--ac-xbg);border-radius:2px;margin-right:3px"></span>EBITDA</span>
           </div>
         </div>
 
@@ -425,7 +428,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
             <input type="number" id="van_taux" value="12" step="0.5" min="1" oninput="calcVAN()">
             <div class="hint" id="wacc_hint">WACC sectoriel recommandé Maroc — voir ci-dessous</div>
           </div>
-          <div id="wacc_suggest" style="font-size:11px;color:var(--sm);margin-bottom:10px;padding:8px;background:var(--b2);border-radius:7px;font-family:var(--fm)"></div>
+          <div id="wacc_suggest" style="font-size:11px;color:var(--sm-xfg);margin-bottom:10px;padding:8px;background:var(--b2-xbg);border-radius:7px;font-family:var(--fm)"></div>
           <div class="fg"><label>Valeur résiduelle à fin période (MAD)</label>
             <input type="number" id="van_residuel" value="0" oninput="calcVAN()">
             <div class="hint">Valeur de revente actifs — 0 si actifs conservés</div>
@@ -442,7 +445,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 
         <div class="card">
           <div class="card-title">📊 Analyse de sensibilité VAN</div>
-          <p style="font-size:12px;color:var(--sm);margin-bottom:10px">VAN pour différentes combinaisons CA × WACC</p>
+          <p style="font-size:12px;color:var(--sm-xfg);margin-bottom:10px">VAN pour différentes combinaisons CA × WACC</p>
           <div id="sensTable"></div>
         </div>
       </div>
@@ -453,7 +456,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
         <div class="card">
           <div class="card-title">📈 Cash-flows cumulés</div>
           <div class="chart-bars" id="cfCumulChart" style="height:130px"></div>
-          <div style="font-size:10px;color:var(--sm);margin-top:6px;font-family:var(--fm)" id="cfLegend"></div>
+          <div style="font-size:10px;color:var(--sm-xfg);margin-top:6px;font-family:var(--fm)" id="cfLegend"></div>
         </div>
       </div>
     </div>
@@ -687,9 +690,9 @@ function calcPrev() {
   document.getElementById('chartBars').innerHTML = data.map(d => `
     <div class="chart-bar-wrap">
       <div style="flex:1;display:flex;align-items:flex-end;gap:1px;width:100%">
-        <div class="chart-bar" style="flex:1.2;height:${(d.ca/maxVal)*100}%;background:linear-gradient(180deg,var(--gl),var(--gold))" data-val="${fmtFull(d.ca)}"></div>
-        <div class="chart-bar" style="flex:1;height:${(Math.abs(d.ebitda)/maxVal)*100}%;background:${d.ebitda>=0?'linear-gradient(180deg,#7DD3FC,var(--ac))':'var(--wn)'}" data-val="${fmtFull(d.ebitda)}"></div>
-        <div class="chart-bar" style="flex:1;height:${(Math.abs(d.rn)/maxVal)*100}%;background:${d.rn>=0?'linear-gradient(180deg,#4ADE80,var(--ok))':'var(--er)'}" data-val="${fmtFull(d.rn)}"></div>
+        <div class="chart-bar" style="flex:1.2;height:${(d.ca/maxVal)*100}%;background:linear-gradient(180deg,var(--gl-xbg),var(--gold-xbg))" data-val="${fmtFull(d.ca)}"></div>
+        <div class="chart-bar" style="flex:1;height:${(Math.abs(d.ebitda)/maxVal)*100}%;background:${d.ebitda>=0?'linear-gradient(180deg,#225B77,var(--ac-xbg))':'var(--wn-xbg)'}" data-val="${fmtFull(d.ebitda)}"></div>
+        <div class="chart-bar" style="flex:1;height:${(Math.abs(d.rn)/maxVal)*100}%;background:${d.rn>=0?'linear-gradient(180deg,#227741,var(--ok-xbg))':'var(--er-xbg)'}" data-val="${fmtFull(d.rn)}"></div>
       </div>
       <div class="chart-label">An ${d.y}</div>
     </div>`).join('');
@@ -711,11 +714,11 @@ function calcPrev() {
     { key:'cashflowSimple', label:'↳ Cash-flow opérationnel', sub:true },
   ];
   const tableBody = rows_def.map(r => {
-    const cls = r.bold ? 'font-weight:700' : (r.sub ? 'color:var(--sm);font-size:11px' : '');
+    const cls = r.bold ? 'font-weight:700' : (r.sub ? 'color:var(--sm-xfg);font-size:11px' : '');
     const cells = data.map(d => {
       let val = d[r.key] !== undefined ? d[r.key] : 0;
       const sign = r.neg ? '' : '';
-      const color = r.color ? (val >= 0 ? 'var(--ok)' : 'var(--er)') : '';
+      const color = r.color ? (val >= 0 ? 'var(--ok-xfg)' : 'var(--er-xfg)') : '';
       const prefix = (r.neg && val > 0) ? '-' : '';
       return `<td style="color:${color};${r.bold?'font-weight:700':''}">${prefix}${fmt(Math.abs(val))}</td>`;
     }).join('');
@@ -777,20 +780,20 @@ function calcFinancement() {
   document.getElementById('finRows').innerHTML = `
     <div class="ratio-row"><span>Apport personnel / fonds propres</span><strong>${fmtFull(fonds)}</strong></div>
     <div class="ratio-row"><span>Emprunt bancaire</span><strong>${fmtFull(emprunt)}</strong></div>
-    <div class="ratio-row"><span>Aides &amp; subventions</span><strong style="color:var(--ok)">${fmtFull(aides)}</strong></div>
+    <div class="ratio-row"><span>Aides &amp; subventions</span><strong style="color:var(--ok-xfg)">${fmtFull(aides)}</strong></div>
     ${leasing>0?`<div class="ratio-row"><span>Crédit-bail</span><strong>${fmtFull(leasing)}</strong></div>`:''}
-    <div class="ratio-row" style="font-weight:700;border-top:2px solid var(--bd);padding-top:12px">
+    <div class="ratio-row" style="font-weight:700;border-top:2px solid var(--bd-xbd);padding-top:12px">
       <span>Total financement</span>
-      <span style="font-family:var(--ft);font-size:17px;color:var(--gold)">${fmtFull(total)}</span>
+      <span style="font-family:var(--ft);font-size:17px;color:var(--gold-xfg)">${fmtFull(total)}</span>
     </div>
     ${total < inv
       ? `<div class="alert alert-warn" style="margin-top:10px">⚠ Besoin non couvert : <strong>${fmtFull(inv - total)}</strong></div>`
       : `<div class="alert alert-ok" style="margin-top:10px">✓ Financement complet. Excédent : <strong>${fmtFull(total - inv)}</strong></div>`}
-    <div style="margin-top:10px;font-size:12.5px;color:var(--is);padding:10px;background:var(--b2);border-radius:8px">
+    <div style="margin-top:10px;font-size:12.5px;color:var(--is-xfg);padding:10px;background:var(--b2-xbg);border-radius:8px">
       <strong>Autonomie financière :</strong> ${pct(fonds/total*100)}
-      — ${fonds/total > 0.3 ? '<span style="color:var(--ok)">✓ Conforme exigence bancaire (> 30%)</span>' : '<span style="color:var(--er)">⚠ Sous le minimum bancaire (30%)</span>'}
+      — ${fonds/total > 0.3 ? '<span style="color:var(--ok-xfg)">✓ Conforme exigence bancaire (> 30%)</span>' : '<span style="color:var(--er-xfg)">⚠ Sous le minimum bancaire (30%)</span>'}
     </div>
-    ${amort.annuite>0 ? `<div style="margin-top:8px;font-size:12px;color:var(--sm);font-family:var(--fm)">Annuité emprunt : <strong>${fmtFull(amort.annuite)}/an</strong> · Intérêts An 1 : <strong>${fmtFull(amort.interets[0] || 0)}</strong></div>` : ''}`;
+    ${amort.annuite>0 ? `<div style="margin-top:8px;font-size:12px;color:var(--sm-xfg);font-family:var(--fm)">Annuité emprunt : <strong>${fmtFull(amort.annuite)}/an</strong> · Intérêts An 1 : <strong>${fmtFull(amort.interets[0] || 0)}</strong></div>` : ''}`;
 
   // Tableau amortissement
   document.getElementById('amortTitle').textContent =
@@ -799,11 +802,11 @@ function calcFinancement() {
   if (emprunt > 0 && taux > 0) {
     const rows = amort.rows.map(r => {
       const isGrace = r.princ === 0 && r.an <= differe;
-      return `<tr ${isGrace ? 'style="background:rgba(192,88,32,.04)"' : ''}>
+      return `<tr ${isGrace ? 'style="background:rgba(232,156,115,0.05)"' : ''}>
         <td style="font-family:var(--fm)">${r.an}${isGrace?' 🔄':''}</td>
         <td style="font-family:var(--fm)">${fmtFull(r.annuite)}</td>
-        <td style="font-family:var(--fm);color:var(--er)">${fmtFull(r.int)}</td>
-        <td style="font-family:var(--fm);color:var(--ok)">${fmtFull(r.princ)}</td>
+        <td style="font-family:var(--fm);color:var(--er-xfg)">${fmtFull(r.int)}</td>
+        <td style="font-family:var(--fm);color:var(--ok-xfg)">${fmtFull(r.princ)}</td>
         <td style="font-family:var(--fm)">${fmtFull(r.solde)}</td>
       </tr>`;
     }).join('');
@@ -812,9 +815,9 @@ function calcFinancement() {
         <thead><tr><th style="text-align:left">An</th><th>Annuité</th><th>Intérêts</th><th>Capital</th><th>Solde</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
-      ${differe>0?'<div style="font-size:10px;color:var(--wn);margin-top:6px;font-family:var(--fm)">🔄 Années en différé : intérêts seuls (pas de remboursement capital)</div>':''}`;
+      ${differe>0?'<div style="font-size:10px;color:var(--wn-xfg);margin-top:6px;font-family:var(--fm)">🔄 Années en différé : intérêts seuls (pas de remboursement capital)</div>':''}`;
   } else {
-    document.getElementById('amortRows').innerHTML = '<div style="font-size:12px;color:var(--sm)">Entrez un emprunt et un taux pour générer le tableau.</div>';
+    document.getElementById('amortRows').innerHTML = '<div style="font-size:12px;color:var(--sm-xfg)">Entrez un emprunt et un taux pour générer le tableau.</div>';
   }
 }
 
@@ -841,25 +844,25 @@ function renderRatios(data) {
 
     return `
       <div class="card">
-        <div class="card-title" style="color:var(--gold)">An ${d.y} — CA ${fmtFull(d.ca)}</div>
+        <div class="card-title" style="color:var(--gold-xfg)">An ${d.y} — CA ${fmtFull(d.ca)}</div>
         <div class="ratio-row">
           <span>Taux de marge brute</span>
           <div style="display:flex;align-items:center;gap:8px">
-            <span class="ratio-val" style="color:${margin_brute>30?'var(--ok)':'var(--wn)'}">${pct(margin_brute)}</span>
+            <span class="ratio-val" style="color:${margin_brute>30?'var(--ok-xfg)':'var(--wn-xfg)'}">${pct(margin_brute)}</span>
             <span class="ratio-interp ${margin_brute>40?'ri-ok':margin_brute>25?'ri-warn':'ri-bad'}">${margin_brute>40?'Excellent':margin_brute>25?'Correct':'Faible'}</span>
           </div>
         </div>
         <div class="ratio-row">
           <span>Marge EBITDA</span>
           <div style="display:flex;align-items:center;gap:8px">
-            <span class="ratio-val" style="color:${d.ebitda>0?'var(--ok)':'var(--er)'}">${pct(ebitda_margin)}</span>
+            <span class="ratio-val" style="color:${d.ebitda>0?'var(--ok-xfg)':'var(--er-xfg)'}">${pct(ebitda_margin)}</span>
             <span class="ratio-interp ${ebitda_margin>20?'ri-ok':ebitda_margin>10?'ri-warn':'ri-bad'}">${ebitda_margin>20?'Très bon':ebitda_margin>10?'Moyen':'Insuffisant'}</span>
           </div>
         </div>
         <div class="ratio-row">
           <span>Marge nette</span>
           <div style="display:flex;align-items:center;gap:8px">
-            <span class="ratio-val" style="color:${marge_nette>0?'var(--ok)':'var(--er)'}">${pct(marge_nette)}</span>
+            <span class="ratio-val" style="color:${marge_nette>0?'var(--ok-xfg)':'var(--er-xfg)'}">${pct(marge_nette)}</span>
             <span class="ratio-interp ${marge_nette>10?'ri-ok':marge_nette>3?'ri-warn':'ri-bad'}">${marge_nette>10?'Excellent':marge_nette>3?'Acceptable':marge_nette<0?'Déficit':'Faible'}</span>
           </div>
         </div>
@@ -874,7 +877,7 @@ function renderRatios(data) {
         <div class="ratio-row">
           <span>DSCR — Couverture dette (annuité: ${fmt(annuite)})</span>
           <div style="display:flex;align-items:center;gap:8px">
-            <span class="ratio-val" style="color:${dscr>=1.25?'var(--ok)':'var(--er)'}">${dscr ? dscr.toFixed(2) : 'N/A'}</span>
+            <span class="ratio-val" style="color:${dscr>=1.25?'var(--ok-xfg)':'var(--er-xfg)'}">${dscr ? dscr.toFixed(2) : 'N/A'}</span>
             ${dscrBadge}
           </div>
         </div>` : ''}
@@ -891,9 +894,9 @@ function renderRatios(data) {
         </div>
         <div class="ratio-row">
           <span>FCF libre</span>
-          <span class="ratio-val" style="color:${d.cashflow>=0?'var(--ok)':'var(--er)'}; font-size:14px">${fmtFull(d.cashflow)}</span>
+          <span class="ratio-val" style="color:${d.cashflow>=0?'var(--ok-xfg)':'var(--er-xfg)'}; font-size:14px">${fmtFull(d.cashflow)}</span>
         </div>
-        <div class="pbar-wrap"><div class="pbar" style="width:${Math.min(100,Math.max(0,margin_brute))}%;background:${margin_brute>30?'var(--ok)':'var(--er)'}"></div></div>
+        <div class="pbar-wrap"><div class="pbar" style="width:${Math.min(100,Math.max(0,margin_brute))}%;background:${margin_brute>30?'var(--ok-xbg)':'var(--er-xbg)'}"></div></div>
       </div>`;
   }).join('');
 
@@ -917,14 +920,14 @@ function renderBankIndicators(data) {
     <div class="ratio-row">
       <span>Autonomie financière</span>
       <div style="display:flex;gap:8px;align-items:center">
-        <span class="ratio-val" style="color:${autonomie>=30?'var(--ok)':'var(--er)'}">${pct(autonomie)}</span>
+        <span class="ratio-val" style="color:${autonomie>=30?'var(--ok-xfg)':'var(--er-xfg)'}">${pct(autonomie)}</span>
         <span class="ratio-interp ${autonomie>=40?'ri-ok':autonomie>=30?'ri-warn':'ri-bad'}">${autonomie>=40?'Excellent':autonomie>=30?'Conforme':'< 30% min'}</span>
       </div>
     </div>
     <div class="ratio-row">
       <span>DSCR An 1 (seuil min : 1.25)</span>
       <div style="display:flex;gap:8px;align-items:center">
-        <span class="ratio-val" style="color:${dscr_an1>=1.25?'var(--ok)':'var(--er)'}">${dscr_an1 ? dscr_an1.toFixed(2) : 'N/A'}</span>
+        <span class="ratio-val" style="color:${dscr_an1>=1.25?'var(--ok-xfg)':'var(--er-xfg)'}">${dscr_an1 ? dscr_an1.toFixed(2) : 'N/A'}</span>
         <span class="ratio-interp ${dscr_an1>=1.5?'ri-ok':dscr_an1>=1.25?'ri-warn':'ri-bad'}">${dscr_an1>=1.5?'Bancable':dscr_an1>=1.25?'Limite':'Insuffisant'}</span>
       </div>
     </div>
@@ -988,14 +991,14 @@ function calcVAN() {
     <div class="ratio-row">
       <span>Valeur Actuelle Nette (VAN)</span>
       <div style="display:flex;gap:8px;align-items:center">
-        <span class="ratio-val" style="color:${vanOk?'var(--ok)':'var(--er)'}">${fmtFull(van)}</span>
+        <span class="ratio-val" style="color:${vanOk?'var(--ok-xfg)':'var(--er-xfg)'}">${fmtFull(van)}</span>
         <span class="ratio-interp ${vanOk?'ri-ok':'ri-bad'}">${vanOk?'Projet rentable':'Non rentable'}</span>
       </div>
     </div>
     <div class="ratio-row">
       <span>TRI (Taux Rentabilité Interne)</span>
       <div style="display:flex;gap:8px;align-items:center">
-        <span class="ratio-val" style="color:${triOk?'var(--ok)':'var(--er)'}">${pct(tri*100)}</span>
+        <span class="ratio-val" style="color:${triOk?'var(--ok-xfg)':'var(--er-xfg)'}">${pct(tri*100)}</span>
         <span class="ratio-interp ${tri>seuil_invest?'ri-ok':tri>tauxA?'ri-warn':'ri-bad'}">${tri>seuil_invest?'Excellent > 15%':tri>tauxA?'> WACC':'< WACC'}</span>
       </div>
     </div>
@@ -1014,7 +1017,7 @@ function calcVAN() {
       <span>Investissement total (CAPEX + BFR)</span>
       <span class="ratio-val" style="font-size:13px">${fmtFull(invest)}</span>
     </div>
-    <div style="margin-top:14px;padding:12px;background:${vanOk?'rgba(26,107,60,.06)':'rgba(185,28,28,.06)'};border-radius:9px;border:1px solid ${vanOk?'rgba(26,107,60,.2)':'rgba(185,28,28,.2)'};font-size:13px;color:${vanOk?'var(--ok)':'var(--er)'}">
+    <div style="margin-top:14px;padding:12px;background:${vanOk?'rgba(92,203,146,0.08)':'rgba(234,113,113,0.08)'};border-radius:9px;border:1px solid ${vanOk?'rgba(92,203,146,0.26)':'rgba(234,113,113,0.26)'};font-size:13px;color:${vanOk?'var(--ok-xfg)':'var(--er-xfg)'}">
       ${vanOk
         ? `✓ <strong>Projet viable.</strong> VAN positive de ${fmtFull(van)} — création de valeur effective. TRI ${pct(tri*100)} ${tri>seuil_invest?'> seuil Invest-Ready de 15%.':'> WACC mais sous le seuil recommandé de 15%.'}`
         : `⚠ <strong>Rentabilité insuffisante.</strong> VAN négative. Revoyez le CA cible, les charges ou le montage financier.`}
@@ -1034,7 +1037,7 @@ function calcVAN() {
         const isNeg = c < 0;
         return `<div class="chart-bar-wrap">
           <div style="flex:1;display:flex;align-items:${isNeg?'flex-start':'flex-end'};width:100%;height:100%">
-            <div class="chart-bar" style="height:${h}%;width:100%;background:${isNeg?'var(--er)':'linear-gradient(180deg,#4ADE80,var(--ok))'};border-radius:3px" data-val="${fmtFull(c)}"></div>
+            <div class="chart-bar" style="height:${h}%;width:100%;background:${isNeg?'var(--er-xbg)':'linear-gradient(180deg,#227741,var(--ok-xbg))'};border-radius:3px" data-val="${fmtFull(c)}"></div>
           </div>
           <div class="chart-label">An ${i+1}</div>
         </div>`;
@@ -1060,14 +1063,14 @@ function renderSensTable(invest, baseFlux, tauxBase) {
       const t = wacc / 100;
       const van = adjFlux.reduce((s,f,i) => s + f/Math.pow(1+t,i+1), 0) - invest;
       const isPivot = caVar === 0 && Math.abs(wacc - tauxBase*100) < 0.1;
-      return `<td class="${isPivot?'pivot':''}" style="color:${van>0?'var(--ok)':'var(--er)'}">${fmt(van/1e6)}M</td>`;
+      return `<td class="${isPivot?'pivot':''}" style="color:${van>0?'var(--ok-xfg)':'var(--er-xfg)'}">${fmt(van/1e6)}M</td>`;
     }).join('');
     return `<tr><td style="font-family:var(--fb);font-weight:600">${caVar>0?'+':''}${caVar}% CA</td>${cells}</tr>`;
   }).join('');
 
   document.getElementById('sensTable').innerHTML =
     `<table class="sens-table"><thead>${th}</thead><tbody>${rows}</tbody></table>
-     <div style="font-size:10px;color:var(--sm);margin-top:6px;font-family:var(--fm)">🟡 = scénario base · Vert = VAN positive · Rouge = VAN négative</div>`;
+     <div style="font-size:10px;color:var(--sm-xfg);margin-top:6px;font-family:var(--fm)">🟡 = scénario base · Vert = VAN positive · Rouge = VAN négative</div>`;
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1140,12 +1143,12 @@ function calcScenarios() {
       <div class="scen-title">${r.icon} ${r.label}</div>
       <div class="scen-sub">${r.sub}</div>
       <div class="scen-stat"><span>CA An ${horizon}</span><span class="scen-val">${fmtFull(r.ca_adj)}</span></div>
-      <div class="scen-stat"><span>Résultat Net An ${horizon}</span><span class="scen-val" style="color:${r.rn_adj>=0?'var(--ok)':'var(--er)'}">${fmtFull(r.rn_adj)}</span></div>
+      <div class="scen-stat"><span>Résultat Net An ${horizon}</span><span class="scen-val" style="color:${r.rn_adj>=0?'var(--ok-xfg)':'var(--er-xfg)'}">${fmtFull(r.rn_adj)}</span></div>
       <div class="scen-stat"><span>Marge nette An ${horizon}</span><span class="scen-val">${pct(r.marge_adj)}</span></div>
-      <div class="scen-stat"><span>VAN</span><span class="scen-val" style="color:${r.van>0?'var(--ok)':'var(--er)'}">${fmtFull(r.van)}</span></div>
-      <div class="scen-stat"><span>TRI</span><span class="scen-val" style="color:${r.tri>wacc?'var(--ok)':'var(--er)'}">${pct(r.tri*100)}</span></div>
+      <div class="scen-stat"><span>VAN</span><span class="scen-val" style="color:${r.van>0?'var(--ok-xfg)':'var(--er-xfg)'}">${fmtFull(r.van)}</span></div>
+      <div class="scen-stat"><span>TRI</span><span class="scen-val" style="color:${r.tri>wacc?'var(--ok-xfg)':'var(--er-xfg)'}">${pct(r.tri*100)}</span></div>
       <div class="scen-stat"><span>Payback</span><span class="scen-val">${r.payback ? `An ${r.payback}` : '> horizon'}</span></div>
-      ${r.dscr_an1 !== null ? `<div class="scen-stat"><span>DSCR An 1</span><span class="scen-val" style="color:${r.dscr_an1>=1.25?'var(--ok)':'var(--er)'}">${r.dscr_an1.toFixed(2)}</span></div>` : ''}
+      ${r.dscr_an1 !== null ? `<div class="scen-stat"><span>DSCR An 1</span><span class="scen-val" style="color:${r.dscr_an1>=1.25?'var(--ok-xfg)':'var(--er-xfg)'}">${r.dscr_an1.toFixed(2)}</span></div>` : ''}
     </div>`).join('');
 
   // Tableau comparatif
@@ -1155,10 +1158,10 @@ function calcScenarios() {
       <thead><tr><th>Indicateur</th>${results.map(r=>`<th>${r.label}</th>`).join('')}</tr></thead>
       <tbody>
         <tr><td>CA An ${horizon}</td>${results.map(r=>`<td>${fmt(r.ca_adj)}</td>`).join('')}</tr>
-        <tr><td>Résultat Net An ${horizon}</td>${results.map(r=>`<td style="color:${r.rn_adj>=0?'var(--ok)':'var(--er)'}">${fmt(r.rn_adj)}</td>`).join('')}</tr>
+        <tr><td>Résultat Net An ${horizon}</td>${results.map(r=>`<td style="color:${r.rn_adj>=0?'var(--ok-xfg)':'var(--er-xfg)'}">${fmt(r.rn_adj)}</td>`).join('')}</tr>
         <tr><td>Marge nette</td>${results.map(r=>`<td>${pct(r.marge_adj)}</td>`).join('')}</tr>
-        <tr><td>VAN</td>${results.map(r=>`<td style="color:${r.van>0?'var(--ok)':'var(--er)'}">${fmt(r.van/1e6)}M</td>`).join('')}</tr>
-        <tr><td>TRI</td>${results.map(r=>`<td style="color:${r.tri>wacc?'var(--ok)':'var(--er)'}">${pct(r.tri*100)}</td>`).join('')}</tr>
+        <tr><td>VAN</td>${results.map(r=>`<td style="color:${r.van>0?'var(--ok-xfg)':'var(--er-xfg)'}">${fmt(r.van/1e6)}M</td>`).join('')}</tr>
+        <tr><td>TRI</td>${results.map(r=>`<td style="color:${r.tri>wacc?'var(--ok-xfg)':'var(--er-xfg)'}">${pct(r.tri*100)}</td>`).join('')}</tr>
         <tr><td>Payback</td>${results.map(r=>`<td>${r.payback?`An ${r.payback}`:'> horizon'}</td>`).join('')}</tr>
       </tbody>
     </table>`;
@@ -1208,13 +1211,13 @@ function showIsDetail() {
     const tis = document.getElementById('p_tis').value;
     const html = isDetailData.map(d => {
       if (tis !== 'progressif') {
-        return `<div style="font-family:var(--fm);font-size:11.5px;padding:6px 0;border-bottom:1px solid var(--bd)">
+        return `<div style="font-family:var(--fm);font-size:11.5px;padding:6px 0;border-bottom:1px solid var(--bd-xbd)">
           An ${d.y} · EBT: ${fmtFull(d.ebt)} · IS (${tis}%): ${fmtFull(d.impot)} · Taux effectif: ${pct(d.taux_eff)}</div>`;
       }
       const t1 = Math.min(d.ebt, 300000)*0.10;
       const t2 = d.ebt > 300000 ? Math.min(d.ebt-300000, 700000)*0.20 : 0;
       const t3 = d.ebt > 1000000 ? (d.ebt-1000000)*0.35 : 0;
-      return `<div style="font-family:var(--fm);font-size:11.5px;padding:8px 0;border-bottom:1px solid var(--bd)">
+      return `<div style="font-family:var(--fm);font-size:11.5px;padding:8px 0;border-bottom:1px solid var(--bd-xbd)">
         <strong>An ${d.y}</strong> · EBT: ${fmtFull(d.ebt)}<br>
         Tranche 1 (≤300k × 10%) : ${fmtFull(t1)} |
         Tranche 2 (300k–1M × 20%) : ${fmtFull(t2)} |

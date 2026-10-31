@@ -4,24 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InvestBot IA � Smart-Invest.ia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* -- DESIGN SYSTEM ------------------------------- */
 :root {
-  --gold: #B8862A;
-  --gold-light: #F0C460;
-  --gold-pale: #FBF3DE;
-  --ink: #0E0E0C;
-  --ink-mid: #2A2A24;
-  --ink-soft: #4A4A40;
-  --smoke: #7A7A70;
-  --bg: #F7F6F1;
-  --bg2: #EFEDE6;
-  --white: #FFFFFE;
-  --accent: #1E4D6B;
-  --success: #1A6B3C;
-  --error: #8B1A1A;
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;
+  --gold-light:#E2A93B;--gold-light-xbg:#1D6A64;--gold-light-xfg:#E2A93B;--gold-light-xbd:#E2A93B;
+  --gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#E2A93B;--gold-pale-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;
+  --ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;
+  --ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;
+  --smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;
+  --bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;
+  --white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;
+  --accent:#4FB3A9;--accent-xbg:#0F4C4A;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;
+  --success:#5CCB92;--success-xbg:#1F7A4D;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
+  --error:#E57676;--error-xbg:#891A1A;--error-xfg:#E57676;--error-xbd:#DB3E3E;
   --sidebar-w: 280px;
   --header-h: 52px;
 }
@@ -29,9 +27,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Space Grotesk', sans-serif;
-  background: var(--bg);
-  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg-xbg);
+  color: var(--ink-xfg);
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -41,7 +39,7 @@ body {
 /* -- HEADER -------------------------------------- */
 .header {
   height: var(--header-h);
-  background: var(--ink);
+  background: var(--ink-xbg);
   display: flex;
   align-items: center;
   padding: 0 20px;
@@ -51,18 +49,18 @@ body {
 }
 
 .header-logo {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
   font-size: 17px;
-  color: var(--white);
+  color: var(--white-xfg);
   letter-spacing: -0.3px;
 }
-.header-logo span { color: var(--gold-light); }
-.header-logo em { font-style: normal; color: var(--smoke); font-size: 13px; font-weight: 400; font-family: 'Space Grotesk'; }
+.header-logo span { color: var(--gold-light-xfg); }
+.header-logo em { font-style: normal; color: var(--smoke-xfg); font-size: 13px; font-weight: 400; font-family: 'IBM Plex Sans'; }
 
 .header-badge {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--gold-xbg);
+  color: var(--ink-xfg);
   font-size: 10px;
   font-weight: 600;
   font-family: 'JetBrains Mono';
@@ -75,17 +73,17 @@ body {
 
 .header-quota {
   font-size: 12px;
-  color: var(--smoke);
+  color: var(--smoke-xfg);
   font-family: 'JetBrains Mono';
 }
-.header-quota strong { color: var(--gold-light); }
+.header-quota strong { color: var(--gold-light-xfg); }
 
 .hamburger {
   display: none;
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--white);
+  color: var(--white-xfg);
   padding: 4px;
 }
 
@@ -99,7 +97,7 @@ body {
 /* -- SIDEBAR ------------------------------------- */
 .sidebar {
   width: var(--sidebar-w);
-  background: var(--ink-mid);
+  background: var(--ink-mid-xbg);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -114,7 +112,7 @@ body {
 .sidebar-label {
   font-size: 10px;
   font-family: 'JetBrains Mono';
-  color: var(--smoke);
+  color: var(--smoke-xfg);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 8px;
@@ -134,7 +132,7 @@ body {
   border-radius: 6px;
   padding: 8px 12px;
   color: rgba(255,255,255,0.6);
-  font-family: 'Space Grotesk';
+  font-family: 'IBM Plex Sans';
   font-size: 13px;
   cursor: pointer;
   text-align: left;
@@ -143,11 +141,11 @@ body {
   align-items: center;
   gap: 8px;
 }
-.profil-btn:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+.profil-btn:hover { background: rgba(255,255,255,0.08); color: var(--white-xfg); }
 .profil-btn.active {
-  background: rgba(184,134,42,0.2);
-  border-color: var(--gold);
-  color: var(--gold-light);
+  background: rgba(226,169,59,0.26);
+  border-color: var(--gold-xbd);
+  color: var(--gold-light-xfg);
 }
 .profil-btn .profil-icon { font-size: 14px; width: 18px; text-align: center; }
 
@@ -171,8 +169,8 @@ body {
   transition: all 0.15s;
 }
 .lang-btn.active {
-  background: rgba(30,77,107,0.4);
-  border-color: var(--accent);
+  background: rgba(15,76,74,0.4);
+  border-color: var(--accent-xbd);
   color: #7BB8D8;
 }
 
@@ -191,7 +189,7 @@ body {
   padding: 7px 10px;
   color: rgba(255,255,255,0.5);
   font-size: 11.5px;
-  font-family: 'Space Grotesk';
+  font-family: 'IBM Plex Sans';
   line-height: 1.4;
   cursor: pointer;
   text-align: left;
@@ -218,7 +216,7 @@ body {
 }
 .hist-item {
   font-size: 11px;
-  color: var(--smoke);
+  color: var(--smoke-xfg);
   padding: 5px 8px;
   border-radius: 4px;
   cursor: pointer;
@@ -242,14 +240,14 @@ body {
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 6px;
   padding: 7px 10px;
-  color: var(--white);
+  color: var(--white-xfg);
   font-size: 11px;
   font-family: 'JetBrains Mono';
   outline: none;
 }
 .api-input::placeholder { color: rgba(255,255,255,0.25); }
-.api-input:focus { border-color: var(--gold); }
-.api-note { font-size: 10px; color: var(--smoke); margin-top: 5px; line-height: 1.4; }
+.api-input:focus { border-color: var(--gold-xbd); }
+.api-note { font-size: 10px; color: var(--smoke-xfg); margin-top: 5px; line-height: 1.4; }
 
 /* -- CHAT ZONE ----------------------------------- */
 .chat-zone {
@@ -257,13 +255,13 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--bg-xbg);
 }
 
 .chat-header {
   padding: 12px 20px;
-  background: var(--white);
-  border-bottom: 1px solid rgba(0,0,0,0.07);
+  background: var(--white-xbg);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -271,29 +269,29 @@ body {
 }
 
 .chat-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
   font-size: 15px;
-  color: var(--ink);
+  color: var(--ink-xfg);
 }
 .chat-model-badge {
-  background: var(--gold-pale);
-  color: var(--gold);
+  background: var(--gold-pale-xbg);
+  color: var(--gold-xfg);
   font-size: 10px;
   font-family: 'JetBrains Mono';
   font-weight: 500;
   padding: 2px 8px;
   border-radius: 3px;
-  border: 1px solid rgba(184,134,42,0.3);
+  border: 1px solid rgba(226,169,59,0.39);
 }
 .chat-status {
   margin-left: auto;
   width: 8px; height: 8px;
   border-radius: 50%;
-  background: var(--success);
+  background: var(--success-xbg);
 }
-.chat-status.loading { background: var(--gold); animation: pulse 1s infinite; }
-.chat-status.error { background: var(--error); }
+.chat-status.loading { background: var(--gold-xbg); animation: pulse 1s infinite; }
+.chat-status.error { background: var(--error-xbg); }
 
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 
@@ -316,27 +314,27 @@ body {
 }
 .welcome-icon {
   width: 56px; height: 56px;
-  background: var(--ink);
+  background: var(--ink-xbg);
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 16px;
-  font-family: 'Syne';
+  font-family: 'Bricolage Grotesque';
   font-weight: 800;
   font-size: 18px;
-  color: var(--gold-light);
+  color: var(--gold-light-xfg);
 }
 .welcome h2 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
   font-size: 22px;
-  color: var(--ink);
+  color: var(--ink-xfg);
   margin-bottom: 8px;
 }
 .welcome p {
   font-size: 14px;
-  color: var(--ink-soft);
+  color: var(--ink-soft-xfg);
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -347,20 +345,20 @@ body {
   text-align: left;
 }
 .welcome-ex {
-  background: var(--white);
-  border: 1px solid rgba(0,0,0,0.08);
+  background: var(--white-xbg);
+  border: 1px solid rgba(255,255,255,0.07);
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 13px;
-  color: var(--ink-soft);
+  color: var(--ink-soft-xfg);
   cursor: pointer;
   transition: all 0.15s;
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.welcome-ex:hover { border-color: var(--gold); color: var(--ink); background: var(--gold-pale); }
-.welcome-ex-icon { color: var(--gold); font-size: 16px; flex-shrink: 0; }
+.welcome-ex:hover { border-color: var(--gold-xbd); color: var(--ink-xfg); background: var(--gold-pale-xbg); }
+.welcome-ex-icon { color: var(--gold-xfg); font-size: 16px; flex-shrink: 0; }
 
 /* Message bubbles */
 .msg {
@@ -384,12 +382,12 @@ body {
   flex-shrink: 0;
 }
 .msg.assistant .msg-avatar {
-  background: var(--ink);
-  color: var(--gold-light);
+  background: var(--ink-xbg);
+  color: var(--gold-light-xfg);
 }
 .msg.user .msg-avatar {
-  background: var(--accent);
-  color: var(--white);
+  background: var(--accent-xbg);
+  color: var(--white-xfg);
   font-size: 11px;
 }
 
@@ -402,14 +400,14 @@ body {
   line-height: 1.7;
 }
 .msg.assistant .msg-bubble {
-  background: var(--white);
-  border: 1px solid rgba(0,0,0,0.07);
+  background: var(--white-xbg);
+  border: 1px solid rgba(255,255,255,0.06);
   border-radius: 12px 12px 12px 3px;
-  color: var(--ink);
+  color: var(--ink-xfg);
 }
 .msg.user .msg-bubble {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--ink-xbg);
+  color: var(--white-xfg);
   border-radius: 12px 12px 3px 12px;
 }
 
@@ -417,9 +415,9 @@ body {
 .cite-chip {
   display: inline-flex;
   align-items: center;
-  background: var(--gold-pale);
-  border: 1px solid rgba(184,134,42,0.3);
-  color: var(--gold);
+  background: var(--gold-pale-xbg);
+  border: 1px solid rgba(226,169,59,0.39);
+  color: var(--gold-xfg);
   font-size: 10px;
   font-family: 'JetBrains Mono';
   font-weight: 500;
@@ -429,7 +427,7 @@ body {
   cursor: pointer;
   transition: background 0.15s;
 }
-.cite-chip:hover { background: var(--gold-pale); border-color: var(--gold); }
+.cite-chip:hover { background: var(--gold-pale-xbg); border-color: var(--gold-xbd); }
 
 /* Tables dans les r�ponses */
 .msg-bubble table {
@@ -439,16 +437,16 @@ body {
   font-size: 13px;
 }
 .msg-bubble th {
-  background: var(--bg2);
+  background: var(--bg2-xbg);
   padding: 6px 10px;
   text-align: left;
   font-weight: 600;
   font-size: 12px;
-  border-bottom: 1px solid rgba(0,0,0,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.09);
 }
 .msg-bubble td {
   padding: 5px 10px;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 .msg-bubble tr:last-child td { border-bottom: none; }
 
@@ -456,20 +454,20 @@ body {
 .msg-bubble code {
   font-family: 'JetBrains Mono';
   font-size: 12px;
-  background: var(--gold-pale);
-  color: var(--gold);
+  background: var(--gold-pale-xbg);
+  color: var(--gold-xfg);
   padding: 1px 5px;
   border-radius: 3px;
 }
 
 /* Headings dans bulles */
-.msg-bubble strong { font-weight: 600; color: var(--ink); }
+.msg-bubble strong { font-weight: 600; color: var(--ink-xfg); }
 .msg-bubble h3 {
-  font-family: 'Syne';
+  font-family: 'Bricolage Grotesque';
   font-weight: 700;
   font-size: 14px;
   margin: 12px 0 6px;
-  color: var(--ink);
+  color: var(--ink-xfg);
 }
 
 /* Follow-ups */
@@ -480,12 +478,12 @@ body {
   gap: 5px;
 }
 .followup-btn {
-  background: var(--bg);
-  border: 1px solid rgba(0,0,0,0.08);
+  background: var(--bg-xbg);
+  border: 1px solid rgba(255,255,255,0.07);
   border-radius: 6px;
   padding: 6px 10px;
   font-size: 12px;
-  color: var(--ink-soft);
+  color: var(--ink-soft-xfg);
   cursor: pointer;
   text-align: left;
   transition: all 0.15s;
@@ -493,8 +491,8 @@ body {
   align-items: center;
   gap: 6px;
 }
-.followup-btn:hover { border-color: var(--gold); color: var(--ink); background: var(--gold-pale); }
-.followup-arrow { color: var(--gold); font-size: 10px; }
+.followup-btn:hover { border-color: var(--gold-xbd); color: var(--ink-xfg); background: var(--gold-pale-xbg); }
+.followup-arrow { color: var(--gold-xfg); font-size: 10px; }
 
 /* Typing indicator */
 .typing-indicator {
@@ -504,7 +502,7 @@ body {
 }
 .typing-indicator span {
   width: 6px; height: 6px;
-  background: var(--smoke);
+  background: var(--smoke-xbg);
   border-radius: 50%;
   animation: bounce 1.2s infinite;
 }
@@ -525,23 +523,23 @@ body {
   background: none;
   border: none;
   font-size: 11px;
-  color: var(--smoke);
+  color: var(--smoke-xfg);
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 4px;
-  font-family: 'Space Grotesk';
+  font-family: 'IBM Plex Sans';
   transition: all 0.15s;
   display: flex;
   align-items: center;
   gap: 4px;
 }
-.msg-action:hover { background: var(--bg2); color: var(--ink); }
+.msg-action:hover { background: var(--bg2-xbg); color: var(--ink-xfg); }
 
 /* -- INPUT ZONE ---------------------------------- */
 .input-zone {
   padding: 14px 20px;
-  background: var(--white);
-  border-top: 1px solid rgba(0,0,0,0.07);
+  background: var(--white-xbg);
+  border-top: 1px solid rgba(255,255,255,0.06);
   flex-shrink: 0;
 }
 
@@ -549,32 +547,32 @@ body {
   display: flex;
   gap: 10px;
   align-items: flex-end;
-  background: var(--bg);
-  border: 1.5px solid rgba(0,0,0,0.1);
+  background: var(--bg-xbg);
+  border: 1.5px solid rgba(255,255,255,0.09);
   border-radius: 12px;
   padding: 10px 12px;
   transition: border-color 0.2s;
 }
-.input-wrap:focus-within { border-color: var(--gold); }
+.input-wrap:focus-within { border-color: var(--gold-xbd); }
 
 #user-input {
   flex: 1;
   background: none;
   border: none;
   outline: none;
-  font-family: 'Space Grotesk';
+  font-family: 'IBM Plex Sans';
   font-size: 14px;
-  color: var(--ink);
+  color: var(--ink-xfg);
   resize: none;
   max-height: 120px;
   min-height: 22px;
   line-height: 1.5;
 }
-#user-input::placeholder { color: var(--smoke); }
+#user-input::placeholder { color: var(--smoke-xfg); }
 
 .send-btn {
   width: 36px; height: 36px;
-  background: var(--ink);
+  background: var(--ink-xbg);
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -584,9 +582,9 @@ body {
   transition: background 0.15s, transform 0.1s;
   flex-shrink: 0;
 }
-.send-btn:hover { background: var(--gold); }
+.send-btn:hover { background: var(--gold-xbg); }
 .send-btn:active { transform: scale(0.95); }
-.send-btn:disabled { background: var(--bg2); cursor: not-allowed; }
+.send-btn:disabled { background: var(--bg2-xbg); cursor: not-allowed; }
 
 .send-btn svg { width: 16px; height: 16px; fill: var(--white); }
 
@@ -596,10 +594,10 @@ body {
   align-items: center;
   margin-top: 6px;
   font-size: 11px;
-  color: var(--smoke);
+  color: var(--smoke-xfg);
 }
 .char-count { font-family: 'JetBrains Mono'; }
-.disclaimer a { color: var(--gold); text-decoration: none; }
+.disclaimer a { color: var(--gold-xfg); text-decoration: none; }
 
 /* -- ERROR / QUOTA ------------------------------- */
 .sys-msg {
@@ -611,9 +609,9 @@ body {
   gap: 8px;
   max-width: 540px;
 }
-.sys-msg.error { background: rgba(139,26,26,0.08); border: 1px solid rgba(139,26,26,0.2); color: var(--error); }
-.sys-msg.warning { background: var(--gold-pale); border: 1px solid rgba(184,134,42,0.3); color: var(--gold); }
-.sys-msg.info { background: rgba(30,77,107,0.08); border: 1px solid rgba(30,77,107,0.2); color: var(--accent); }
+.sys-msg.error { background: rgba(229,118,118,0.1); border: 1px solid rgba(229,118,118,0.26); color: var(--error-xfg); }
+.sys-msg.warning { background: var(--gold-pale-xbg); border: 1px solid rgba(226,169,59,0.39); color: var(--gold-xfg); }
+.sys-msg.info { background: rgba(79,179,169,0.1); border: 1px solid rgba(79,179,169,0.26); color: var(--accent-xfg); }
 
 /* -- RESPONSIVE ---------------------------------- */
 @media (max-width: 768px) {
@@ -633,8 +631,12 @@ body {
 /* -- SCROLLBAR ----------------------------------- */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.11); border-radius: 3px; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -652,7 +654,7 @@ body {
   <div class="header-logo">Smart-<span>Invest</span>.ia <em>/ InvestBot</em></div>
   <span class="header-badge">IA � LOCAL</span>
   <div class="header-spacer"></div>
-  <div id="llm-status-badge" style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--smoke);margin-right:8px;"></div>
+  <div id="llm-status-badge" style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--smoke-xfg);margin-right:8px;"></div>
   <div class="header-quota">Messages aujourd'hui : <strong id="quota-display">10</strong>/10</div>
 </header>
 
@@ -704,13 +706,13 @@ body {
       <div class="sidebar-label">Historique</div>
     </div>
     <div class="hist-list" id="hist-list">
-      <div style="font-size:11px;color:var(--smoke);padding:4px 8px;">Aucune conversation r�cente</div>
+      <div style="font-size:11px;color:var(--smoke-xfg);padding:4px 8px;">Aucune conversation r�cente</div>
     </div>
 
     <!-- Session info (remplace section cl� API) -->
     <div class="api-section">
       <div class="sidebar-label">Session</div>
-      <div id="session-info" style="font-size:11px;color:var(--smoke);line-height:1.6;"></div>
+      <div id="session-info" style="font-size:11px;color:var(--smoke-xfg);line-height:1.6;"></div>
       <div class="api-note" style="margin-top:6px;">Moteur IA 100% local � aucune donn�e transmise.</div>
     </div>
 
@@ -754,34 +756,34 @@ body {
           <!-- Bandeau premier lancement -->
           <div id="llm-first-launch-notice" style="
             display:none;
-            background:rgba(184,134,42,0.08);
-            border:1px solid rgba(184,134,42,0.25);
+            background:rgba(226,169,59,0.1);
+            border:1px solid rgba(226,169,59,0.33);
             border-radius:8px;
             padding:12px 16px;
             margin-bottom:14px;
             text-align:left;
           ">
-            <div style="font-size:12px;font-weight:600;color:var(--gold);font-family:'JetBrains Mono',monospace;margin-bottom:4px;">
+            <div style="font-size:12px;font-weight:600;color:var(--gold-xfg);font-family:'JetBrains Mono',monospace;margin-bottom:4px;">
               ? PREMIER LANCEMENT � T�L�CHARGEMENT UNIQUE
             </div>
-            <div style="font-size:12px;color:var(--ink-soft);line-height:1.6;">
+            <div style="font-size:12px;color:var(--ink-soft-xfg);line-height:1.6;">
               Le mod�le IA (~600 MB) est t�l�charg� <strong>une seule fois</strong> et mis en cache dans votre navigateur.<br>
               Les prochains lancements seront instantan�s (5�15 secondes).<br>
-              <span style="color:var(--smoke);">Ne fermez pas l'onglet pendant le t�l�chargement.</span>
+              <span style="color:var(--smoke-xfg);">Ne fermez pas l'onglet pendant le t�l�chargement.</span>
             </div>
           </div>
 
           <!-- Label progression -->
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <div style="font-size:12px;color:var(--smoke);" id="llm-progress-label">Initialisation du moteur IA�</div>
-            <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--gold);" id="llm-progress-pct">0%</div>
+            <div style="font-size:12px;color:var(--smoke-xfg);" id="llm-progress-label">Initialisation du moteur IA�</div>
+            <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--gold-xfg);" id="llm-progress-pct">0%</div>
           </div>
 
           <!-- Barre -->
-          <div style="background:var(--bg2);border-radius:4px;height:7px;overflow:hidden;position:relative;">
+          <div style="background:var(--bg2-xbg);border-radius:4px;height:7px;overflow:hidden;position:relative;">
             <div id="llm-progress-bar" style="
               height:100%;
-              background:linear-gradient(90deg,var(--gold) 0%,var(--gold-light) 100%);
+              background:linear-gradient(90deg,var(--gold-xbg) 0%,var(--gold-light-xbg) 100%);
               width:0%;
               transition:width 0.4s ease;
               border-radius:4px;
@@ -795,7 +797,7 @@ body {
           </div>
 
           <!-- Estimation temps restant -->
-          <div style="font-size:11px;color:var(--smoke);margin-top:6px;text-align:right;" id="llm-eta"></div>
+          <div style="font-size:11px;color:var(--smoke-xfg);margin-top:6px;text-align:right;" id="llm-eta"></div>
         </div>
 
         <style>
@@ -925,7 +927,7 @@ function updateWelcomeScreen() {
   } else {
     titleEl.textContent = 'Bienvenue sur InvestBot';
     subEl.textContent   = 'Votre assistant IA sp�cialis� en investissement, fiscalit� et droit des affaires au Maroc.';
-    sessEl.innerHTML    = '<span style="color:var(--gold)">Non connect�</span> � <a href="login.html" style="color:var(--gold)">Se connecter</a>';
+    sessEl.innerHTML    = '<span style="color:var(--gold-xfg)">Non connect�</span> � <a href="login.html" style="color:var(--gold-xfg)">Se connecter</a>';
   }
 }
 
@@ -948,7 +950,7 @@ function onLLMStatus(s) {
   const sendBtn  = document.getElementById('send-btn');
   const modelBdg = document.getElementById('model-badge');
 
-  const info = window.LocalLLM ? window.LocalLLM.getStatusLabel() : { label: '�', color: '#7A7A70' };
+  const info = window.LocalLLM ? window.LocalLLM.getStatusLabel() : { label: '�', color: '#9DB0A8' };
   badge.textContent = info.label;
   badge.style.color = info.color;
 
@@ -1010,7 +1012,7 @@ function onLLMStatus(s) {
     sendBtn.disabled       = false;
     modelBdg.textContent   = 'Llama 3.2 � RAG fiscal & juridique';
     badge.textContent      = '? Actif';
-    badge.style.color      = 'var(--success)';
+    badge.style.color      = 'var(--success-xfg)';
 
     // Message de bienvenue dans le chat
     addSysMsg('Moteur IA local pr�t. Posez votre premi�re question.', 'info');
@@ -1178,7 +1180,7 @@ async function callLocalLLM(userMsg) {
     return;
   }
   if (getQuota() <= 0) {
-    addSysMsg('Quota journalier atteint (10 messages/jour). Revenez demain ou <a href="abonnements.html" style="color:var(--gold)">passez en Pro</a> pour un acc�s illimit�.', 'warning');
+    addSysMsg('Quota journalier atteint (10 messages/jour). Revenez demain ou <a href="abonnements.html" style="color:var(--gold-xfg)">passez en Pro</a> pour un acc�s illimit�.', 'warning');
     return;
   }
 

@@ -4,51 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulateur Fiscal Maroc — CGI 2026 · Smart-Invest.ia</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --gold:#B8862A; --gl:#F0C460; --gp:#FBF0D0;
-  --ink:#0A0A08; --im:#1F1F18; --is:#3A3A30; --sm:#7A7A6A;
-  --bg:#F5F4EE; --b2:#ECEAE0; --b3:#E2E0D4; --wh:#FEFEFE;
-  --ac:#1E4D6B; --ok:#1A6B3C; --er:#B03030; --warn:#C87000;
-  --bd:rgba(0,0,0,.08); --bds:rgba(0,0,0,.14);
-  --ft:'Syne',sans-serif; --fb:'DM Sans',sans-serif; --fm:'JetBrains Mono',monospace;
-  --r:12px; --sh:0 2px 16px rgba(0,0,0,.07);
+  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B; --gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B; --gp:#3A3118;--gp-xbg:#3A3118;--gp-xfg:#FBF0D0;--gp-xbd:#DDB33C;
+  --ink:#EAF0EC;--ink-xbg:#0A1210;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D; --im:#EAF0EC;--im-xbg:#0E1A16;--im-xfg:#EAF0EC;--im-xbd:#3E544D; --is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D; --sm:#CACA72;--sm-xbg:#57574C;--sm-xfg:#CACA72;--sm-xbd:#BABA5E;
+  --bg:#0F1815;--bg-xbg:#0F1815;--bg-xfg:#F5F4EE;--bg-xbd:#2A3B36; --b2:#121D1A;--b2-xbg:#121D1A;--b2-xfg:#ECEAE0;--b2-xbd:#2A3B36; --b3:#14221E;--b3-xbg:#14221E;--b3-xfg:#E2E0D4;--b3-xbd:#2A3B36; --wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FEFEFE;--wh-xbd:#2A3B36;
+  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9; --ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92; --er:#DC7F7F;--er-xbg:#802323;--er-xfg:#DC7F7F;--er-xbd:#CE4B4B; --warn:#EBB570;--warn-xbg:#8B5818;--warn-xfg:#EBB570;--warn-xbd:#DD963C;
+  --bd:rgba(255,255,255,0.07);--bd-xbg:rgba(255,255,255,0.07);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.07); --bds:rgba(255,255,255,0.13);--bds-xbg:rgba(255,255,255,0.13);--bds-xfg:rgba(234,240,236,0.55);--bds-xbd:rgba(255,255,255,0.13);
+  --ft:'Bricolage Grotesque',sans-serif; --fb:'IBM Plex Sans',sans-serif; --fm:'JetBrains Mono',monospace;
+  --r:12px; --sh:0 2px 16px rgba(255,255,255,0.06);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
 
 /* ── Header ─────────────────────────────────────────── */
-.hdr{position:sticky;top:0;z-index:100;height:56px;background:rgba(10,10,8,.97);
+.hdr{position:sticky;top:0;z-index:100;height:56px;background:rgba(10,18,16,0.97);
   backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;
-  padding:0 28px;border-bottom:1px solid rgba(184,134,42,.18)}
+  padding:0 28px;border-bottom:1px solid rgba(226,169,59,0.23)}
 .hdr-l{display:flex;align-items:center;gap:14px}
-.logo{font-family:var(--ft);font-size:15px;font-weight:800;color:#fff}
-.logo span{color:var(--gl)}
-.badge{font-family:var(--fm);font-size:9px;color:var(--gl);background:rgba(184,134,42,.14);
-  border:1px solid rgba(184,134,42,.28);padding:3px 9px;border-radius:100px;letter-spacing:.04em}
-.badge.warn{color:#F59E0B;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3)}
-.disc{font-size:10px;color:rgba(255,255,255,.22);font-family:var(--fm)}
+.logo{font-family:var(--ft);font-size:15px;font-weight:800;color:#FFFFFF}
+.logo span{color:var(--gl-xfg)}
+.badge{font-family:var(--fm);font-size:9px;color:var(--gl-xfg);background:rgba(226,169,59,0.18);
+  border:1px solid rgba(226,169,59,0.36);padding:3px 9px;border-radius:100px;letter-spacing:.04em}
+.badge.warn{color:#E7B155;background:rgba(231,177,85,0.16);border-color:rgba(231,177,85,0.39)}
+.disc{font-size:10px;color:rgba(255,255,255,0.22);font-family:var(--fm)}
 
 /* ── Nav ancres ─────────────────────────────────────── */
-.subnav{background:rgba(10,10,8,.97);border-bottom:1px solid rgba(184,134,42,.12);
+.subnav{background:rgba(10,18,16,0.97);border-bottom:1px solid rgba(226,169,59,0.16);
   display:flex;gap:8px;padding:10px 28px;overflow-x:auto;align-items:center;flex-wrap:wrap}
 .subnav a{font-family:var(--fb);font-size:12px;font-weight:700;text-decoration:none;
   padding:9px 18px;letter-spacing:.02em;white-space:nowrap;
   border-radius:8px;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px;
   line-height:1}
-.subnav a:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.subnav a:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 4px 14px rgba(0,0,0,0.35)}
 .subnav a:active{transform:translateY(0)}
 
 /* Couleurs individuelles par module */
-.subnav a[href="#sec-is"]   {background:linear-gradient(135deg,#B8862A,#D4A840);color:#0A0A08}
-.subnav a[href="#sec-ir"]   {background:linear-gradient(135deg,#1E4D6B,#2E6E96);color:#fff}
-.subnav a[href="#sec-tva"]  {background:linear-gradient(135deg,#1A6B3C,#27A05A);color:#fff}
-.subnav a[href="#sec-comp"] {background:linear-gradient(135deg,#5A3A8A,#7B52B8);color:#fff}
-.subnav a[href="#sec-consol"]{background:linear-gradient(135deg,#0D6E6E,#14A0A0);color:#fff}
-.subnav a[href="#sec-charte"]{background:linear-gradient(135deg,#B03030,#D05050);color:#fff}
-.subnav a[href="#sec-ae"]   {background:linear-gradient(135deg,#7A5200,#B87A00);color:#fff}
+.subnav a[href="#sec-is"]   {background:linear-gradient(135deg,#1D6A64,#775E22);color:#EAF0EC}
+.subnav a[href="#sec-ir"]   {background:linear-gradient(135deg,#0F4C4A,#265C7D);color:#FFFFFF}
+.subnav a[href="#sec-tva"]  {background:linear-gradient(135deg,#1F7A4D,#20834A);color:#FFFFFF}
+.subnav a[href="#sec-comp"] {background:linear-gradient(135deg,#4B3073,#462D6C);color:#FFFFFF}
+.subnav a[href="#sec-consol"]{background:linear-gradient(135deg,#0D6E6E,#188B8B);color:#FFFFFF}
+.subnav a[href="#sec-charte"]{background:linear-gradient(135deg,#802323,#772222);color:#FFFFFF}
+.subnav a[href="#sec-ae"]   {background:linear-gradient(135deg,#7A5200,#8B6418);color:#FFFFFF}
 
 @media(max-width:860px){
   .subnav{gap:6px;padding:8px 14px}
@@ -62,14 +61,14 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-top:8px}
 .sec-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
   font-size:17px;flex-shrink:0}
-.sec-icon.gold{background:linear-gradient(135deg,#B8862A,#F0C460)}
-.sec-icon.blue{background:linear-gradient(135deg,#1E4D6B,#3A7FA0)}
-.sec-icon.green{background:linear-gradient(135deg,#1A6B3C,#2DA062)}
-.sec-icon.purple{background:linear-gradient(135deg,#5A3A8A,#8A60C0)}
-.sec-icon.red{background:linear-gradient(135deg,#B03030,#D06050)}
+.sec-icon.gold{background:linear-gradient(135deg,#1D6A64,#1D6A64)}
+.sec-icon.blue{background:linear-gradient(135deg,#0F4C4A,#2B5F78)}
+.sec-icon.green{background:linear-gradient(135deg,#1F7A4D,#247F4E)}
+.sec-icon.purple{background:linear-gradient(135deg,#4B3073,#482B6E)}
+.sec-icon.red{background:linear-gradient(135deg,#802323,#772D22)}
 .sec-title{font-family:var(--ft);font-size:18px;font-weight:800}
-.sec-sub{font-size:12px;color:var(--sm);margin-top:2px;font-family:var(--fm)}
-.sec-sep{height:1px;background:var(--b3);margin:36px 0 28px}
+.sec-sub{font-size:12px;color:var(--sm-xfg);margin-top:2px;font-family:var(--fm)}
+.sec-sep{height:1px;background:var(--b3-xbg);margin:36px 0 28px}
 
 /* ── Grid sim ───────────────────────────────────────── */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
@@ -77,112 +76,112 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 @media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
 
 /* ── Cards ──────────────────────────────────────────── */
-.card{background:var(--wh);border:1px solid var(--bd);border-radius:var(--r);padding:20px;
+.card{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:var(--r);padding:20px;
   box-shadow:var(--sh)}
 .card + .card{margin-top:16px}
 .card-title{font-family:var(--ft);font-size:13px;font-weight:800;margin-bottom:16px;
-  display:flex;align-items:center;gap:8px;color:var(--im)}
+  display:flex;align-items:center;gap:8px;color:var(--im-xfg)}
 .card-badge{font-family:var(--fm);font-size:8px;padding:2px 7px;border-radius:100px;
-  background:rgba(184,134,42,.12);color:var(--gold);border:1px solid rgba(184,134,42,.2)}
-.card-badge.new{background:rgba(26,107,60,.12);color:var(--ok);border-color:rgba(26,107,60,.2)}
+  background:rgba(226,169,59,0.16);color:var(--gold-xfg);border:1px solid rgba(226,169,59,0.26)}
+.card-badge.new{background:rgba(92,203,146,0.16);color:var(--ok-xfg);border-color:rgba(92,203,146,0.26)}
 
 /* ── Form ───────────────────────────────────────────── */
 .fg{margin-bottom:13px}
-.fg label{display:block;font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--is);
+.fg label{display:block;font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--is-xfg);
   margin-bottom:5px;text-transform:uppercase;font-family:var(--fm)}
-.fg input,.fg select{width:100%;padding:9px 12px;border:1.5px solid var(--b3);border-radius:9px;
-  font-family:var(--fb);font-size:13.5px;color:var(--ink);background:var(--bg);outline:none;
+.fg input,.fg select{width:100%;padding:9px 12px;border:1.5px solid var(--b3-xbd);border-radius:9px;
+  font-family:var(--fb);font-size:13.5px;color:var(--ink-xfg);background:var(--bg-xbg);outline:none;
   transition:border-color .18s,background .18s}
-.fg input:focus,.fg select:focus{border-color:var(--gold);background:var(--wh)}
+.fg input:focus,.fg select:focus{border-color:var(--gold-xbd);background:var(--wh-xbg)}
 .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fg-hint{font-size:10px;color:var(--sm);margin-top:4px;font-family:var(--fm);line-height:1.4}
+.fg-hint{font-size:10px;color:var(--sm-xfg);margin-top:4px;font-family:var(--fm);line-height:1.4}
 
 /* ── Bouton calc ────────────────────────────────────── */
-.btn-calc{width:100%;padding:12px;background:var(--gold);color:var(--ink);border:none;border-radius:9px;
+.btn-calc{width:100%;padding:12px;background:var(--gold-xbg);color:var(--ink-xfg);border:none;border-radius:9px;
   font-family:var(--fb);font-size:13.5px;font-weight:700;cursor:pointer;transition:all .18s;margin-top:4px}
-.btn-calc:hover{background:var(--gl);transform:translateY(-1px)}
+.btn-calc:hover{background:var(--gl-xbg);transform:translateY(-1px)}
 
 /* ── Hero résultat ───────────────────────────────────── */
-.r-hero{background:linear-gradient(135deg,#0A0A08 0%,#1A1A12 100%);
-  border-radius:var(--r);padding:20px 22px;color:#fff;margin-bottom:14px;
-  border:1px solid rgba(184,134,42,.2)}
-.r-label{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.35);letter-spacing:.08em;
+.r-hero{background:linear-gradient(135deg,#0A1210 0%,#0D1714 100%);
+  border-radius:var(--r);padding:20px 22px;color:#FFFFFF;margin-bottom:14px;
+  border:1px solid rgba(226,169,59,0.26)}
+.r-label{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:.08em;
   text-transform:uppercase;margin-bottom:6px}
-.r-amount{font-family:var(--ft);font-size:36px;font-weight:800;color:var(--gl);line-height:1;margin-bottom:3px}
-.r-sub{font-size:11px;color:rgba(255,255,255,.35)}
+.r-amount{font-family:var(--ft);font-size:36px;font-weight:800;color:var(--gl-xfg);line-height:1;margin-bottom:3px}
+.r-sub{font-size:11px;color:rgba(255,255,255,0.35)}
 
 /* ── Rows résultat ───────────────────────────────────── */
 .r-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;
-  border-bottom:1px solid var(--bd);font-size:13px}
+  border-bottom:1px solid var(--bd-xbd);font-size:13px}
 .r-row:last-child{border:none}
 .r-row.tot{font-weight:700;font-size:13.5px;padding-top:12px}
-.r-row .rl{color:var(--is)}
+.r-row .rl{color:var(--is-xfg)}
 .r-row .rv{font-family:var(--fm);font-weight:600}
-.rv.gold{color:var(--gold)}
-.rv.ok{color:var(--ok)}
-.rv.er{color:var(--er)}
-.rv.blue{color:var(--ac)}
+.rv.gold{color:var(--gold-xfg)}
+.rv.ok{color:var(--ok-xfg)}
+.rv.er{color:var(--er-xfg)}
+.rv.blue{color:var(--ac-xfg)}
 
 /* ── Tableaux tranches ───────────────────────────────── */
 .t-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px}
-.t-table th{padding:6px 10px;background:var(--b2);color:var(--sm);font-family:var(--fm);
-  font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--bd);text-align:left}
-.t-table td{padding:7px 10px;border-bottom:1px solid var(--bd)}
+.t-table th{padding:6px 10px;background:var(--b2-xbg);color:var(--sm-xfg);font-family:var(--fm);
+  font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--bd-xbd);text-align:left}
+.t-table td{padding:7px 10px;border-bottom:1px solid var(--bd-xbd)}
 .t-table tr:last-child td{border:none}
-.t-table tr.active-tranche td{background:rgba(184,134,42,.06);font-weight:600}
+.t-table tr.active-tranche td{background:rgba(226,169,59,0.08);font-weight:600}
 
 /* ── Comparateur multi-régimes ───────────────────────── */
 .cmp-grid{display:grid;gap:8px;margin-top:10px}
-.cmp-item{background:var(--b2);border-radius:9px;padding:12px 14px;
+.cmp-item{background:var(--b2-xbg);border-radius:9px;padding:12px 14px;
   display:flex;justify-content:space-between;align-items:center;
   border:1.5px solid transparent;transition:all .2s}
-.cmp-item.best{border-color:var(--ok);background:rgba(26,107,60,.05)}
-.cmp-item.worst{border-color:rgba(176,48,48,.25);background:rgba(176,48,48,.03)}
+.cmp-item.best{border-color:var(--ok-xbd);background:rgba(92,203,146,0.07)}
+.cmp-item.worst{border-color:rgba(220,127,127,0.33);background:rgba(220,127,127,0.04)}
 .cmp-name{font-family:var(--ft);font-size:11.5px;font-weight:700}
-.cmp-val{font-family:var(--fm);font-size:14px;font-weight:700;color:var(--gold)}
-.cmp-rate{font-size:10px;color:var(--sm);margin-top:2px}
+.cmp-val{font-family:var(--fm);font-size:14px;font-weight:700;color:var(--gold-xfg)}
+.cmp-rate{font-size:10px;color:var(--sm-xfg);margin-top:2px}
 .cmp-badge{font-size:9px;padding:2px 7px;border-radius:100px;font-family:var(--fm)}
-.cmp-badge.ok{background:rgba(26,107,60,.12);color:var(--ok)}
-.cmp-badge.er{background:rgba(176,48,48,.1);color:var(--er)}
+.cmp-badge.ok{background:rgba(92,203,146,0.16);color:var(--ok-xfg)}
+.cmp-badge.er{background:rgba(220,127,127,0.13);color:var(--er-xfg)}
 
 /* ── Alertes ─────────────────────────────────────────── */
 .alert{border-radius:8px;padding:9px 13px;font-size:11.5px;margin-top:10px;line-height:1.5}
-.alert.ok{background:rgba(26,107,60,.06);border:1px solid rgba(26,107,60,.2);border-left:3px solid var(--ok);color:var(--ok)}
-.alert.warn{background:rgba(200,112,0,.06);border:1px solid rgba(200,112,0,.2);border-left:3px solid var(--warn);color:var(--is)}
-.alert.er{background:rgba(176,48,48,.05);border:1px solid rgba(176,48,48,.2);border-left:3px solid var(--er);color:var(--er)}
-.alert.info{background:rgba(30,77,107,.06);border:1px solid rgba(30,77,107,.2);border-left:3px solid var(--ac);color:var(--ac)}
+.alert.ok{background:rgba(92,203,146,0.08);border:1px solid rgba(92,203,146,0.26);border-left:3px solid var(--ok-xbd);color:var(--ok-xfg)}
+.alert.warn{background:rgba(235,181,112,0.08);border:1px solid rgba(235,181,112,0.26);border-left:3px solid var(--warn-xbd);color:var(--is-xfg)}
+.alert.er{background:rgba(220,127,127,0.07);border:1px solid rgba(220,127,127,0.26);border-left:3px solid var(--er-xbd);color:var(--er-xfg)}
+.alert.info{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.26);border-left:3px solid var(--ac-xbd);color:var(--ac-xfg)}
 
 /* ── KPI box ─────────────────────────────────────────── */
 .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
-.kpi{background:var(--b2);border-radius:9px;padding:13px 12px;text-align:center}
-.kpi-val{font-family:var(--ft);font-size:18px;font-weight:800;color:var(--gold);margin-bottom:3px}
-.kpi-lbl{font-size:10px;color:var(--sm);font-family:var(--fm)}
+.kpi{background:var(--b2-xbg);border-radius:9px;padding:13px 12px;text-align:center}
+.kpi-val{font-family:var(--ft);font-size:18px;font-weight:800;color:var(--gold-xfg);margin-bottom:3px}
+.kpi-lbl{font-size:10px;color:var(--sm-xfg);font-family:var(--fm)}
 
 /* ── Source tag ──────────────────────────────────────── */
-.src{font-family:var(--fm);font-size:9px;color:var(--sm);margin-top:10px;text-align:right}
+.src{font-family:var(--fm);font-size:9px;color:var(--sm-xfg);margin-top:10px;text-align:right}
 
 /* ── Barème visuel ───────────────────────────────────── */
-.barem-bar{height:8px;border-radius:4px;margin-top:4px;background:var(--b3);overflow:hidden}
+.barem-bar{height:8px;border-radius:4px;margin-top:4px;background:var(--b3-xbg);overflow:hidden}
 .barem-fill{height:100%;border-radius:4px;transition:width .4s ease;
-  background:linear-gradient(90deg,var(--ok),var(--gold),var(--er))}
+  background:linear-gradient(90deg,var(--ok-xbg),var(--gold-xbg),var(--er-xbg))}
 
 /* ── Consolidated box ────────────────────────────────── */
-.consol-block{background:linear-gradient(135deg,rgba(10,10,8,.96),rgba(26,26,18,.96));
-  border-radius:var(--r);padding:22px;color:#fff;border:1px solid rgba(184,134,42,.25)}
-.consol-title{font-family:var(--ft);font-size:13px;font-weight:800;color:var(--gl);margin-bottom:14px}
-.consol-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px}
+.consol-block{background:linear-gradient(135deg,rgba(10,18,16,0.96),rgba(13,23,20,0.96));
+  border-radius:var(--r);padding:22px;color:#FFFFFF;border:1px solid rgba(226,169,59,0.33)}
+.consol-title{font-family:var(--ft);font-size:13px;font-weight:800;color:var(--gl-xfg);margin-bottom:14px}
+.consol-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:12.5px}
 .consol-row:last-child{border:none;padding-top:12px;margin-top:4px}
-.consol-row .cl{color:rgba(255,255,255,.5)}
-.consol-row .cv{font-family:var(--fm);font-weight:600;color:#fff}
-.consol-row.tot .cv{color:var(--gl);font-size:16px;font-family:var(--ft);font-weight:800}
+.consol-row .cl{color:rgba(255,255,255,0.5)}
+.consol-row .cv{font-family:var(--fm);font-weight:600;color:#FFFFFF}
+.consol-row.tot .cv{color:var(--gl-xfg);font-size:16px;font-family:var(--ft);font-weight:800}
 
 /* ── Charte invest ───────────────────────────────────── */
 .prime-row{display:flex;justify-content:space-between;align-items:center;
-  padding:8px 0;border-bottom:1px dashed var(--bd);font-size:12.5px}
+  padding:8px 0;border-bottom:1px dashed var(--bd-xbd);font-size:12.5px}
 .prime-row:last-child{border:none}
-.prime-lbl{color:var(--is)}
-.prime-val{font-family:var(--fm);font-weight:700;color:var(--ok)}
-.prime-val.zero{color:var(--sm)}
+.prime-lbl{color:var(--is-xfg)}
+.prime-val{font-family:var(--fm);font-weight:700;color:var(--ok-xfg)}
+.prime-val.zero{color:var(--sm-xfg)}
 
 /* ── Gauge SVG ───────────────────────────────────────── */
 .gauge-wrap{text-align:center;margin:10px 0}
@@ -196,6 +195,10 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
   .kpi-grid{grid-template-columns:1fr 1fr}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 </head>
 <body>
 
@@ -386,7 +389,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 
         <!-- Barème visuel -->
         <div style="margin-top:14px">
-          <div style="font-size:10px;color:var(--sm);font-family:var(--fm);margin-bottom:5px">BARÈME CGI ART.73 — LF n°60-24 (2025)</div>
+          <div style="font-size:10px;color:var(--sm-xfg);font-family:var(--fm);margin-bottom:5px">BARÈME CGI ART.73 — LF n°60-24 (2025)</div>
           <div id="ir_barem_visual"></div>
         </div>
         <div class="src" id="ir_src"></div>
@@ -742,11 +745,11 @@ body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100v
 </section>
 
 <!-- ══ Footer ══════════════════════════════════════════════════════ -->
-<div style="margin-top:48px;padding:20px 0;border-top:1px solid var(--b3);text-align:center">
-  <div style="font-family:var(--fm);font-size:10px;color:var(--sm);line-height:1.8">
-    <strong style="color:var(--is)">Bases légales :</strong> CGI 2026 (LF n°50-25) · Art.19 IS · Art.73 IR · Art.88-125 TVA · Art.42bis AE · Charte Investissement Dahir n°1-22-74<br>
+<div style="margin-top:48px;padding:20px 0;border-top:1px solid var(--b3-xbd);text-align:center">
+  <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);line-height:1.8">
+    <strong style="color:var(--is-xfg)">Bases légales :</strong> CGI 2026 (LF n°50-25) · Art.19 IS · Art.73 IR · Art.88-125 TVA · Art.42bis AE · Charte Investissement Dahir n°1-22-74<br>
     Barèmes IR mis à jour par LF n°60-24 pour 2025 · IS : taux 20% flat depuis LF n°50-22/2023 · Cotisation minimale : 0,5% CA (Art.144)<br>
-    <span style="color:var(--er)">⚠ Simulation indicative — Non opposable à l'Administration fiscale — Consultez un expert-comptable agréé</span>
+    <span style="color:var(--er-xfg)">⚠ Simulation indicative — Non opposable à l'Administration fiscale — Consultez un expert-comptable agréé</span>
   </div>
 </div>
 
@@ -875,7 +878,7 @@ function calcIS() {
     document.getElementById('is_tranche_wrap').style.display = 'block';
     document.getElementById('is_tranches').innerHTML = `
       <thead><tr><th>Base imposable</th><th>Taux</th><th>IS</th></tr></thead>
-      <tbody>${tranches.map(t=>`<tr><td>${fmt(t.montant)}</td><td style="font-family:var(--fm)">${t.taux}%</td><td style="font-family:var(--fm);color:var(--gold)">${fmt(t.is)}</td></tr>`).join('')}</tbody>
+      <tbody>${tranches.map(t=>`<tr><td>${fmt(t.montant)}</td><td style="font-family:var(--fm)">${t.taux}%</td><td style="font-family:var(--fm);color:var(--gold-xfg)">${fmt(t.is)}</td></tr>`).join('')}</tbody>
     `;
   }
 
@@ -1034,7 +1037,7 @@ function calcIR() {
         <td>${t.lbl}</td>
         <td style="font-family:var(--fm)">${t.taux}%</td>
         <td style="font-family:var(--fm)">${found?fmt(found.imposable):'—'}</td>
-        <td style="font-family:var(--fm);color:${active?'var(--gold)':'var(--sm)'}">${found?fmt(found.ir):'—'}</td>
+        <td style="font-family:var(--fm);color:${active?'var(--gold-xfg)':'var(--sm-xfg)'}">${found?fmt(found.ir):'—'}</td>
       </tr>`;
     }).join('')}</tbody>
   `;
@@ -1047,15 +1050,15 @@ function renderIRBarem(revenu, tauxMoyen) {
   const barems = IR_TRANCHES;
   const maxRev = Math.max(revenu, 200000);
   const html = barems.map(t=>{
-    const colors = ['#E8F5E9','#C5E1A5','#FFF9C4','#FFE0B2','#FFCCBC','#FFCDD2'];
+    const colors = ['#0F1A16','#C5E1A5','#3A3618','#3A2C18','#3A2018','#3A181B'];
     const idx = barems.indexOf(t);
     const w = Math.min(100, ((Math.min(t.max===Infinity?maxRev:t.max,maxRev))/maxRev)*100);
     return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:10px">
-      <div style="width:55px;font-family:var(--fm);color:var(--sm);text-align:right">${t.taux}%</div>
-      <div style="flex:1;height:6px;background:var(--b3);border-radius:3px;overflow:hidden">
-        <div style="width:${w}%;height:100%;background:${idx<2?'var(--ok)':idx<4?'var(--gold)':'var(--er)'};border-radius:3px"></div>
+      <div style="width:55px;font-family:var(--fm);color:var(--sm-xfg);text-align:right">${t.taux}%</div>
+      <div style="flex:1;height:6px;background:var(--b3-xbg);border-radius:3px;overflow:hidden">
+        <div style="width:${w}%;height:100%;background:${idx<2?'var(--ok-xbg)':idx<4?'var(--gold-xbg)':'var(--er-xbg)'};border-radius:3px"></div>
       </div>
-      <div style="font-family:var(--fm);color:var(--sm);font-size:9px;width:120px">${t.lbl}</div>
+      <div style="font-family:var(--fm);color:var(--sm-xfg);font-size:9px;width:120px">${t.lbl}</div>
     </div>`;
   }).join('');
   document.getElementById('ir_barem_visual').innerHTML = html;
@@ -1164,31 +1167,31 @@ function calcComp() {
   document.getElementById('comp_result').innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
       <div class="${isWinner?'consol-block':'card'}" style="padding:16px">
-        <div style="font-size:10px;font-family:var(--fm);color:${isWinner?'rgba(255,255,255,.4)':'var(--sm)'};margin-bottom:6px;text-transform:uppercase">RÉGIME IS</div>
-        <div style="font-family:var(--ft);font-size:26px;font-weight:800;color:${isWinner?'var(--gl)':'var(--gold)'}">${fmt(chargeTotIS)}</div>
-        <div style="font-size:11px;color:${isWinner?'rgba(255,255,255,.4)':'var(--sm)'}">Charge totale ${pct(pctIS)}</div>
-        ${isWinner?'<div style="margin-top:8px;font-size:10px;color:var(--ok);font-family:var(--fm)">✓ OPTIMAL</div>':''}
+        <div style="font-size:10px;font-family:var(--fm);color:${isWinner?'rgba(255,255,255,0.4)':'var(--sm-xfg)'};margin-bottom:6px;text-transform:uppercase">RÉGIME IS</div>
+        <div style="font-family:var(--ft);font-size:26px;font-weight:800;color:${isWinner?'var(--gl-xfg)':'var(--gold-xfg)'}">${fmt(chargeTotIS)}</div>
+        <div style="font-size:11px;color:${isWinner?'rgba(255,255,255,0.4)':'var(--sm-xfg)'}">Charge totale ${pct(pctIS)}</div>
+        ${isWinner?'<div style="margin-top:8px;font-size:10px;color:var(--ok-xfg);font-family:var(--fm)">✓ OPTIMAL</div>':''}
       </div>
       <div class="${!isWinner?'consol-block':'card'}" style="padding:16px">
-        <div style="font-size:10px;font-family:var(--fm);color:${!isWinner?'rgba(255,255,255,.4)':'var(--sm)'};margin-bottom:6px;text-transform:uppercase">RÉGIME IR</div>
-        <div style="font-family:var(--ft);font-size:26px;font-weight:800;color:${!isWinner?'var(--gl)':'var(--gold)'}">${fmt(irTotal)}</div>
-        <div style="font-size:11px;color:${!isWinner?'rgba(255,255,255,.4)':'var(--sm)'}">Charge totale ${pct(pctIR)}</div>
-        ${!isWinner?'<div style="margin-top:8px;font-size:10px;color:var(--ok);font-family:var(--fm)">✓ OPTIMAL</div>':''}
+        <div style="font-size:10px;font-family:var(--fm);color:${!isWinner?'rgba(255,255,255,0.4)':'var(--sm-xfg)'};margin-bottom:6px;text-transform:uppercase">RÉGIME IR</div>
+        <div style="font-family:var(--ft);font-size:26px;font-weight:800;color:${!isWinner?'var(--gl-xfg)':'var(--gold-xfg)'}">${fmt(irTotal)}</div>
+        <div style="font-size:11px;color:${!isWinner?'rgba(255,255,255,0.4)':'var(--sm-xfg)'}">Charge totale ${pct(pctIR)}</div>
+        ${!isWinner?'<div style="margin-top:8px;font-size:10px;color:var(--ok-xfg);font-family:var(--fm)">✓ OPTIMAL</div>':''}
       </div>
     </div>
 
-    <div style="font-size:12px;color:var(--is);margin-bottom:10px">
-      <strong>Économie réalisable :</strong> <span style="color:var(--ok);font-family:var(--fm);font-weight:700">${fmt(Math.abs(chargeTotIS - irTotal))}</span>
+    <div style="font-size:12px;color:var(--is-xfg);margin-bottom:10px">
+      <strong>Économie réalisable :</strong> <span style="color:var(--ok-xfg);font-family:var(--fm);font-weight:700">${fmt(Math.abs(chargeTotIS - irTotal))}</span>
       en optant pour le régime ${isWinner ? 'IS' : 'IR'}.
     </div>
 
     <table class="t-table">
       <thead><tr><th>Élément</th><th>Régime IS</th><th>Régime IR</th></tr></thead>
       <tbody>
-        <tr><td>IS société</td><td style="font-family:var(--fm);color:var(--gold)">${fmt(isDu)}</td><td style="font-family:var(--fm);color:var(--sm)">—</td></tr>
-        <tr><td>IR dirigeant</td><td style="font-family:var(--fm)">${fmt(irDir)}</td><td style="font-family:var(--fm);color:var(--gold)">${fmt(irTotal)}</td></tr>
-        <tr><td>RAS dividendes (10%)</td><td style="font-family:var(--fm)">${fmt(rasDiv)}</td><td style="font-family:var(--fm);color:var(--sm)">—</td></tr>
-        <tr style="font-weight:700"><td>Charge totale</td><td style="font-family:var(--fm);color:var(--gold)">${fmt(chargeTotIS)}</td><td style="font-family:var(--fm);color:var(--gold)">${fmt(irTotal)}</td></tr>
+        <tr><td>IS société</td><td style="font-family:var(--fm);color:var(--gold-xfg)">${fmt(isDu)}</td><td style="font-family:var(--fm);color:var(--sm-xfg)">—</td></tr>
+        <tr><td>IR dirigeant</td><td style="font-family:var(--fm)">${fmt(irDir)}</td><td style="font-family:var(--fm);color:var(--gold-xfg)">${fmt(irTotal)}</td></tr>
+        <tr><td>RAS dividendes (10%)</td><td style="font-family:var(--fm)">${fmt(rasDiv)}</td><td style="font-family:var(--fm);color:var(--sm-xfg)">—</td></tr>
+        <tr style="font-weight:700"><td>Charge totale</td><td style="font-family:var(--fm);color:var(--gold-xfg)">${fmt(chargeTotIS)}</td><td style="font-family:var(--fm);color:var(--gold-xfg)">${fmt(irTotal)}</td></tr>
         <tr><td>Taux effectif global</td><td style="font-family:var(--fm)">${pct(pctIS)}</td><td style="font-family:var(--fm)">${pct(pctIR)}</td></tr>
       </tbody>
     </table>
@@ -1236,14 +1239,14 @@ function calcConsol() {
       <div class="consol-row"><span class="cl">IR sur rémunération</span><span class="cv">${fmt(irPerso)}</span></div>
       <div class="consol-row"><span class="cl">Dividendes distribués</span><span class="cv">${fmt(dividendes)}</span></div>
       <div class="consol-row"><span class="cl">RAS dividendes (10%)</span><span class="cv">${fmt(rasDivTot)}</span></div>
-      <div class="consol-row tot"><span class="cl" style="color:rgba(255,255,255,.7)">CHARGE FISCALE TOTALE</span><span class="cv">${fmt(totalFisc)}</span></div>
-      <div style="margin-top:10px;padding:10px;background:rgba(184,134,42,.12);border-radius:8px">
-        <div style="font-size:9px;color:rgba(255,255,255,.35);font-family:var(--fm);text-transform:uppercase;margin-bottom:5px">Taux effectif global</div>
-        <div style="font-family:var(--ft);font-size:28px;font-weight:800;color:var(--gl)">${pct(pctGlobal)}</div>
-        <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:2px">du bénéfice brut</div>
+      <div class="consol-row tot"><span class="cl" style="color:rgba(255,255,255,0.7)">CHARGE FISCALE TOTALE</span><span class="cv">${fmt(totalFisc)}</span></div>
+      <div style="margin-top:10px;padding:10px;background:rgba(226,169,59,0.16);border-radius:8px">
+        <div style="font-size:9px;color:rgba(255,255,255,0.35);font-family:var(--fm);text-transform:uppercase;margin-bottom:5px">Taux effectif global</div>
+        <div style="font-family:var(--ft);font-size:28px;font-weight:800;color:var(--gl-xfg)">${pct(pctGlobal)}</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px">du bénéfice brut</div>
       </div>
-      <div style="margin-top:10px;padding:10px;background:rgba(26,107,60,.12);border-radius:8px">
-        <div style="font-size:9px;color:rgba(255,255,255,.35);font-family:var(--fm);text-transform:uppercase;margin-bottom:4px">Net perçu par le dirigeant</div>
+      <div style="margin-top:10px;padding:10px;background:rgba(92,203,146,0.16);border-radius:8px">
+        <div style="font-size:9px;color:rgba(255,255,255,0.35);font-family:var(--fm);text-transform:uppercase;margin-bottom:4px">Net perçu par le dirigeant</div>
         <div style="font-family:var(--ft);font-size:22px;font-weight:800;color:#6FCF97">${fmt(netDirig)}</div>
       </div>
     </div>
@@ -1309,7 +1312,7 @@ function calcCharte() {
   if(!structurant) {
     document.getElementById('charte_result').innerHTML = `
       <div class="alert warn">⚠ Projet non éligible : investissement < 20M MAD ET emplois < 50. Le seuil structurant (Charte 2023) n'est pas atteint. Les primes de base ne s'appliquent pas.</div>
-      <div style="margin-top:12px;font-size:12px;color:var(--is)">
+      <div style="margin-top:12px;font-size:12px;color:var(--is-xfg)">
         Seuils d'éligibilité :<br>
         — Montant : ≥ 20 000 000 MAD <em>(actuel : ${fmt(invest)})</em><br>
         — Emplois : ≥ 50 directs <em>(actuel : ${emplois})</em>
@@ -1323,10 +1326,10 @@ function calcCharte() {
     <div class="prime-row"><span class="prime-lbl">Prime territoriale (${region})</span><span class="prime-val ${primeTerrit===0?'zero':''}">${primeTerrit}%</span></div>
     <div class="prime-row"><span class="prime-lbl">Prime sectorielle (${secteur})</span><span class="prime-val ${primeSectorielle===0?'zero':''}">${primeSectorielle}%</span></div>
     <div class="prime-row"><span class="prime-lbl">Prime PME</span><span class="prime-val ${primePME===0?'zero':''}">${primePME}%</span></div>
-    <div style="height:1px;background:var(--bd);margin:4px 0"></div>
+    <div style="height:1px;background:var(--bd-xbg);margin:4px 0"></div>
     <div class="prime-row" style="font-weight:700">
       <span class="prime-lbl">Cumul des primes</span>
-      <span style="font-family:var(--ft);font-size:22px;font-weight:800;color:var(--gold)">${totalPct}% <span style="font-size:12px;color:var(--sm)">/ 30% max</span></span>
+      <span style="font-family:var(--ft);font-size:22px;font-weight:800;color:var(--gold-xfg)">${totalPct}% <span style="font-size:12px;color:var(--sm-xfg)">/ 30% max</span></span>
     </div>
 
     <div class="r-hero" style="margin-top:14px">
@@ -1381,16 +1384,16 @@ function calcAE() {
       <div class="card-title">⚖ Comparaison AE vs Régime Normal (RNR)</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
         <div class="${aeWinner?'consol-block':'card'}" style="padding:14px">
-          <div style="font-size:9px;font-family:var(--fm);color:${aeWinner?'rgba(255,255,255,.4)':'var(--sm)'};text-transform:uppercase;margin-bottom:4px">AE</div>
-          <div style="font-family:var(--ft);font-size:22px;font-weight:800;color:${aeWinner?'var(--gl)':'var(--gold)'}">${fmt(cotis)}</div>
-          <div style="font-size:10px;color:${aeWinner?'rgba(255,255,255,.35)':'var(--sm)'}">Taux ${pct(tauxAE)}</div>
-          ${aeWinner?'<div style="font-size:9px;color:var(--ok);margin-top:6px;font-family:var(--fm)">✓ OPTIMAL</div>':''}
+          <div style="font-size:9px;font-family:var(--fm);color:${aeWinner?'rgba(255,255,255,0.4)':'var(--sm-xfg)'};text-transform:uppercase;margin-bottom:4px">AE</div>
+          <div style="font-family:var(--ft);font-size:22px;font-weight:800;color:${aeWinner?'var(--gl-xfg)':'var(--gold-xfg)'}">${fmt(cotis)}</div>
+          <div style="font-size:10px;color:${aeWinner?'rgba(255,255,255,0.35)':'var(--sm-xfg)'}">Taux ${pct(tauxAE)}</div>
+          ${aeWinner?'<div style="font-size:9px;color:var(--ok-xfg);margin-top:6px;font-family:var(--fm)">✓ OPTIMAL</div>':''}
         </div>
         <div class="${!aeWinner?'consol-block':'card'}" style="padding:14px">
-          <div style="font-size:9px;font-family:var(--fm);color:${!aeWinner?'rgba(255,255,255,.4)':'var(--sm)'};text-transform:uppercase;margin-bottom:4px">RNR/RNS</div>
-          <div style="font-family:var(--ft);font-size:22px;font-weight:800;color:${!aeWinner?'var(--gl)':'var(--gold)'}">${fmt(irRNR)}</div>
-          <div style="font-size:10px;color:${!aeWinner?'rgba(255,255,255,.35)':'var(--sm)'}">Taux ${pct(tauxRNR)}</div>
-          ${!aeWinner?'<div style="font-size:9px;color:var(--ok);margin-top:6px;font-family:var(--fm)">✓ OPTIMAL</div>':''}
+          <div style="font-size:9px;font-family:var(--fm);color:${!aeWinner?'rgba(255,255,255,0.4)':'var(--sm-xfg)'};text-transform:uppercase;margin-bottom:4px">RNR/RNS</div>
+          <div style="font-family:var(--ft);font-size:22px;font-weight:800;color:${!aeWinner?'var(--gl-xfg)':'var(--gold-xfg)'}">${fmt(irRNR)}</div>
+          <div style="font-size:10px;color:${!aeWinner?'rgba(255,255,255,0.35)':'var(--sm-xfg)'}">Taux ${pct(tauxRNR)}</div>
+          ${!aeWinner?'<div style="font-size:9px;color:var(--ok-xfg);margin-top:6px;font-family:var(--fm)">✓ OPTIMAL</div>':''}
         </div>
       </div>
     </div>
