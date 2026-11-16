@@ -9,8 +9,10 @@
 // doit jamais être exposée au navigateur.
 //
 // Variables Vercel : LEREF_URL, LEREF_SECRET_KEY
-// Fonction appelée : public.match_documents (LeRef) — lecture seule, réservée
-// à la clé secrète, sur llm.chunks (index HNSW).
+// Fonctions appelées (LeRef, lecture seule, réservées à la clé secrète) :
+//   public.match_documents         — toute la base (assistant)
+//   public.match_documents_fiscal  — textes fiscaux seulement, filtre par
+//                                    impôt (recherche CGI)
 // Modèle d'embedding : text-embedding-3-small 1536 dim — le même que
 // chunks_juridiques (vérifié le 16/11/2026), donc l'embedding de la question
 // déjà calculé est réutilisé tel quel et les scores sont comparables.
@@ -49,39 +51,114 @@ async function searchLeRef(embedding, opts = {}) {
   const db = getClient()
   if (!db) return []
 
-  const count = Math.min(Math.max(opts.count || 6, 1), 20)
-  const threshold = typeof opts.threshold === 'number' ? opts.threshold : 0.3
-  const timeoutMs = opts.timeoutMs || DEFAULT_TIMEOUT_MS
+  const rows = await callRpc(db, 'match_documents', {
+    query_embedding: embedding,
+    match_count: Math.min(Math.max(opts.count || 6, 1), 20),
+    match_threshold: typeof opts.threshold === 'number' ? opts.threshold : 0.3,
+  }, opts.timeoutMs)
 
+  return rows.map((r) => {
+    const meta = r.metadata || {}
+    return {
+      contenu: r.contenu,
+      chapitre: meta.article || null,
+      sous_rubrique: meta.chemin || null,
+      source_titre: r.titre,
+      type_document: null,
+      url_source: null,
+      vec_score: typeof r.similarity === 'number' ? r.similarity : null,
+      origine: 'leref',
+    }
+  })
+}
+
+// Correspondance filtre « impôt » de public/tools/cgi-search.html → partie du
+// CGI 2026 dans LeRef (metadata.chemin des extraits du CGI).
+const IMPOT_CHEMIN = {
+  IS: '%IMPOT SUR LES SOCIETES%',
+  IR: '%IMPOT SUR LE REVENU%',
+  TVA: '%TAXE SUR LA VALEUR AJOUTEE%',
+  DE: '%DROITS D%ENREGISTREMENT%',
+  TSAV: '%TAXE SPECIALE ANNUELLE SUR LES VEHICULES%',
+}
+
+function impotFromChemin(chemin) {
+  const c = String(chemin || '').toUpperCase()
+  if (c.includes('IMPOT SUR LES SOCIETES')) return 'IS'
+  if (c.includes('IMPOT SUR LE REVENU')) return 'IR'
+  if (c.includes('TAXE SUR LA VALEUR AJOUTEE')) return 'TVA'
+  if (/DROITS D.ENREGISTREMENT/.test(c)) return 'DE'
+  if (c.includes('TAXE SPECIALE ANNUELLE SUR LES VEHICULES')) return 'TSAV'
+  return null
+}
+
+/**
+ * Recherche limitée aux textes fiscaux de LeRef (CGI 2026, fiscalité locale,
+ * notes circulaires DGI, guides fiscaux) via public.match_documents_fiscal.
+ * Renvoie des objets au format attendu par public/tools/cgi-search.html.
+ * Avec un filtre `impot` (IS/IR/TVA/DE/TSAV), seuls les articles du CGI de
+ * la partie correspondante sont renvoyés.
+ */
+async function searchLeRefFiscal(embedding, opts = {}) {
+  const db = getClient()
+  if (!db) return []
+
+  const impot = opts.impot && IMPOT_CHEMIN[opts.impot] ? opts.impot : null
+  const rows = await callRpc(db, 'match_documents_fiscal', {
+    query_embedding: embedding,
+    match_count: Math.min(Math.max(opts.count || 6, 1), 20),
+    match_threshold: typeof opts.threshold === 'number' ? opts.threshold : 0.3,
+    chemin_filtre: impot ? IMPOT_CHEMIN[impot] : null,
+  }, opts.timeoutMs)
+
+  return rows.map((r) => {
+    const meta = r.metadata || {}
+    const chemin = meta.chemin ? String(meta.chemin).split(' > ').map((s) => s.trim()) : []
+    const isCgi = /^Code Général des Impôts/i.test(r.titre || '')
+    return {
+      id: r.id,
+      article_number: meta.article ? `Art. ${meta.article}` : (chemin[chemin.length - 1] || null),
+      titre: r.titre,
+      corps_clean: r.contenu,
+      hierarchy: isCgi
+        ? {
+            livre: chemin[0] || r.titre,
+            partie: chemin[1] || null,
+            chapitre: chemin.slice(2, -1).join(' > ') || null,
+          }
+        : {
+            livre: r.titre,
+            partie: chemin.join(' > ') || null,
+            chapitre: null,
+          },
+      impot: isCgi ? impotFromChemin(meta.chemin) : null,
+      type_disposition: r.type || null,
+      vec_score: typeof r.similarity === 'number' ? r.similarity : undefined,
+      page_pdf: meta.page_debut || null,
+      taux_et_seuils: [],
+      references_croisees: { sortantes: [] },
+      source_url: null,
+      source_statut: null,
+      origine: 'leref',
+    }
+  })
+}
+
+// Appel RPC avec délai maximal ; ne lève jamais d'erreur (renvoie []).
+async function callRpc(db, fn, args, timeoutMs = DEFAULT_TIMEOUT_MS) {
   const work = (async () => {
-    const { data, error } = await db.rpc('match_documents', {
-      query_embedding: embedding,
-      match_count: count,
-      match_threshold: threshold,
-    })
+    const { data, error } = await db.rpc(fn, args)
     if (error) {
-      console.error('[leref] match_documents :', error.message)
+      console.error(`[leref] ${fn} :`, error.message)
       return []
     }
-    return (data || []).map((r) => {
-      const meta = r.metadata || {}
-      return {
-        contenu: r.contenu,
-        chapitre: meta.article || null,
-        sous_rubrique: meta.chemin || null,
-        source_titre: r.titre,
-        type_document: null,
-        url_source: null,
-        vec_score: typeof r.similarity === 'number' ? r.similarity : null,
-        origine: 'leref',
-      }
-    })
+    return data || []
   })()
 
   let timer
   const timeout = new Promise((resolve) => {
     timer = setTimeout(() => {
-      console.warn(`[leref] délai de ${timeoutMs} ms dépassé — réponse sans LeRef`)
+      console.warn(`[leref] ${fn} : délai de ${timeoutMs} ms dépassé — réponse sans LeRef`)
       resolve([])
     }, timeoutMs)
   })
@@ -96,4 +173,4 @@ async function searchLeRef(embedding, opts = {}) {
   }
 }
 
-module.exports = { searchLeRef }
+module.exports = { searchLeRef, searchLeRefFiscal }
