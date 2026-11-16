@@ -38,6 +38,8 @@
 // ── VARIABLES D'ENVIRONNEMENT REQUISES (Vercel → Environment Variables) ────
 //   ANTHROPIC_API_KEY, OPENAI_API_KEY, DATABASE_URL   (identiques aux autres
 //   fonctions déjà livrées — une seule config à faire)
+//   LEREF_URL, LEREF_SECRET_KEY   (base de connaissance partagée LeRef — voir
+//   api/_lib/leref.js ; si absentes, l'assistant fonctionne sans LeRef)
 // ─────────────────────────────────────────────────────────────────────────────
 
 const { Pool } = require('pg')
@@ -48,6 +50,7 @@ const { extractMemoryFromMessage, generateMemoryKey } = require('./_lib/memoryTr
 const { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules } = require('./_lib/chatRules')
 const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
 const { pagesForPlan, findPage, contactAction, linkAction } = require('./_lib/sitePages')
+const { searchLeRef } = require('./_lib/leref')
 
 // ~200 mots FR ≈ 300 tokens ; marge pour le JSON de l'outil et le plafond
 // de 300 mots, afin de ne jamais couper la sortie structurée.
@@ -59,6 +62,11 @@ const MEMORY_MATCH_COUNT = 3
 const MODEL = 'claude-sonnet-4-6'
 const MAX_TOKENS_CEILING = 1800
 const MATCH_COUNT = 6
+// Base partagée LeRef (principale) + chunks_juridiques (renfort) : chaque
+// base fournit ses meilleurs extraits, puis on garde les MAX_CONTEXT_CHUNKS
+// meilleurs au total (même modèle d'embedding → scores comparables).
+const LEREF_MATCH_COUNT = 6
+const MAX_CONTEXT_CHUNKS = 8
 
 let pool
 function getPool() {
@@ -138,7 +146,36 @@ async function searchChunks(embedding, queryText) {
     LIMIT $3
   `
   const { rows } = await getPool().query(sql, [vectorLiteral, queryText, MATCH_COUNT])
-  return rows
+  return rows.map((r) => ({ ...r, origine: 'smart-invest' }))
+}
+
+// Recherche dans les deux bases en parallèle. Aucune des deux n'est
+// bloquante : si l'une échoue, l'assistant répond avec l'autre.
+async function searchAllSources(embedding, queryText) {
+  const [local, leref] = await Promise.all([
+    searchChunks(embedding, queryText).catch((err) => {
+      console.error('Recherche chunks_juridiques échouée (non bloquante):', err.message)
+      return []
+    }),
+    searchLeRef(embedding, { count: LEREF_MATCH_COUNT }),
+  ])
+
+  // Fusion : tri par similarité vectorielle (comparable entre les deux bases),
+  // dédoublonnage sur le début du texte, puis les N meilleurs.
+  const seen = new Set()
+  const merged = [...leref, ...local]
+    .sort((a, b) => Number(b.vec_score || 0) - Number(a.vec_score || 0))
+    .filter((c) => {
+      const key = String(c.contenu || '').replace(/\s+/g, ' ').trim().slice(0, 200).toLowerCase()
+      if (!key || seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    .slice(0, MAX_CONTEXT_CHUNKS)
+
+  console.log('[assistant] rag leref=%d local=%d retenus=%d (dont leref=%d)',
+    leref.length, local.length, merged.length, merged.filter((c) => c.origine === 'leref').length)
+  return merged
 }
 
 function buildContext(chunks) {
@@ -284,8 +321,8 @@ module.exports = async function handler(req, res) {
     // 1) Analyse — embedding de la question
     const embedding = await embedQuery(message.trim())
 
-    // 2) Recherche RAG
-    const chunks = await searchChunks(embedding, message.trim())
+    // 2) Recherche RAG — LeRef (base partagée) + chunks_juridiques (renfort)
+    const chunks = await searchAllSources(embedding, message.trim())
 
     // 3) Contexte
     const context = buildContext(chunks)
