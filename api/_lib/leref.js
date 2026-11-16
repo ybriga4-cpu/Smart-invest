@@ -61,7 +61,8 @@ async function searchLeRef(embedding, opts = {}) {
     const meta = r.metadata || {}
     return {
       contenu: r.contenu,
-      chapitre: meta.article || null,
+      // « Article 20 » en tête d'extrait : le modèle cite ainsi le bon numéro
+      chapitre: meta.article ? `Article ${meta.article}` : null,
       sous_rubrique: meta.chemin || null,
       source_titre: r.titre,
       type_document: null,
