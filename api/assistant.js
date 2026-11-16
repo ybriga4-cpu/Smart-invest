@@ -65,8 +65,33 @@ const MATCH_COUNT = 6
 // Base partagée LeRef (principale) + chunks_juridiques (renfort) : chaque
 // base fournit ses meilleurs extraits, puis on garde les MAX_CONTEXT_CHUNKS
 // meilleurs au total (même modèle d'embedding → scores comparables).
-const LEREF_MATCH_COUNT = 6
-const MAX_CONTEXT_CHUNKS = 8
+// (novembre 2026) 8 → 12 extraits : une question qui couvre plusieurs impôts
+// ou dispositifs a besoin d'un extrait par point traité. LeRef est interrogé
+// avec une marge (14) pour compenser le filtrage des textes douaniers.
+const LEREF_MATCH_COUNT = 14
+const MAX_CONTEXT_CHUNKS = 12
+
+// LeRef couvre aussi la douane (circulaires ADII…). Pour Smart-Invest, ces
+// textes ne sont retenus que si la question touche au commerce extérieur ;
+// sinon ils polluent les réponses fiscales (ex. « délai de dépôt de la
+// déclaration » → arrêté sur les déclarations en douane).
+const CUSTOMS_QUESTION = /douan|dédouan|import|export|\bADII\b|marchandise|transit|admission temporaire|zone franche|\bZAI\b|tarif douanier|droit d'importation|origine des/i
+const CUSTOMS_SOURCE = /\bADII\b|douan|dédouan|bureau de douane/i
+
+// Sources affichées sous la réponse : seulement les documents dont le
+// meilleur extrait est proche du meilleur résultat (≥ 80 % de son score).
+const SOURCE_RELATIVE_MIN = 0.8
+
+// Ancrage documentaire : ajouté à TOUS les appels (mode chat et analyses
+// longues avec `system` personnalisé), après le contexte documentaire.
+const GROUNDING_INSTRUCTION = `
+
+RÈGLE D'ANCRAGE DOCUMENTAIRE — IMPÉRATIVE, PRIORITAIRE SUR TOUTE AUTRE CONSIGNE :
+- Les délais, dates limites, taux, montants, seuils et numéros d'article que tu donnes doivent figurer dans les extraits du CONTEXTE DOCUMENTAIRE ci-dessus.
+- Cite le numéro d'article exactement tel qu'il apparaît dans l'en-tête ou le texte de l'extrait d'où provient l'information (ex. « Article 20 » → [Art. 20 CGI]). N'attribue jamais une règle à un autre article.
+- Si un point de la question n'est pas couvert par les extraits, ne le complète pas de mémoire : dis qu'il n'est pas précisé dans les textes consultés. Une réponse partielle exacte vaut mieux qu'une réponse complète inexacte.
+- Tes connaissances générales, y compris les chiffres cités plus haut dans ces instructions, peuvent être périmées : en cas de différence, les extraits prévalent toujours.
+- Quand une règle comporte plusieurs cas (selon le régime, le type de revenu, le mode de dépôt…), indique les cas présents dans l'extrait plutôt qu'un seul.`
 
 let pool
 function getPool() {
@@ -152,13 +177,18 @@ async function searchChunks(embedding, queryText) {
 // Recherche dans les deux bases en parallèle. Aucune des deux n'est
 // bloquante : si l'une échoue, l'assistant répond avec l'autre.
 async function searchAllSources(embedding, queryText) {
-  const [local, leref] = await Promise.all([
+  const [localAll, lerefAll] = await Promise.all([
     searchChunks(embedding, queryText).catch((err) => {
       console.error('Recherche chunks_juridiques échouée (non bloquante):', err.message)
       return []
     }),
     searchLeRef(embedding, { count: LEREF_MATCH_COUNT }),
   ])
+
+  const keepCustoms = CUSTOMS_QUESTION.test(queryText)
+  const notCustoms = (c) => keepCustoms || !CUSTOMS_SOURCE.test(String(c.source_titre || ''))
+  const leref = lerefAll.filter(notCustoms)
+  const local = localAll.filter(notCustoms)
 
   // Fusion : tri par similarité vectorielle (comparable entre les deux bases),
   // dédoublonnage sur le début du texte, puis les N meilleurs.
@@ -173,8 +203,9 @@ async function searchAllSources(embedding, queryText) {
     })
     .slice(0, MAX_CONTEXT_CHUNKS)
 
-  console.log('[assistant] rag leref=%d local=%d retenus=%d (dont leref=%d)',
-    leref.length, local.length, merged.length, merged.filter((c) => c.origine === 'leref').length)
+  console.log('[assistant] rag leref=%d/%d local=%d/%d retenus=%d (dont leref=%d) douane=%s',
+    leref.length, lerefAll.length, local.length, localAll.length, merged.length,
+    merged.filter((c) => c.origine === 'leref').length, keepCustoms ? 'oui' : 'filtree')
   return merged
 }
 
@@ -193,7 +224,12 @@ function buildContext(chunks) {
 function extractSources(chunks) {
   const seen = new Set()
   const sources = []
+  // Seuil relatif : un document n'est affiché que si son extrait atteint au
+  // moins SOURCE_RELATIVE_MIN × le score du meilleur extrait.
+  const top = Math.max(0, ...chunks.map((c) => Number(c.vec_score) || 0))
+  const min = top * SOURCE_RELATIVE_MIN
   for (const c of chunks) {
+    if (top > 0 && (Number(c.vec_score) || 0) < min) continue
     const key = c.source_titre
     if (seen.has(key)) continue
     seen.add(key)
@@ -354,7 +390,7 @@ module.exports = async function handler(req, res) {
     const limits = limitsForPlan(auth.plan)
     const chatRules = chatMode ? buildChatRules(limits.target, allowedPages) : ''
 
-    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}`
+    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${GROUNDING_INSTRUCTION}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}`
 
     // 4) Réponse
     const anthropicStart = Date.now()
