@@ -42,6 +42,17 @@
 
 const { Pool } = require('pg')
 const { requireAuth } = require('../_lib/requireAuth')
+const { searchLeRefFiscal } = require('../_lib/leref')
+
+// ── LEREF (novembre 2026) ──────────────────────────────────────────────────
+// En plus de chunks_juridiques, la recherche interroge les textes fiscaux de
+// la base partagée LeRef : CGI 2026 découpé PAR ARTICLE (numéro, chemin
+// livre > partie > titre > chapitre, page), fiscalité locale, notes
+// circulaires DGI, guides fiscaux. Les champs article_number / impot /
+// hierarchy / page_pdf de l'UI sont donc réellement renseignés pour ces
+// résultats, et le filtre « impot » fonctionne sur le CGI (voir
+// api/_lib/leref.js). Non bloquant : si LeRef est indisponible, seuls les
+// résultats locaux sont renvoyés.
 
 // AUTH + RATE-LIMIT (2026-10-01) : cette route n'avait jusqu'ici NI
 // vérification de session NI rate-limit (contrairement aux 3 autres routes
@@ -150,9 +161,18 @@ module.exports = async function handler(req, res) {
          + 0.35 * COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0)) DESC
       LIMIT $4
     `
-    const { rows } = await getPool().query(sql, [vectorLiteral, query.trim(), tagFilter, safeLimit])
+    const [localRows, lerefArticles] = await Promise.all([
+      getPool()
+        .query(sql, [vectorLiteral, query.trim(), tagFilter, safeLimit])
+        .then((r) => r.rows)
+        .catch((err) => {
+          console.error('Recherche chunks_juridiques échouée (non bloquante):', err.message)
+          return []
+        }),
+      searchLeRefFiscal(embedding, { count: safeLimit, impot: tagFilter }),
+    ])
 
-    const articles = rows.map((r) => ({
+    const localArticles = localRows.map((r) => ({
       // Pas de vrai numéro d'article dans ce schéma — repli sur la structure
       // du document (voir note en tête de fichier).
       article_number: r.chapitre || r.sous_rubrique || null,
@@ -171,7 +191,24 @@ module.exports = async function handler(req, res) {
       references_croisees: { sortantes: [] }, // non disponible dans ce schéma
       source_url: r.url_source,         // champ additionnel, pas utilisé par l'UI actuelle
       source_statut: r.source_statut,   // idem
+      origine: 'smart-invest',
     }))
+
+    // Fusion : tri par similarité vectorielle (même modèle d'embedding dans
+    // les deux bases), dédoublonnage sur le début du texte, `limit` au total.
+    const seen = new Set()
+    const articles = [...lerefArticles, ...localArticles]
+      .sort((a, b) => Number(b.vec_score || 0) - Number(a.vec_score || 0))
+      .filter((a) => {
+        const key = String(a.corps_clean || '').replace(/\s+/g, ' ').trim().slice(0, 200).toLowerCase()
+        if (!key || seen.has(key)) return false
+        seen.add(key)
+        return true
+      })
+      .slice(0, safeLimit)
+
+    console.log('[cgi/search] leref=%d local=%d renvoyes=%d impot=%s',
+      lerefArticles.length, localArticles.length, articles.length, tagFilter || '-')
 
     return res.status(200).json({ articles, linked: [] })
   } catch (err) {
