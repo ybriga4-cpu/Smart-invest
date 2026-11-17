@@ -42,17 +42,19 @@
 
 const { Pool } = require('pg')
 const { requireAuth } = require('../_lib/requireAuth')
-const { searchLeRefFiscal } = require('../_lib/leref')
+const { searchLeRefArticles } = require('../_lib/leref')
 
-// ── LEREF (novembre 2026) ──────────────────────────────────────────────────
-// En plus de chunks_juridiques, la recherche interroge les textes fiscaux de
-// la base partagée LeRef : CGI 2026 découpé PAR ARTICLE (numéro, chemin
-// livre > partie > titre > chapitre, page), fiscalité locale, notes
-// circulaires DGI, guides fiscaux. Les champs article_number / impot /
-// hierarchy / page_pdf de l'UI sont donc réellement renseignés pour ces
-// résultats, et le filtre « impot » fonctionne sur le CGI (voir
-// api/_lib/leref.js). Non bloquant : si LeRef est indisponible, seuls les
-// résultats locaux sont renvoyés.
+// ── LEREF (novembre 2026) — page « Recherche juridique et fiscale » ────────
+// En plus de chunks_juridiques, la recherche interroge la base partagée
+// LeRef par recherche HYBRIDE (sens + expressions de la question) :
+//   - sans filtre d'impôt : TOUS les textes juridiques et fiscaux de LeRef
+//     (CGI 2026, Charte de l'investissement, sociétés, change, bancaire…) ;
+//   - avec un filtre IS/IR/TVA/DE/TSAV : uniquement la partie correspondante
+//     du CGI 2026, découpé par article (numéro, chemin, page, impôt).
+// Fusion avec la base locale par score combiné (même échelle), dédoublonnage.
+// Non bloquant : si LeRef est indisponible, seuls les résultats locaux sont
+// renvoyés. (Les notes ci-dessus sur le schéma local restent valables pour
+// les résultats de chunks_juridiques.)
 
 // AUTH + RATE-LIMIT (2026-10-01) : cette route n'avait jusqu'ici NI
 // vérification de session NI rate-limit (contrairement aux 3 autres routes
@@ -169,10 +171,13 @@ module.exports = async function handler(req, res) {
           console.error('Recherche chunks_juridiques échouée (non bloquante):', err.message)
           return []
         }),
-      searchLeRefFiscal(embedding, { count: safeLimit, impot: tagFilter }),
+      searchLeRefArticles(embedding, query.trim(), { count: safeLimit, impot: tagFilter }),
     ])
 
+    const maxFts = Math.max(0, ...localRows.map((r) => Number(r.fts_score) || 0))
     const localArticles = localRows.map((r) => ({
+      // même échelle que LeRef : 0.7 × similarité + 0.3 × texte normalisé
+      score: 0.7 * (Number(r.vec_score) || 0) + 0.3 * (maxFts > 0 ? (Number(r.fts_score) || 0) / maxFts : 0),
       // Pas de vrai numéro d'article dans ce schéma — repli sur la structure
       // du document (voir note en tête de fichier).
       article_number: r.chapitre || r.sous_rubrique || null,
@@ -194,11 +199,11 @@ module.exports = async function handler(req, res) {
       origine: 'smart-invest',
     }))
 
-    // Fusion : tri par similarité vectorielle (même modèle d'embedding dans
-    // les deux bases), dédoublonnage sur le début du texte, `limit` au total.
+    // Fusion : tri par score combiné (sens + mots-clés, même échelle dans les
+    // deux bases), dédoublonnage sur le début du texte, `limit` au total.
     const seen = new Set()
     const articles = [...lerefArticles, ...localArticles]
-      .sort((a, b) => Number(b.vec_score || 0) - Number(a.vec_score || 0))
+      .sort((a, b) => Number(b.score || 0) - Number(a.score || 0))
       .filter((a) => {
         const key = String(a.corps_clean || '').replace(/\s+/g, ' ').trim().slice(0, 200).toLowerCase()
         if (!key || seen.has(key)) return false

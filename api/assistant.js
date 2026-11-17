@@ -78,9 +78,14 @@ const MAX_CONTEXT_CHUNKS = 12
 const CUSTOMS_QUESTION = /douan|dédouan|import|export|\bADII\b|marchandise|transit|admission temporaire|zone franche|\bZAI\b|tarif douanier|droit d'importation|origine des/i
 const CUSTOMS_SOURCE = /\bADII\b|douan|dédouan|bureau de douane/i
 
-// Sources affichées sous la réponse : seulement les documents dont le
-// meilleur extrait est proche du meilleur résultat (≥ 80 % de son score).
-const SOURCE_RELATIVE_MIN = 0.8
+// Sources affichées sous la réponse : au plus MAX_SOURCES documents, dont le
+// meilleur extrait atteint au moins 90 % du score du meilleur extrait.
+const SOURCE_RELATIVE_MIN = 0.9
+const MAX_SOURCES = 4
+
+// Question citant plusieurs impôts (ex. « délais IS, IR et TVA ») : chaque
+// impôt garde au moins PER_IMPOT_SLOTS extraits issus de sa partie du CGI.
+const PER_IMPOT_SLOTS = 3
 
 // Ancrage documentaire : ajouté à TOUS les appels (mode chat et analyses
 // longues avec `system` personnalisé), après le contexte documentaire.
@@ -162,7 +167,8 @@ async function searchChunks(embedding, queryText) {
       s.titre AS source_titre,
       s.type_document,
       s.url_source,
-      1 - (c.embedding <=> $1::vector) AS vec_score
+      1 - (c.embedding <=> $1::vector) AS vec_score,
+      COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0) AS fts_score
     FROM chunks_juridiques c
     JOIN sources_juridiques s ON s.id = c.source_id
     ORDER BY
@@ -171,7 +177,14 @@ async function searchChunks(embedding, queryText) {
     LIMIT $3
   `
   const { rows } = await getPool().query(sql, [vectorLiteral, queryText, MATCH_COUNT])
-  return rows.map((r) => ({ ...r, origine: 'smart-invest' }))
+  // Score sur la même échelle que LeRef : 0.7 × similarité + 0.3 × texte
+  // (pertinence plein texte normalisée sur les résultats).
+  const maxFts = Math.max(0, ...rows.map((r) => Number(r.fts_score) || 0))
+  return rows.map((r) => ({
+    ...r,
+    score: 0.7 * (Number(r.vec_score) || 0) + 0.3 * (maxFts > 0 ? (Number(r.fts_score) || 0) / maxFts : 0),
+    origine: 'smart-invest',
+  }))
 }
 
 // Recherche dans les deux bases en parallèle. Aucune des deux n'est
@@ -182,7 +195,7 @@ async function searchAllSources(embedding, queryText) {
       console.error('Recherche chunks_juridiques échouée (non bloquante):', err.message)
       return []
     }),
-    searchLeRef(embedding, { count: LEREF_MATCH_COUNT }),
+    searchLeRef(embedding, queryText, { count: LEREF_MATCH_COUNT }),
   ])
 
   const keepCustoms = CUSTOMS_QUESTION.test(queryText)
@@ -190,22 +203,38 @@ async function searchAllSources(embedding, queryText) {
   const leref = lerefAll.filter(notCustoms)
   const local = localAll.filter(notCustoms)
 
-  // Fusion : tri par similarité vectorielle (comparable entre les deux bases),
-  // dédoublonnage sur le début du texte, puis les N meilleurs.
+  const byScore = (a, b) => Number(b.score || 0) - Number(a.score || 0)
   const seen = new Set()
-  const merged = [...leref, ...local]
-    .sort((a, b) => Number(b.vec_score || 0) - Number(a.vec_score || 0))
-    .filter((c) => {
-      const key = String(c.contenu || '').replace(/\s+/g, ' ').trim().slice(0, 200).toLowerCase()
-      if (!key || seen.has(key)) return false
-      seen.add(key)
-      return true
-    })
-    .slice(0, MAX_CONTEXT_CHUNKS)
+  const take = (c) => {
+    const key = String(c.contenu || '').replace(/\s+/g, ' ').trim().slice(0, 200).toLowerCase()
+    if (!key || seen.has(key)) return false
+    seen.add(key)
+    return true
+  }
 
-  console.log('[assistant] rag leref=%d/%d local=%d/%d retenus=%d (dont leref=%d) douane=%s',
+  // 1) Places garanties pour chaque impôt cité (recherche par partie du CGI).
+  const merged = []
+  const impots = [...new Set(leref.filter((c) => c.impot).map((c) => c.impot))]
+  for (const imp of impots) {
+    leref.filter((c) => c.impot === imp).sort(byScore).slice(0, PER_IMPOT_SLOTS)
+      .forEach((c) => { if (take(c)) merged.push(c) })
+  }
+  // 2) Complément par score combiné (sens + mots-clés, même échelle dans
+  //    les deux bases), dédoublonné, jusqu'à MAX_CONTEXT_CHUNKS.
+  for (const c of [...leref, ...local].sort(byScore)) {
+    if (merged.length >= MAX_CONTEXT_CHUNKS) break
+    if (take(c)) merged.push(c)
+  }
+  merged.sort(byScore)
+
+  console.log('[assistant] rag leref=%d/%d local=%d/%d retenus=%d (dont leref=%d) impots=%s douane=%s',
     leref.length, lerefAll.length, local.length, localAll.length, merged.length,
-    merged.filter((c) => c.origine === 'leref').length, keepCustoms ? 'oui' : 'filtree')
+    merged.filter((c) => c.origine === 'leref').length, impots.join('+') || '-', keepCustoms ? 'oui' : 'filtree')
+  // Détail des extraits envoyés au modèle (titre court, article, score) :
+  // permet de vérifier dans les logs Vercel d'où vient chaque information.
+  console.log('[assistant] extraits: %s', merged.map((c) =>
+    `${String(c.source_titre || '').slice(0, 28)}${c.chapitre ? ' / ' + String(c.chapitre).slice(0, 20) : ''} (${Number(c.score || 0).toFixed(2)})`
+  ).join(' | '))
   return merged
 }
 
@@ -224,12 +253,15 @@ function buildContext(chunks) {
 function extractSources(chunks) {
   const seen = new Set()
   const sources = []
-  // Seuil relatif : un document n'est affiché que si son extrait atteint au
-  // moins SOURCE_RELATIVE_MIN × le score du meilleur extrait.
-  const top = Math.max(0, ...chunks.map((c) => Number(c.vec_score) || 0))
+  // Seuil relatif : un document n'est affiché que si son meilleur extrait
+  // atteint au moins SOURCE_RELATIVE_MIN × le score du meilleur extrait ;
+  // au plus MAX_SOURCES documents.
+  const scoreOf = (c) => Number(c.score ?? c.vec_score) || 0
+  const top = Math.max(0, ...chunks.map(scoreOf))
   const min = top * SOURCE_RELATIVE_MIN
-  for (const c of chunks) {
-    if (top > 0 && (Number(c.vec_score) || 0) < min) continue
+  for (const c of [...chunks].sort((a, b) => scoreOf(b) - scoreOf(a))) {
+    if (sources.length >= MAX_SOURCES) break
+    if (top > 0 && scoreOf(c) < min) continue
     const key = c.source_titre
     if (seen.has(key)) continue
     seen.add(key)

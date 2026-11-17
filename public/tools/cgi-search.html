@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CGI 2026 — Recherche Fiscale · Douane.ia</title>
+<title>Recherche juridique et fiscale · Smart-Invest.ia</title>
 <style>
 :root {
   --bg:#0E1715;--bg-xbg:#0E1715;--bg-xfg:#F7F5F0;--bg-xbd:#2A3B36;
@@ -464,28 +464,28 @@ body {
 <header class="header">
   <a href="/" class="logo">
     <div class="logo-dot"></div>
-    Douane<span style="color:var(--gold-xfg)">.</span>ia
+    Smart-Invest<span style="color:var(--gold-xfg)">.</span>ia
   </a>
-  <span class="header-tag">CGI 2026 · Recherche IA</span>
+  <span class="header-tag">Textes juridiques &amp; CGI 2026 · Recherche IA</span>
 </header>
 
 <div class="hero">
-  <p class="hero-eyebrow">Code Général des Impôts · Maroc 2026</p>
-  <h1 class="hero-title">Recherche Fiscale<br>Intelligente</h1>
-  <p class="hero-sub">296 articles · IS · IR · TVA · Droits d'enregistrement · Recherche hybride vectorielle + lexicale</p>
+  <p class="hero-eyebrow">Textes juridiques et fiscaux · Maroc</p>
+  <h1 class="hero-title">Recherche juridique<br>et fiscale</h1>
+  <p class="hero-sub">CGI 2026 article par article · Charte de l'investissement · Sociétés · Change · Banque · Filtre par impôt sur le CGI · Recherche hybride sémantique + lexicale</p>
 </div>
 
 <div class="search-zone">
   <div class="search-wrap">
-    <input type="text" id="query" placeholder="Ex: exonération IS hôtellerie devises rapatriées…"
+    <input type="text" id="query" placeholder="Ex : primes de la Charte de l'investissement, exonération IS export…"
       onkeydown="if(event.key==='Enter')doSearch()">
     <select class="filter-select" id="impot-filter">
-      <option value="">Tous impôts</option>
-      <option value="IS">IS</option>
-      <option value="IR">IR</option>
-      <option value="TVA">TVA</option>
-      <option value="DE">DE</option>
-      <option value="TSAV">TSAV</option>
+      <option value="">Tous les textes</option>
+      <option value="IS">CGI · IS</option>
+      <option value="IR">CGI · IR</option>
+      <option value="TVA">CGI · TVA</option>
+      <option value="DE">CGI · DE</option>
+      <option value="TSAV">CGI · TSAV</option>
     </select>
     <button class="btn-search" id="btn-search" onclick="doSearch()">Rechercher</button>
   </div>
@@ -500,14 +500,17 @@ body {
   <span class="chip" onclick="quickSearch('amortissement dégressif charges déductibles IS')">Amortissement IS</span>
   <span class="chip" onclick="quickSearch('droits enregistrement cession immobilier taux')">DE immobilier</span>
   <span class="chip" onclick="quickSearch('IR revenu salaire barème taux')">Barème IR salarial</span>
+  <span class="chip" onclick="quickSearch('primes de la Charte de l\'investissement création d\'emplois')">Primes Charte investissement</span>
+  <span class="chip" onclick="quickSearch('transfert des dividendes investisseur étranger réglementation des changes')">Rapatriement dividendes</span>
+  <span class="chip" onclick="quickSearch('capital minimum constitution SARL')">Constitution SARL</span>
 </div>
 
 <main class="main">
   <div id="results-container">
     <div class="state-box">
       <div class="state-icon">⚖️</div>
-      <div class="state-title">Posez votre question fiscale</div>
-      <div class="state-sub">Le moteur interroge simultanément la recherche sémantique et lexicale sur les 296 articles du CGI 2026</div>
+      <div class="state-title">Posez votre question juridique ou fiscale</div>
+      <div class="state-sub">Le moteur interroge simultanément, par le sens et par les mots-clés, les textes de la base LeRef : CGI 2026 article par article, Charte de l'investissement, droit des sociétés, change, banque…</div>
     </div>
   </div>
 </main>
