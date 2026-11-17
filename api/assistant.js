@@ -96,7 +96,9 @@ RÈGLE D'ANCRAGE DOCUMENTAIRE — IMPÉRATIVE, PRIORITAIRE SUR TOUTE AUTRE CONSI
 - Cite le numéro d'article exactement tel qu'il apparaît dans l'en-tête ou le texte de l'extrait d'où provient l'information (ex. « Article 20 » → [Art. 20 CGI]). N'attribue jamais une règle à un autre article.
 - Si un point de la question n'est pas couvert par les extraits, ne le complète pas de mémoire : dis qu'il n'est pas précisé dans les textes consultés. Une réponse partielle exacte vaut mieux qu'une réponse complète inexacte.
 - Tes connaissances générales, y compris les chiffres cités plus haut dans ces instructions, peuvent être périmées : en cas de différence, les extraits prévalent toujours.
-- Quand une règle comporte plusieurs cas (selon le régime, le type de revenu, le mode de dépôt…), indique les cas présents dans l'extrait plutôt qu'un seul.`
+- Quand une règle comporte plusieurs cas (selon le régime, le type de revenu, le mode de dépôt…), indique les cas présents dans l'extrait plutôt qu'un seul.
+- VERSIONS : un extrait marqué [VERSION HISTORIQUE] ou [TEXTE ABROGÉ] ne décrit PAS le droit en vigueur. Ne l'utilise que si la question porte sur une période passée ou une ancienne version, et dis alors explicitement de quelle version ou édition il s'agit. Sans cette mention, l'extrait est présumé en vigueur.
+- FIABILITÉ : préfère toujours un texte officiel (loi, décret, code, circulaire, guide administratif) à un extrait marqué [SOURCE NON OFFICIELLE]. Si une information ne figure que dans une source non officielle, signale-le (« selon une source non officielle, à confirmer »).`
 
 let pool
 function getPool() {
@@ -245,7 +247,14 @@ function buildContext(chunks) {
   return chunks
     .map((c, i) => {
       const loc = [c.chapitre, c.sous_rubrique].filter(Boolean).join(' — ')
-      return `[Extrait ${i + 1} — ${c.source_titre}${loc ? ' — ' + loc : ''}]\n${c.contenu}`
+      // Mentions de statut (LeRef) : version historique, texte abrogé,
+      // source non officielle — voir la RÈGLE D'ANCRAGE.
+      const flags = []
+      if (c.statut === 'historique') flags.push(`VERSION HISTORIQUE${c.edition ? ' — édition ' + c.edition : ''}`)
+      if (c.statut === 'abroge') flags.push('TEXTE ABROGÉ')
+      if (c.officiel === false) flags.push('SOURCE NON OFFICIELLE — à confirmer')
+      const tag = flags.length ? `[${flags.join(' · ')}] ` : ''
+      return `[Extrait ${i + 1} — ${tag}${c.source_titre}${loc ? ' — ' + loc : ''}]\n${c.contenu}`
     })
     .join('\n\n---\n\n')
 }
