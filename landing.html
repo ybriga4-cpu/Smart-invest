@@ -17,11 +17,11 @@
   /* Thème sombre — palette « Smart-Invest.ia — Architecture en 3 axes » (mode sombre) */
   --teal: #4FB3A9;        /* primaire (clair sur fond sombre) */
   --teal-ink: #0E1716;    /* texte posé sur le teal */
-  --teal-deep: #0F4C4A;   /* teal profond pour aplats */
-  --ochre: #E2A93B;       /* accent */
+  --teal-deep: #2455F4;   /* teal profond pour aplats */
+  --ochre: #B97309;       /* accent */
   --free: #5CCB92;
   --pro: #4FB3A9;
-  --prem: #E2A93B;
+  --prem: #B97309;
 
   /* Alias historiques (compatibilité des modules) */
   --gold: var(--teal);
@@ -715,14 +715,14 @@ a { text-decoration: none; color: inherit; }
 .module-card { transition: background-color 210ms ease, color 210ms ease, border-color 210ms ease, transform 210ms ease, box-shadow 210ms ease; }
 
 /* Gratuit → vert */
-.module-card[data-cs="free"]:hover { background-color:#1F7A4D; color:#FFFFFF; border-color:#17603C; transform:translateY(-3px); box-shadow:0 8px 28px rgba(92,203,146,0.36); }
+.module-card[data-cs="free"]:hover { background-color:#0E8F63; color:#FFFFFF; border-color:#17603C; transform:translateY(-3px); box-shadow:0 8px 28px rgba(92,203,146,0.36); }
 .module-card[data-cs="free"]:hover .module-desc,
 .module-card[data-cs="free"]:hover .module-num,
 .module-card[data-cs="free"]:hover .module-badge { color:rgba(255,255,255,.8); }
 .module-card[data-cs="free"]:hover .module-icon-wrap { background:rgba(255,255,255,.15); }
 
 /* IA/Claude → bleu */
-.module-card[data-cs="ai"]:hover { background-color:#0F4C4A; color:#FFFFFF; border-color:#0A3836; transform:translateY(-3px); box-shadow:0 8px 28px rgba(79,179,169,0.36); }
+.module-card[data-cs="ai"]:hover { background-color:#2455F4; color:#FFFFFF; border-color:#0A3836; transform:translateY(-3px); box-shadow:0 8px 28px rgba(79,179,169,0.36); }
 .module-card[data-cs="ai"]:hover .module-desc,
 .module-card[data-cs="ai"]:hover .module-num,
 .module-card[data-cs="ai"]:hover .module-badge { color:rgba(255,255,255,.8); }
@@ -945,7 +945,7 @@ a { text-decoration: none; color: inherit; }
   font-family: var(--font-title); font-size: 18px; font-weight: 800;
   color: var(--ink); margin-bottom: 12px;
 }
-.footer-logo .gold { color: #E2A93B; }
+.footer-logo .gold { color: #B97309; }
 .footer-tagline {
   font-size: 13px; color: rgba(255,255,255,0.45);
   line-height: 1.65; max-width: 260px;
@@ -960,7 +960,7 @@ a { text-decoration: none; color: inherit; }
   font-size: 13px; color: rgba(255,255,255,0.5);
   transition: color 0.2s; cursor: pointer;
 }
-.footer-link:hover { color: #E2A93B; }
+.footer-link:hover { color: #B97309; }
 
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,0.08);
@@ -1082,7 +1082,7 @@ img { opacity: .96; }
 .pp-step{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:14px 14px 14px 46px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--ink);transition:background-color .22s,border-color .22s,color .22s,transform .22s}
 .pp-step::before{counter-increment:st;content:counter(st);position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--font-mono);background:var(--teal);color:var(--teal-ink)}
 .pp-step small{display:block;color:var(--smoke);font-size:12px;margin-top:3px}
-.pp-step:hover{background:#0F4C4A;border-color:var(--teal);color:#fff;transform:translateY(-2px)}
+.pp-step:hover{background:#2455F4;border-color:var(--teal);color:#fff;transform:translateY(-2px)}
 .pp-step:hover small{color:rgba(255,255,255,.8)}
 .pp-step:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .pp-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -1120,7 +1120,7 @@ img { opacity: .96; }
 .zf-type.t-agro{background:rgba(92,203,146,.16);color:var(--free)}
 .zf-type.t-park{background:rgba(226,169,59,.16);color:var(--ochre)}
 .zf-type.t-cfc{background:rgba(157,182,242,.16);color:#9DB6F2}
-.zf-type.t-new{background:#E2A93B;color:#0E1716}
+.zf-type.t-new{background:#B97309;color:#0E1716}
 .zf-card h4{font:700 18px/1.25 var(--font-title);color:var(--ink);margin:0}
 .zf-why{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--ink-soft);flex:1}
 .zf-why li{padding-left:16px;position:relative;line-height:1.45}
@@ -1193,13 +1193,14 @@ img { opacity: .96; }
 .pole-grid .module-card .module-name{color:var(--ochre)}
 .pole-grid .module-card:hover .module-name{color:#FFFFFF}
 .pole-tab b{color:var(--ochre)}
-.pole-tab:hover b{color:#F0C460}
+.pole-tab:hover b{color:#2455F4}
 /* onglet actif : teal profond pour que l'or reste lisible */
 .pole-tab[aria-selected="true"]{background:var(--teal-deep);color:var(--ink);box-shadow:inset 0 -3px 0 var(--ochre)}
 .pole-tab[aria-selected="true"] b{color:var(--ochre)}
 .pole-tab[aria-selected="true"] .pt-n,.pole-tab[aria-selected="true"] small{color:rgba(234,240,236,.8)}
 .pole-tab[aria-selected="true"] .pt-c{color:var(--ink);font-weight:600}
 </style>
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -1231,19 +1232,19 @@ img { opacity: .96; }
   </nav>
 
   <div class="header-right">
-    <a href="mondoscope.html" target="_blank" style="font-size:15px;font-weight:600;color:var(--smoke);text-decoration:none;padding:10px 20px;border:1px solid rgba(255,255,255,0.17);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#0F4C4A';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#55645F';this.style.borderColor='rgba(0,0,0,.15)'">🌍 Global MondoScope</a>
-    <a href="abonnements.html" target="_blank" style="font-size:12px;color:var(--smoke);text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,0.17);border-radius:6px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#0F4C4A';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#55645F';this.style.borderColor='rgba(0,0,0,.15)'">💳 Mon compte</a>
+    <a href="mondoscope.html" target="_blank" style="font-size:15px;font-weight:600;color:var(--smoke);text-decoration:none;padding:10px 20px;border:1px solid rgba(255,255,255,0.17);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#2455F4';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#566075';this.style.borderColor='rgba(0,0,0,.15)'">🌍 Global MondoScope</a>
+    <a href="abonnements.html" target="_blank" style="font-size:12px;color:var(--smoke);text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,0.17);border-radius:6px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#2455F4';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#566075';this.style.borderColor='rgba(0,0,0,.15)'">💳 Mon compte</a>
 
     <!-- Visiteur non connecté -->
     <span id="nav-anon" style="display:inline-flex;gap:10px;align-items:center">
-      <a href="login.html" style="font-size:13px;font-weight:600;color:var(--smoke);text-decoration:none;padding:8px 16px;border:1px solid rgba(255,255,255,0.17);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#0F4C4A';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#55645F';this.style.borderColor='rgba(0,0,0,.15)'">Connexion</a>
+      <a href="login.html" style="font-size:13px;font-weight:600;color:var(--smoke);text-decoration:none;padding:8px 16px;border:1px solid rgba(255,255,255,0.17);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#2455F4';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#566075';this.style.borderColor='rgba(0,0,0,.15)'">Connexion</a>
       <a href="sign_in_register.html" class="btn-cta-header" style="text-decoration:none;display:inline-flex;align-items:center">Essai gratuit →</a>
     </span>
 
     <!-- Utilisateur connecté (masqué par défaut, affiché par JS en fin de page) -->
     <span id="nav-user" style="display:none;gap:10px;align-items:center">
       <span id="nav-user-name" style="font-size:13px;font-weight:600;color:var(--ink);padding:8px 12px;background:var(--gold-pale);border-radius:8px;white-space:nowrap"></span>
-      <button id="nav-logout-btn" style="font-size:13px;font-weight:600;color:var(--smoke);background:none;border:1px solid rgba(255,255,255,0.17);border-radius:8px;padding:8px 16px;cursor:pointer;white-space:nowrap" onmouseover="this.style.color='#0F4C4A';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#55645F';this.style.borderColor='rgba(0,0,0,.15)'">Déconnexion</button>
+      <button id="nav-logout-btn" style="font-size:13px;font-weight:600;color:var(--smoke);background:none;border:1px solid rgba(255,255,255,0.17);border-radius:8px;padding:8px 16px;cursor:pointer;white-space:nowrap" onmouseover="this.style.color='#2455F4';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#566075';this.style.borderColor='rgba(0,0,0,.15)'">Déconnexion</button>
     </span>
   </div>
 </header>
@@ -1488,15 +1489,15 @@ img { opacity: .96; }
 
   <div class="persona-switch" role="tablist" aria-label="Votre profil">
     <button class="persona-btn" role="tab" id="pb-ide" data-p="ide" aria-selected="true" aria-controls="persona-panel">
-      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#E2A93B" stroke-width="1.6"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#E2A93B" stroke-width="1.6"/></svg></span>
+      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#B97309" stroke-width="1.6"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#B97309" stroke-width="1.6"/></svg></span>
       <span><span class="pk">Je suis</span><b>Investisseur étranger</b></span>
     </button>
     <button class="persona-btn" role="tab" id="pb-mre" data-p="mre" aria-selected="false" aria-controls="persona-panel">
-      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#E2A93B" stroke-width="1.6"/><path d="M9 22V12h6v10" stroke="#E2A93B" stroke-width="1.6"/></svg></span>
+      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#B97309" stroke-width="1.6"/><path d="M9 22V12h6v10" stroke="#B97309" stroke-width="1.6"/></svg></span>
       <span><span class="pk">Je suis</span><b>Marocain du monde (MRE)</b></span>
     </button>
     <button class="persona-btn" role="tab" id="pb-pme" data-p="pme" aria-selected="false" aria-controls="persona-panel">
-      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#E2A93B" stroke-width="1.6"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4" stroke="#E2A93B" stroke-width="1.6"/></svg></span>
+      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#B97309" stroke-width="1.6"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4" stroke="#B97309" stroke-width="1.6"/></svg></span>
       <span><span class="pk">Je dirige</span><b>Une TPE / PME marocaine</b></span>
     </button>
   </div>
@@ -1995,7 +1996,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
       if (!token) {
         aBubble.innerHTML = 'Connectez-vous pour utiliser l\'assistant IA. ' +
           '<a href="login.html?redirect=' + encodeURIComponent(window.location.pathname) + '" ' +
-          'style="color:#E2A93B;font-weight:600;text-decoration:none;">Se connecter →</a>';
+          'style="color:#B97309;font-weight:600;text-decoration:none;">Se connecter →</a>';
         result.style.display = 'block';
         return;
       }

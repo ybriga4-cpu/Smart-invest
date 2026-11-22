@@ -8,12 +8,12 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gold2:#4FB3A9;--gold2-xbg:#1D6A64;--gold2-xfg:#4FB3A9;--gold2-xbd:#4FB3A9;--gold3:#E7B455;--gold3-xbg:#7A5510;--gold3-xfg:#E7B455;--gold3-xbd:#DDA43C;
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold2:#4FB3A9;--gold2-xbg:#1D6A64;--gold2-xfg:#4FB3A9;--gold2-xbd:#4FB3A9;--gold3:#E7B455;--gold3-xbg:#7A5510;--gold3-xfg:#E7B455;--gold3-xbd:#DDA43C;
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink2:#16231F;--ink2-xbg:#16231F;--ink2-xfg:#FFFFFF;--ink2-xbd:#2A3B36;--ink3:#101B17;--ink3-xbg:#101B17;--ink3-xfg:#F0EEE8;--ink3-xbd:#2A3B36;
   --muted:#CACA72;--muted-xbg:#57574C;--muted-xfg:#CACA72;--muted-xbd:#BABA5E;--dim:#CACA72;--dim-xbg:#57574C;--dim-xfg:#CACA72;--dim-xbd:#BABA5E;
   --cream:#0E1715;--cream-xbg:#0E1715;--cream-xfg:#F7F6F0;--cream-xbd:#2A3B36;--border:rgba(226,169,59,0.33);--border-xbg:rgba(226,169,59,0.33);--border-xfg:rgba(226,169,59,0.33);--border-xbd:rgba(226,169,59,0.33);
   --border2:rgba(226,169,59,0.2);--border2-xbg:rgba(226,169,59,0.2);--border2-xfg:rgba(226,169,59,0.2);--border2-xbd:rgba(226,169,59,0.2);
-  --green:#5CCB92;--green-xbg:#1F7A4D;--green-xfg:#5CCB92;--green-xbd:#5CCB92;--blue:#7CA7DF;--blue-xbg:#1A3D6B;--blue-xfg:#7CA7DF;--blue-xbd:#4683D2;--amber:#E7B455;--amber-xbg:#8A5A00;--amber-xfg:#E7B455;--amber-xbd:#DDA53C;--red:#E27878;--red-xbg:#7A1A1A;--red-xfg:#E27878;--red-xbd:#D74242;
+  --green:#5CCB92;--green-xbg:#0E8F63;--green-xfg:#5CCB92;--green-xbd:#5CCB92;--blue:#7CA7DF;--blue-xbg:#1A3D6B;--blue-xfg:#7CA7DF;--blue-xbd:#4683D2;--amber:#E7B455;--amber-xbg:#8A5A00;--amber-xfg:#E7B455;--amber-xbd:#DDA53C;--red:#E27878;--red-xbg:#7A1A1A;--red-xfg:#E27878;--red-xbd:#D74242;
 }
 html{scroll-behavior:smooth}
 body{font-family:'IBM Plex Sans',sans-serif;background:#0E1716;color:var(--ink-xfg);min-height:100vh;overflow-x:hidden}
@@ -96,7 +96,7 @@ header{
   background:linear-gradient(135deg,rgba(226,169,59,0.07) 0%,transparent 60%);
   opacity:0;transition:opacity .2s;border-radius:8px;
 }
-.mod:hover{border-color:rgba(226,169,59,0.5);background:#0D1512;transform:translateY(-2px);box-shadow:0 6px 18px rgba(184,134,42,0.12)}
+.mod:hover{border-color:rgba(226,169,59,0.5);background:#0D1512;transform:translateY(-2px);box-shadow:0 6px 18px rgba(36,85,244,0.12)}
 .mod:hover::before{opacity:1}
 .mod-icon{font-size:20px;margin-bottom:.5rem;display:block}
 .mod-plan{
@@ -118,7 +118,7 @@ header{
   padding:1.5rem;transition:all .2s;position:relative;overflow:hidden;
   border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04);
 }
-.mod-featured:hover{border-color:var(--gold-xbd);background:#0D1512;transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,134,42,0.14)}
+.mod-featured:hover{border-color:var(--gold-xbd);background:#0D1512;transform:translateY(-2px);box-shadow:0 8px 24px rgba(36,85,244,0.14)}
 .mod-featured .mod-title{font-size:16px;font-weight:700;color:var(--gold2-xfg)}
 .mod-featured .mod-desc{font-size:12px;color:var(--muted-xfg);margin-top:.4rem;line-height:1.6}
 .mod-featured .mod-icon{font-size:28px;margin-bottom:.75rem}
@@ -145,6 +145,7 @@ footer a:hover{color:var(--gold-xfg)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 <script>
@@ -163,13 +164,13 @@ footer a:hover{color:var(--gold-xfg)}
 <!-- HEADER -->
 
   <!-- BANDEAU OWNER DEV -->
-  <div id="owner-bar" style="display:none;background:#08100F;border-bottom:2px solid #E2A93B;
+  <div id="owner-bar" style="display:none;background:#08100F;border-bottom:2px solid #B97309;
     padding:6px 32px;font-family:'JetBrains Mono',monospace;font-size:11px;
-    color:#E2A93B;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    color:#B97309;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
     <span>⚡ MODE OWNER · <strong id="ob-name">—</strong> · Accès permanent · Aucune restriction</span>
     <span style="color:rgba(226,169,59,0.45);font-size:10px" id="ob-info">—</span>
     <button onclick="clearOwner()" style="background:rgba(226,169,59,0.2);border:1px solid rgba(226,169,59,0.39);
-      color:#E2A93B;padding:3px 10px;border-radius:4px;font-family:inherit;font-size:10px;cursor:pointer">
+      color:#B97309;padding:3px 10px;border-radius:4px;font-family:inherit;font-size:10px;cursor:pointer">
       Déconnecter Owner
     </button>
   </div>

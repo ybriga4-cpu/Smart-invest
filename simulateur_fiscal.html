@@ -6,10 +6,10 @@
 <title>Simulateur Fiscal Maroc — CGI 2026 · Smart-Invest.ia</title>
 <style>
 :root {
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B; --gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B; --gp:#3A3118;--gp-xbg:#3A3118;--gp-xfg:#FBF0D0;--gp-xbd:#DDB33C;
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309; --gl:#B97309;--gl-xbg:#1D6A64;--gl-xfg:#B97309;--gl-xbd:#B97309; --gp:#3A3118;--gp-xbg:#3A3118;--gp-xfg:#FBF0D0;--gp-xbd:#DDB33C;
   --ink:#EAF0EC;--ink-xbg:#0A1210;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D; --im:#EAF0EC;--im-xbg:#0E1A16;--im-xfg:#EAF0EC;--im-xbd:#3E544D; --is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D; --sm:#CACA72;--sm-xbg:#57574C;--sm-xfg:#CACA72;--sm-xbd:#BABA5E;
   --bg:#0F1815;--bg-xbg:#0F1815;--bg-xfg:#F5F4EE;--bg-xbd:#2A3B36; --b2:#121D1A;--b2-xbg:#121D1A;--b2-xfg:#ECEAE0;--b2-xbd:#2A3B36; --b3:#14221E;--b3-xbg:#14221E;--b3-xfg:#E2E0D4;--b3-xbd:#2A3B36; --wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FEFEFE;--wh-xbd:#2A3B36;
-  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9; --ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92; --er:#DC7F7F;--er-xbg:#802323;--er-xfg:#DC7F7F;--er-xbd:#CE4B4B; --warn:#EBB570;--warn-xbg:#8B5818;--warn-xfg:#EBB570;--warn-xbd:#DD963C;
+  --ac:#4FB3A9;--ac-xbg:#2455F4;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9; --ok:#5CCB92;--ok-xbg:#0E8F63;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92; --er:#DC7F7F;--er-xbg:#802323;--er-xfg:#DC7F7F;--er-xbd:#CE4B4B; --warn:#EBB570;--warn-xbg:#8B5818;--warn-xfg:#EBB570;--warn-xbd:#DD963C;
   --bd:rgba(255,255,255,0.07);--bd-xbg:rgba(255,255,255,0.07);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.07); --bds:rgba(255,255,255,0.13);--bds-xbg:rgba(255,255,255,0.13);--bds-xfg:rgba(234,240,236,0.55);--bds-xbd:rgba(255,255,255,0.13);
   --ft:'Bricolage Grotesque',sans-serif; --fb:'IBM Plex Sans',sans-serif; --fm:'JetBrains Mono',monospace;
   --r:12px; --sh:0 2px 16px rgba(255,255,255,0.06);
@@ -42,8 +42,8 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
 /* Couleurs individuelles par module */
 .subnav a[href="#sec-is"]   {background:linear-gradient(135deg,#1D6A64,#775E22);color:#EAF0EC}
-.subnav a[href="#sec-ir"]   {background:linear-gradient(135deg,#0F4C4A,#265C7D);color:#FFFFFF}
-.subnav a[href="#sec-tva"]  {background:linear-gradient(135deg,#1F7A4D,#20834A);color:#FFFFFF}
+.subnav a[href="#sec-ir"]   {background:linear-gradient(135deg,#2455F4,#265C7D);color:#FFFFFF}
+.subnav a[href="#sec-tva"]  {background:linear-gradient(135deg,#0E8F63,#20834A);color:#FFFFFF}
 .subnav a[href="#sec-comp"] {background:linear-gradient(135deg,#4B3073,#462D6C);color:#FFFFFF}
 .subnav a[href="#sec-consol"]{background:linear-gradient(135deg,#0D6E6E,#188B8B);color:#FFFFFF}
 .subnav a[href="#sec-charte"]{background:linear-gradient(135deg,#802323,#772222);color:#FFFFFF}
@@ -62,8 +62,8 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 .sec-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
   font-size:17px;flex-shrink:0}
 .sec-icon.gold{background:linear-gradient(135deg,#1D6A64,#1D6A64)}
-.sec-icon.blue{background:linear-gradient(135deg,#0F4C4A,#2B5F78)}
-.sec-icon.green{background:linear-gradient(135deg,#1F7A4D,#247F4E)}
+.sec-icon.blue{background:linear-gradient(135deg,#2455F4,#2B5F78)}
+.sec-icon.green{background:linear-gradient(135deg,#0E8F63,#247F4E)}
 .sec-icon.purple{background:linear-gradient(135deg,#4B3073,#482B6E)}
 .sec-icon.red{background:linear-gradient(135deg,#802323,#772D22)}
 .sec-title{font-family:var(--ft);font-size:18px;font-weight:800}
@@ -199,6 +199,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 

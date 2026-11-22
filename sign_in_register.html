@@ -6,10 +6,10 @@
 <title>Inscription — Smart-Invest.ia</title>
 <style>
 :root{
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gl:#B97309;--gl-xbg:#1D6A64;--gl-xfg:#B97309;--gl-xbd:#B97309;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#B97309;--gp-xbd:#2F4A43;
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#101E1A;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
   --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
-  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;
+  --ac:#4FB3A9;--ac-xbg:#2455F4;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#0E8F63;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;
   --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
   --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace
 }
@@ -89,7 +89,7 @@ input::placeholder{color:rgba(234,240,236,0.55)}
 .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
 .plan-card{border:2px solid var(--bd-xbd);border-radius:12px;padding:14px 10px;cursor:pointer;transition:all .25s;text-align:center;position:relative}
 .plan-card:hover{border-color:rgba(226,169,59,0.4);transform:translateY(-2px)}
-.plan-card.selected{border-color:var(--gold-xbd);background:rgba(226,169,59,0.05);box-shadow:0 4px 16px rgba(184,134,42,0.12)}
+.plan-card.selected{border-color:var(--gold-xbd);background:rgba(226,169,59,0.05);box-shadow:0 4px 16px rgba(36,85,244,0.12)}
 .plan-card.plan-popular::before{content:'★ RECOMMANDÉ';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold-xbg);color:var(--ink-xfg);font-family:var(--fm);font-size:8px;padding:3px 10px;border-radius:100px;white-space:nowrap;font-weight:700}
 .pc-icon{font-size:22px;margin-bottom:6px}
 .pc-name{font-family:var(--ft);font-size:13px;font-weight:800;margin-bottom:4px}
@@ -109,7 +109,7 @@ input::placeholder{color:rgba(234,240,236,0.55)}
 
 /* ── BUTTONS ── */
 .btn-primary{width:100%;padding:13px;background:var(--gold-xbg);color:var(--ink-xfg);border:none;border-radius:10px;font-family:var(--fb);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-primary:hover:not(:disabled){background:var(--gl-xbg);transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,134,42,0.25)}
+.btn-primary:hover:not(:disabled){background:var(--gl-xbg);transform:translateY(-1px);box-shadow:0 6px 20px rgba(36,85,244,0.25)}
 .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.14);border-top-color:var(--ink-xbd);border-radius:50%;animation:spin .6s linear infinite;display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -137,6 +137,7 @@ input::placeholder{color:rgba(234,240,236,0.55)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -423,7 +424,7 @@ function goStep3() {
         const planLabels = { gratuit: '🌱 Plan Gratuit', pro: '⚡ Plan Pro — Essai 7 jours', premium: '👑 Plan Premium' };
         const planColors = {
           gratuit: 'background:rgba(92,203,146,0.13);color:#5CCB92;border:1.5px solid rgba(92,203,146,0.26)',
-          pro: 'background:rgba(226,169,59,0.13);color:#E2A93B;border:1.5px solid rgba(226,169,59,0.33)',
+          pro: 'background:rgba(226,169,59,0.13);color:#B97309;border:1.5px solid rgba(226,169,59,0.33)',
           premium: 'background:rgba(79,179,169,0.13);color:#4FB3A9;border:1.5px solid rgba(79,179,169,0.26)',
         };
         document.getElementById('successSub').textContent = `Bienvenue, ${fname} ! Votre espace est prêt. ${selectedPlan !== 'gratuit' ? `Essai de 7 jours activé — aucune carte requise.` : ''}`;

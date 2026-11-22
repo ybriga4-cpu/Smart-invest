@@ -6,7 +6,7 @@
 <title>CGI Search</title>
 <style>
 :root {
-  --or:#E2A93B;--or-xbg:#1D6A64;--or-xfg:#E2A93B;--or-xbd:#E2A93B;
+  --or:#B97309;--or-xbg:#1D6A64;--or-xfg:#B97309;--or-xbd:#B97309;
   --or-light:#f0d080;--or-light-xbg:#775F22;--or-light-xfg:#f0d080;--or-light-xbd:#DDAF3C;
   --vert:#80DB96;--vert-xbg:#1A5C2A;--vert-xfg:#80DB96;--vert-xbd:#4CCC6B;
   --vert-light:#88D39A;--vert-light-xbg:#2C773F;--vert-light-xfg:#88D39A;--vert-light-xbd:#57C171;
@@ -1169,6 +1169,7 @@ mark {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -1863,7 +1864,7 @@ Fournis une analyse précise et complète en citant les articles concernés.`;
   try {
     const token = await AuthService.getAccessToken();
     if (!token) {
-      content.innerHTML = `⚠️ Connectez-vous pour utiliser l'analyse IA. <a href="login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#E2A93B;font-weight:600;">Se connecter →</a>`;
+      content.innerHTML = `⚠️ Connectez-vous pour utiliser l'analyse IA. <a href="login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#B97309;font-weight:600;">Se connecter →</a>`;
       return;
     }
 
@@ -2084,7 +2085,7 @@ async function launchCircAI() {
   try {
     const token = await AuthService.getAccessToken();
     if (!token) {
-      content.innerHTML = `⚠️ Connectez-vous pour utiliser l'analyse IA. <a href="login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#E2A93B;font-weight:600;">Se connecter →</a>`;
+      content.innerHTML = `⚠️ Connectez-vous pour utiliser l'analyse IA. <a href="login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#B97309;font-weight:600;">Se connecter →</a>`;
       return;
     }
 

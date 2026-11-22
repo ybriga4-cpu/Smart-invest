@@ -5,10 +5,10 @@
 <title>Cockpit de Management — Smart-Invest.ia</title>
 <style>
 :root{
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gl:#B97309;--gl-xbg:#1D6A64;--gl-xfg:#B97309;--gl-xbd:#B97309;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#B97309;--gp-xbd:#2F4A43;
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#0D1915;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
   --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
-  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;
+  --ac:#4FB3A9;--ac-xbg:#2455F4;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#0E8F63;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;
   --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
   --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace
 }
@@ -157,12 +157,12 @@ table.dt tr:last-child td{border-bottom:none}
 .wbs-code{font-family:var(--fm);font-size:9px;color:var(--gold-xfg);width:36px;flex-shrink:0}
 .wbs-name-input{flex:1;background:none;border:none;outline:none;font-family:inherit;font-size:inherit;color:inherit;cursor:text;padding:2px 4px;border-radius:4px;transition:all .2s}
 .wbs-name-input:hover{background:rgba(255,255,255,0.1)}
-.wbs-name-input:focus{background:var(--wh-xbg);color:var(--ink-xfg);padding:2px 6px;box-shadow:0 0 0 2px rgba(184,134,42,0.3)}
+.wbs-name-input:focus{background:var(--wh-xbg);color:var(--ink-xfg);padding:2px 6px;box-shadow:0 0 0 2px rgba(36,85,244,0.3)}
 .wbs-name-input.dark{color:rgba(255,255,255,0.9)}
 .wbs-name-input.dark:hover{background:rgba(255,255,255,0.08)}
 .wbs-pct{font-family:var(--fm);font-size:10px;color:var(--gold-xfg);width:44px;text-align:right}
 .wbs-pct-input{width:50px;background:none;border:none;outline:none;font-family:var(--fm);font-size:10px;color:var(--gold-xfg);text-align:right;cursor:text;padding:2px 3px;border-radius:3px}
-.wbs-pct-input:focus{background:var(--wh-xbg);color:var(--ink-xfg);box-shadow:0 0 0 2px rgba(184,134,42,0.3)}
+.wbs-pct-input:focus{background:var(--wh-xbg);color:var(--ink-xfg);box-shadow:0 0 0 2px rgba(36,85,244,0.3)}
 .wbs-done-bar{width:60px;height:5px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;flex-shrink:0}
 .wbs-done-fill{height:100%;border-radius:3px;transition:width .4s}
 .wbs-actions{display:flex;gap:3px;opacity:0;transition:opacity .2s}
@@ -184,8 +184,8 @@ table.dt tr:last-child td{border-bottom:none}
 .gb-wrap{height:16px;background:var(--b2-xbg);border-radius:4px;overflow:hidden;position:relative;cursor:pointer}
 .gb{height:100%;border-radius:4px;position:absolute;top:0;transition:all .3s}
 .gb.cr{background:linear-gradient(90deg,#772222,#8B1818)}
-.gb.nr{background:linear-gradient(90deg,#224277,#0F4C4A)}
-.gb.dn{background:linear-gradient(90deg,#227741,#1F7A4D)}
+.gb.nr{background:linear-gradient(90deg,#224277,#2455F4)}
+.gb.dn{background:linear-gradient(90deg,#227741,#0E8F63)}
 .gb.sg{background:linear-gradient(90deg,#774522,#8B4018)}
 .gb-float{height:100%;border-radius:4px;position:absolute;top:0;background:rgba(255,255,255,0.05)}
 .gantt-add-row{display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid var(--bd-xbd);background:var(--bg-xbg)}
@@ -257,6 +257,7 @@ input:checked+.tslider::before{transform:translateX(18px)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -750,7 +751,7 @@ const WBS_SECTORS = {
         {id:'t6',name:'Assurance Tous Risques Chantier (TRC)',pct:0.3,done:100,prev:'t5'},
         {id:'t7',name:'Plan marketing & étude de marché',pct:1.2,done:50,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Terrassement & Fondations',pct:12,color:'#E2A93B',tasks:[
+      {id:'p2',name:'PHASE 2 — Terrassement & Fondations',pct:12,color:'#B97309',tasks:[
         {id:'t8',name:'Installation chantier et clôture',pct:0.5,done:100,prev:'t3'},
         {id:'t9',name:'Terrassement et excavation générale',pct:3.0,done:100,prev:'t8'},
         {id:'t10',name:'Remblais et compactage',pct:1.5,done:90,prev:'t9'},
@@ -822,7 +823,7 @@ const WBS_SECTORS = {
         {id:'t7',name:'Assurance TRC + responsabilité civile',pct:0.2,done:100,prev:'t5'},
         {id:'t8',name:'Montage financier et convention bancaire',pct:1.0,done:60,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Foncier, VRD & Viabilisation',pct:18,color:'#E2A93B',tasks:[
+      {id:'p2',name:'PHASE 2 — Foncier, VRD & Viabilisation',pct:18,color:'#B97309',tasks:[
         {id:'t9',name:'Acquisition / bail terrain ZAI',pct:10.0,done:100,prev:'t2'},
         {id:'t10',name:'Terrassement général et nivellement',pct:2.5,done:90,prev:'t9'},
         {id:'t11',name:'Raccordement ONEE (électricité MT/BT)',pct:2.0,done:40,prev:'t10'},
@@ -881,7 +882,7 @@ const WBS_SECTORS = {
         {id:'t5',name:'Permis de construire',pct:0.3,done:30,prev:'t2'},
         {id:'t6',name:'Montage financier CCG / Maroc PME',pct:1.3,done:60,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Génie Civil Alimentaire',pct:22,color:'#E2A93B',tasks:[
+      {id:'p2',name:'PHASE 2 — Génie Civil Alimentaire',pct:22,color:'#B97309',tasks:[
         {id:'t7',name:'Fondations et dallage industriel',pct:5.0,done:40,prev:'t5'},
         {id:'t8',name:'Bâtiment production (norme hygiène)',pct:8.0,done:10,prev:'t7'},
         {id:'t9',name:'Chambre froide positive (0-4°C)',pct:3.0,done:0,prev:'t8'},
@@ -921,7 +922,7 @@ const WBS_SECTORS = {
         {id:'t5',name:'Contrats VEFA et commercialisation',pct:0.8,done:30,prev:'t4'},
         {id:'t6',name:'Financement promoteur (crédit bancaire)',pct:0.4,done:60,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Infrastructure & VRD',pct:15,color:'#E2A93B',tasks:[
+      {id:'p2',name:'PHASE 2 — Infrastructure & VRD',pct:15,color:'#B97309',tasks:[
         {id:'t7',name:'Terrassement et voirie principale',pct:4.0,done:60,prev:'t2'},
         {id:'t8',name:'Réseaux AEP, assainissement, électricité',pct:5.0,done:30,prev:'t7'},
         {id:'t9',name:'Espaces verts et paysagisme',pct:2.0,done:0,prev:'t8'},
@@ -961,7 +962,7 @@ const WBS_SECTORS = {
         {id:'t4',name:'Études bioéquivalence (si générique)',pct:2.0,done:30,prev:'t1'},
         {id:'t5',name:'Montage financier et partenariats',pct:1.0,done:60,prev:'t1'},
       ]},
-      {id:'p2',name:'PHASE 2 — Construction Salle Blanche',pct:30,color:'#E2A93B',tasks:[
+      {id:'p2',name:'PHASE 2 — Construction Salle Blanche',pct:30,color:'#B97309',tasks:[
         {id:'t6',name:'Fondations et structure bâtiment GMP',pct:5.0,done:40,prev:'t3'},
         {id:'t7',name:'Salles blanches ISO 7 et 8',pct:10.0,done:10,prev:'t6'},
         {id:'t8',name:'Centrale traitement d\'air CTA qualifiée',pct:5.0,done:0,prev:'t7'},
@@ -998,7 +999,7 @@ const WBS_SECTORS = {
         {id:'t4',name:'Téléphonie VoIP et centre d\'appels',pct:2.0,done:20,prev:'t3'},
         {id:'t5',name:'Sécurité physique et logique (RGPD)',pct:2.0,done:30,prev:'t3'},
       ]},
-      {id:'p2',name:'PHASE 2 — Recrutement & Formation',pct:20,color:'#E2A93B',tasks:[
+      {id:'p2',name:'PHASE 2 — Recrutement & Formation',pct:20,color:'#B97309',tasks:[
         {id:'t6',name:'Recrutement profils techniques (développeurs)',pct:6.0,done:40,prev:'t1'},
         {id:'t7',name:'Recrutement chefs de projet et managers',pct:3.0,done:60,prev:'t6'},
         {id:'t8',name:'Formation langues et compétences métier',pct:5.0,done:20,prev:'t6'},
@@ -1034,7 +1035,7 @@ const WBS_SECTORS = {
         {id:'t5',name:'Permis de construire et autorisation ANRE',pct:0.7,done:40,prev:'t4'},
         {id:'t6',name:'Financement projet (dette + fonds propres)',pct:1.5,done:50,prev:'t2'},
       ]},
-      {id:'p2',name:'PHASE 2 — Génie Civil & Infrastructure',pct:20,color:'#E2A93B',tasks:[
+      {id:'p2',name:'PHASE 2 — Génie Civil & Infrastructure',pct:20,color:'#B97309',tasks:[
         {id:'t7',name:'Voiries d\'accès au site',pct:3.0,done:30,prev:'t5'},
         {id:'t8',name:'Fondations massifs (éolien) ou châssis (PV)',pct:7.0,done:10,prev:'t7'},
         {id:'t9',name:'Réseau câblage inter-panneaux / éolien',pct:3.0,done:0,prev:'t8'},
@@ -1362,7 +1363,7 @@ function renderPERTNetwork(){
   const W=860,H=220;
   const xP=id=>((levs[id]||0)/(maxLv||1))*780+40;
   const yP=id=>{const l=levs[id]||0,cnt=lvCnt[l]||1,idx=lvIdx[id]||0;return (idx+1)/(cnt+1)*200+20;};
-  const cols=['#4FB3A9','#5CCB92','#E2A93B','#D289B6','#E89C73','#75E6E6','#E7B955','#A77CDF','#DF7C7C','#7CBEDF'];
+  const cols=['#4FB3A9','#5CCB92','#B97309','#D289B6','#E89C73','#75E6E6','#E7B955','#A77CDF','#DF7C7C','#7CBEDF'];
   let s=`<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 Z" fill="var(--sm)"/></marker></defs>`;
   acts.forEach(a=>{(a.pred?a.pred.split(',').map(p=>p.trim()).filter(p=>p):[]).forEach(pid=>{if(levs[pid]===undefined)return;const x1=xP(pid),y1=yP(pid),x2=xP(a.id),y2=yP(a.id);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,0.11)" stroke-width="1.8" marker-end="url(#arr)"/>`;});});
   acts.forEach((a,i)=>{const x=xP(a.id),y=yP(a.id),r=24,col=cols[i%cols.length];

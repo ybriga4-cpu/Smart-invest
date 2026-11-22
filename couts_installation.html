@@ -6,9 +6,9 @@
 <title>Simulateur des Coûts d'Installation — Smart-Invest.ia</title>
 <style>
 :root{
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gold-light:#E2A93B;--gold-light-xbg:#1D6A64;--gold-light-xfg:#E2A93B;--gold-light-xbd:#E2A93B;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#E2A93B;--gold-pale-xbd:#2F4A43;
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;--ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;--smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
-  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#0F4C4A;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#1F7A4D;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#2455F4;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#0E8F63;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
   --danger:#E1837A;--danger-xbg:#772A22;--danger-xfg:#E1837A;--danger-xbd:#D55143;--warning:#EBAA70;--warning-xbg:#774A22;--warning-xfg:#EBAA70;--warning-xbd:#DD873C;
   --border:rgba(255,255,255,0.08);--border-xbg:rgba(255,255,255,0.08);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.08);
   --font-title:'Bricolage Grotesque',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
@@ -136,6 +136,7 @@ table.bench .b-maroc .b-country{color:var(--gold-xfg)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -456,8 +457,8 @@ function calc() {
   `;
 
   const pieData = [
-    { label:'Masse salariale + charges', val: cout_employeur, color:'#E2A93B' },
-    { label:'Électricité', val: elec_ttc, color:'#E2A93B' },
+    { label:'Masse salariale + charges', val: cout_employeur, color:'#B97309' },
+    { label:'Électricité', val: elec_ttc, color:'#B97309' },
     { label:'Eau & Assainissement', val: eau_ttc+ass_ttc, color:'#DDB67E' },
     { label:'Télécoms', val: telecom_ttc, color:'#89C0D2' },
   ].filter(d => d.val > 0);
@@ -784,7 +785,7 @@ function renderBench() {
   const maxKwh   = Math.max(...BENCH_DATA.map(d=>d.kwh));
 
   function barColor(val, marocVal, inverted) {
-    if(val === marocVal) return '#E2A93B';
+    if(val === marocVal) return '#B97309';
     const better = inverted ? val < marocVal : val > marocVal;
     return better ? '#5CCB92' : '#E1837A';
   }
@@ -806,9 +807,9 @@ function renderBench() {
     const chargBar = Math.round((r.charges / maxCharg) * 100);
     const kwhBar   = Math.round((r.kwh / maxKwh) * 100);
 
-    const smigColor  = isMaroc ? '#E2A93B' : barColor(r.smig, marocData.smig, true);
-    const chargColor = isMaroc ? '#E2A93B' : barColor(r.charges, marocData.charges, true);
-    const kwhColor   = isMaroc ? '#E2A93B' : barColor(r.kwh, marocData.kwh, true);
+    const smigColor  = isMaroc ? '#B97309' : barColor(r.smig, marocData.smig, true);
+    const chargColor = isMaroc ? '#B97309' : barColor(r.charges, marocData.charges, true);
+    const kwhColor   = isMaroc ? '#B97309' : barColor(r.kwh, marocData.kwh, true);
 
     return `
     <tr class="${isMaroc?'b-maroc':''}">

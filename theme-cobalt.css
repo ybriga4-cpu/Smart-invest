@@ -1,0 +1,49 @@
+/* ═══════════════════════════════════════════════════════════════
+   Smart-Invest.ia — Charte « Cobalt » (v3) · feuille partagée du site
+   Inclure en DERNIER dans le <head> de chaque page :
+   <link rel="stylesheet" href="theme-cobalt.css">
+   ═══════════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+/* 1 · Jetons de la charte */
+:root{
+  color-scheme:light;
+  --font-title:'Geist','Inter',system-ui,sans-serif;
+  --font-body:'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --bg:#FAFAFC;--bg2:#F1F3F8;--surface:#FFFFFF;--text:#0B1020;--muted:#566075;
+  --line:#E2E6EE;--line2:#CBD2DF;--hover:rgba(11,16,32,.05);--grid:rgba(36,85,244,.07);
+  --accent:#2455F4;--accent-dark:#1E3FBF;--on-accent:#FFFFFF;--tint:rgba(36,85,244,.08);
+  --c-free:#0E8F63;--c-ai:#2455F4;--c-premium:#B97309;--c-alerte:#D9480F;--c-cgi:#6D4AE0;--c-admin:#566075;
+  --b-free-bg:#DDF5EA;--b-free:#0A6B4A;--b-ai-bg:#E3EAFF;--b-ai:#1E3FBF;--b-prem-bg:#FFF0CC;--b-prem:#7A4A00;
+  --sh:0 1px 2px rgba(16,24,40,.05);--sh-hover:0 14px 34px -14px rgba(36,85,244,.35);--sh-lg:0 30px 70px -30px rgba(16,24,40,.28);
+  --r:10px;--ease:cubic-bezier(.22,1,.36,1);
+}
+/* 2 · Couche de compatibilité : anciens noms de variables → charte cobalt
+      (les pages existantes changent de couleur sans toucher à leur HTML) */
+:root{
+  --gold:var(--accent);--gold-light:var(--accent);--gold-dark:var(--accent-dark);--gold-pale:var(--tint);
+  --ink:var(--text);--ink-mid:var(--text);--ink-soft:var(--muted);--smoke:var(--muted);
+  --white:var(--surface);--success:var(--c-free);--border:var(--line);
+  --teal:var(--accent);--teal-dark:var(--accent-dark);--teal-ink:var(--on-accent);
+  --font-display:var(--font-title);
+}
+/* 3 · Base typographique commune */
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-title);letter-spacing:-.02em}
+code,kbd,pre,.mono{font-family:var(--font-mono)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:var(--on-accent)}
+/* 4 · Composants réutilisables pour les nouvelles pages */
+.si-btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--font-body);padding:12px 22px;border-radius:var(--r);border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;min-height:44px;transition:transform .2s var(--ease),filter .2s}
+.si-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.si-btn.ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+.si-btn.ghost:hover{border-color:var(--accent);background:var(--tint)}
+.si-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.si-badge{font:500 11px var(--font-mono);padding:3px 9px;border-radius:6px;white-space:nowrap}
+.si-badge.free{background:var(--b-free-bg);color:var(--b-free)}
+.si-badge.ai{background:var(--b-ai-bg);color:var(--b-ai)}
+.si-badge.premium{background:var(--b-prem-bg);color:var(--b-prem)}
+/* 5 · En-tête commun : navigation sobre (neutralise les anciennes pastilles colorées par lien) */
+.header .nav .nav-item{background:transparent!important;border-color:transparent!important;color:var(--muted)!important;box-shadow:none!important}
+.header .nav .nav-item:hover{color:var(--text)!important;background:var(--hover)!important}

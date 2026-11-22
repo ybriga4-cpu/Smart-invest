@@ -7,9 +7,9 @@
 <style>
 
 :root{
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gold-l:#E2A93B;--gold-l-xbg:#1D6A64;--gold-l-xfg:#E2A93B;--gold-l-xbd:#E2A93B;--gold-p:#1D332E;--gold-p-xbg:#1D332E;--gold-p-xfg:#E2A93B;--gold-p-xbd:#2F4A43;--gold-b:rgba(226,169,59,0.2);--gold-b-xbg:rgba(226,169,59,0.2);--gold-b-xfg:rgba(226,169,59,0.2);--gold-b-xbd:rgba(226,169,59,0.2);
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-l:#B97309;--gold-l-xbg:#1D6A64;--gold-l-xfg:#B97309;--gold-l-xbd:#B97309;--gold-p:#1D332E;--gold-p-xbg:#1D332E;--gold-p-xfg:#B97309;--gold-p-xbd:#2F4A43;--gold-b:rgba(226,169,59,0.2);--gold-b-xbg:rgba(226,169,59,0.2);--gold-b-xfg:rgba(226,169,59,0.2);--gold-b-xbd:rgba(226,169,59,0.2);
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink-m:#EAF0EC;--ink-m-xbg:#101E1A;--ink-m-xfg:#EAF0EC;--ink-m-xbd:#3E544D;--ink-s:#D3DDD8;--ink-s-xbg:#24332F;--ink-s-xfg:#D3DDD8;--ink-s-xbd:#3E544D;--smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
-  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--suc:#5CCB92;--suc-xbg:#1F7A4D;--suc-xfg:#5CCB92;--suc-xbd:#5CCB92;--acc:#4FB3A9;--acc-xbg:#0F4C4A;--acc-xfg:#4FB3A9;--acc-xbd:#4FB3A9;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--suc:#5CCB92;--suc-xbg:#0E8F63;--suc-xfg:#5CCB92;--suc-xbd:#5CCB92;--acc:#4FB3A9;--acc-xbg:#2455F4;--acc-xfg:#4FB3A9;--acc-xbd:#4FB3A9;
   --bdr:rgba(255,255,255,0.08);--bdr-xbg:rgba(255,255,255,0.08);--bdr-xfg:rgba(234,240,236,0.55);--bdr-xbd:rgba(255,255,255,0.08);--danger:#DC7F7F;--danger-xbg:#802323;--danger-xfg:#DC7F7F;--danger-xbd:#CD4B4B;
   --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace;
 }
@@ -66,7 +66,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 .fg label{font-size:11px;color:var(--smoke-xfg);font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;}
 .req{color:var(--gold-xfg);margin-left:2px;}
 .fg input,.fg select,.fg textarea{width:100%;font-size:13px;padding:9px 12px;border-radius:9px;border:1.5px solid var(--bdr-xbd);background:var(--bg-xbg);color:var(--ink-xfg);font-family:var(--fb);transition:all .15s;}
-.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold-xbd);background:var(--white-xbg);box-shadow:0 0 0 3px rgba(184,134,42,0.08);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold-xbd);background:var(--white-xbg);box-shadow:0 0 0 3px rgba(36,85,244,0.08);}
 .fg textarea{min-height:80px;resize:vertical;line-height:1.6;}
 .fg select option{background:var(--white-xbg);}
 
@@ -178,7 +178,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 .btn-dl-p:hover{border-color:var(--gold-xbd);color:var(--gold-xfg);}
 
 /* DOWNLOAD ALL BAR */
-.dl-bar{background:var(--white-xbg);border:1.5px solid rgba(92,203,146,0.33);border-radius:12px;padding:14px 18px;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;box-shadow:0 2px 12px rgba(26,107,60,0.08);}
+.dl-bar{background:var(--white-xbg);border:1.5px solid rgba(92,203,146,0.33);border-radius:12px;padding:14px 18px;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;box-shadow:0 2px 12px rgba(14,143,99,0.08);}
 .dl-bar.show{display:flex;}
 .dl-info{font-family:var(--ft);font-size:14px;font-weight:700;color:var(--suc-xfg);}
 .dl-sub{font-family:var(--fm);font-size:11px;color:var(--smoke-xfg);margin-top:3px;}
@@ -258,6 +258,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 

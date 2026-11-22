@@ -10,21 +10,21 @@
 ══════════════════════════════════════════ */
 :root {
   --gold:#4FB3A9;--gold-xbg:#1D6A64;--gold-xfg:#4FB3A9;--gold-xbd:#4FB3A9;
-  --gold-light:#E2A93B;--gold-light-xbg:#1D6A64;--gold-light-xfg:#E2A93B;--gold-light-xbd:#E2A93B;
-  --gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#E2A93B;--gold-pale-xbd:#2F4A43;
+  --gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;
+  --gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;
   --ink-mid:#EAF0EC;--ink-mid-xbg:#11201B;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;
   --ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;
   --smoke:#B7C6BF;--smoke-xbg:#24332F;--smoke-xfg:#B7C6BF;--smoke-xbd:#2A3B36;
   --bg:#0E1716;--bg-xbg:#0E1716;--bg-xfg:#EAF0EC;--bg-xbd:#2A3B36;
-  --bg2:#121E1B;--bg2-xbg:#121E1B;--bg2-xfg:#EAE7DE;--bg2-xbd:#2A3B36;
+  --bg2:#121E1B;--bg2-xbg:#121E1B;--bg2-xfg:#F1F3F8;--bg2-xbd:#2A3B36;
   --white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;
-  --accent:#4FB3A9;--accent-xbg:#0F4C4A;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;
-  --success:#5CCB92;--success-xbg:#1F7A4D;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
+  --accent:#4FB3A9;--accent-xbg:#2455F4;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;
+  --success:#5CCB92;--success-xbg:#0E8F63;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
   --danger:#E27878;--danger-xbg:#7A1A1A;--danger-xfg:#E27878;--danger-xbd:#D74242;
   --border:rgba(255,255,255,0.09);--border-xbg:rgba(255,255,255,0.09);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.09);
   --surface:#16231F;--surface-xbg:#16231F;--surface-xfg:#FFFFFF;--surface-xbd:#2A3B36;
-  --header-bg:rgba(22,35,31,0.96);--header-bg-xbg:rgba(22,35,31,0.96);--header-bg-xfg:rgba(255,253,245,0.96);--header-bg-xbd:rgba(255,253,245,0.96);
+  --header-bg:rgba(22,35,31,0.96);--header-bg-xbg:rgba(22,35,31,0.96);--header-bg-xfg:rgba(250,250,252,0.96);--header-bg-xbd:rgba(250,250,252,0.96);
   --footer-bg:#EAF0EC;--footer-bg-xbg:#08100F;--footer-bg-xfg:#EAF0EC;--footer-bg-xbd:#3E544D;
   --font-title: 'Bricolage Grotesque', sans-serif;
   --font-body: 'IBM Plex Sans', sans-serif;
@@ -214,7 +214,7 @@ input[type=text], input[type=number], select {
 }
 input[type=text]:focus, input[type=number]:focus, select:focus {
   border-color: var(--gold-light-xbd);
-  box-shadow: 0 0 0 3px rgba(184,134,42,0.12);
+  box-shadow: 0 0 0 3px rgba(36,85,244,0.12);
 }
 .input-suffix {
   position: absolute; right: 12px; top: 50%;
@@ -304,14 +304,14 @@ input.has-suffix { padding-right: 44px; }
 .tool-tabs .tool-tab:nth-child(1):hover {
   background: rgba(79,179,169,0.17);
   border-color: #4FB3A9;
-  box-shadow: 0 3px 12px rgba(30,77,107,0.15);
+  box-shadow: 0 3px 12px rgba(36,85,244,0.15);
   transform: translateY(-1px);
 }
 .tool-tabs .tool-tab:nth-child(1).active {
   color: #FFFFFF;
-  background: #0F4C4A;
+  background: #2455F4;
   border-color: #4FB3A9;
-  box-shadow: 0 4px 16px rgba(30,77,107,0.3);
+  box-shadow: 0 4px 16px rgba(36,85,244,0.3);
   font-weight: 700;
 }
 
@@ -324,14 +324,14 @@ input.has-suffix { padding-right: 44px; }
 .tool-tabs .tool-tab:nth-child(2):hover {
   background: rgba(92,203,146,0.17);
   border-color: #5CCB92;
-  box-shadow: 0 3px 12px rgba(26,107,60,0.15);
+  box-shadow: 0 3px 12px rgba(14,143,99,0.15);
   transform: translateY(-1px);
 }
 .tool-tabs .tool-tab:nth-child(2).active {
   color: #FFFFFF;
-  background: #1F7A4D;
+  background: #0E8F63;
   border-color: #5CCB92;
-  box-shadow: 0 4px 16px rgba(26,107,60,0.3);
+  box-shadow: 0 4px 16px rgba(14,143,99,0.3);
   font-weight: 700;
 }
 
@@ -437,7 +437,7 @@ input.has-suffix { padding-right: 44px; }
   box-shadow: 0 1px 4px rgba(0,0,0,0.04);
   transition: all 0.2s;
 }
-.kpi-card:hover { border-color: rgba(226,169,59,0.45); box-shadow: 0 4px 14px rgba(184,134,42,0.08); }
+.kpi-card:hover { border-color: rgba(226,169,59,0.45); box-shadow: 0 4px 14px rgba(36,85,244,0.08); }
 .kpi-card-label {
   font-family: var(--font-mono); font-size: 9px;
   letter-spacing: 0.1em; text-transform: uppercase;
@@ -725,7 +725,7 @@ input.has-suffix { padding-right: 44px; }
   cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.25);
   transition: all 0.25s;
 }
-.investbot-fab:hover { background: var(--gold-xbg); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(184,134,42,0.35); }
+.investbot-fab:hover { background: var(--gold-xbg); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(36,85,244,0.35); }
 .investbot-panel {
   position: fixed; bottom: 28px; right: 28px; z-index: 300;
   width: 380px; height: 520px;
@@ -837,6 +837,7 @@ input.has-suffix { padding-right: 44px; }
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -1163,8 +1164,8 @@ input.has-suffix { padding-right: 44px; }
     <div class="empty-state" id="empty-state">
       <div class="empty-icon">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-          <path d="M16 4a12 12 0 100 24A12 12 0 0016 4z" stroke="#E2A93B" stroke-width="1.5"/>
-          <path d="M16 10v6.5l3.5 3.5" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M16 4a12 12 0 100 24A12 12 0 0016 4z" stroke="#B97309" stroke-width="1.5"/>
+          <path d="M16 10v6.5l3.5 3.5" stroke="#B97309" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
       </div>
       <p class="empty-title">Résultats en attente</p>
@@ -1989,7 +1990,7 @@ Taux actualisation : ${(state.result.rate * 100).toFixed(0)}%` : 'Aucun projet c
     const token = await AuthService.getAccessToken()
     if (!token) {
       document.getElementById('thinking').remove()
-      mc.innerHTML += `<div class="msg-ai">⚠️ Votre session a expiré. <a href="login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#E2A93B;font-weight:600;">Reconnectez-vous →</a></div>`
+      mc.innerHTML += `<div class="msg-ai">⚠️ Votre session a expiré. <a href="login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#B97309;font-weight:600;">Reconnectez-vous →</a></div>`
       mc.scrollTop = mc.scrollHeight
       state.botLoading = false
       document.getElementById('bot-send').disabled = false
@@ -2027,7 +2028,7 @@ Taux actualisation : ${(state.result.rate * 100).toFixed(0)}%` : 'Aucun projet c
       const a = document.createElement('a')
       a.href = act.url
       a.textContent = (act.type === 'contact' ? '✉ ' : '→ ') + act.label
-      a.style.cssText = 'display:block;margin-top:8px;color:#E2A93B;font-weight:600;text-decoration:none;'
+      a.style.cssText = 'display:block;margin-top:8px;color:#B97309;font-weight:600;text-decoration:none;'
       aiDiv.appendChild(a)
     }
     mc.appendChild(aiDiv)
@@ -2066,7 +2067,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <div id="api-key-banner" style="position:fixed;bottom:0;left:0;right:0;background:#08100F;border-top:1px solid rgba(226,169,59,0.39);padding:10px 20px;display:flex;align-items:center;gap:12px;z-index:9999;font-family:'IBM Plex Sans',sans-serif;font-size:13px">
   <span style="color:rgba(255,255,255,0.5)">🔑 InvestBot API key :</span>
-  <input id="api-key-input" type="password" placeholder="sk-ant-..." style="flex:1;max-width:340px;background:rgba(255,255,255,0.06);border:1px solid rgba(226,169,59,0.39);border-radius:7px;padding:6px 12px;color:#E2A93B;font-family:'JetBrains Mono',monospace;font-size:12px;outline:none">
+  <input id="api-key-input" type="password" placeholder="sk-ant-..." style="flex:1;max-width:340px;background:rgba(255,255,255,0.06);border:1px solid rgba(226,169,59,0.39);border-radius:7px;padding:6px 12px;color:#B97309;font-family:'JetBrains Mono',monospace;font-size:12px;outline:none">
   <button onclick="window.ANTHROPIC_API_KEY=document.getElementById('api-key-input').value;document.getElementById('api-key-banner').style.display='none'" style="background:#1D6A64;color:#EAF0EC;border:none;border-radius:7px;padding:7px 16px;font-weight:700;cursor:pointer">Activer</button>
   <span style="color:rgba(255,255,255,0.3);font-size:11px">Clé stockée en mémoire locale uniquement</span>
 </div>

@@ -10,10 +10,10 @@
    TOKENS
 ═══════════════════════════════════════════════ */
 :root{
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gl:#E2A93B;--gl-xbg:#1D6A64;--gl-xfg:#E2A93B;--gl-xbd:#E2A93B;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#E2A93B;--gp-xbd:#2F4A43;
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gl:#B97309;--gl-xbg:#1D6A64;--gl-xfg:#B97309;--gl-xbd:#B97309;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#B97309;--gp-xbd:#2F4A43;
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#101E1A;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
   --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
-  --ac:#4FB3A9;--ac-xbg:#0F4C4A;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#1F7A4D;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;
+  --ac:#4FB3A9;--ac-xbg:#2455F4;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#0E8F63;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;
   --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
   --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace;
 }
@@ -133,7 +133,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 .slider-wrap input[type=range]{flex:1;accent-color:var(--gold-xfg)}
 .slider-val{font-family:var(--fm);font-size:13px;font-weight:700;width:30px;text-align:right;color:var(--gold-xfg)}
 .contract-card{border:2px solid var(--bd-xbd);border-radius:14px;padding:22px;transition:all .3s}
-.contract-card.recommended{border-color:var(--gold-xbd);background:var(--gp-xbg);transform:scale(1.01);box-shadow:0 6px 24px rgba(184,134,42,0.15)}
+.contract-card.recommended{border-color:var(--gold-xbd);background:var(--gp-xbg);transform:scale(1.01);box-shadow:0 6px 24px rgba(36,85,244,0.15)}
 .cc-type{font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-xfg);margin-bottom:6px}
 .cc-name{font-family:var(--ft);font-size:18px;font-weight:800;margin-bottom:8px}
 .cc-pros,.cc-cons{list-style:none;font-size:12.5px;color:var(--is-xfg)}
@@ -175,7 +175,7 @@ select{width:100%;padding:8px 10px;border:1.5px solid var(--bd-xbd);border-radiu
 .fb-equipment{background:#0F1815;color:#7E9BDD;border-color:#5983C0}
 .fb-equipment.active{background:#223F81;color:#FFFFFF}
 .fb-it{background:#0F1A16;color:#5CCB92;border-color:#5EBA7A}
-.fb-it.active{background:#1F7A4D;color:#FFFFFF}
+.fb-it.active{background:#0E8F63;color:#FFFFFF}
 .fb-service{background:#0F1916;color:#92D981;border-color:#78BC5C}
 .fb-service.active{background:#2E6B20;color:#FFFFFF}
 .fb-mixed{background:#0F1815;color:#A380DB;border-color:#8850C9}
@@ -293,7 +293,7 @@ select{width:100%;padding:8px 10px;border:1.5px solid var(--bd-xbd);border-radiu
   font-family:var(--fm);font-size:8px;padding:3px 8px;border-radius:4px;
   letter-spacing:.06em;text-transform:uppercase;
 }
-.ld-badge.civil{background:rgba(15,76,74,0.5);color:#7ec8f8}
+.ld-badge.civil{background:rgba(36,85,244,0.5);color:#7ec8f8}
 .ld-badge.com{background:rgba(226,169,59,0.39);color:var(--gl-xfg)}
 .ld-badge.innom{background:rgba(232,156,115,0.39);color:#ffaa70}
 .ld-badge.num{background:rgba(92,203,146,0.39);color:#70e090}
@@ -583,6 +583,7 @@ select{width:100%;padding:8px 10px;border:1.5px solid var(--bd-xbd);border-radiu
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 

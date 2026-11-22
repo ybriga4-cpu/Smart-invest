@@ -9,7 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script>if(window.Chart&&Chart.defaults){Chart.defaults.color="#9DB0A8";Chart.defaults.borderColor="rgba(255,255,255,.08)";}</script>
 <style>
 :root{
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gold-h:#DBB861;--gold-h-xbg:#775E22;--gold-h-xfg:#DBB861;--gold-h-xbd:#D5AB44;--gold-pale:#0F1916;--gold-pale-xbg:#0F1916;--gold-pale-xfg:#FBF5E6;--gold-pale-xbd:#2A3B36;--gold-bd:rgba(226,169,59,0.33);--gold-bd-xbg:rgba(226,169,59,0.33);--gold-bd-xfg:rgba(226,169,59,0.33);--gold-bd-xbd:rgba(226,169,59,0.33);--gold-dim:rgba(226,169,59,0.13);--gold-dim-xbg:rgba(226,169,59,0.13);--gold-dim-xfg:rgba(226,169,59,0.13);--gold-dim-xbd:rgba(226,169,59,0.13);
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-h:#DBB861;--gold-h-xbg:#775E22;--gold-h-xfg:#DBB861;--gold-h-xbd:#D5AB44;--gold-pale:#0F1916;--gold-pale-xbg:#0F1916;--gold-pale-xfg:#FBF5E6;--gold-pale-xbd:#2A3B36;--gold-bd:rgba(226,169,59,0.33);--gold-bd-xbg:rgba(226,169,59,0.33);--gold-bd-xfg:rgba(226,169,59,0.33);--gold-bd-xbd:rgba(226,169,59,0.33);--gold-dim:rgba(226,169,59,0.13);--gold-dim-xbg:rgba(226,169,59,0.13);--gold-dim-xfg:rgba(226,169,59,0.13);--gold-dim-xbd:rgba(226,169,59,0.13);
   --ink:#EAF0EC;--ink-xbg:#0D1915;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--mid:#B7C6BF;--mid-xbg:#24332F;--mid-xfg:#B7C6BF;--mid-xbd:#2A3B36;--muted:#9DB0A8;--muted-xbg:#24332F;--muted-xfg:#9DB0A8;--muted-xbd:#2A3B36;
   --bg:#0D1613;--bg-xbg:#0D1613;--bg-xfg:#F9F8F4;--bg-xbd:#2A3B36;--bg2:#0F1A17;--bg2-xbg:#0F1A17;--bg2-xfg:#F2F0EA;--bg2-xbd:#2A3B36;--surface:#16231F;--surface-xbg:#16231F;--surface-xfg:#FFFFFF;--surface-xbd:#2A3B36;
   --border:#13201C;--border-xbg:#13201C;--border-xfg:#E4E2DA;--border-xbd:#2A3B36;--border-mid:#D0CEC4;--border-mid-xbg:#555244;--border-mid-xfg:#D0CEC4;--border-mid-xbd:#BAAB5E;
@@ -259,10 +259,11 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 <style data-si-nwm>
 .carte-nouveau{animation:nwmPulse 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes nwmPulse{0%,100%{stroke-opacity:.9}50%{stroke-opacity:.25}}
-.carte-tag-nouveau span{position:absolute;left:18px;top:-30px;white-space:nowrap;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#0E1716;background:#E2A93B;padding:4px 7px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.port-card .nwm-badge{display:inline-block;margin-left:6px;font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#0E1716;background:#E2A93B;padding:3px 6px;border-radius:4px;vertical-align:middle}
+.carte-tag-nouveau span{position:absolute;left:18px;top:-30px;white-space:nowrap;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#0E1716;background:#B97309;padding:4px 7px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.port-card .nwm-badge{display:inline-block;margin-left:6px;font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#0E1716;background:#B97309;padding:3px 6px;border-radius:4px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.carte-nouveau{animation:none}}
 </style>
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -1048,7 +1049,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   <div class="lex-cat-btns" id="lex-cat-btns">
     <button onclick="filterLexCat('all',this)" class="filt-btn filt-active">Tous (100)</button>
     <button onclick="filterLexCat('fiscal',this)" class="filt-btn filt-off" style="border-color:#3C64DD;color:#7390E7">Fiscal &amp; Régimes</button>
-    <button onclick="filterLexCat('investissement',this)" class="filt-btn filt-off" style="border-color:#E2A93B;color:#E2A93B">Investissement &amp; Charte</button>
+    <button onclick="filterLexCat('investissement',this)" class="filt-btn filt-off" style="border-color:#B97309;color:#B97309">Investissement &amp; Charte</button>
     <button onclick="filterLexCat('douane',this)" class="filt-btn filt-off" style="border-color:#47D289;color:#7CDFAB">Douane &amp; Commerce</button>
     <button onclick="filterLexCat('logistique',this)" class="filt-btn filt-off" style="border-color:#8049CF;color:#A57EDD">Logistique &amp; Infra</button>
     <button onclick="filterLexCat('juridique',this)" class="filt-btn filt-off" style="border-color:#DD9D3C;color:#E7AE55">Juridique &amp; Instit.</button>
@@ -1126,7 +1127,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <h4>Légende</h4>
         <div class="lg-row"><div class="lg-dot" style="background:rgba(79,179,169,0.26);border-color:#4FB3A9"></div><span class="lg-txt">ZAI — IS 0%→15%</span></div>
         <div class="lg-row"><div class="lg-dot" style="background:rgba(92,203,146,0.26);border-color:#5CCB92"></div><span class="lg-txt">Zone Franche — IS 15% perm.</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(226,169,59,0.33);border-color:#E2A93B"></div><span class="lg-txt">CFC — IS 0%→20%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(226,169,59,0.33);border-color:#B97309"></div><span class="lg-txt">CFC — IS 0%→20%</span></div>
         <div class="lg-row"><div class="lg-dot" style="background:rgba(165,126,221,0.2);border-color:#8049CF"></div><span class="lg-txt">Pôle régional prioritaire</span></div>
         <div class="lg-row"><div class="lg-dot" style="background:var(--bg2-xbg);border-color:var(--border-mid-xbd);border-style:dashed"></div><span class="lg-txt">CRI — Guichet unique</span></div>
         <div style="margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--muted-xfg)">Charte 03-22 · CGI 2024 · AMDIE</div>
@@ -1345,21 +1346,21 @@ const CARTE_LOCS = [
 const CARTE_STYLES = {
   ZAI:  {fill:'rgba(79,179,169,0.75)',   stroke:'#4FB3A9', r:10, dash:null},
   ZF:   {fill:'rgba(92,203,146,0.75)',   stroke:'#5CCB92', r:10, dash:null},
-  CFC:  {fill:'rgba(226,169,59,0.8)', stroke:'#E2A93B', r:13, dash:null},
+  CFC:  {fill:'rgba(226,169,59,0.8)', stroke:'#B97309', r:13, dash:null},
   POLE: {fill:'rgba(165,126,221,0.7)',  stroke:'#A57EDD', r:12, dash:null},
   CRI:  {fill:'rgba(183,198,191,0.55)',    stroke:'#B7C6BF', r:7,  dash:'3 2'},
 };
 const CARTE_BADGE = {
   ZAI:  {bg:'rgba(79,179,169,0.13)',  bd:'rgba(79,179,169,0.4)',  col:'#4FB3A9', txt:'ZAI'},
   ZF:   {bg:'rgba(92,203,146,0.13)',  bd:'rgba(92,203,146,0.4)',  col:'#5CCB92', txt:'Zone Franche'},
-  CFC:  {bg:'rgba(226,169,59,0.13)',bd:'rgba(226,169,59,0.4)', col:'#E2A93B', txt:'CFC'},
+  CFC:  {bg:'rgba(226,169,59,0.13)',bd:'rgba(226,169,59,0.4)', col:'#B97309', txt:'CFC'},
   POLE: {bg:'rgba(165,126,221,0.13)', bd:'rgba(165,126,221,0.4)',  col:'#A57EDD', txt:'Pôle Régional'},
   CRI:  {bg:'rgba(255,255,255,0.1)', bd:'rgba(255,255,255,0.39)',   col:'#B7C6BF', txt:'CRI'},
 };
 const CARTE_SB_GROUPS = [
   {key:'ZAI',  label:"Zones d'Accélération Industrielle", dot:'#4FB3A9', bg:'rgba(79,179,169,0.09)'},
   {key:'ZF',   label:'Zones Franches',                    dot:'#5CCB92', bg:'rgba(92,203,146,0.09)'},
-  {key:'CFC',  label:'Casablanca Finance City',           dot:'#E2A93B', bg:'rgba(226,169,59,0.09)'},
+  {key:'CFC',  label:'Casablanca Finance City',           dot:'#B97309', bg:'rgba(226,169,59,0.09)'},
   {key:'POLE', label:'Pôles Régionaux Prioritaires',      dot:'#A57EDD', bg:'rgba(165,126,221,0.09)'},
   {key:'CRI',  label:"Centres Régionaux d'Investissement",dot:'#B7C6BF', bg:'rgba(255,255,255,0.07)'},
 ];
@@ -1405,7 +1406,7 @@ function carteFondVectoriel(map) {
   // Villes
   var villes = L.layerGroup().addTo(map);
   CARTE_VILLES.forEach(function (v) {
-    L.circleMarker(v.c, { radius: v.cap ? 3.5 : 2.5, color:'#EAF0EC', weight:1, fillColor: v.cap ? '#E2A93B' : '#B7C6BF', fillOpacity:1, interactive:false }).addTo(villes);
+    L.circleMarker(v.c, { radius: v.cap ? 3.5 : 2.5, color:'#EAF0EC', weight:1, fillColor: v.cap ? '#B97309' : '#B7C6BF', fillOpacity:1, interactive:false }).addTo(villes);
     L.marker(v.c, { interactive:false, keyboard:false, icon: L.divIcon({ className:'carte-ville', html:'<span>'+v.n+'</span>', iconSize:[0,0] }) }).addTo(villes);
   });
   // Étiquettes de mer et de pays voisins
@@ -1437,7 +1438,7 @@ function initCarte() {
     m.bindPopup('<div class="lf-pname">'+loc.name+'</div><span class="lf-pbadge" style="background:'+b.bg+';border-color:'+b.bd+';color:'+b.col+'">'+b.txt+'</span><ul class="lf-pitems">'+loc.items.map(i=>'<li>→ '+i+'</li>').join('')+'</ul>', {maxWidth:300});
     m.on('click', () => carteHl(loc.id));
     if (loc.nouveau) {
-      const halo = L.circleMarker([loc.lat, loc.lng], { radius:s.r + 9, color:'#E2A93B', weight:2, opacity:.9, fill:false, className:'carte-nouveau', interactive:false });
+      const halo = L.circleMarker([loc.lat, loc.lng], { radius:s.r + 9, color:'#B97309', weight:2, opacity:.9, fill:false, className:'carte-nouveau', interactive:false });
       carteLayers[loc.type].push(halo);
       const tag = L.marker([loc.lat, loc.lng], { interactive:false, keyboard:false, icon:L.divIcon({ className:'carte-tag-nouveau', html:'<span>NOUVEAU · Nador West Med</span>', iconSize:[0,0] }) });
       carteLayers[loc.type].push(tag);
@@ -1598,7 +1599,7 @@ function runSimulation(){
         datasets:[
           {label:'Droit Commun (20%)',data:[20,20,20,20,20,20,20,20,20,20],borderColor:'#3C64DD',backgroundColor:'transparent',borderDash:[6,3],borderWidth:2,tension:.1,pointRadius:3},
           {label:'ZAI (0%→15%) — CGI 2024',data:[0,0,0,0,0,15,15,15,15,15],borderColor:'#47D289',backgroundColor:'rgba(124,223,171,0.13)',fill:true,stepped:true,borderWidth:2.5,tension:0,pointRadius:4,pointBackgroundColor:'#1E7A4A'},
-          {label:'Provinces du Sud — Dakhla (0% perm.)',data:[0,0,0,0,0,0,0,0,0,0],borderColor:'#E2A93B',backgroundColor:'rgba(226,169,59,0.09)',fill:true,borderDash:[3,2],borderWidth:2,tension:0,pointRadius:2}
+          {label:'Provinces du Sud — Dakhla (0% perm.)',data:[0,0,0,0,0,0,0,0,0,0],borderColor:'#B97309',backgroundColor:'rgba(226,169,59,0.09)',fill:true,borderDash:[3,2],borderWidth:2,tension:0,pointRadius:2}
         ]
       },
       options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:25,ticks:{callback:v=>v+'%'},grid:{color:'rgba(234,240,236,0.55)'}},x:{grid:{color:'rgba(234,240,236,0.55)'}}},plugins:{legend:{position:'top',labels:{font:{family:'IBM Plex Sans',size:11},padding:14,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
@@ -1722,7 +1723,7 @@ const LEX_DATA = [
 ];
 
 let lexCatActive = 'all';
-const CAT_COLORS = {fiscal:'#7390E7',investissement:'#E2A93B',douane:'#7CDFAB',logistique:'#A57EDD',juridique:'#E7AE55',finance:'#E18079'};
+const CAT_COLORS = {fiscal:'#7390E7',investissement:'#B97309',douane:'#7CDFAB',logistique:'#A57EDD',juridique:'#E7AE55',finance:'#E18079'};
 const CAT_BG    = {fiscal:'var(--blue-bg)',investissement:'var(--gold-dim)',douane:'var(--green-bg)',logistique:'var(--purple-bg)',juridique:'var(--amber-bg)',finance:'var(--red-bg)'};
 const CAT_LABEL = {fiscal:'Fiscal',investissement:'Investissement',douane:'Douane',logistique:'Logistique',juridique:'Juridique',finance:'Finance'};
 

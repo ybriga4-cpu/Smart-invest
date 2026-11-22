@@ -8,7 +8,7 @@
 :root {
   --bg:#0E1715;--bg-xbg:#0E1715;--bg-xfg:#F7F5F0;--bg-xbd:#2A3B36;
   --surface:#16231F;--surface-xbg:#16231F;--surface-xfg:#FFFFFF;--surface-xbd:#2A3B36;
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;
   --gold-lt:#3A3018;--gold-lt-xbg:#3A3018;--gold-lt-xfg:#F5EDD8;--gold-lt-xbd:#D0AB48;
   --gold-dk:#E0BA5C;--gold-dk-xbg:#89691A;--gold-dk-xfg:#E0BA5C;--gold-dk-xbd:#DBAD3E;
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;
@@ -422,11 +422,11 @@ body {
 /* ── DEV BADGE ── */
 #dev-badge {
   position: fixed; bottom: 16px; right: 16px;
-  background: #08100F; color: #E2A93B;
+  background: #08100F; color: #B97309;
   font-size: 10px; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase;
   padding: 4px 10px; border-radius: 20px;
-  border: 1px solid #E2A93B; opacity: .85;
+  border: 1px solid #B97309; opacity: .85;
   z-index: 999; display: none;
 }
 
@@ -458,6 +458,7 @@ body {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -551,7 +552,7 @@ async function doSearch() {
         <div class="state-icon">🔒</div>
         <div class="state-title">Connexion requise</div>
         <div class="state-sub">
-          <a href="/login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#E2A93B;font-weight:600;text-decoration:none;">Se connecter →</a>
+          <a href="/login.html?redirect=${encodeURIComponent(location.pathname)}" style="color:#B97309;font-weight:600;text-decoration:none;">Se connecter →</a>
         </div>
       </div>`
       return

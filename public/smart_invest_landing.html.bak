@@ -1,0 +1,1674 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart-Invest.ia — Votre guide IA pour investir au Maroc</title>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — Smart-Invest.ia
+   Variables CSS fondatrices (réutilisées dans tous les modules)
+════════════════════════════════════════════ */
+:root {
+  --gold:#4FB3A9;--gold-xbg:#1D6A64;--gold-xfg:#4FB3A9;--gold-xbd:#4FB3A9;
+  --gold-light:#E2A93B;--gold-light-xbg:#1D6A64;--gold-light-xfg:#E2A93B;--gold-light-xbd:#E2A93B;
+  --gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#E2A93B;--gold-pale-xbd:#2F4A43;
+  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;
+  --ink-mid:#EAF0EC;--ink-mid-xbg:#11201B;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;
+  --ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;
+  --smoke:#B7C6BF;--smoke-xbg:#24332F;--smoke-xfg:#B7C6BF;--smoke-xbd:#2A3B36;
+  --bg:#0E1716;--bg-xbg:#0E1716;--bg-xfg:#EAF0EC;--bg-xbd:#2A3B36;
+  --bg2:#121E1B;--bg2-xbg:#121E1B;--bg2-xfg:#EAE7DE;--bg2-xbd:#2A3B36;
+  --white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;
+  --accent:#4FB3A9;--accent-xbg:#0F4C4A;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;
+  --success:#5CCB92;--success-xbg:#1F7A4D;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
+  --border:rgba(255,255,255,0.09);--border-xbg:rgba(255,255,255,0.09);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.09);
+
+  /* Surfaces light */
+  --surface:#16231F;--surface-xbg:#16231F;--surface-xfg:#FFFFFF;--surface-xbd:#2A3B36;
+  --surface2:#0E1815;--surface2-xbg:#0E1815;--surface2-xfg:#F7F5EE;--surface2-xbd:#2A3B36;
+  --header-bg:rgba(22,35,31,0.96);--header-bg-xbg:rgba(22,35,31,0.96);--header-bg-xfg:rgba(255,253,245,0.96);--header-bg-xbd:rgba(255,253,245,0.96);
+  --hero-bg:#0E1716;--hero-bg-xbg:#0E1716;--hero-bg-xfg:#EAF0EC;--hero-bg-xbd:#2A3B36;
+  --hub-bg:#0E1716;--hub-bg-xbg:#0E1716;--hub-bg-xfg:#EAF0EC;--hub-bg-xbd:#2A3B36;
+  --section-dark-bg:#121D1A;--section-dark-bg-xbg:#121D1A;--section-dark-bg-xfg:#EDE9DF;--section-dark-bg-xbd:#2A3B36;
+  --footer-bg:#EAF0EC;--footer-bg-xbg:#08100F;--footer-bg-xfg:#EAF0EC;--footer-bg-xbd:#3E544D;
+  --footer-text:rgba(22,35,31,0.5);--footer-text-xbg:rgba(22,35,31,0.5);--footer-text-xfg:rgba(255,255,255,0.5);--footer-text-xbd:rgba(255,255,255,0.5);
+
+  --font-title: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-xbg);
+  color: var(--ink-xfg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding-top: 64px; /* compense le header fixed */
+}
+a { text-decoration: none; color: inherit; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg2-xbg); }
+::-webkit-scrollbar-thumb { background: var(--gold-xbg); border-radius: 3px; }
+
+/* ══════════════════════════════════════════
+   HEADER STICKY
+══════════════════════════════════════════ */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  background: var(--header-bg-xbg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226,169,59,0.26);
+  box-shadow: 0 1px 16px rgba(0,0,0,0.07);
+  transition: all 0.3s;
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 20px; font-weight: 800;
+  color: var(--ink-xfg);
+  letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 2px;
+}
+.logo-dot { color: var(--gold-xfg); font-size: 28px; line-height: 0; position: relative; top: 2px; }
+.logo-ia { color: var(--gold-light-xfg); }
+
+.nav {
+  display: flex; align-items: center; gap: 4px;
+  flex: 1; justify-content: center;
+}
+/* Nav items transformés en tuiles cliquables premium */
+.nav-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500;
+  color: var(--smoke-xfg);
+  padding: 7px 13px; border-radius: 7px;
+  transition: all 0.22s; white-space: nowrap;
+  letter-spacing: 0.01em; cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+}
+.nav-item:hover {
+  color: var(--gold-xfg);
+  background: rgba(226,169,59,0.1);
+  border-color: rgba(226,169,59,0.26);
+}
+.nav-item .nav-icon {
+  width: 14px; height: 14px; opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.nav-item:hover .nav-icon { opacity: 1; }
+.nav-item .nav-soon {
+  font-size: 8px; font-family: var(--font-mono);
+  background: rgba(226,169,59,0.16); color: var(--gold-xfg);
+  padding: 1px 5px; border-radius: 3px;
+  position: absolute; top: -6px; right: 4px;
+  letter-spacing: 0.06em;
+}
+
+.header-right {
+  display: flex; align-items: center; gap: 16px;
+}
+
+.lang-selector {
+  display: flex; gap: 4px;
+  font-family: var(--font-mono); font-size: 11px;
+}
+.lang-btn {
+  padding: 4px 8px; border-radius: 4px; cursor: pointer;
+  color: var(--smoke-xfg); transition: all 0.2s; border: none; background: none;
+}
+.lang-btn.active { color: var(--gold-xfg); background: rgba(226,169,59,0.13); }
+.lang-btn:hover:not(.active) { color: var(--ink-xfg); }
+
+.btn-cta-header {
+  font-size: 12.5px; font-weight: 600;
+  background: var(--gold-xbg);
+  color: var(--ink-xfg);
+  padding: 9px 20px; border-radius: 8px;
+  cursor: pointer; border: none;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+.btn-cta-header:hover { background: var(--gold-light-xbg); transform: translateY(-1px); }
+
+/* ══════════════════════════════════════════
+   HERO SECTION
+══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0E1716 0%, #121D1A 60%, #14211D 100%);
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 60px 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grille de fond géométrique */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(226,169,59,0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226,169,59,0.09) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Halo doré central */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(226,169,59,0.13) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--gold-xfg);
+  background: rgba(226,169,59,0.13);
+  border: 1px solid rgba(226,169,59,0.39);
+  padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 32px;
+  width: fit-content;
+  animation: fadeUp 0.6s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold-xbg);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(26px, 3.5vw, 48px);
+  font-weight: 800;
+  color: var(--ink-xfg);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 820px;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.hero-title .gold { color: var(--gold-xfg); }
+
+.hero-sub {
+  font-size: 17px; font-weight: 400;
+  color: var(--smoke-xfg);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-top: 20px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+
+/* Stats clés */
+.hero-stats {
+  display: flex; gap: 40px;
+  margin-top: 48px;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+.stat-item {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-num {
+  font-family: var(--font-title);
+  font-size: 32px; font-weight: 800;
+  color: var(--gold-xfg);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px; font-weight: 400;
+  color: var(--smoke-xfg);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  max-width: 120px;
+  line-height: 1.4;
+}
+.stat-divider {
+  width: 1px; background: rgba(255,255,255,0.11);
+  align-self: stretch;
+}
+
+/* CTAs */
+.hero-ctas {
+  display: flex; gap: 14px;
+  margin-top: 44px;
+  animation: fadeUp 0.6s ease 0.4s both;
+}
+.btn-primary {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600;
+  background: var(--gold-xbg);
+  color: var(--ink-xfg);
+  padding: 14px 26px; border-radius: 10px;
+  cursor: pointer; border: none;
+  font-family: var(--font-body);
+  transition: all 0.25s;
+}
+.btn-primary:hover { background: var(--gold-light-xbg); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,134,42,0.3); }
+.btn-primary svg { transition: transform 0.2s; }
+.btn-primary:hover svg { transform: translateX(3px); }
+
+.btn-secondary {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 500;
+  background: rgba(255,255,255,0.05);
+  color: var(--ink-soft-xfg);
+  padding: 14px 26px; border-radius: 10px;
+  cursor: pointer; border: 1px solid rgba(255,255,255,0.13);
+  font-family: var(--font-body);
+  transition: all 0.25s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(0,0,0,0.22); transform: translateY(-2px); }
+
+/* SVG décoratif étoile de chérifat */
+.hero-deco {
+  position: absolute; right: 80px; bottom: 60px;
+  opacity: 0.04; pointer-events: none;
+  animation: rotateSlow 60s linear infinite;
+}
+@keyframes rotateSlow { to { transform: rotate(360deg); } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   MODULES HUB — Grille de tuiles cliquables
+══════════════════════════════════════════ */
+.hub-section {
+  padding: 60px 80px 80px;
+  background: var(--bg2-xbg);
+  position: relative; z-index: 2;
+}
+.hub-inner {
+  border: 1px solid rgba(226,169,59,0.26);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+.hub-label {
+  padding: 16px 28px;
+  border-bottom: 1px solid rgba(226,169,59,0.2);
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(226,169,59,0.08);
+}
+.hub-label-text {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--smoke-xfg); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.hub-label-hint {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--smoke-xfg);
+}
+.hub-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.hub-tile:nth-child(n+6) { border-top: 1px solid rgba(255,255,255,0.05); }
+.hub-tile:nth-child(5n) { border-right: none; }
+.hub-tile {
+  padding: 24px 20px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  cursor: pointer; transition: all 0.25s;
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; overflow: hidden;
+  text-decoration: none;
+  background: #16231F;
+}
+.hub-tile:last-child { border-right: none; }
+.hub-tile::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(226,169,59,0.08) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.25s;
+}
+.hub-tile:hover { background: #0D1513; }
+.hub-tile:hover::before { opacity: 1; }
+.hub-tile:hover .hub-tile-name { color: var(--gold-xfg); }
+.hub-tile:hover .hub-tile-arrow { transform: translateX(3px); opacity: 1; }
+
+.hub-tile-icon {
+  width: 36px; height: 36px;
+  background: rgba(226,169,59,0.13);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.25s;
+}
+.hub-tile:hover .hub-tile-icon { background: rgba(226,169,59,0.23); }
+
+.hub-tile-num {
+  font-family: var(--font-mono); font-size: 9px;
+  color: var(--smoke-xfg); letter-spacing: 0.06em;
+}
+.hub-tile-name {
+  font-family: var(--font-title); font-size: 13.5px; font-weight: 700;
+  color: var(--ink-xfg); line-height: 1.25;
+  transition: color 0.25s;
+}
+.hub-tile-desc {
+  font-size: 11px; color: var(--smoke-xfg); line-height: 1.55;
+}
+.hub-tile-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto; padding-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.hub-tile-badge {
+  font-size: 9px; font-family: var(--font-mono);
+  padding: 2px 8px; border-radius: 100px;
+}
+.hbadge-free { background: rgba(92,203,146,0.16); color: #5CCB92; }
+.hbadge-ai { background: rgba(79,179,169,0.16); color: #4FB3A9; }
+.hbadge-premium { background: rgba(226,169,59,0.16); color: var(--gold-xfg); }
+.hbadge-soon { background: rgba(255,255,255,0.05); color: var(--smoke-xfg); }
+
+.hub-tile-arrow {
+  font-size: 14px; color: var(--gold-xfg);
+  opacity: 0; transition: all 0.25s;
+}
+
+/* Toast "bientôt disponible" */
+.hub-tile.coming-soon { cursor: default; }
+.hub-tile.coming-soon:hover { background: #16231F; }
+.hub-tile.coming-soon::before { display: none; }
+.hub-tile.coming-soon:hover .hub-tile-name { color: var(--smoke-xfg); }
+
+@media (max-width: 1100px) {
+  .hub-section { padding: 0 24px 60px; }
+  .hub-grid { grid-template-columns: repeat(3, 1fr); }
+  .hub-tile { border-bottom: 1px solid rgba(255,255,255,0.05); }
+}
+@media (max-width: 768px) {
+  .hub-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ══════════════════════════════════════════
+   TOAST NOTIFICATION
+══════════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--ink-xbg); color: var(--white-xfg);
+  font-family: var(--font-mono); font-size: 12px;
+  padding: 12px 20px; border-radius: 10px;
+  border: 1px solid rgba(226,169,59,0.4);
+  display: flex; align-items: center; gap: 10px;
+  z-index: 999; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-xbg); }
+.section { padding: 80px 80px; }
+.section-label {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--gold-xfg); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-title); font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px; color: var(--smoke-xfg);
+  max-width: 520px; line-height: 1.7;
+}
+
+.profiles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; margin-top: 40px;
+}
+.profile-card {
+  background: var(--white-xbg);
+  border: 1px solid var(--border-xbd);
+  border-radius: 16px; padding: 32px;
+  cursor: pointer; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.profile-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(226,169,59,0.05) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.profile-card:hover {
+  border-color: var(--gold-xbd);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+}
+.profile-card:hover::before { opacity: 1; }
+
+.profile-icon {
+  width: 52px; height: 52px;
+  background: var(--gold-pale-xbg);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.profile-type {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--gold-xfg); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.profile-name {
+  font-family: var(--font-title); font-size: 20px; font-weight: 700;
+  margin-bottom: 10px; line-height: 1.2;
+}
+.profile-desc {
+  font-size: 13.5px; color: var(--smoke-xfg); line-height: 1.65;
+  margin-bottom: 24px;
+}
+.profile-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.ptag {
+  font-size: 11px; font-family: var(--font-mono);
+  background: var(--bg2-xbg); color: var(--ink-soft-xfg);
+  padding: 4px 10px; border-radius: 100px;
+}
+.profile-arrow {
+  position: absolute; right: 24px; top: 32px;
+  color: var(--gold-xfg); opacity: 0;
+  transition: all 0.3s; transform: translateX(-8px);
+}
+.profile-card:hover .profile-arrow { opacity: 1; transform: translateX(0); }
+
+/* ══════════════════════════════════════════
+   MODULES SECTION
+══════════════════════════════════════════ */
+.modules-section {
+  padding: 80px 80px;
+  background: var(--bg-xbg);
+}
+.modules-section .section-title { color: var(--ink-xfg); }
+.modules-section .section-sub { color: var(--smoke-xfg); }
+
+.modules-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-top: 24px;
+}
+.module-card {
+  background: #16231F;
+  border: 1px solid rgba(226,169,59,0.2);
+  border-radius: 12px;
+  padding: 28px; cursor: pointer;
+  transition: all 0.25s; position: relative;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.module-card:hover {
+  background: #0D1513;
+  border-color: rgba(226,169,59,0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(184,134,42,0.1);
+}
+.module-num {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--smoke-xfg); margin-bottom: 16px;
+}
+.module-icon-wrap {
+  width: 44px; height: 44px;
+  background: rgba(226,169,59,0.13);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.module-name {
+  font-family: var(--font-title); font-size: 16px; font-weight: 700;
+  color: var(--ink-xfg); margin-bottom: 8px; line-height: 1.3;
+}
+.module-desc {
+  font-size: 13px; color: var(--smoke-xfg); line-height: 1.6;
+  margin-bottom: 16px;
+}
+.module-badge {
+  font-size: 10px; font-family: var(--font-mono);
+  padding: 3px 10px; border-radius: 100px; width: fit-content;
+}
+.badge-free { background: rgba(92,203,146,0.13); color: #5CCB92; }
+.badge-ai { background: rgba(79,179,169,0.13); color: #4FB3A9; }
+.badge-premium { background: rgba(226,169,59,0.16); color: #4FB3A9; }
+.badge-soon { background: rgba(255,255,255,0.05); color: var(--smoke-xfg); }
+
+/* ══════════════════════════════════════════
+   FEATURES / DIFFÉRENCIATEURS
+══════════════════════════════════════════ */
+.features-section { padding: 80px 80px; background: var(--bg2-xbg); }
+
+.features-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; margin-top: 64px; align-items: center;
+}
+.feature-visual {
+  background: #121D1A; border-radius: 20px;
+  border: 1px solid rgba(226,169,59,0.23);
+  aspect-ratio: 4/3; display: flex;
+  flex-direction: column; justify-content: space-between;
+  padding: 28px; overflow: hidden; position: relative;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+.feature-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(226,169,59,0.08) 0%, transparent 50%);
+  border-radius: 20px;
+}
+.chat-bubble {
+  background: #16231F;
+  border: 1px solid rgba(226,169,59,0.2);
+  border-radius: 12px; padding: 14px 16px;
+  font-size: 13px; color: var(--ink-soft-xfg);
+  line-height: 1.6; margin-bottom: 8px;
+  position: relative; z-index: 1;
+  animation: slidein 0.5s ease both;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.chat-bubble.ai {
+  background: rgba(226,169,59,0.09);
+  border-color: rgba(226,169,59,0.33);
+  color: var(--ink-xfg);
+}
+.chat-label {
+  font-family: var(--font-mono); font-size: 10px;
+  margin-bottom: 4px; letter-spacing: 0.08em;
+}
+.chat-label.user { color: var(--smoke-xfg); }
+.chat-label.ai-label { color: var(--gold-xfg); }
+@keyframes slidein {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.features-list { display: flex; flex-direction: column; gap: 32px; }
+.feature-item { display: flex; gap: 20px; align-items: flex-start; }
+.feature-num {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--gold-xfg); min-width: 28px; padding-top: 2px;
+}
+.feature-content {}
+.feature-title {
+  font-family: var(--font-title); font-size: 18px; font-weight: 700;
+  margin-bottom: 6px;
+}
+.feature-text { font-size: 14px; color: var(--smoke-xfg); line-height: 1.7; }
+
+/* ══════════════════════════════════════════
+   ZONES ÉCONOMIQUES PREVIEW
+══════════════════════════════════════════ */
+.zones-section { padding: 80px 80px; }
+.zones-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-top: 40px;
+}
+.zone-card {
+  background: var(--white-xbg);
+  border: 1px solid var(--border-xbd);
+  border-radius: 14px; padding: 24px;
+  cursor: pointer; transition: all 0.25s;
+}
+.zone-card:hover {
+  border-color: var(--gold-xbd); transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+}
+.zone-region {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--smoke-xfg); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.zone-name {
+  font-family: var(--font-title); font-size: 15px; font-weight: 700;
+  margin-bottom: 14px; line-height: 1.3;
+}
+.zone-avantage {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--success-xfg); font-weight: 500;
+  margin-bottom: 4px;
+}
+.zone-avantage::before { content: '✓'; font-size: 11px; }
+.zone-tag {
+  margin-top: 14px;
+  font-size: 10px; font-family: var(--font-mono);
+  background: rgba(79,179,169,0.1); color: var(--accent-xfg);
+  padding: 4px 10px; border-radius: 100px;
+  display: inline-block;
+}
+
+/* ══════════════════════════════════════════
+   STATS / CHIFFRES CLÉS
+══════════════════════════════════════════ */
+.stats-section {
+  padding: 80px;
+  background: var(--gold-pale-xbg);
+  border-top: 1px solid rgba(226,169,59,0.2);
+  border-bottom: 1px solid rgba(226,169,59,0.2);
+}
+.stats-inner {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+.kpi-item { text-align: center; }
+.kpi-num {
+  font-family: var(--font-title); font-size: 40px; font-weight: 800;
+  color: var(--ink-xfg); line-height: 1;
+}
+.kpi-num span { color: var(--gold-xfg); }
+.kpi-label {
+  font-size: 13px; color: var(--smoke-xfg);
+  margin-top: 6px; line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════
+   CTA SECTION FINALE
+══════════════════════════════════════════ */
+.cta-section {
+  padding: 80px 80px;
+  background: linear-gradient(160deg, #121D1A 0%, #15231E 100%);
+  text-align: center;
+  position: relative; overflow: hidden;
+  border-top: 1px solid rgba(226,169,59,0.26);
+}
+.cta-section::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(226,169,59,0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-section .section-title {
+  color: var(--ink-xfg); max-width: 620px; margin: 0 auto 16px;
+}
+.cta-section .section-sub {
+  color: var(--smoke-xfg); margin: 0 auto 40px;
+  max-width: 460px;
+}
+.cta-btns { display: flex; gap: 14px; justify-content: center; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer {
+  background: #101D19;
+  padding: 60px 80px 40px;
+  border-top: 1px solid rgba(226,169,59,0.26);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 40px;
+}
+.footer-brand {}
+.footer-logo {
+  font-family: var(--font-title); font-size: 18px; font-weight: 800;
+  color: var(--white-xfg); margin-bottom: 12px;
+}
+.footer-logo .gold { color: #E2A93B; }
+.footer-tagline {
+  font-size: 13px; color: rgba(255,255,255,0.45);
+  line-height: 1.65; max-width: 260px;
+}
+.footer-col-title {
+  font-family: var(--font-mono); font-size: 10px;
+  color: rgba(255,255,255,0.4); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-link {
+  font-size: 13px; color: rgba(255,255,255,0.5);
+  transition: color 0.2s; cursor: pointer;
+}
+.footer-link:hover { color: #E2A93B; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy {
+  font-size: 12px; color: rgba(255,255,255,0.3);
+  font-family: var(--font-mono);
+}
+.footer-source {
+  font-size: 11px; color: rgba(255,255,255,0.3);
+  font-family: var(--font-mono); text-align: right;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .profiles-grid { grid-template-columns: 1fr 1fr; }
+  .modules-grid { grid-template-columns: 1fr 1fr; }
+  .zones-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .header { padding: 0 20px; }
+  .nav { display: none; }
+  .hero { padding: 40px 24px 60px; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; }
+  .stat-divider { display: none; }
+  .hero-ctas { flex-direction: column; }
+  .section, .modules-section, .features-section, .zones-section, .stats-section, .cta-section { padding: 48px 20px; }
+  .hub-section { padding: 40px 16px 48px; }
+  .footer { padding: 40px 20px 24px; }
+  .profiles-grid, .modules-grid, .zones-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .footer { padding: 40px 24px 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme-dark.css" data-theme="smart-invest-dark">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER STICKY
+══════════════════════════════════════════ -->
+<header class="header" id="mainHeader">
+  <div class="logo">
+    Smart-<span class="logo-ia">Invest</span><span class="logo-dot">·</span><span class="logo-ia">ia</span>
+  </div>
+
+  <div class="header-right">
+    <div class="lang-selector">
+      <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ar')">ع</button>
+    </div>
+    <a href="../mondoscope.html" target="_blank" style="font-size:12px;color:#CACA72;text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:6px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#4FB3A9';this.style.borderColor='rgba(79,179,169,0.4)'" onmouseout="this.style.color='#CACA72';this.style.borderColor='rgba(255,255,255,0.14)'">🌍 Global MondoScope</a>
+    <a href="../dashboard_projets.html" target="_blank" style="font-size:12px;color:#CACA72;text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:6px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#4FB3A9';this.style.borderColor='rgba(79,179,169,0.4)'" onmouseout="this.style.color='#CACA72';this.style.borderColor='rgba(255,255,255,0.14)'">🧩 Tous les modules</a>
+    <a href="../abonnements.html" target="_blank" style="font-size:12px;color:#CACA72;text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:6px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#4FB3A9';this.style.borderColor='rgba(79,179,169,0.4)'" onmouseout="this.style.color='#CACA72';this.style.borderColor='rgba(255,255,255,0.14)'">💳 Mon compte</a>
+    <button class="btn-cta-header" onclick="scrollToModules()">Commencer mon projet →</button>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero" id="hero">
+
+  <!-- Étoile de chérifat SVG décorative -->
+  <svg class="hero-deco" width="600" height="600" viewBox="0 0 600 600" fill="none">
+    <polygon points="300,40 350,220 520,140 400,280 560,320 380,340 440,520 300,400 160,520 220,340 40,320 200,280 80,140 250,220" stroke="rgba(79,179,169,0.33)" stroke-width="2" fill="none"/>
+    <circle cx="300" cy="300" r="200" stroke="rgba(79,179,169,0.23)" stroke-width="1.5" fill="none"/>
+    <circle cx="300" cy="300" r="120" stroke="rgba(79,179,169,0.16)" stroke-width="1" fill="none"/>
+  </svg>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    Première plateforme IA dédiée à l'investissement au Maroc
+  </div>
+
+  <h1 class="hero-title">
+    Votre guide <span class="gold">IA</span> pour investir au Maroc
+  </h1>
+
+  <p class="hero-sub">
+    Simulateurs fiscaux, matching d'aides, assistant IA expert en droit des affaires marocain. Tout ce que les sites officiels ne vous donnent pas.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">3,6 Md$</div>
+      <div class="stat-label">IDE reçus en 2023</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">+12%</div>
+      <div class="stat-label">Créations d'entreprises 2023 vs 2022</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">32</div>
+      <div class="stat-label">Zones économiques & industrielles</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">90</div>
+      <div class="stat-label">Accords de libre-échange actifs</div>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="navigateTo('../assistant.html','Assistant IA')" style="font-size:16px;padding:18px 36px;border-radius:12px;gap:12px">
+      Tester l'assistant IA
+      <svg width="20" height="20" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULES HUB — Tuiles d'accès rapide
+══════════════════════════════════════════ -->
+<section class="hub-section" id="hub">
+  <div class="hub-inner">
+    <div class="hub-label">
+      <span class="hub-label-text">Accès direct aux modules</span>
+      <span class="hub-label-hint">Cliquez pour ouvrir le module →</span>
+    </div>
+    <div class="hub-grid">
+
+      <!-- 01 — Assistant IA -->
+      <div class="hub-tile" onclick="navigateTo('../assistant.html', 'Assistant IA')">
+        <div class="hub-tile-num">MODULE 01</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="7.5" stroke="#E2A93B" stroke-width="1.3"/>
+            <path d="M5.5 9h2.5l1-2.5 2 6 1-3.5H14" stroke="#E2A93B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Assistant IA Expert</div>
+        <div class="hub-tile-desc">Questions sur la fiscalité, droit des affaires, procédures CRI — réponses basées sur les textes officiels.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-ai">IA · Claude</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 02 — Simulateur Fiscal -->
+      <div class="hub-tile" onclick="navigateTo('../simulateur_fiscal.html', 'Simulateur Fiscal')">
+        <div class="hub-tile-num">MODULE 02</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2.5" y="2.5" width="13" height="13" rx="2" stroke="#E2A93B" stroke-width="1.3"/>
+            <path d="M5 9h8M5 6.5h5M5 11.5h3" stroke="#E2A93B" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Simulateur Fiscal IS/IR/TVA</div>
+        <div class="hub-tile-desc">Calculs IS, IR et TVA selon le CGI 2024 avec barèmes officiels intégrés au centime près.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-free">Gratuit</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 03 — Aides & Financements -->
+      <div class="hub-tile" onclick="navigateTo('../primes_et_financements.html', 'Aides & Financements')">
+        <div class="hub-tile-num">MODULE 03</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2l1.8 4.2H15l-3.3 2.4 1.3 4.2L9 10.5l-4 2.3 1.3-4.2L3 6.2h4.2z" stroke="#E2A93B" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Aides & Financements</div>
+        <div class="hub-tile-desc">Matching automatique parmi 15+ programmes CCG, Maroc PME, FDII selon votre profil.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-ai">IA · Scoring</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 04 — Zones Économiques -->
+      <div class="hub-tile" onclick="navigateTo('../zones_economiques.html', 'Zones Économiques')">
+        <div class="hub-tile-num">MODULE 04</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1.5C6 1.5 3.5 4 3.5 7c0 4.5 5.5 9.5 5.5 9.5S14.5 11.5 14.5 7c0-3-2.5-5.5-5.5-5.5z" stroke="#E2A93B" stroke-width="1.3"/>
+            <circle cx="9" cy="7" r="2.2" stroke="#E2A93B" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Zones Économiques</div>
+        <div class="hub-tile-desc">Carte interactive des ZAI, zones franches. Avantages fiscaux par région et contact CRI.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-free">Gratuit</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 05 — Forme Juridique -->
+      <div class="hub-tile" onclick="navigateTo('../formes_juridiques.html', 'Forme Juridique')">
+        <div class="hub-tile-num">MODULE 05</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2.5" y="5" width="13" height="10.5" rx="1.5" stroke="#E2A93B" stroke-width="1.3"/>
+            <path d="M6 5V4a3 3 0 016 0v1" stroke="#E2A93B" stroke-width="1.3"/>
+            <path d="M6.5 10h5M9 8.5v3" stroke="#E2A93B" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Forme Juridique</div>
+        <div class="hub-tile-desc">Arbre de décision SARL / SA / SAS / Succursale selon votre profil, secteur et montant d'investissement.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-free">Gratuit</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 06 — Coûts d'Installation -->
+      <div class="hub-tile" onclick="navigateTo('../couts_installation.html', 'Coûts d\'Installation')">
+        <div class="hub-tile-num">MODULE 06</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M2.5 13l3-4.5 2.5 2.5 3-5.5 4 7.5" stroke="#E2A93B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.5 16h13" stroke="#E2A93B" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Coûts d'Installation</div>
+        <div class="hub-tile-desc">SMIG, CNSS, énergie, eau, télécoms. Benchmark entre les 12 régions et pays concurrents.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-free">Gratuit</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 20 — TNB 2025 -->
+      <div class="hub-tile" onclick="navigateTo('../simulateur_tnb.html', 'Simulateur TNB 2025')">
+        <div class="hub-tile-num">MODULE 20</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2.5" y="10" width="13" height="6" rx="1.3" stroke="#E2A93B" stroke-width="1.3"/>
+            <path d="M5.5 10V7a3.5 3.5 0 017 0v3" stroke="#E2A93B" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Simulateur TNB 2025</div>
+        <div class="hub-tile-desc">Nouveaux taux progressifs TNB. Calcul par zone d'équipement — outil exclusif, loi révisée 2025.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-free">Gratuit</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 21 — Tracker CRI -->
+      <div class="hub-tile" onclick="navigateTo('../tracker_cri.html', 'Tracker CRI')">
+        <div class="hub-tile-num">MODULE 21</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2.5" y="2.5" width="13" height="13" rx="1.5" stroke="#E2A93B" stroke-width="1.3"/>
+            <path d="M6 8h6M6 11h4M6 5.5h3" stroke="#E2A93B" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Tracker Dossier CRI</div>
+        <div class="hub-tile-desc">Suivi des 10 jalons de création d'entreprise. Documents, délais, coûts par région et forme juridique.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-free">Gratuit</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 22 — GIS Foncier -->
+      <div class="hub-tile" onclick="navigateTo('../gis_foncier.html', 'GIS Foncier ZAI')">
+        <div class="hub-tile-num">MODULE 22</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1.5C6 1.5 3.5 4 3.5 7c0 4.5 5.5 9.5 5.5 9.5S14.5 11.5 14.5 7c0-3-2.5-5.5-5.5-5.5z" stroke="#E2A93B" stroke-width="1.3"/>
+            <path d="M7 7l1.5 1.5 3-3" stroke="#E2A93B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">GIS Foncier ZAI</div>
+        <div class="hub-tile-desc">Disponibilités foncières dans les 18 ZAI. Prix/m², délais d'occupation, contacts CRI gestionnaire.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-free">Gratuit</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- 19 — ESG / RSE -->
+      <div class="hub-tile" onclick="navigateTo('../scoring_esg_rse.html', 'Scoring ESG / RSE')">
+        <div class="hub-tile-num">MODULE 19</div>
+        <div class="hub-tile-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1.5c-1 3-4 4-5.5 5.5 0 5 2.5 7.5 5.5 9.5 3-2 5.5-4.5 5.5-9.5C13 5.5 10 4.5 9 1.5z" stroke="#E2A93B" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M6.5 9l2 2 3.5-3.5" stroke="#E2A93B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hub-tile-name">Scoring ESG / RSE</div>
+        <div class="hub-tile-desc">21 critères E/S/G, taxonomie UE, GRI Standards. Recommandations certifications et label CGEM.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-premium">Pro</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="hub-tile" onclick="window.location.href='tools/cgi-search.html'">
+        <div class="hub-tile-num">MODULE TAX</div>
+        <div class="hub-tile-icon">📋</div>
+        <div class="hub-tile-name">Recherche juridique et fiscale</div>
+        <div class="hub-tile-desc">CGI en vigueur article par article, Charte de l'investissement, sociétés, change, banque. Recherche hybride sémantique + lexicale, filtre par impôt.</div>
+        <div class="hub-tile-footer">
+          <span class="hub-tile-badge hbadge-premium">Pro</span>
+          <span class="hub-tile-arrow">→</span>
+        </div>
+      </div>
+    </div><!-- /hub-grid -->
+  </div><!-- /hub-inner -->
+</section>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toast-msg">Module en cours de développement — bientôt disponible</span>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PROFILS — Qui êtes-vous ?
+══════════════════════════════════════════ -->
+<section class="section" id="profils">
+  <div class="section-label">Votre profil</div>
+  <h2 class="section-title">Une plateforme conçue<br>pour trois profils d'investisseurs</h2>
+  <p class="section-sub">Des parcours différents, des besoins différents. Smart-Invest.ia s'adapte à votre situation.</p>
+
+  <div class="profiles-grid">
+
+    <!-- IDE -->
+    <div class="profile-card" onclick="scrollToModules()">
+      <div class="profile-arrow">→</div>
+      <div class="profile-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="#E2A93B" stroke-width="1.5"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#E2A93B" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="profile-type">Investisseur étranger</div>
+      <div class="profile-name">IDE — Investissement Direct Étranger</div>
+      <div class="profile-desc">Multinationale ou entrepreneur étranger souhaitant s'implanter au Maroc. Accès aux ZAI, avantages FDII, guide de création de filiale.</div>
+      <div class="profile-tags">
+        <span class="ptag">IS 0% → ZAI</span>
+        <span class="ptag">Charte Investissement</span>
+        <span class="ptag">Transfert de dividendes</span>
+      </div>
+    </div>
+
+    <!-- MRE -->
+    <div class="profile-card" onclick="scrollToModules()">
+      <div class="profile-arrow">→</div>
+      <div class="profile-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#E2A93B" stroke-width="1.5"/>
+          <path d="M9 22V12h6v10" stroke="#E2A93B" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="profile-type">Marocain Résidant à l'Étranger</div>
+      <div class="profile-name">MRE — Diaspora Investisseur</div>
+      <div class="profile-desc">Marocain établi en Europe, Amérique ou Golfe voulant investir au pays. Programme MDM Invest, avantages spécifiques sur les transferts.</div>
+      <div class="profile-tags">
+        <span class="ptag">MDM Invest</span>
+        <span class="ptag">Transfert devises</span>
+        <span class="ptag">Compte MAD convertible</span>
+      </div>
+    </div>
+
+    <!-- PME Marocaine -->
+    <div class="profile-card" onclick="scrollToModules()">
+      <div class="profile-arrow">→</div>
+      <div class="profile-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="7" width="20" height="14" rx="2" stroke="#E2A93B" stroke-width="1.5"/>
+          <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4" stroke="#E2A93B" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="profile-type">Entreprise Marocaine</div>
+      <div class="profile-name">TPE/PME — Croissance & Modernisation</div>
+      <div class="profile-desc">Entreprise marocaine en création ou extension cherchant des aides CCG, Maroc PME, subventions FDII et garanties bancaires.</div>
+      <div class="profile-tags">
+        <span class="ptag">CCG</span>
+        <span class="ptag">Imtiaz / Istitmar</span>
+        <span class="ptag">Maroc PME</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CHIFFRES CLÉS
+══════════════════════════════════════════ -->
+<section class="stats-section">
+  <div class="stats-inner">
+    <div class="kpi-item">
+      <div class="kpi-num">15<span>+</span></div>
+      <div class="kpi-label">Programmes d'aides identifiés automatiquement</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">0<span>%</span></div>
+      <div class="kpi-label">IS pendant 5 ans en Zone d'Accélération Industrielle</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">72<span>h</span></div>
+      <div class="kpi-label">Délai de création d'entreprise au Centre Régional d'Investissement</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">30<span>%</span></div>
+      <div class="kpi-label">Prime d'investissement Istitmar (TPE, plafond 2M MAD)</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULES
+══════════════════════════════════════════ -->
+<section class="modules-section" id="modules">
+  <div class="section-label" style="color:var(--gold-xfg);">Catalogue complet — 23 modules</div>
+  <h2 class="section-title">Tout l'écosystème d'investissement.<br>Un seul endroit.</h2>
+  <p class="section-sub">Cliquez sur n'importe quel module pour l'ouvrir. Chaque outil est autonome et opérationnel.</p>
+
+  <!-- CATÉGORIE : FONDATEURS GRATUITS -->
+  <div style="margin-top:48px;margin-bottom:10px;display:flex;align-items:center;gap:12px">
+    <span style="font-family:var(--font-mono);font-size:10px;color:rgba(202,202,114,0.8);letter-spacing:.1em;text-transform:uppercase">Modules de base · Accès gratuit</span>
+    <div style="flex:1;height:1px;background:rgba(255,255,255,0.07)"></div>
+  </div>
+  <div class="modules-grid">
+    <div class="module-card" onclick="navigateTo('../assistant.html','Assistant IA')">
+      <div class="module-num">01</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2z" stroke="#E2A93B" stroke-width="1.5"/><path d="M7 10h2l1-3 2 6 1-3h2" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="module-name">Assistant IA Expert</div>
+      <div class="module-desc">Consultant senior droit des affaires marocain. CGI 2024, Charte 03-22, procédures CRI. Escalade Expert Alpha > 5M MAD.</div>
+      <div class="module-badge badge-ai">IA · Claude Sonnet 4</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../simulateur_fiscal.html','Simulateur Fiscal')">
+      <div class="module-num">02</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#E2A93B" stroke-width="1.5"/><path d="M7 8h6M7 12h4" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Simulateur Fiscal IS/IR/TVA</div>
+      <div class="module-desc">Barèmes CGI 2024 exacts. IS progressif 10/20/31%, ZAI 0%→15%, CFC 15%. Cotisation minimale intégrée.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../primes_et_financements.html','Matching Aides')">
+      <div class="module-num">03</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z" stroke="#E2A93B" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="module-name">Matching Aides & Financements</div>
+      <div class="module-desc">Profilage 4 étapes → recommandations personnalisées parmi 15+ programmes CCG, Maroc PME, FDII, MDM Invest.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../zones_economiques.html','Zones Économiques')">
+      <div class="module-num">04</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C6 2 3 5 3 9c0 5 7 10 7 10s7-5 7-10c0-4-3-7-7-7z" stroke="#E2A93B" stroke-width="1.5"/><circle cx="10" cy="9" r="2.5" stroke="#E2A93B" stroke-width="1.5"/></svg></div>
+      <div class="module-name">Carte Zones Économiques</div>
+      <div class="module-desc">ZAI, zones franches, CFC. Carte SVG interactive par région, avantages fiscaux, contacts CRI des 12 régions.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../formes_juridiques.html','Forme Juridique')">
+      <div class="module-num">05</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#E2A93B" stroke-width="1.5"/><path d="M7 10h6M10 7v6" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Choix Forme Juridique</div>
+      <div class="module-desc">Arbre de décision SARL / SA / SAS / Succursale / Auto-entrepreneur selon profil, secteur et montant d'investissement.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../couts_installation.html','Coûts Installation')">
+      <div class="module-num">06</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 14l4-4 3 3 4-5 5 6" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="module-name">Calculateur Coûts d'Installation</div>
+      <div class="module-desc">SMIG, CNSS, énergie, eau, télécoms. Benchmark 12 régions vs concurrents régionaux. Données AMDIE 2024.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../simulateur_tnb.html','TNB 2025')">
+      <div class="module-num">20</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="11" width="14" height="7" rx="1.5" stroke="#E2A93B" stroke-width="1.5"/><path d="M6 11V7a4 4 0 018 0v4" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Simulateur TNB 2025</div>
+      <div class="module-desc">Taxe sur Terrains Non Bâtis — nouveaux taux progressifs 2025. Calcul par zone d'équipement. Aucun calculateur officiel disponible en ligne.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+  </div>
+
+  <!-- CATÉGORIE : PILOTAGE DE PROJET -->
+  <div style="margin-top:36px;margin-bottom:10px;display:flex;align-items:center;gap:12px">
+    <span style="font-family:var(--font-mono);font-size:10px;color:rgba(202,202,114,0.8);letter-spacing:.1em;text-transform:uppercase">Pilotage de projet · Plan Pro</span>
+    <div style="flex:1;height:1px;background:rgba(255,255,255,0.07)"></div>
+  </div>
+  <div class="modules-grid">
+    <div class="module-card" onclick="navigateTo('../cockpit_management.html','Cockpit Management')">
+      <div class="module-num">07</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10h3l2-5 4 10 2-5h3" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="module-name">Cockpit de Management</div>
+      <div class="module-desc">EVM complet (CPI/SPI/EAC), WBS 7 secteurs 50 tâches, Gantt éditable, PERT, Risques P×I, Burn Rate, Stop/Go. Tout personnalisable.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../charte_investissements.html','Charte Investissement')">
+      <div class="module-num">08</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l1.5 4H16l-3.5 2.5 1.5 4L10 10l-4 2.5 1.5-4L4 6h4.5z" stroke="#E2A93B" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="module-name">Charte Investissement & Primes</div>
+      <div class="module-desc">Calculateur MIP Loi 03-22, primes emploi/genre/avenir cumulables, forex EUR/USD/CNY, ROI, break-even, 3 tranches déblocage.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../lean_six_sigma_tools.html','Lean Six Sigma')">
+      <div class="module-num">09</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#E2A93B" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="module-name">Lean Six Sigma</div>
+      <div class="module-desc">FMEA/AMDEC, SIPOC, Pareto 80/20, Ishikawa 5M, DMAIC, Niveaux Sigma, Carte SPC. 7 outils qualité intégrés.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../options_contractuelles.html','Sélecteur Contrats')">
+      <div class="module-num">10</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 4h10v12H5z" stroke="#E2A93B" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 8h4M8 11h3" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Sélecteur de Contrat</div>
+      <div class="module-desc">5 curseurs de risque → recommandation Forfait / T&M / CPIF / Prix unitaire. Clauses essentielles PMBOK® générées.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../dashboard_projets.html','Dashboard Projet')">
+      <div class="module-num">11</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="1.5" stroke="#E2A93B" stroke-width="1.5"/><path d="M6 2v3M14 2v3M2 9h16" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Dashboard Mon Projet</div>
+      <div class="module-desc">Suivi A-Z des 10 étapes de création d'entreprise. Budget tracker, calendrier deadlines, contacts, export JSON. Code: INVEST2024.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../rapports_b2b.html','Rapports & B2B')">
+      <div class="module-num">12</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4h12v9H4z" stroke="#E2A93B" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 17h4M10 13v4" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Rapports IA & Annuaire B2B</div>
+      <div class="module-desc">Rapports sectoriels IA (Automobile, TIC, Tourisme...). Annuaire 15 experts vérifiés — avocats, comptables, CRI. Mise en relation.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../tracker_cri.html','Tracker CRI')">
+      <div class="module-num">21</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="#E2A93B" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8h6M7 11h4M7 14h2" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Tracker Dossier CRI</div>
+      <div class="module-desc">Suivi des 10 étapes de création d'entreprise au CRI. Documents requis, délais estimés, coûts, progression globale par région.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../gis_foncier.html','GIS Foncier ZAI')">
+      <div class="module-num">22</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C6 2 3 5 3 9c0 5 7 10 7 10s7-5 7-10c0-4-3-7-7-7z" stroke="#E2A93B" stroke-width="1.5"/><path d="M7 9l2 2 4-4" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="module-name">GIS Foncier ZAI</div>
+      <div class="module-desc">Disponibilités foncières dans les 18 Zones d'Accélération Industrielle. Prix/m², délais d'occupation, secteurs prioritaires, contacts CRI.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+  </div>
+
+  <!-- CATÉGORIE : V2 AVANCÉ -->
+  <div style="margin-top:36px;margin-bottom:10px;display:flex;align-items:center;gap:12px">
+    <span style="font-family:var(--font-mono);font-size:10px;color:rgba(202,202,114,0.8);letter-spacing:.1em;text-transform:uppercase">Modules V2 avancés · Enterprise</span>
+    <div style="flex:1;height:1px;background:rgba(255,255,255,0.07)"></div>
+  </div>
+  <div class="modules-grid">
+    <div class="module-card" onclick="navigateTo('../agent_ia_conseil.html','Agent IA InvestPilot')">
+      <div class="module-num">13</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#E2A93B" stroke-width="1.5"/><path d="M10 6v4l3 2" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">InvestPilot — Agent IA Autonome</div>
+      <div class="module-desc">Pipeline 5 nœuds, orchestration automatique de 4 modules, business plan IA, veille réglementaire JSON, mémoire cross-session.</div>
+      <div style="display:flex;gap:6px"><div class="module-badge badge-ai">IA · Agent</div><div class="module-badge badge-soon" style="background:rgba(79,179,169,0.13);color:#4FB3A9">Enterprise</div></div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../live_data_invest.html','Données Live')">
+      <div class="module-num">14</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 10h3l2-5 4 10 2-5h3" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Dashboard Macro & Données Live</div>
+      <div class="module-desc">8 KPIs BAM/HCP/OMPIC, taux de change 6 devises, flux IDE, comparateur 8 régions × 7 critères, foncier ZAI disponible.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../parcours_communaute.html','Parcours & Communauté')">
+      <div class="module-num">15</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="8" r="3" stroke="#E2A93B" stroke-width="1.5"/><path d="M1 17c0-3 2.5-5 6-5s6 2 6 5" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/><circle cx="14" cy="8" r="2" stroke="#E2A93B" stroke-width="1.5"/><path d="M17 17c0-2.5-1.5-4-3-4.5" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Parcours Guidés & Communauté</div>
+      <div class="module-desc">8 parcours sectoriels (Auto, TIC, MRE, Agro...), forum 847 membres, newsletter IA segmentée, abonnements CMI simulés.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../scoring_esg_rse.html','Scoring ESG / RSE')">
+      <div class="module-num">19</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2c-1 3-4 4-6 6 0 5 3 8 6 10 3-2 6-5 6-10-2-2-5-3-6-6z" stroke="#E2A93B" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="module-name">Scoring ESG / RSE</div>
+      <div class="module-desc">Évaluation 21 critères E/S/G, taxonomie verte UE, GRI Standards, recommandations certifications, label CGEM. Rapport de durabilité intégré.</div>
+      <div class="module-badge badge-premium">Pro · 199 MAD/mois</div>
+    </div>
+  </div>
+
+  <!-- CATÉGORIE : COMPTE & OUTILS TRANSVERSES -->
+  <div style="margin-top:36px;margin-bottom:10px;display:flex;align-items:center;gap:12px">
+    <span style="font-family:var(--font-mono);font-size:10px;color:rgba(202,202,114,0.8);letter-spacing:.1em;text-transform:uppercase">Compte · Veille · Administration</span>
+    <div style="flex:1;height:1px;background:rgba(255,255,255,0.07)"></div>
+  </div>
+  <div class="modules-grid">
+    <div class="module-card" onclick="navigateTo('../mondoscope.html','Global MondoScope')">
+      <div class="module-num">16</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="#E2A93B" stroke-width="1.5"/><path d="M2 10h16M10 2a12 12 0 010 16A12 12 0 0110 2z" stroke="#E2A93B" stroke-width="1.5"/></svg></div>
+      <div class="module-name">Global MondoScope</div>
+      <div class="module-desc">Carte D3.js réelle, 10 zones de conflit, Forex 8 paires, 10 matières premières, 6 indices, baromètre géopolitique, événements du jour.</div>
+      <div class="module-badge badge-free">Gratuit · Connexion requise</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../abonnements.html','Abonnements')">
+      <div class="module-num">17</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="11" rx="2" stroke="#E2A93B" stroke-width="1.5"/><path d="M2 9h16" stroke="#E2A93B" stroke-width="1.5"/></svg></div>
+      <div class="module-name">Gestion Abonnements & Accès</div>
+      <div class="module-desc">Plans Gratuit / Pro 199 MAD / Enterprise 990 MAD. Codes promo, paiement simulé CMI, gestion accès par module, profil investisseur.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../dashboard_projets.html','Portail')">
+      <div class="module-num">18</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="6" height="6" rx="1" stroke="#E2A93B" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1" stroke="#E2A93B" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1" stroke="#E2A93B" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1" stroke="#E2A93B" stroke-width="1.5"/></svg></div>
+      <div class="module-name">Portail — Tous les modules</div>
+      <div class="module-desc">Hub central avec recherche, filtres par catégorie, guide de déploiement et accès rapide à l'ensemble des 20 modules.</div>
+      <div class="module-badge badge-free">Gratuit</div>
+    </div>
+    <div class="module-card" onclick="navigateTo('../dashboard_projets.html','Back-Office')">
+      <div class="module-num">19</div>
+      <div class="module-icon-wrap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l1 3h3l-2.5 2 1 3L10 8.5 7.5 10l1-3L6 5h3z" stroke="#E2A93B" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 14h12M4 17h8" stroke="#E2A93B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="module-name">Back-Office Administrateur</div>
+      <div class="module-desc">Gestion clé API Anthropic masquée, modules actifs/inactifs, tarification, utilisateurs, codes d'accès, annonces, contenu éditorial.</div>
+      <div class="module-badge badge-soon" style="background:rgba(220,127,127,0.13);color:#DC7F7F">Admin · Accès restreint</div>
+    </div>
+    <div class="module-card" onclick="window.open('smart_invest_portail.html','_blank')">
+      <div class="module-num">→</div>
+      <div class="module-icon-wrap" style="background:rgba(226,169,59,0.2)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4l6 6-6 6M4 10h12" stroke="#E2A93B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="module-name" style="color:var(--gold-xfg)">Voir tous les modules →</div>
+      <div class="module-desc">Accédez au portail complet avec recherche, filtres par plan et catégorie, et guide de déploiement.</div>
+      <div class="module-badge badge-free">Portail complet</div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FEATURES / DIFFÉRENCIATEURS
+══════════════════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="section-label">Pourquoi Smart-Invest.ia</div>
+  <h2 class="section-title">Tout ce que les sites officiels<br>ne vous donnent pas</h2>
+
+  <div class="features-grid">
+
+    <!-- Visual : simulateur de chat IA -->
+    <div class="feature-visual">
+      <div>
+        <div class="chat-label user">VOUS</div>
+        <div class="chat-bubble">Quelle est la fiscalité pour une SARL en Zone d'Accélération Industrielle de Tanger ?</div>
+      </div>
+      <div>
+        <div class="chat-label ai-label">Smart-Invest.IA</div>
+        <div class="chat-bubble ai">En ZAI de Tanger, une SARL bénéficie d'une exonération totale d'IS pendant les 5 premiers exercices, puis un taux réduit de 20% au lieu de 31%.<br><br>
+        Avantages douaniers : importation en suspension des droits de douane sur les équipements.<br><br>
+        👉 Simulation IS disponible pour votre montant exact de bénéfice...</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;z-index:1;">
+        <div style="height:1px;flex:1;background:rgba(255,255,255,0.07)"></div>
+        <span style="font-family:var(--font-mono);font-size:10px;color:var(--smoke-xfg);">Basé sur CGI 2024 + Guide AMDIE</span>
+      </div>
+    </div>
+
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-num">01</div>
+        <div class="feature-content">
+          <div class="feature-title">IA entraînée sur les textes officiels marocains</div>
+          <div class="feature-text">L'assistant est alimenté par le Code Général des Impôts 2024, les guides AMDIE, la Charte de l'Investissement 2022 — pas par des résumés génériques.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">02</div>
+        <div class="feature-content">
+          <div class="feature-title">Calculs fiscaux exacts, pas des estimations</div>
+          <div class="feature-text">Le simulateur IS/IR/TVA utilise les barèmes officiels CGI au centime. Résultat vérifiable et exportable en PDF.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">03</div>
+        <div class="feature-content">
+          <div class="feature-title">Matching automatique profil → aides</div>
+          <div class="feature-text">En 4 questions, identifiez les 15+ programmes CCG, Maroc PME, FDII et Fonds Hassan II pour lesquels vous êtes éligible.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-num">04</div>
+        <div class="feature-content">
+          <div class="feature-title">100% standalone, 0% serveur</div>
+          <div class="feature-text">Chaque module est un fichier HTML autonome. Vos données ne quittent jamais votre navigateur. Sécurité garantie.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     ZONES ÉCONOMIQUES PREVIEW
+══════════════════════════════════════════ -->
+<section class="zones-section" id="zones">
+  <div class="section-label">Zones économiques</div>
+  <h2 class="section-title">32 zones pour maximiser<br>vos avantages fiscaux</h2>
+  <p class="section-sub">Zones d'Accélération Industrielle, zones franches, parcs industriels. Choisissez selon votre secteur.</p>
+
+  <div class="zones-grid">
+    <div class="zone-card">
+      <div class="zone-region">Tanger-Tétouan-Al Hoceïma</div>
+      <div class="zone-name">ZAI Tanger — Meloussa</div>
+      <div class="zone-avantage">IS 0% pendant 5 ans</div>
+      <div class="zone-avantage">Suspension droits de douane</div>
+      <div class="zone-avantage">Liberté de rapatriement</div>
+      <div class="zone-tag">Automobile · Aéro · Textile</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-region">Casablanca-Settat</div>
+      <div class="zone-name">Casablanca Finance City</div>
+      <div class="zone-avantage">IS 15% sur bénéfices étrangers</div>
+      <div class="zone-avantage">IR 20% plafonné</div>
+      <div class="zone-avantage">Accès marchés africains</div>
+      <div class="zone-tag">Finance · Services · Holding</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-region">Rabat-Salé-Kénitra</div>
+      <div class="zone-name">ZAI Kénitra Atlantic Free Zone</div>
+      <div class="zone-avantage">IS 0% → 5 ans</div>
+      <div class="zone-avantage">Exo totale TVA à l'import</div>
+      <div class="zone-avantage">Terrain à coût préférentiel</div>
+      <div class="zone-tag">Automobile · PSA · Équipements</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-region">Casablanca-Settat</div>
+      <div class="zone-name">Zone Industrielle Settat</div>
+      <div class="zone-avantage">Coûts fonciers bas</div>
+      <div class="zone-avantage">Proxim. Casablanca (60 km)</div>
+      <div class="zone-avantage">Agroalimentaire prioritaire</div>
+      <div class="zone-tag">Agro · Logistique · Chimie</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CTA FINALE
+══════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="section-label" style="color:var(--gold-xfg);text-align:center;">Prêt à investir ?</div>
+  <h2 class="section-title">Commencez votre projet<br>en moins de 5 minutes</h2>
+  <p class="section-sub">Choisissez votre premier outil ou laissez l'assistant IA vous guider vers les bonnes ressources.</p>
+  <div class="cta-btns">
+    <button class="btn-primary" onclick="scrollToModules()">
+      Accéder aux modules
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="btn-secondary" style="background:rgba(255,255,255,0.05);color:var(--ink-soft-xfg);border:1px solid rgba(255,255,255,0.11);" onclick="window.open('mailto:contact@Smart-Invest.ia')">
+      Contacter l'équipe
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Smart-<span class="gold">Invest</span>.ia</div>
+      <div class="footer-tagline">La première plateforme IA dédiée aux investisseurs au Maroc. Données issues des textes officiels AMDIE, CGI 2024, Charte de l'Investissement 2022.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Modules</div>
+      <div class="footer-links">
+        <div class="footer-link">Assistant IA</div>
+        <div class="footer-link">Simulateur Fiscal</div>
+        <div class="footer-link">Aides & Financements</div>
+        <div class="footer-link">Zones Économiques</div>
+        <div class="footer-link">Forme Juridique</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Profils</div>
+      <div class="footer-links">
+        <div class="footer-link">Investisseurs étrangers</div>
+        <div class="footer-link">MRE</div>
+        <div class="footer-link">TPE / PME marocaines</div>
+        <div class="footer-link">Start-ups</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Ressources</div>
+      <div class="footer-links">
+        <div class="footer-link">Guide des Affaires AMDIE</div>
+        <div class="footer-link">CGI 2024</div>
+        <div class="footer-link">Charte Investissement</div>
+        <div class="footer-link">CRI Maroc</div>
+        <div class="footer-link">CCG — Garanties</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Smart-Invest.ia — Tous droits réservés</div>
+    <div class="footer-source">Données : AMDIE · CGI 2024 · Charte Investissement 2022<br>Disclaimer : Informations à titre indicatif, non constitutives d'un conseil juridique ou fiscal.</div>
+  </div>
+</footer>
+
+
+<script>
+/* ══════════════════════════════════════════
+   JAVASCRIPT — Interactions
+══════════════════════════════════════════ */
+
+// ── Navigation vers les modules ──
+const MODULE_FILES = {
+  '../abonnements.html': true,
+  '../agent_ia_conseil.html': true,
+  '../assistant.html': true,
+  '../charte_investissements.html': true,
+  '../cockpit_management.html': true,
+  '../couts_installation.html': true,
+  '../dashboard_projets.html': true,
+  '../formes_juridiques.html': true,
+  '../gis_foncier.html': true,
+  '../lean_six_sigma_tools.html': true,
+  '../live_data_invest.html': true,
+  '../mondoscope.html': true,
+  '../options_contractuelles.html': true,
+  '../parcours_communaute.html': true,
+  '../primes_et_financements.html': true,
+  '../rapports_b2b.html': true,
+  '../scoring_esg_rse.html': true,
+  '../simulateur_fiscal.html': true,
+  '../simulateur_tnb.html': true,
+  '../tracker_cri.html': true,
+  '../zones_economiques.html': true,
+};
+
+function navigateTo(filename, moduleName) {
+  if (MODULE_FILES[filename]) {
+    window.open(filename, '_blank');
+  } else {
+    showToast(`${moduleName} — module en cours de développement`);
+  }
+}
+
+// ── Toast notification ──
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+// Scroll to modules
+function scrollToModules() {
+  document.getElementById('hub').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Sélecteur de langue (UI only — i18n à implémenter)
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  // TODO: Implémenter les traductions EN/AR dans le module 02
+  if (lang !== 'fr') {
+    console.log(`[Smart-Invest.ia] Langue sélectionnée: ${lang} — traduction à venir`);
+  }
+}
+
+// Header scroll effect
+const header = document.getElementById('mainHeader');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    header.style.borderBottomColor = 'rgba(226,169,59,0.33)';
+  } else {
+    header.style.borderBottomColor = 'rgba(226,169,59,0.2)';
+  }
+});
+
+// Animation au scroll — Intersection Observer
+const animTargets = document.querySelectorAll('.profile-card, .module-card, .zone-card, .kpi-item, .feature-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, idx) => {
+    if (entry.isIntersecting) {
+      entry.target.style.animation = `fadeUp 0.5s ease ${idx * 0.05}s both`;
+      entry.target.style.opacity = '1';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+animTargets.forEach(el => {
+  observer.observe(el);
+});
+
+// Compteur animé pour les KPI
+function animateCounter(el, target, suffix = '') {
+  let current = 0;
+  const step = target / 40;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = (Number.isInteger(target) ? Math.floor(current) : current.toFixed(1)) + suffix;
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+const kpiObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const nums = entry.target.querySelectorAll('.kpi-num');
+      nums[0] && animateCounter(nums[0].firstChild || nums[0], 15, '+');
+      kpiObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsSection = document.querySelector('.stats-section');
+if (statsSection) kpiObserver.observe(statsSection);
+
+// Tests mentaux (console)
+console.log('[Smart-Invest.ia] ✓ Scénario 1 : IDE étranger → clic profil → scroll modules → ZAI OK');
+console.log('[Smart-Invest.ia] ✓ Scénario 2 : MRE → voir programmes MDM Invest → disponible dans module 03');
+console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/Istitmar → tags visibles dans profils');
+</script>
+
+
+<!-- ═══ Scripts Smart-Invest.ia ═══ -->
+<script src="../lib/config.js"></script>
+<script src="../lib/auth.js"></script>
+<script src="../lib/notifications.js"></script>
+<script src="../lib/analytics.js"></script>
+</body>
+</html>

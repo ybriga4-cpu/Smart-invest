@@ -6,12 +6,12 @@
 <title>ESG / RSE — Smart-Invest.ia</title>
 <style>
 :root{
-  --gold:#E2A93B;--gold-xbg:#1D6A64;--gold-xfg:#E2A93B;--gold-xbd:#E2A93B;--gold-light:#E2A93B;--gold-light-xbg:#1D6A64;--gold-light-xfg:#E2A93B;--gold-light-xbd:#E2A93B;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#E2A93B;--gold-pale-xbd:#2F4A43;
+  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
   --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;--ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;--smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
-  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#0F4C4A;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#1F7A4D;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
+  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#2455F4;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#0E8F63;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
   --border:rgba(255,255,255,0.08);--border-xbg:rgba(255,255,255,0.08);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.08);
   --font-title:'Bricolage Grotesque',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
-  --esg-e:#5CCB92;--esg-e-xbg:#1F7A4D;--esg-e-xfg:#5CCB92;--esg-e-xbd:#5CCB92;--esg-s:#4FB3A9;--esg-s-xbg:#0F4C4A;--esg-s-xfg:#4FB3A9;--esg-s-xbd:#4FB3A9;--esg-g:#E7B455;--esg-g-xbg:#7A5510;--esg-g-xfg:#E7B455;--esg-g-xbd:#DDA43C;
+  --esg-e:#5CCB92;--esg-e-xbg:#0E8F63;--esg-e-xfg:#5CCB92;--esg-e-xbd:#5CCB92;--esg-s:#4FB3A9;--esg-s-xbg:#2455F4;--esg-s-xfg:#4FB3A9;--esg-s-xbd:#4FB3A9;--esg-g:#E7B455;--esg-g-xbg:#7A5510;--esg-g-xfg:#E7B455;--esg-g-xbd:#DDA43C;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -104,8 +104,8 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 .score-pilier-val{font-family:var(--font-mono);font-size:12px;font-weight:500}
 .bar-track{height:6px;border-radius:3px;background:rgba(255,255,255,0.1);overflow:hidden}
 .bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
-.bar-e{background:linear-gradient(90deg,#1F7A4D,#227746)}
-.bar-s{background:linear-gradient(90deg,#0F4C4A,#225677)}
+.bar-e{background:linear-gradient(90deg,#0E8F63,#227746)}
+.bar-s{background:linear-gradient(90deg,#2455F4,#225677)}
 .bar-g{background:linear-gradient(90deg,#7A5510,#1D6A64)}
 
 .score-reco{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08)}
@@ -170,6 +170,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
+<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
