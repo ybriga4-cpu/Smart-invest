@@ -309,6 +309,18 @@ a{text-decoration:none;color:inherit}
 .feature-item:hover,.profile-card:hover,.zone-card:hover{background:var(--tile-hover)!important}
 .header .nav{gap:6px!important}
 .tool[aria-current="true"] .module-badge{background:rgba(255,255,255,.96)!important;color:#0B1020!important}
+/* ═══ En-tête : tient sur une ligne entre 1101 et 1560 px (6 tuiles de menu) ═══ */
+@media (max-width:1560px){
+  .header{padding:0 20px!important;gap:12px!important}
+  .header .nav{gap:3px!important}
+  .header .nav .nav-item{padding:7px 9px!important;font-size:13px!important}
+  .header-right{gap:6px!important}
+  .header .hr-link{padding:8px 10px!important;font-size:13px!important;gap:5px!important}
+  .header .btn-ghost,.header .btn-cta-header{padding:9px 12px!important;font-size:13px!important}
+  .logo{font-size:19px!important}
+}
+@media (max-width:1200px){ .header .nav .nav-item{padding:7px 6px!important;font-size:12.5px!important} .header{padding:0 14px!important} }
+@media (max-width:1400px){ .header .hr-link span{display:none} .header .hr-link{padding:9px!important} }
 </style>
 </head>
 <body>
@@ -333,6 +345,7 @@ a{text-decoration:none;color:inherit}
   <nav class="nav">
     <a href="#hero" class="nav-item">Diagnostic</a>
     <a href="#features" class="nav-item">Assistant de recherche</a>
+    <a href="etude_de_projet.html" class="nav-item">Étude de projet</a>
     <a href="dossier.html" class="nav-item">Initier votre dossier</a>
     <a href="#profils" class="nav-item">Profils</a>
     <a href="#zones" class="nav-item">Zones</a>
@@ -524,12 +537,12 @@ a{text-decoration:none;color:inherit}
   <h2 class="section-title">Commencez votre projet<br>en moins de 5 minutes</h2>
   <p class="section-sub">Choisissez votre premier outil ou laissez l'assistant IA vous guider vers les bonnes ressources.</p>
   <div class="cta-btns">
-    <button class="btn-secondary" onclick="navigateTo('Etude_de_projets.html','Étude de projet')">
+    <a class="btn-secondary" href="etude_de_projet.html">
       Initier votre étude de projet
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
         <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-    </button>
+    </a>
     <button class="btn-primary" onclick="window.open('mailto:contact@Smart-Invest.ia')">
       Contacter l'équipe
     </button>
