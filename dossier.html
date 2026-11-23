@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initier votre dossier — Smart-Invest.ia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — Smart-Invest.ia
+   Variables CSS fondatrices (réutilisées dans tous les modules)
+════════════════════════════════════════════ */
+:root {
+  --gold: #9A6400;
+  --gold-light: #C98A1B;
+  --gold-pale: #E3ECE8;
+  --ink: #13201F;
+  --ink-mid: #1D2E2C;
+  --ink-soft: #3A4B47;
+  --smoke: #55645F;
+  --bg: #F2F4F1;
+  --bg2: #E6EBE7;
+  --white: #FFFFFF;
+  --accent: #0F4C4A;
+  --success: #1F7A4D;
+  --border: rgba(19,32,31,0.12);
+  --teal: #0F4C4A;
+  --teal-dark: #0B3A38;
+  --teal-ink: #FFFFFF;
+
+  /* Surfaces light */
+  --surface: #FFFFFF;
+  --surface2: #F6F8F5;
+  --header-bg: rgba(250,252,250,0.96);
+  --hero-bg: #F2F4F1;
+  --hub-bg: #F2F4F1;
+  --section-dark-bg: #E6EBE7;
+  --footer-bg: #13201F;
+  --footer-text: rgba(255,255,255,0.5);
+
+  --font-title: 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+#hero, #features, #hub, #modules, #profils, #zones { scroll-margin-top: 106px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding-top: 96px; /* compense le bandeau ticker + header fixed */
+}
+a { text-decoration: none; color: inherit; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ══════════════════════════════════════════
+   HEADER STICKY
+══════════════════════════════════════════ */
+/* ══════════════════════════════════════════
+   BANDEAU LIVE — données marché en continu
+══════════════════════════════════════════ */
+.ticker-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+  height: 32px;
+  display: flex; align-items: center;
+  background: var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: flex; align-items: center; gap: 40px;
+  animation: tickerScroll 32s linear infinite;
+  padding-left: 100%;
+}
+.ticker-bar:hover .ticker-track { animation-play-state: paused; }
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11px;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.02em;
+}
+.ticker-item strong { color: var(--gold-light); font-weight: 500; }
+.ticker-item .up { color: #4ADE80; }
+.ticker-item .down { color: #F87171; }
+.ticker-item .tag {
+  background: rgba(15,76,74,0.22); color: var(--gold-light);
+  padding: 1px 6px; border-radius: 3px; font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.header {
+  position: fixed; top: 32px; left: 0; right: 0; z-index: 100;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15,76,74,0.2);
+  box-shadow: 0 1px 16px rgba(0,0,0,0.07);
+  transition: all 0.3s;
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 20px; font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 2px;
+}
+.logo-dot { color: var(--gold); font-size: 28px; line-height: 0; position: relative; top: 2px; }
+.logo-ia { color: var(--gold-light); }
+
+.nav {
+  display: flex; align-items: center; gap: 4px;
+  flex: 1; justify-content: center;
+}
+/* Nav items transformés en tuiles cliquables premium */
+.nav-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500;
+  color: var(--smoke);
+  padding: 7px 13px; border-radius: 7px;
+  transition: all 0.22s; white-space: nowrap;
+  letter-spacing: 0.01em; cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+}
+.nav-item:hover {
+  color: var(--gold);
+  background: rgba(15,76,74,0.08);
+  border-color: rgba(15,76,74,0.2);
+}
+/* Variantes colorées par section — nav plus vivante, une teinte par ancre */
+.nav-item { padding: 7px 11px; }
+.nav-item .nav-icon {
+  width: 14px; height: 14px; opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.nav-item:hover .nav-icon { opacity: 1; }
+.nav-item .nav-soon {
+  font-size: 8px; font-family: var(--font-mono);
+  background: rgba(15,76,74,0.12); color: var(--gold);
+  padding: 1px 5px; border-radius: 3px;
+  position: absolute; top: -6px; right: 4px;
+  letter-spacing: 0.06em;
+}
+
+.header-right {
+  display: flex; align-items: center; gap: 16px;
+}
+
+.lang-selector {
+  display: flex; gap: 4px;
+  font-family: var(--font-mono); font-size: 11px;
+}
+.lang-btn {
+  padding: 4px 8px; border-radius: 4px; cursor: pointer;
+  color: var(--smoke); transition: all 0.2s; border: none; background: none;
+}
+.lang-btn.active { color: var(--gold); background: rgba(15,76,74,0.10); }
+.lang-btn:hover:not(.active) { color: var(--ink); }
+
+.btn-cta-header {
+  font-size: 12.5px; font-weight: 600;
+  background: var(--teal);
+  color: var(--teal-ink);
+  padding: 9px 20px; border-radius: 8px;
+  cursor: pointer; border: none;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+.btn-cta-header:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+/* ══════════════════════════════════════════
+   HERO SECTION
+══════════════════════════════════════════ */
+.hero {
+  background: linear-gradient(160deg, #F2F4F1 0%, #E6EBE7 60%, #DDE5E0 100%);
+  display: flex; flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 36px 60px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-content {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 600px;
+  display: flex; flex-direction: column;
+  justify-content: center;
+}
+.hero-visual {
+  flex: 1 1 460px;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-visual .invest-scanner {
+  margin-top: 0;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Grille de fond géométrique */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(15,76,74,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,76,74,0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Halo doré central */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(15,76,74,0.10) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--gold);
+  background: rgba(15,76,74,0.10);
+  border: 1px solid rgba(15,76,74,0.30);
+  padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 18px;
+  width: fit-content;
+  animation: fadeUp 0.6s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 820px;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.hero-title .gold { color: var(--gold); }
+
+.hero-sub {
+  font-size: 15.5px; font-weight: 400;
+  color: var(--smoke);
+  max-width: 560px;
+  line-height: 1.6;
+  margin-top: 14px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+
+/* Stats clés */
+.hero-stats {
+  display: flex; gap: 40px;
+  margin-top: 48px;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+.stat-item {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-num {
+  font-family: var(--font-title);
+  font-size: 32px; font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px; font-weight: 400;
+  color: var(--smoke);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  max-width: 120px;
+  line-height: 1.4;
+}
+.stat-divider {
+  width: 1px; background: rgba(0,0,0,0.12);
+  align-self: stretch;
+}
+
+/* CTAs */
+.hero-ctas {
+  display: flex; gap: 14px;
+  margin-top: 22px;
+  animation: fadeUp 0.6s ease 0.4s both;
+}
+.btn-primary {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600;
+  background: var(--teal);
+  color: var(--teal-ink);
+  padding: 14px 26px; border-radius: 10px;
+  cursor: pointer; border: none;
+  font-family: var(--font-body);
+  transition: all 0.25s;
+}
+.btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,76,74,0.28); }
+.btn-primary svg { transition: transform 0.2s; }
+.btn-primary:hover svg { transform: translateX(3px); }
+
+.btn-secondary {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 500;
+  background: rgba(0,0,0,0.06);
+  color: var(--ink-soft);
+  padding: 14px 26px; border-radius: 10px;
+  cursor: pointer; border: 1px solid rgba(0,0,0,0.14);
+  font-family: var(--font-body);
+  transition: all 0.25s;
+}
+.btn-secondary:hover { background: rgba(0,0,0,0.09); border-color: rgba(0,0,0,0.22); transform: translateY(-2px); }
+
+/* ══════════════════════════════════════════
+   MINI-SCANNER — Score de Maturité d'Investissement
+══════════════════════════════════════════ */
+.invest-scanner {
+  margin-top: 22px;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+.scanner-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.scanner-title {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--smoke); letter-spacing: 0.06em;
+}
+.scanner-score {
+  font-family: var(--font-title); font-size: 20px; font-weight: 800;
+  color: var(--gold);
+}
+.scanner-reset {
+  font-family: var(--font-mono); font-size: 10.5px;
+  color: var(--smoke); background: transparent;
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 4px 10px; cursor: pointer; transition: all 0.18s;
+}
+.scanner-reset:hover { color: var(--gold); border-color: var(--gold); }
+.scanner-score.is-ready { color: var(--success); }
+.scanner-score.is-risk { color: #C0392B; }
+.scanner-q { margin-bottom: 14px; }
+.scanner-q-label {
+  font-size: 13.5px; color: var(--ink-mid);
+  margin-bottom: 8px; line-height: 1.4;
+}
+.scanner-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.scanner-opt {
+  font-family: var(--font-body); font-size: 12.5px;
+  padding: 8px 14px; border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg2); color: var(--ink-soft);
+  cursor: pointer; transition: all 0.18s;
+}
+.scanner-opt:hover { border-color: var(--gold); color: var(--gold); }
+.scanner-opt.is-selected { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
+.scanner-result {
+  margin-top: 6px; font-size: 12.5px; color: var(--smoke);
+  border-top: 1px solid var(--border); padding-top: 12px;
+}
+.scanner-result a { color: var(--teal); font-weight: 600; }
+@media (max-width: 860px) {
+  .invest-scanner { max-width: 100%; }
+}
+
+/* SVG décoratif étoile de chérifat */
+.hero-deco {
+  position: absolute; right: 80px; bottom: 60px;
+  opacity: 0.04; pointer-events: none;
+  animation: rotateSlow 60s linear infinite;
+}
+@keyframes rotateSlow { to { transform: rotate(360deg); } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   MODULES HUB — Grille de tuiles cliquables
+══════════════════════════════════════════ */
+.hub-section {
+  padding: 36px 60px 56px;
+  background: var(--bg2);
+  position: relative; z-index: 2;
+}
+.hub-inner {
+  border: 1px solid rgba(15,76,74,0.20);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  background: rgba(15,76,74,0.03);
+}
+.hub-label {
+  padding: 16px 28px;
+  border-bottom: 1px solid rgba(15,76,74,0.15);
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(15,76,74,0.06);
+}
+.hub-label-text {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--smoke); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.hub-label-hint {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--smoke);
+}
+.hub-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 10px; padding: 14px;
+  background: rgba(15,76,74,0.04);
+}
+.hub-tile:nth-child(n+8) { border-top: none; }
+.hub-tile:nth-child(7n) { border-right: 1px solid rgba(0,0,0,0.06); }
+.hub-tile {
+  padding: 15px 14px;
+  border-right: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 12px;
+  cursor: pointer; transition: all 0.25s;
+  display: flex; flex-direction: column; gap: 6px;
+  position: relative; overflow: hidden;
+  text-decoration: none;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.hub-tile:last-child { border-right: none; }
+.hub-tile::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(15,76,74,0.06) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.25s;
+}
+/* ── COLORSHIFT hub-tiles — palette par badge ── */
+.hub-tile { transition: background-color 210ms ease, color 210ms ease, border-color 210ms ease, transform 210ms ease, box-shadow 210ms ease; }
+.hub-tile:hover { transform: translateY(-2px); }
+.hub-tile:hover::before { opacity: 1; }
+.hub-tile:hover .hub-tile-arrow { transform: translateX(3px); opacity: 1; }
+
+/* Gratuit → vert */
+.hub-tile[data-cs="free"]:hover { background-color: #1F7A4D; color: #FFFFFF; box-shadow: 0 8px 24px rgba(31,122,77,.22); }
+.hub-tile[data-cs="free"]:hover .hub-tile-name { color: #FFFFFF; }
+.hub-tile[data-cs="free"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
+.hub-tile[data-cs="free"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
+.hub-tile[data-cs="free"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
+.hub-tile[data-cs="free"]:hover .hub-tile-arrow { color: #FFFFFF; }
+
+/* IA → bleu profond */
+.hub-tile[data-cs="ai"]:hover { background-color: #0F4C4A; color: #FFFFFF; box-shadow: 0 8px 24px rgba(15,76,74,.22); }
+.hub-tile[data-cs="ai"]:hover .hub-tile-name { color: #FFFFFF; }
+.hub-tile[data-cs="ai"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
+.hub-tile[data-cs="ai"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
+.hub-tile[data-cs="ai"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
+.hub-tile[data-cs="ai"]:hover .hub-tile-arrow { color: #FFFFFF; }
+
+/* Pro → or foncé */
+.hub-tile[data-cs="premium"]:hover { background-color: #9A6400; color: #FFFFFF; box-shadow: 0 8px 24px rgba(15,76,74,.22); }
+.hub-tile[data-cs="premium"]:hover .hub-tile-name { color: #FFFFFF; }
+.hub-tile[data-cs="premium"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
+.hub-tile[data-cs="premium"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
+.hub-tile[data-cs="premium"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
+.hub-tile[data-cs="premium"]:hover .hub-tile-arrow { color: #FFFFFF; }
+
+/* Alerte/Fiscal → orange */
+.hub-tile[data-cs="alerte"]:hover { background-color: #C05820; color: #FFFFFF; box-shadow: 0 8px 24px rgba(192,88,32,.22); }
+.hub-tile[data-cs="alerte"]:hover .hub-tile-name { color: #FFFFFF; }
+.hub-tile[data-cs="alerte"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
+.hub-tile[data-cs="alerte"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
+.hub-tile[data-cs="alerte"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
+.hub-tile[data-cs="alerte"]:hover .hub-tile-arrow { color: #FFFFFF; }
+
+/* CGI → bleu marine données */
+.hub-tile[data-cs="cgi"]:hover { background-color: #1E3A6B; color: #FFFFFF; box-shadow: 0 8px 24px rgba(30,58,107,.22); }
+.hub-tile[data-cs="cgi"]:hover .hub-tile-name { color: #FFFFFF; }
+.hub-tile[data-cs="cgi"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
+.hub-tile[data-cs="cgi"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
+.hub-tile[data-cs="cgi"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
+.hub-tile[data-cs="cgi"]:hover .hub-tile-arrow { color: #FFFFFF; }
+
+.hub-tile-icon {
+  width: 30px; height: 30px;
+  background: rgba(15,76,74,0.10);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.25s;
+  flex-shrink: 0;
+}
+.hub-tile:hover .hub-tile-icon { background: rgba(15,76,74,0.18); }
+
+.hub-tile-num {
+  font-family: var(--font-mono); font-size: 9px;
+  color: var(--smoke); letter-spacing: 0.06em;
+}
+.hub-tile-name {
+  font-family: var(--font-title); font-size: 13px; font-weight: 700;
+  color: var(--ink); line-height: 1.2;
+  transition: color 0.25s;
+}
+.hub-tile-desc {
+  font-size: 11px; color: var(--smoke); line-height: 1.5;
+}
+.hub-tile-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto; padding-top: 7px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.hub-tile-badge {
+  font-size: 9px; font-family: var(--font-mono);
+  padding: 2px 7px; border-radius: 100px;
+}
+.hbadge-free { background: rgba(31,122,77,0.12); color: #1F7A4D; }
+.hbadge-ai { background: rgba(15,76,74,0.12); color: #0F4C4A; }
+.hbadge-premium { background: rgba(15,76,74,0.12); color: var(--gold); }
+.hbadge-soon { background: rgba(0,0,0,0.05); color: var(--smoke); }
+
+.hub-tile-arrow {
+  font-size: 14px; color: var(--gold);
+  opacity: 0; transition: all 0.25s;
+}
+
+/* Toast "bientôt disponible" */
+.hub-tile.coming-soon { cursor: default; }
+.hub-tile.coming-soon:hover { background: #FFFFFF; }
+.hub-tile.coming-soon::before { display: none; }
+.hub-tile.coming-soon:hover .hub-tile-name { color: var(--smoke); }
+
+@media (max-width: 1100px) {
+  .hub-section { padding: 0 24px 60px; }
+  .hub-grid { grid-template-columns: repeat(4, 1fr); }
+  .hub-tile { border-bottom: 1px solid rgba(0,0,0,0.06); }
+}
+@media (max-width: 768px) {
+  .hub-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ══════════════════════════════════════════
+   TOAST NOTIFICATION
+══════════════════════════════════════════ */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--ink); color: var(--white);
+  font-family: var(--font-mono); font-size: 12px;
+  padding: 12px 20px; border-radius: 10px;
+  border: 1px solid rgba(15,76,74,0.4);
+  display: flex; align-items: center; gap: 10px;
+  z-index: 999; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.section { padding: 52px 60px; }
+.section-label {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--gold); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-title); font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px; color: var(--smoke);
+  max-width: 520px; line-height: 1.7;
+}
+
+.profiles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; margin-top: 40px;
+}
+.profile-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px;
+  cursor: pointer; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.profile-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(15,76,74,0.04) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.profile-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+}
+.profile-card:hover::before { opacity: 1; }
+
+.profile-icon {
+  width: 52px; height: 52px;
+  background: var(--gold-pale);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.profile-type {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.profile-name {
+  font-family: var(--font-title); font-size: 20px; font-weight: 700;
+  margin-bottom: 10px; line-height: 1.2;
+}
+.profile-desc {
+  font-size: 13.5px; color: var(--smoke); line-height: 1.65;
+  margin-bottom: 24px;
+}
+.profile-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.ptag {
+  font-size: 11px; font-family: var(--font-mono);
+  background: var(--bg2); color: var(--ink-soft);
+  padding: 4px 10px; border-radius: 100px;
+}
+.profile-arrow {
+  position: absolute; right: 24px; top: 32px;
+  color: var(--gold); opacity: 0;
+  transition: all 0.3s; transform: translateX(-8px);
+}
+.profile-card:hover .profile-arrow { opacity: 1; transform: translateX(0); }
+
+/* ══════════════════════════════════════════
+   MODULES SECTION
+══════════════════════════════════════════ */
+.modules-section {
+  padding: 52px 60px;
+  background: var(--bg);
+}
+.modules-section .section-title { color: var(--ink); }
+.modules-section .section-sub { color: var(--smoke); }
+
+.modules-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-top: 24px;
+}
+.module-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15,76,74,0.15);
+  border-radius: 12px;
+  padding: 15px; cursor: pointer;
+  transition: all 0.25s; position: relative;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+/* COLORSHIFT module-cards — palette sémantique complète */
+.module-card { transition: background-color 210ms ease, color 210ms ease, border-color 210ms ease, transform 210ms ease, box-shadow 210ms ease; }
+
+/* Gratuit → vert */
+.module-card[data-cs="free"]:hover { background-color:#1F7A4D; color:#FFFFFF; border-color:#12522D; transform:translateY(-3px); box-shadow:0 8px 28px rgba(31,122,77,.28); }
+.module-card[data-cs="free"]:hover .module-desc,
+.module-card[data-cs="free"]:hover .module-num,
+.module-card[data-cs="free"]:hover .module-badge { color:rgba(255,255,255,.8); }
+.module-card[data-cs="free"]:hover .module-icon-wrap { background:rgba(255,255,255,.15); }
+
+/* IA/Claude → bleu */
+.module-card[data-cs="ai"]:hover { background-color:#0F4C4A; color:#FFFFFF; border-color:#163B55; transform:translateY(-3px); box-shadow:0 8px 28px rgba(15,76,74,.28); }
+.module-card[data-cs="ai"]:hover .module-desc,
+.module-card[data-cs="ai"]:hover .module-num,
+.module-card[data-cs="ai"]:hover .module-badge { color:rgba(255,255,255,.8); }
+.module-card[data-cs="ai"]:hover .module-icon-wrap { background:rgba(255,255,255,.15); }
+
+/* Pro/Premium → or */
+.module-card[data-cs="premium"]:hover { background-color:#C98A1B; color:#0E0E0C; border-color:#9A6400; transform:translateY(-3px); box-shadow:0 8px 28px rgba(15,76,74,.28); }
+.module-card[data-cs="premium"]:hover .module-desc,
+.module-card[data-cs="premium"]:hover .module-num,
+.module-card[data-cs="premium"]:hover .module-badge { color:rgba(19,32,31,.65); }
+.module-card[data-cs="premium"]:hover .module-icon-wrap { background:rgba(19,32,31,.1); }
+
+/* Admin → encre */
+.module-card[data-cs="admin"]:hover { background-color:#2A2A24; color:#FFFFFF; border-color:#13201F; transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,.22); }
+.module-card[data-cs="admin"]:hover .module-desc,
+.module-card[data-cs="admin"]:hover .module-num,
+.module-card[data-cs="admin"]:hover .module-badge { color:rgba(255,255,255,.75); }
+.module-card[data-cs="admin"]:hover .module-icon-wrap { background:rgba(255,255,255,.12); }
+.module-num {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--smoke); margin-bottom: 8px;
+}
+.module-icon-wrap {
+  width: 30px; height: 30px;
+  background: rgba(15,76,74,0.10);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 8px;
+}
+.module-name {
+  font-family: var(--font-title); font-size: 13px; font-weight: 700;
+  color: var(--ink); margin-bottom: 5px; line-height: 1.2;
+}
+.module-desc {
+  font-size: 11px; color: var(--smoke); line-height: 1.5;
+  margin-bottom: 8px;
+}
+.module-badge {
+  font-size: 9px; font-family: var(--font-mono);
+  padding: 2px 8px; border-radius: 100px; width: fit-content;
+}
+.badge-free { background: rgba(31,122,77,0.10); color: #1F7A4D; }
+.badge-ai { background: rgba(15,76,74,0.10); color: #0F4C4A; }
+.badge-premium { background: rgba(15,76,74,0.12); color: #9A6400; }
+.badge-soon { background: rgba(0,0,0,0.05); color: var(--smoke); }
+
+/* ══════════════════════════════════════════
+   FEATURES / DIFFÉRENCIATEURS
+══════════════════════════════════════════ */
+.features-section { padding: 48px 60px; background: var(--bg2); }
+
+.features-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 56px; margin-top: 36px; align-items: center;
+}
+.feature-visual {
+  background: #E6EBE7; border-radius: 20px;
+  border: 1px solid rgba(15,76,74,0.18);
+  min-height: 340px; display: flex;
+  flex-direction: column; justify-content: flex-start;
+  padding: 28px; overflow: visible; position: relative;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+#landing-chat-result {
+  max-height: 320px;
+  overflow-y: auto;
+}
+.feature-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(15,76,74,0.06) 0%, transparent 50%);
+  border-radius: 20px;
+}
+.chat-bubble {
+  background: #FFFFFF;
+  border: 1px solid rgba(15,76,74,0.15);
+  border-radius: 12px; padding: 14px 16px;
+  font-size: 13px; color: var(--ink-soft);
+  line-height: 1.6; margin-bottom: 8px;
+  position: relative; z-index: 1;
+  animation: slidein 0.5s ease both;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.chat-bubble.ai {
+  background: rgba(15,76,74,0.07);
+  border-color: rgba(15,76,74,0.25);
+  color: var(--ink);
+}
+.chat-label {
+  font-family: var(--font-mono); font-size: 10px;
+  margin-bottom: 4px; letter-spacing: 0.08em;
+}
+.chat-label.user { color: var(--smoke); }
+.chat-label.ai-label { color: var(--gold); }
+@keyframes slidein {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.features-list { display: flex; flex-direction: column; gap: 32px; }
+.feature-item { display: flex; gap: 20px; align-items: flex-start; }
+.feature-num {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--gold); min-width: 28px; padding-top: 2px;
+}
+.feature-content {}
+.feature-title {
+  font-family: var(--font-title); font-size: 18px; font-weight: 700;
+  margin-bottom: 6px;
+}
+.feature-text { font-size: 14px; color: var(--smoke); line-height: 1.7; }
+
+/* ══════════════════════════════════════════
+   ZONES ÉCONOMIQUES PREVIEW
+══════════════════════════════════════════ */
+.zones-section { padding: 48px 60px; }
+.zones-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-top: 40px;
+}
+.zone-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px;
+  cursor: pointer; transition: all 0.25s;
+}
+.zone-card:hover {
+  border-color: var(--gold); transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+}
+.zone-region {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--smoke); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.zone-name {
+  font-family: var(--font-title); font-size: 15px; font-weight: 700;
+  margin-bottom: 14px; line-height: 1.3;
+}
+.zone-avantage {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--success); font-weight: 500;
+  margin-bottom: 4px;
+}
+.zone-avantage::before { content: '✓'; font-size: 11px; }
+.zone-tag {
+  margin-top: 14px;
+  font-size: 10px; font-family: var(--font-mono);
+  background: rgba(15,76,74,0.08); color: var(--accent);
+  padding: 4px 10px; border-radius: 100px;
+  display: inline-block;
+}
+
+/* ══════════════════════════════════════════
+   STATS / CHIFFRES CLÉS
+══════════════════════════════════════════ */
+.stats-section {
+  padding: 80px;
+  background: var(--gold-pale);
+  border-top: 1px solid rgba(15,76,74,0.15);
+  border-bottom: 1px solid rgba(15,76,74,0.15);
+}
+.stats-inner {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+.kpi-item { text-align: center; }
+.kpi-num {
+  font-family: var(--font-title); font-size: 40px; font-weight: 800;
+  color: var(--ink); line-height: 1;
+}
+.kpi-num span { color: var(--gold); }
+.kpi-label {
+  font-size: 13px; color: var(--smoke);
+  margin-top: 6px; line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════
+   CTA SECTION FINALE
+══════════════════════════════════════════ */
+.cta-section {
+  padding: 52px 60px;
+  background: linear-gradient(160deg, #E6EBE7 0%, #DCE5E0 100%);
+  text-align: center;
+  position: relative; overflow: hidden;
+  border-top: 1px solid rgba(15,76,74,0.20);
+}
+.cta-section::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(15,76,74,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-section .section-title {
+  color: var(--ink); max-width: 620px; margin: 0 auto 16px;
+}
+.cta-section .section-sub {
+  color: var(--smoke); margin: 0 auto 40px;
+  max-width: 460px;
+}
+.cta-btns { display: flex; gap: 14px; justify-content: center; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer {
+  background: #13201F;
+  padding: 60px 80px 40px;
+  border-top: 1px solid rgba(15,76,74,0.20);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 40px;
+}
+.footer-brand {}
+.footer-logo {
+  font-family: var(--font-title); font-size: 18px; font-weight: 800;
+  color: var(--white); margin-bottom: 12px;
+}
+.footer-logo .gold { color: #E2A93B; }
+.footer-tagline {
+  font-size: 13px; color: rgba(255,255,255,0.45);
+  line-height: 1.65; max-width: 260px;
+}
+.footer-col-title {
+  font-family: var(--font-mono); font-size: 10px;
+  color: rgba(255,255,255,0.4); letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-link {
+  font-size: 13px; color: rgba(255,255,255,0.5);
+  transition: color 0.2s; cursor: pointer;
+}
+.footer-link:hover { color: #E2A93B; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy {
+  font-size: 12px; color: rgba(255,255,255,0.3);
+  font-family: var(--font-mono);
+}
+.footer-source {
+  font-size: 11px; color: rgba(255,255,255,0.3);
+  font-family: var(--font-mono); text-align: right;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .profiles-grid { grid-template-columns: 1fr 1fr; }
+  .modules-grid { grid-template-columns: 1fr 1fr; }
+  .zones-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .header { padding: 0 20px; }
+  .nav { display: none; }
+  .hero { padding: 40px 24px 60px; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; }
+  .stat-divider { display: none; }
+  .hero-ctas { flex-direction: column; }
+  .section, .modules-section, .features-section, .zones-section, .stats-section, .cta-section { padding: 48px 20px; }
+  .hub-section { padding: 40px 16px 48px; }
+  .footer { padding: 40px 20px 24px; }
+  .profiles-grid, .modules-grid, .zones-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .footer { padding: 40px 24px 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+/* ═══ 3 PÔLES ═══ */
+.poles-section{padding:52px 60px;background:var(--bg2)}
+.pole-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:1px solid rgba(15,76,74,.25);border-radius:14px;overflow:hidden;background:#fff}
+.pole-tab{font-family:var(--font-body);text-align:left;background:transparent;border:0;border-right:1px solid rgba(15,76,74,.2);padding:18px 22px;cursor:pointer;color:var(--ink);display:block;position:relative}
+.pole-tab:last-child{border-right:0}
+.pole-tab:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.pole-tab .pt-n{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke)}
+.pole-tab b{display:block;font-family:var(--font-title);font-size:22px;font-weight:800;margin:4px 0 2px}
+.pole-tab small{display:block;font-size:13px;color:var(--smoke)}
+.pole-tab .pt-c{position:absolute;top:16px;right:18px;font-family:var(--font-mono);font-size:11px;color:var(--gold)}
+.pole-tab[aria-selected="true"]{background:var(--teal);color:#fff}
+.pole-tab[aria-selected="true"] .pt-n,.pole-tab[aria-selected="true"] small{color:rgba(227,236,232,.75)}
+.pole-tab[aria-selected="true"] .pt-c{color:#F3C873}
+.pole-q{font-family:var(--font-title);font-size:24px;font-weight:700;margin:32px 0 4px}
+.pg-label{display:flex;align-items:center;gap:12px;margin:24px 0 10px}
+.pg-label span{font-family:var(--font-mono);font-size:10px;color:rgba(85,100,95,.85);letter-spacing:.1em;text-transform:uppercase}
+.pg-label i{flex:1;height:1px;background:rgba(0,0,0,.1)}
+.pole-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pole-grid .module-card{display:flex;flex-direction:column;gap:6px}
+.pole-grid .module-desc{flex:1}
+.pc-comp{background:rgba(255,255,255,.6)!important;box-shadow:none!important}
+.pc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.also{font-family:var(--font-mono);font-size:10px;color:var(--smoke)}
+.pole-next{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;padding:16px 20px;border:1px dashed rgba(15,76,74,.45);border-radius:12px;color:var(--ink-soft)}
+.pole-legend{margin-top:20px;font-size:12px;color:var(--smoke);max-width:720px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-actions a{text-decoration:none;display:inline-flex;align-items:center}
+.hero-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--smoke)}
+.hero-steps a{color:var(--ink);text-decoration:none;border:1px solid var(--border);background:var(--white);border-radius:99px;padding:6px 14px}
+.hero-steps a:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:900px){.poles-section{padding:40px 24px}.pole-tabs{grid-template-columns:1fr}.pole-tab{border-right:0;border-bottom:1px solid rgba(15,76,74,.2)}.pole-tab:last-child{border-bottom:0}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     BANDEAU LIVE
+══════════════════════════════════════════ -->
+<div class="ticker-bar" id="tickerBar">
+  <div class="ticker-track" id="tickerTrack">
+    <!-- dupliqué 2x en JS pour un défilement continu sans coupure -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HEADER STICKY
+══════════════════════════════════════════ -->
+<header class="header" id="mainHeader">
+  <a href="landing.html" class="logo" style="text-decoration:none;color:inherit">
+    Smart-<span class="logo-ia">Invest</span><span class="logo-dot">·</span><span class="logo-ia">ia</span>
+  </a>
+
+  <nav class="nav">
+    <a href="landing.html#hero" class="nav-item">Diagnostic</a>
+    <a href="landing.html#features" class="nav-item">Assistant de recherche</a>
+    <a href="dossier.html" class="nav-item" style="background:rgba(15,76,74,.1);color:var(--teal);border-color:rgba(15,76,74,.25)">Initier votre dossier</a>
+    <a href="landing.html#profils" class="nav-item">Profils</a>
+    <a href="landing.html#zones" class="nav-item">Zones</a>
+  </nav>
+
+  <div class="header-right">
+    <a href="mondoscope.html" target="_blank" style="font-size:15px;font-weight:600;color:#55645F;text-decoration:none;padding:10px 20px;border:1px solid rgba(0,0,0,.15);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#9A6400';this.style.borderColor='rgba(201,138,27,.4)'" onmouseout="this.style.color='#55645F';this.style.borderColor='rgba(0,0,0,.15)'">🌍 Global MondoScope</a>
+    <a href="abonnements.html" target="_blank" style="font-size:12px;color:#55645F;text-decoration:none;padding:6px 12px;border:1px solid rgba(0,0,0,.15);border-radius:6px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#9A6400';this.style.borderColor='rgba(201,138,27,.4)'" onmouseout="this.style.color='#55645F';this.style.borderColor='rgba(0,0,0,.15)'">💳 Mon compte</a>
+
+    <!-- Visiteur non connecté -->
+    <span id="nav-anon" style="display:inline-flex;gap:10px;align-items:center">
+      <a href="login.html" style="font-size:13px;font-weight:600;color:#55645F;text-decoration:none;padding:8px 16px;border:1px solid rgba(0,0,0,.15);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#9A6400';this.style.borderColor='rgba(201,138,27,.4)'" onmouseout="this.style.color='#55645F';this.style.borderColor='rgba(0,0,0,.15)'">Connexion</a>
+      <a href="sign_in_register.html" class="btn-cta-header" style="text-decoration:none;display:inline-flex;align-items:center">Essai gratuit →</a>
+    </span>
+
+    <!-- Utilisateur connecté (masqué par défaut, affiché par JS en fin de page) -->
+    <span id="nav-user" style="display:none;gap:10px;align-items:center">
+      <span id="nav-user-name" style="font-size:13px;font-weight:600;color:#13201F;padding:8px 12px;background:#E3ECE8;border-radius:8px;white-space:nowrap"></span>
+      <button id="nav-logout-btn" style="font-size:13px;font-weight:600;color:#55645F;background:none;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:8px 16px;cursor:pointer;white-space:nowrap" onmouseover="this.style.color='#9A6400';this.style.borderColor='rgba(201,138,27,.4)'" onmouseout="this.style.color='#55645F';this.style.borderColor='rgba(0,0,0,.15)'">Déconnexion</button>
+    </span>
+  </div>
+</header>
+
+<section class="poles-section" id="poles" style="padding-top:128px;min-height:80vh">
+  <a href="landing.html" style="display:inline-block;margin-bottom:18px;font-size:13px;color:var(--smoke);text-decoration:none">← Retour à l’accueil</a>
+  <div class="section-label" style="color:var(--gold);">Votre parcours · 3 pôles · 28 modules</div>
+  <h2 class="section-title">Un projet, trois pôles.<br>Tous les outils au bon moment.</h2>
+  <p class="section-sub">Choisissez l’étape où vous en êtes. Chaque pôle réunit les modules par ordre de pertinence : l’essentiel d’abord, le reste ensuite.</p>
+  <div class="pole-tabs" role="tablist" aria-label="Pôles du projet"><button class="pole-tab" role="tab" id="tab-1" aria-controls="pole-1" aria-selected="true" data-pole="1"><span class="pt-n">Pôle 1</span><b>Explorer</b><small>Cadrage et décision</small><span class="pt-c">13 outils</span></button><button class="pole-tab" role="tab" id="tab-2" aria-controls="pole-2" aria-selected="false" data-pole="2"><span class="pt-n">Pôle 2</span><b>Structurer</b><small>Montage et financement</small><span class="pt-c">9 outils</span></button><button class="pole-tab" role="tab" id="tab-3" aria-controls="pole-3" aria-selected="false" data-pole="3"><span class="pt-n">Pôle 3</span><b>Piloter</b><small>Lancement, suivi et contrôle</small><span class="pt-c">10 outils</span></button></div>
+  <div class="pole-panel" role="tabpanel" id="pole-1" aria-labelledby="tab-1"><h3 class="pole-q">Où investir, sous quel statut, à quel coût ?</h3><div class="pg-label"><span>Essentiel à cette étape</span><i></i></div><div class="pole-grid"><div class="module-card pc-core" data-cs="free" onclick="navigateTo('Etude_de_projets.html','Étude de projet')"><div class="module-name">Étude de projet</div><div class="module-desc">Point de départ : cadrez votre idée et orientez-vous vers les bons outils.</div><div class="pc-foot"><span class="module-badge badge-soon">Point d'entrée</span></div></div><div class="module-card pc-core" data-cs="free" onclick="navigateTo('simulateur_fiscal.html','Simulateur Fiscal IS/IR/TVA')"><div class="module-name">Simulateur Fiscal IS/IR/TVA</div><div class="module-desc">Barèmes CGI 2026 intégrés : IS, IR, TVA et cotisation minimale. Régimes ZAI et CFC pris en compte.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="free" onclick="navigateTo('zones_economiques.html','Carte Zones Économiques')"><div class="module-name">Carte Zones Économiques</div><div class="module-desc">ZAI, zones franches, CFC. Carte interactive, avantages fiscaux et contacts CRI des 12 régions.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="free" onclick="navigateTo('formes_juridiques.html','Choix Forme Juridique')"><div class="module-name">Choix Forme Juridique</div><div class="module-desc">Arbre de décision SARL / SA / SAS / Succursale / Auto-entrepreneur.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span><span class="also">Aussi utile à l’étape 2</span></div></div><div class="module-card pc-core" data-cs="free" onclick="navigateTo('couts_installation.html','Calculateur Coûts d\&#x27;Installation')"><div class="module-name">Calculateur Coûts d&#x27;Installation</div><div class="module-desc">SMIG, CNSS, énergie, eau, télécoms. Benchmark des 12 régions.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('gis_foncier.html','GIS Foncier ZAI')"><div class="module-name">GIS Foncier ZAI</div><div class="module-desc">Disponibilités, prix au m² et contacts CRI dans les 18 Zones d&#x27;Accélération Industrielle.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span><span class="also">Aussi utile à l’étape 2</span></div></div></div><div class="pg-label"><span>Pour aller plus loin</span><i></i></div><div class="pole-grid"><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('simulateur_tnb.html','Simulateur TNB 2025')"><div class="module-name">Simulateur TNB 2025</div><div class="module-desc">Taxe sur Terrains Non Bâtis : taux progressifs 2025 par zone d&#x27;équipement.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('regime_de_change.html','Régime de Change')"><div class="module-name">Régime de Change</div><div class="module-desc">Règles Office des Changes, rapatriement des dividendes, sanctions.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span><span class="also">Aussi utile à l’étape 2</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('systeme_bancaire.html','Système Bancaire Marocain')"><div class="module-name">Système Bancaire Marocain</div><div class="module-desc">Banques, crédit d&#x27;investissement et finance participative.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span><span class="also">Aussi utile à l’étape 2</span></div></div><div class="module-card pc-comp" data-cs="ai" onclick="navigateTo('code_des_impots.html','Index du Code des Impôts')"><div class="module-name">Index du Code des Impôts</div><div class="module-desc">296 articles CGI 2026 : recherche hybride alimentée par IA.</div><div class="pc-foot"><span class="module-badge badge-ai">IA</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('alertes-fiscales.html','Alertes Fiscales')"><div class="module-name">Alertes Fiscales</div><div class="module-desc">Mesures de la Loi de Finances, circulaires DGI, modifications du CGI.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span><span class="also">Aussi utile à l’étape 3</span></div></div><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('live_data_invest.html','Dashboard Macro &amp; Données Live')"><div class="module-name">Dashboard Macro &amp; Données Live</div><div class="module-desc">KPIs BAM/HCP/OMPIC, taux de change, flux IDE, comparateur de régions.</div><div class="pc-foot"><span class="module-badge badge-premium">Premium · 990 MAD/mois</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('mondoscope.html','Global MondoScope')"><div class="module-name">Global MondoScope</div><div class="module-desc">Veille mondiale pour situer votre projet dans son marché. Connexion requise.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div></div><div class="pole-next"><span>Vous savez où et comment investir ? Passez au montage du projet.</span><button class="btn-primary" type="button" onclick="showPole(2,true)">Passer au pôle 2 · Structurer</button></div></div><div class="pole-panel" role="tabpanel" id="pole-2" aria-labelledby="tab-2" hidden><h3 class="pole-q">Comment financer, structurer et sécuriser le projet ?</h3><div class="pg-label"><span>Essentiel à cette étape</span><i></i></div><div class="pole-grid"><div class="module-card pc-core" data-cs="free" onclick="navigateTo('primes_et_financements.html','Matching Aides &amp; Financements')"><div class="module-name">Matching Aides &amp; Financements</div><div class="module-desc">Profilage en 4 étapes parmi 15+ programmes CCG, Maroc PME, FDII, MDM Invest.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('charte_investissements.html','Charte Investissement &amp; Primes')"><div class="module-name">Charte Investissement &amp; Primes</div><div class="module-desc">Calculateur MIP Loi 03-22, primes emploi/genre/avenir, ROI, break-even.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('van_et_tri.html','Ingénierie Financière')"><div class="module-name">Ingénierie Financière</div><div class="module-desc">VAN, TRI, score de vigilance, stress test, masse salariale, subventions.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('doc-generator.html','Générateur de Documents')"><div class="module-name">Générateur de Documents</div><div class="module-desc">Lettres d&#x27;intention, NDA, statuts SARL/SA, dossiers CRI pré-remplis.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span><span class="also">Aussi utile à l’étape 3</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('architecture_de_projets.html','Architecture de Projets')"><div class="module-name">Architecture de Projets</div><div class="module-desc">Organigramme, WBS, jalons, dépendances et livrables. Export PDF.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span><span class="also">Aussi utile à l’étape 3</span></div></div></div><div class="pg-label"><span>Pour aller plus loin</span><i></i></div><div class="pole-grid"><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('reglementation_urbanisme.html','Réglementation Urbanisme')"><div class="module-name">Réglementation Urbanisme</div><div class="module-desc">Permis de construire, zonage, COS/CUS, procédures et pièces requises.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('acceptabilite_environnementale.html','Acceptabilité Environnementale')"><div class="module-name">Acceptabilité Environnementale</div><div class="module-desc">Évaluation EIE, conformité, scoring d&#x27;impact et mesures d&#x27;atténuation.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('scoring_esg_rse.html','Scoring ESG / RSE')"><div class="module-name">Scoring ESG / RSE</div><div class="module-desc">21 critères E/S/G, taxonomie verte UE, GRI, label CGEM.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('rapports_b2b.html','Rapports IA &amp; Accompagnement B2B')"><div class="module-name">Rapports IA &amp; Accompagnement B2B</div><div class="module-desc">Rapports sectoriels IA et accompagnement par les consultants Structura.</div><div class="pc-foot"><span class="module-badge badge-premium">Premium · 990 MAD/mois</span><span class="also">Aussi utile à l’étape 3</span></div></div></div><div class="pole-next"><span>Dossier solide et financé ? Lancez et pilotez.</span><button class="btn-primary" type="button" onclick="showPole(3,true)">Passer au pôle 3 · Piloter</button></div></div><div class="pole-panel" role="tabpanel" id="pole-3" aria-labelledby="tab-3" hidden><h3 class="pole-q">Comment tenir délais, budget et qualité ?</h3><div class="pg-label"><span>Essentiel à cette étape</span><i></i></div><div class="pole-grid"><div class="module-card pc-core" data-cs="free" onclick="navigateTo('guide_de_creation.html','Tracker Dossier CRI')"><div class="module-name">Tracker Dossier CRI</div><div class="module-desc">Les 10 étapes de création au CRI : documents, délais, coûts, progression.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('dashboard_projets.html','Dashboard Mon Projet')"><div class="module-name">Dashboard Mon Projet</div><div class="module-desc">Suivi de A à Z : budget, calendrier des échéances, contacts, export JSON.</div><div class="pc-foot"><span class="module-badge badge-premium">Premium · 990 MAD/mois</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('cockpit_management.html','Cockpit de Management')"><div class="module-name">Cockpit de Management</div><div class="module-desc">EVM, Gantt, PERT, risques P×I, burn rate, Stop/Go.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-core" data-cs="ai" onclick="navigateTo('agent_ia_conseil.html','InvestPilot, Agent IA')"><div class="module-name">InvestPilot, Agent IA</div><div class="module-desc">Orchestre 4 modules, génère le business plan, veille réglementaire.</div><div class="pc-foot"><span class="module-badge badge-ai">IA</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('options_contractuelles.html','Sélecteur de Contrat')"><div class="module-name">Sélecteur de Contrat</div><div class="module-desc">5 curseurs de risque : Forfait, T&amp;M, CPIF ou prix unitaire.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span><span class="also">Aussi utile à l’étape 2</span></div></div></div><div class="pg-label"><span>Pour aller plus loin</span><i></i></div><div class="pole-grid"><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('lean_six_sigma_tools.html','Lean Six Sigma')"><div class="module-name">Lean Six Sigma</div><div class="module-desc">AMDEC, SIPOC, Pareto, Ishikawa, DMAIC : 7 outils qualité.</div><div class="pc-foot"><span class="module-badge badge-premium">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('parcours_communaute.html','Parcours Guidés &amp; Communauté')"><div class="module-name">Parcours Guidés &amp; Communauté</div><div class="module-desc">8 parcours sectoriels, espace communauté, newsletter IA.</div><div class="pc-foot"><span class="module-badge badge-premium">Premium · 990 MAD/mois</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('abonnements.html','Gestion Abonnements &amp; Accès')"><div class="module-name">Gestion Abonnements &amp; Accès</div><div class="module-desc">Votre compte, vos accès et votre plan.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('pricing.html','Tarifs &amp; Plans')"><div class="module-name">Tarifs &amp; Plans</div><div class="module-desc">Gratuit, Pro 500 MAD/mois, Premium 990 MAD/mois. Annuel : 2 mois offerts.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('mapping_portal.html','Portail — Tous les modules')"><div class="module-name">Portail — Tous les modules</div><div class="module-desc">Vue d&#x27;ensemble et accès à l&#x27;ensemble des modules.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div></div></div>
+  <p class="pole-legend">Vert : gratuit · Or : plans Pro et Premium · Bleu : assistants IA. Les modules marqués « aussi utile à l’étape » servent à plusieurs moments du projet.</p>
+</section>
+
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toast-msg">Module en cours de développement — bientôt disponible</span>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Smart-<span class="gold">Invest</span>.ia</div>
+      <div class="footer-tagline">La première plateforme IA dédiée aux investisseurs au Maroc.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Modules</div>
+      <div class="footer-links">
+        <div class="footer-link">Assistant de recherche</div>
+        <div class="footer-link">Simulateur Fiscal</div>
+        <div class="footer-link">Aides & Financements</div>
+        <div class="footer-link">Zones Économiques</div>
+        <div class="footer-link">Forme Juridique</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Profils</div>
+      <div class="footer-links">
+        <div class="footer-link">Investisseurs étrangers</div>
+        <div class="footer-link">MRE</div>
+        <div class="footer-link">TPE / PME marocaines</div>
+        <div class="footer-link">Start-ups</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Equipe</div>
+      <div class="footer-links">
+        <div class="footer-link">President</div>
+        <div class="footer-link">Siège social</div>
+        <div class="footer-link">Email</div>
+        <div class="footer-link">Contactez nous</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© Smart-Invest.ia — Tous droits réservés</div>
+    <div class="footer-source">Disclaimer : Informations à titre indicatif, non constitutives d'un conseil juridique ou fiscal.</div>
+  </div>
+</footer>
+
+<script>
+const MODULE_FILES = {
+  // V1 — Modules fondateurs
+  'assistant.html': true,
+  'Etude_de_projets.html': true,
+  'simulateur_fiscal.html': true,
+  'primes_et_financements.html': true,
+  'zones_economiques.html': true,
+  'formes_juridiques.html': true,
+  'couts_installation.html': true,
+  'dashboard_projets.html': true,
+  'rapports_b2b.html': true,
+  // V2 — Modules avancés
+  'agent_ia_conseil.html': true,
+  'live_data_invest.html': true,
+  'parcours_communaute.html': true,
+  // Pilotage de projet
+  'cockpit_management.html': true,
+  'charte_investissements.html': true,
+  'options_contractuelles.html': true,
+  'lean_six_sigma_tools.html': true,
+  // Urbanisme & réglementation foncière
+  'reglementation_urbanisme.html': true,
+  // Portail & navigation
+  'mapping_portal.html': true,
+  // Compte & administration
+  'abonnements.html': true,
+  'mapping_portal.html': true,
+  // Global MondoScope
+  'mondoscope.html': true,
+  // Nouveaux modules v2.2
+  'simulateur_tnb.html': true,
+  'guide_de_creation.html': true,
+  'gis_foncier.html': true,
+  'scoring_esg_rse.html': true,
+  'alertes-fiscales.html': true,
+  'code_des_impots.html': true,
+  // Modules v2.3 — Structuration & accès
+  'architecture_de_projets.html': true,
+  'doc-generator.html': true,
+  'pricing.html': true,
+  // Modules v2.4
+  'systeme_bancaire.html': true,
+  'regime_de_change.html': true,
+  'acceptabilite_environnementale.html': true,
+  // Modules v2.5 — Synchronisation portail
+  'van_et_tri.html': true,
+  'business_plans_et_bilans.html': true,
+  'guide_des_investissements.html': true,
+  // Modules v2.6 — Complétion inventaire disque
+  'simulateur_tva_avance.html': true,
+  'simulateur_charges_sociales.html': true,
+  'reglementation_tourisme.html': true,
+  'comptabilite GA.html': true,
+  'RH manager.html': true,
+};
+function navigateTo(filename, moduleName) {
+  if (MODULE_FILES[filename]) { window.open(filename, '_blank'); }
+  else { showToast(moduleName + ' — module en cours de développement'); }
+}
+var toastTimer;
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3200);
+}
+function showPole(n){
+  document.querySelectorAll('.pole-tab').forEach(function(t){t.setAttribute('aria-selected', String(+t.dataset.pole===n));});
+  document.querySelectorAll('.pole-panel').forEach(function(p){p.hidden = (p.id !== 'pole-'+n);});
+}
+function showPoleScroll(n){ showPole(n); document.getElementById('poles').scrollIntoView({behavior:'smooth'}); }
+document.querySelectorAll('.pole-tab').forEach(function(t){t.addEventListener('click',function(){showPole(+t.dataset.pole);});});
+var m=location.hash.match(/^#pole-([123])$/); if(m) showPole(+m[1]);
+</script>
+<script src='lib/config.js'></script>
+<script src='lib/auth.js'></script>
+<script src='lib/notifications.js'></script>
+<script src='lib/analytics.js'></script>
+<script>
+(function () {
+  var navAnon = document.getElementById('nav-anon');
+  var navUser = document.getElementById('nav-user');
+  var navUserName = document.getElementById('nav-user-name');
+  var logoutBtn = document.getElementById('nav-logout-btn');
+
+  if (!window.AuthService) return;
+
+  AuthService.getCurrentUser().then(function (user) {
+    if (user) {
+      navAnon.style.display = 'none';
+      navUser.style.display = 'inline-flex';
+      navUserName.textContent = '👤 ' + (user.name || user.email);
+    } else {
+      navAnon.style.display = 'inline-flex';
+      navUser.style.display = 'none';
+    }
+  }).catch(function () {
+    // En cas d'erreur (réseau, etc.), on affiche l'état "non connecté" par défaut
+    navAnon.style.display = 'inline-flex';
+    navUser.style.display = 'none';
+  });
+
+  logoutBtn.addEventListener('click', function () {
+    AuthService.logout();
+  });
+})();
+</script>
+</body>
+</html>
