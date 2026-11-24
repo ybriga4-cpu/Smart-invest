@@ -488,6 +488,7 @@ body{padding-top:96px}
         <div class="fg"><label>Capital social (MAD)</label><input type="number" id="capital" placeholder="5 000 000" oninput="markMod()"></div>
         <div class="fg"><label>Emplois directs prévus</label><input type="number" id="emplois" placeholder="ex: 150" oninput="markMod()"></div>
       </div>
+      <div class="fg"><label>Email de contact <span class="req">*</span></label><input type="email" id="email-contact" placeholder="ex: contact@societe.ma" autocomplete="email" oninput="markMod()"></div>
       <div class="fg"><label>Description courte <span class="req">*</span></label><textarea id="description" placeholder="Nature de l'activité, positionnement, ambition..." oninput="markMod()"></textarea></div>
     </div>
   </div>
@@ -929,15 +930,16 @@ body{padding-top:96px}
   <!-- Hidden elements needed by JS -->
   <div id="activation-cmd" style="display:none;"></div>
   <textarea id="console-extra" style="display:none;"></textarea>
+  <div id="submit-msg" role="status" aria-live="polite" style="display:none"></div>
   <div id="export-confirm" style="display:none;margin-bottom:12px;padding:10px 14px;background:rgba(26,107,60,.07);border:1px solid rgba(26,107,60,.2);border-radius:8px;font-size:12px;color:var(--suc);font-family:var(--fm);">
     ✓ Fiche exportée — <span id="export-filename"></span>
   </div>
   <div class="files-list" id="files-list" style="display:none;"></div>
 
   <div class="action-bar">
-    <button class="btn-primary" onclick="exportForClaude()">
+    <button class="btn-primary" id="btn-submit-fiche" onclick="submitFiche(this)">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Exporter la fiche projet (.json)
+      Exporter la fiche projet
     </button>
     <button class="btn-sec" onclick="buildRecap()">Actualiser récapitulatif</button>
   </div>
@@ -1332,6 +1334,55 @@ function calcROI(){
   S.roiChart=new Chart(ctx.getContext('2d'),{type:'line',data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#566075',font:{size:10}},grid:{color:'rgba(11,16,32,.07)'}},y:{ticks:{color:'#566075',font:{size:10},callback:v=>v+'M'},grid:{color:'rgba(11,16,32,.07)'}}}}});
 }
 
+
+// ── ENVOI DE LA FICHE À L'ÉQUIPE ──────────────────────────────────
+const SUBMIT_OK_MSG = "Votre demande a été prise en charge et nos équipes vont étudier votre étude de projet et élaborer un business plan adapté. Une réponse vous sera communiquée par email.";
+function showSubmitMsg(kind, text){
+  const b = document.getElementById('submit-msg'); if(!b) return;
+  const ok = kind === 'ok';
+  b.style.cssText = 'display:block;margin-bottom:14px;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.6;border:1px solid '
+    + (ok ? 'rgba(14,143,99,.35);background:rgba(14,143,99,.08);color:#0A6B4A' : 'rgba(217,72,15,.35);background:rgba(217,72,15,.07);color:#9A3412') + ';';
+  b.textContent = (ok ? '✓ ' : '⚠ ') + text;
+  b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function dlJson(filename, obj){
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 500);
+}
+async function submitFiche(btn){
+  const val = id => ((document.getElementById(id) || {}).value || '').trim();
+  const missing = [];
+  if (!val('nom')) missing.push('nom du projet');
+  if (!val('porteur')) missing.push('porteur / société');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email-contact'))) missing.push('email de contact valide');
+  if (missing.length) {
+    goPage('p1');
+    toast('À renseigner (étape 01) : ' + missing.join(', '));
+    return;
+  }
+  const { filename, exportData } = exportForClaude({ build: true });
+  const label = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+  try {
+    const r = await fetch('/api/send-fiche', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filename, data: exportData })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    showSubmitMsg('ok', SUBMIT_OK_MSG);
+    S.modified = false;
+    const si = document.getElementById('save-ind'); si.className = 'si si-ok'; si.textContent = 'Envoyé ✓';
+    toast('Demande envoyée ✓');
+  } catch (e) {
+    dlJson(filename, exportData);
+    showSubmitMsg('err', "L'envoi n'a pas abouti. Votre fiche a été téléchargée sur votre appareil : veuillez réessayer dans un instant ou nous la transmettre par email.");
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = label; }
+  }
+}
+
 // ── FILES ──────────────────────────────────────────────────────────
 function addFiles(evt){
   Array.from(evt.target.files).forEach(f=>{if(!S.files.find(x=>x.name===f.name)){S.files.push({name:f.name,size:f.size,type:f.type});renderFileList();markMod();}});
@@ -1441,7 +1492,7 @@ function collectData(){
   });
   return {
     meta:{ref:document.getElementById('ref').value,date:document.getElementById('date-etude').value,version:document.getElementById('version').value,saved_at:new Date().toISOString()},
-    identification:{nom:document.getElementById('nom').value,porteur:document.getElementById('porteur').value,capital:document.getElementById('capital').value,emplois:document.getElementById('emplois').value,description:document.getElementById('description').value,secteurs:S.secteurs,regions:S.regions,formes:S.formes,investisseurs:S.investisseurs},
+    identification:{nom:document.getElementById('nom').value,email:(document.getElementById('email-contact')||{}).value||'',porteur:document.getElementById('porteur').value,capital:document.getElementById('capital').value,emplois:document.getElementById('emplois').value,description:document.getElementById('description').value,secteurs:S.secteurs,regions:S.regions,formes:S.formes,investisseurs:S.investisseurs},
     capex:{postes:cxRows,total_mad:parseFloat(document.getElementById('cx-total').textContent.replace(/[^\d]/g,'')||0),fp_pct:document.getElementById('fp-pct').value,dette_pct:document.getElementById('det-pct').value,sub_pct:document.getElementById('sub-pct').value,devise:document.getElementById('devise').value,fx:document.getElementById('fx').value},
     exploitation:{ca_an1:document.getElementById('ca1').value,croissance:document.getElementById('growth').value,opex:document.getElementById('opex').value,duree:document.getElementById('duree').value,is1:document.getElementById('is1').value,is2:document.getElementById('is2').value,wacc:document.getElementById('wacc').value,fx_inv:document.getElementById('fx-inv').value},
     business_plan:{pages:S.bpPages,format:S.bpFmt},
@@ -1516,7 +1567,7 @@ function doLoad(evt){
 }
 
 // ── EXPORT POUR CLAUDE PROJECT ─────────────────────────────────────
-function exportForClaude() {
+function exportForClaude(opts) {
   const data = collectData();
   const nom = (data.identification.nom || 'Projet').replace(/\s+/g, '_').substring(0, 20);
   const ref = (data.meta.ref || 'IR-2026').replace(/[^a-zA-Z0-9-]/g, '_');
@@ -1538,6 +1589,7 @@ function exportForClaude() {
     }
   };
 
+  if (opts && opts.build) return { filename, exportData };
   const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
