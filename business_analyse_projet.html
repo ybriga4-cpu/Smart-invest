@@ -388,6 +388,24 @@ body{padding-top:96px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 
+
+/* ═══ v2 : progression, message d'envoi, anti-robot ═══ */
+.studio-prog{font:500 11px var(--font-mono);color:var(--muted);white-space:nowrap}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden;opacity:0}
+.callout-ci{margin:0 0 20px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--tint);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.65;color:var(--text)}
+.callout-ci a{color:var(--accent);font-weight:600;white-space:nowrap}
+.submit-msg{margin-bottom:16px;padding:18px 20px;border-radius:12px;font-size:14px;line-height:1.65}
+.submit-msg.ok{border:1px solid rgba(14,143,99,.35);background:rgba(14,143,99,.08);color:#0A4F38}
+.submit-msg.err{border:1px solid rgba(217,72,15,.35);background:rgba(217,72,15,.07);color:#8A3210}
+.sm-title{font-weight:600;font-size:15px}
+.sm-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 4px;font:400 12.5px var(--font-mono)}
+.sm-steps{margin:10px 0 0;padding-left:20px}
+.sm-note{margin-top:10px;font-size:13px;opacity:.9}
+.btn-primary[disabled]{opacity:.6;cursor:not-allowed;transform:none;filter:none}
+.hbtn[disabled]{opacity:.6;cursor:not-allowed;transform:none;filter:none}
+@media (max-width:1100px){.studio-prog{display:none}}
+.studio-id{flex:1 1 auto}.studio-title{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:768px){.hbtn-load,.hbtn-copy{display:none}.studio-r{flex-shrink:0}}
 </style>
 </head>
 <body>
@@ -428,9 +446,11 @@ body{padding-top:96px}
     <span class="studio-sub">Analyst One · v2</span>
   </div>
   <div class="studio-r">
-    <div class="si si-mod" id="save-ind">Non sauvegardé</div>
-    <button class="hbtn hbtn-g" onclick="document.getElementById('load-input').click()">↑ Charger</button>
-    <button class="hbtn hbtn-s" onclick="saveAll()">💾 Sauvegarder</button>
+    <span class="studio-prog" id="prog" title="Sections renseignées">0/8 sections</span>
+    <div class="si si-mod" id="save-ind">Non envoyé</div>
+    <button class="hbtn hbtn-g hbtn-load" onclick="document.getElementById('load-input').click()">↑ Charger</button>
+    <button class="hbtn hbtn-g hbtn-copy" onclick="saveAll()">⬇ Télécharger une copie</button>
+    <button class="hbtn hbtn-s" data-submit onclick="submitFiche()">Envoyer la demande</button>
   </div>
 </div>
 
@@ -462,6 +482,7 @@ body{padding-top:96px}
 <!-- PAGE 1 — IDENTIFICATION -->
 <div class="page active" id="p1">
   <div class="page-hdr"><div class="page-kicker">Étudiez la faisabilité de votre projet</div><h1>Identification du projet</h1><p>Informations générales sur le porteur et le dossier</p></div>
+  <div class="callout-ci"><b>Premier contact rapide.</b> Seuls le nom du projet, le porteur et votre email sont nécessaires pour envoyer votre demande ; vous pouvez compléter les autres sections maintenant ou plus tard avec notre équipe. Vos saisies sont conservées automatiquement sur cet appareil. <a href="#" onclick="clearDraftAndReload();return false">Effacer le brouillon et recommencer</a></div>
   <div class="ref-bar">
     <span class="ref-k">Réf :</span><span class="ref-v" id="ref-display">IR-2026-001</span>
     <span class="ref-k" style="margin-left:auto;">Date :</span><span class="ref-v" id="date-display"></span>
@@ -488,6 +509,7 @@ body{padding-top:96px}
         <div class="fg"><label>Capital social (MAD)</label><input type="number" id="capital" placeholder="5 000 000" oninput="markMod()"></div>
         <div class="fg"><label>Emplois directs prévus</label><input type="number" id="emplois" placeholder="ex: 150" oninput="markMod()"></div>
       </div>
+      <div class="hp" aria-hidden="true"><label>Site web<input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="fg"><label>Email de contact <span class="req">*</span></label><input type="email" id="email-contact" placeholder="ex: contact@societe.ma" autocomplete="email" oninput="markMod()"></div>
       <div class="fg"><label>Description courte <span class="req">*</span></label><textarea id="description" placeholder="Nature de l'activité, positionnement, ambition..." oninput="markMod()"></textarea></div>
     </div>
@@ -937,7 +959,7 @@ body{padding-top:96px}
   <div class="files-list" id="files-list" style="display:none;"></div>
 
   <div class="action-bar">
-    <button class="btn-primary" id="btn-submit-fiche" onclick="submitFiche(this)">
+    <button class="btn-primary" id="btn-submit-fiche" data-submit onclick="submitFiche()">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       Exporter la fiche projet
     </button>
@@ -1211,99 +1233,6 @@ function updBPDesc(){
 function irr(cfs){let r=0.1;for(let i=0;i<200;i++){let n=0,d=0;for(let t=0;t<cfs.length;t++){n+=cfs[t]/Math.pow(1+r,t);d-=t*cfs[t]/Math.pow(1+r,t+1);}const nr=r-n/d;if(Math.abs(nr-r)<1e-9)break;r=nr;}return r;}
 function npv(r,cfs){return cfs.reduce((a,c,t)=>a+c/Math.pow(1+r,t),0);}
 
-function calcROI(){
-  const capexTxt = document.getElementById('cx-total')?.textContent || '0';
-  const capex = parseFloat(capexTxt.replace(/[^\d]/g,'')) || 25000000;
-  const ca1 = parseFloat(document.getElementById('ca1')?.value) || 8500000;
-  const growth = parseFloat(document.getElementById('growth')?.value) / 100 || 0.14;
-  const opex = parseFloat(document.getElementById('opex')?.value) || 3200000;
-  const dur = S.durYears || parseInt(document.getElementById('duree')?.value) || 7;
-  const is1 = parseFloat(document.getElementById('is1')?.value) / 100 || 0;
-  const is2 = parseFloat(document.getElementById('is2')?.value) / 100 || 0.175;
-  const disc = parseFloat(document.getElementById('wacc')?.value) / 100 || 0.1;
-  const chartType = document.getElementById('roi-chart-type')?.value || 'cumul';
-
-  const scens = [
-    {l:"Pessimiste",g:growth*0.4,c:"#D9480F",lc:"#D9480F"},
-    {l:"Réaliste",g:growth,c:"#0E8F63",lc:"#0E8F63"},
-    {l:"Optimiste",g:growth*1.65,c:"#1E3FBF",lc:"#2455F4"}
-  ];
-
-  const el = document.getElementById('sc-cards');
-  if (!el) return;
-  el.innerHTML = '';
-  const ds = [];
-  const labels = ['A0', ...Array.from({length: dur}, (_, i) => 'A' + (i + 1))];
-
-  scens.forEach(sc => {
-    const cfs = [-capex];
-    let total = 0;
-    const annualNet = [];
-    for (let y = 1; y <= dur; y++) {
-      const caY = ca1 * Math.pow(1 + sc.g, y - 1);
-      const oY = opex * Math.pow(1.03, y - 1);
-      const net = Math.max(0, caY - oY) * (1 - (y <= 5 ? is1 : is2));
-      cfs.push(net);
-      total += net;
-      annualNet.push(net);
-    }
-    const tri = irr(cfs);
-    const van = npv(disc, cfs);
-    let pb = 0, cum = -capex;
-    for (let y = 1; y < cfs.length; y++) { cum += cfs[y]; if (cum >= 0 && pb === 0) pb = y; }
-    if (!pb) pb = dur;
-    const roi = total / capex * 100;
-
-    const card = document.createElement('div');
-    card.className = 'sc-card';
-    card.style.borderLeft = `3px solid ${sc.lc}`;
-    card.innerHTML = `<div class="sc-hd"><div class="sc-dot" style="background:${sc.lc}"></div><div class="sc-ttl" style="color:${sc.c}">${sc.l}</div><div class="sc-note">Croissance : ${Math.round(sc.g*100)}%/an · Horizon : ${dur} ans</div></div>
-    <div class="kpi-row">
-      <div class="kpi-box"><div class="kpi-lbl">TRI</div><div class="kpi-val" style="color:${sc.c}">${(tri*100).toFixed(1)}%</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">VAN</div><div class="kpi-val" style="color:${sc.c}">${(van/1000000).toFixed(1)}M MAD</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">ROI ${dur} ans</div><div class="kpi-val" style="color:${sc.c}">${Math.round(roi)}%</div></div>
-      <div class="kpi-box"><div class="kpi-lbl">Payback</div><div class="kpi-val" style="color:${sc.c}">${pb} ans</div></div>
-    </div>`;
-    el.appendChild(card);
-
-    // Build chart data based on type
-    let chartData;
-    if (chartType === 'annual') {
-      chartData = [0, ...annualNet.map(v => Math.round(v / 100000) / 10)];
-    } else if (chartType === 'roi') {
-      let cumCapex = -capex;
-      chartData = [0, ...annualNet.map(v => { cumCapex += v; return Math.round(cumCapex / capex * 1000) / 10; })];
-    } else {
-      let cumArr = [-capex];
-      annualNet.forEach((v, i) => cumArr.push(cumArr[i] + v));
-      chartData = cumArr.map(v => Math.round(v / 100000) / 10);
-    }
-
-    ds.push({
-      label: sc.l, data: chartData,
-      borderColor: sc.lc, backgroundColor: 'transparent',
-      tension: 0.4, pointRadius: 3, pointBackgroundColor: sc.lc,
-      borderDash: sc.l === 'Pessimiste' ? [4, 3] : []
-    });
-  });
-
-  // Chart
-  if (S.roiChart) S.roiChart.destroy();
-  const ctx = document.getElementById('roi-canvas');
-  if (!ctx) return;
-  const yLabel = chartType === 'roi' ? '%' : 'M MAD';
-  S.roiChart = new Chart(ctx.getContext('2d'), {
-    type: 'line', data: { labels, datasets: ds },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: true, position: 'top', labels: { font: { size: 11 }, boxWidth: 20 } } },
-      scales: {
-        x: { ticks: { color: '#888', font: { size: 10 } }, grid: { color: 'rgba(11,16,32,.07)' } },
-        y: { ticks: { color: '#888', font: { size: 10 }, callback: v => v + ' ' + yLabel }, grid: { color: 'rgba(11,16,32,.07)' } }
-      }
-    }
-  });
-}
 
 function calcROI(){
   const capex=parseFloat(document.getElementById('cx-total')?.textContent?.replace(/[^\d]/g,'')||25000000)||25000000;
@@ -1315,14 +1244,14 @@ function calcROI(){
   const is2=parseFloat(document.getElementById('is2').value)/100||0.175;
   const disc=parseFloat(document.getElementById('wacc').value)/100||0.1;
   const scens=[{l:"Pessimiste",g:growth*0.4,c:"#D9480F",lc:"#D9480F"},{l:"Réaliste",g:growth,c:"#0E8F63",lc:"#0E8F63"},{l:"Optimiste",g:growth*1.65,c:"#1E3FBF",lc:"#2455F4"}];
-  const el=document.getElementById('sc-cards');el.innerHTML='';const ds=[];
+  const el=document.getElementById('sc-cards');el.innerHTML='';const ds=[];const res=[];S.scen=res;
   const labels=['A0',...Array.from({length:dur},(_,i)=>'A'+(i+1))];
   scens.forEach(sc=>{
     const cfs=[-capex];let total=0;
     for(let y=1;y<=dur;y++){const caY=ca1*Math.pow(1+sc.g,y-1);const oY=opex*Math.pow(1.03,y-1);const net=Math.max(0,caY-oY)*(1-(y<=5?is1:is2));cfs.push(net);total+=net;}
     const tri=irr(cfs);const van=npv(disc,cfs);let pb=0,cum=-capex;
     for(let y=1;y<cfs.length;y++){cum+=cfs[y];if(cum>=0&&pb===0)pb=y;}if(!pb)pb=dur;
-    const roi=total/capex*100;
+    const roi=total/capex*100;res.push({l:sc.l,tri:tri*100,van:van,pb:pb,roi:roi});
     const card=document.createElement('div');card.className='sc-card';card.style.borderLeft=`3px solid ${sc.lc}`;
     card.innerHTML=`<div class="sc-hd"><div class="sc-dot" style="background:${sc.lc}"></div><div class="sc-ttl" style="color:${sc.c}">${sc.l}</div><div class="sc-note">Croissance : ${Math.round(sc.g*100)}%/an</div></div><div class="kpi-row"><div class="kpi-box"><div class="kpi-lbl">TRI</div><div class="kpi-val" style="color:${sc.c}">${(tri*100).toFixed(1)}%</div></div><div class="kpi-box"><div class="kpi-lbl">VAN</div><div class="kpi-val" style="color:${sc.c}">${(van/1000000).toFixed(1)}M</div></div><div class="kpi-box"><div class="kpi-lbl">ROI</div><div class="kpi-val" style="color:${sc.c}">${Math.round(roi)}%</div></div><div class="kpi-box"><div class="kpi-lbl">Payback</div><div class="kpi-val" style="color:${sc.c}">${pb} ans</div></div></div>`;
     el.appendChild(card);
@@ -1336,13 +1265,13 @@ function calcROI(){
 
 
 // ── ENVOI DE LA FICHE À L'ÉQUIPE ──────────────────────────────────
+const REPONSE_DELAI = "48 heures ouvrées"; // à garder aligné avec REPONSE_DELAI côté serveur (api/send-fiche.js)
 const SUBMIT_OK_MSG = "Votre demande a été prise en charge et nos équipes vont étudier votre étude de projet et élaborer un business plan adapté. Une réponse vous sera communiquée par email.";
-function showSubmitMsg(kind, text){
-  const b = document.getElementById('submit-msg'); if(!b) return;
-  const ok = kind === 'ok';
-  b.style.cssText = 'display:block;margin-bottom:14px;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.6;border:1px solid '
-    + (ok ? 'rgba(14,143,99,.35);background:rgba(14,143,99,.08);color:#0A6B4A' : 'rgba(217,72,15,.35);background:rgba(217,72,15,.07);color:#9A3412') + ';';
-  b.textContent = (ok ? '✓ ' : '⚠ ') + text;
+function escH(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function showSubmitMsg(kind, html){
+  const b = document.getElementById('submit-msg'); if (!b) return;
+  b.className = 'submit-msg ' + (kind === 'ok' ? 'ok' : 'err');
+  b.innerHTML = html; b.style.display = 'block';
   b.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function dlJson(filename, obj){
@@ -1351,7 +1280,25 @@ function dlJson(filename, obj){
   document.body.appendChild(a); a.click();
   setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 500);
 }
-async function submitFiche(btn){
+// Scénarios de rentabilité joints à la demande — uniquement si le client a saisi CAPEX, CA et OPEX
+function buildResume(){
+  const num = id => parseFloat((document.getElementById(id) || {}).value);
+  const capex = parseFloat((document.getElementById('cx-total').textContent || '').replace(/[^\d]/g, '')) || 0;
+  if (!(capex > 0 && num('ca1') > 0 && !isNaN(num('opex')))) return null;
+  return (S.scen || []).filter(s => isFinite(s.tri) && isFinite(s.van))
+    .map(s => ({ l: s.l, tri: +s.tri.toFixed(1), van: Math.round(s.van), pb: s.pb, roi: Math.round(s.roi) }));
+}
+function setSubmitButtons(state){
+  document.querySelectorAll('[data-submit]').forEach(b => {
+    if (!b.dataset.label) b.dataset.label = b.innerHTML;
+    if (state === 'busy') { b.disabled = true; b.textContent = 'Envoi en cours…'; }
+    else if (state === 'sent') { b.disabled = true; b.textContent = 'Demande envoyée ✓'; }
+    else { b.disabled = false; b.innerHTML = b.dataset.label; }
+  });
+}
+async function submitFiche(){
+  if (S.sending) return;
+  if (S.sent && !S.modified) { toast('Votre demande a déjà été envoyée.'); return; }
   const val = id => ((document.getElementById(id) || {}).value || '').trim();
   const missing = [];
   if (!val('nom')) missing.push('nom du projet');
@@ -1362,24 +1309,41 @@ async function submitFiche(btn){
     toast('À renseigner (étape 01) : ' + missing.join(', '));
     return;
   }
+  try { calcROI(); } catch (e) {}
   const { filename, exportData } = exportForClaude({ build: true });
-  const label = btn ? btn.innerHTML : '';
-  if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+  exportData.resume = buildResume();
+  const email = val('email-contact');
+  S.sending = true; setSubmitButtons('busy');
   try {
     const r = await fetch('/api/send-fiche', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ filename, data: exportData })
+      body: JSON.stringify({ filename, data: exportData, hp: val('hp-website') })
     });
+    if (r.status === 429) {
+      goPage('p10');
+      showSubmitMsg('err', '<div class="sm-title">⚠ Votre demande vient d’être envoyée.</div><div class="sm-note">Merci de patienter une minute avant un nouvel envoi.</div>');
+      S.sending = false; setSubmitButtons('idle'); return;
+    }
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    showSubmitMsg('ok', SUBMIT_OK_MSG);
-    S.modified = false;
+    const j = await r.json().catch(() => ({}));
+    S.sent = true; S.modified = false; S.sending = false;
+    if (window.siClearDraft) window.siClearDraft();
     const si = document.getElementById('save-ind'); si.className = 'si si-ok'; si.textContent = 'Envoyé ✓';
+    setSubmitButtons('sent');
+    goPage('p10');
+    showSubmitMsg('ok',
+      '<div class="sm-title">✓ ' + SUBMIT_OK_MSG + '</div>' +
+      '<div class="sm-meta">' + (j.ref ? '<span>Référence <b>' + escH(j.ref) + '</b></span>' : '') +
+        '<span>Réponse sous <b>' + REPONSE_DELAI + '</b></span><span>À l’adresse <b>' + escH(email) + '</b></span></div>' +
+      '<ol class="sm-steps"><li>Notre équipe analyse votre fiche projet.</li><li>Elle élabore un business plan adapté à votre situation.</li><li>Vous recevez la réponse par email.</li></ol>' +
+      '<div class="sm-note">' + (j.confirmation ? 'Un email de confirmation vient de vous être envoyé (pensez à vérifier vos courriers indésirables).' : 'Conservez votre référence : elle facilitera nos échanges.') + '</div>');
     toast('Demande envoyée ✓');
+    if (window.siUpdateProgress) window.siUpdateProgress();
   } catch (e) {
+    S.sending = false; setSubmitButtons('idle');
     dlJson(filename, exportData);
-    showSubmitMsg('err', "L'envoi n'a pas abouti. Votre fiche a été téléchargée sur votre appareil : veuillez réessayer dans un instant ou nous la transmettre par email.");
-  } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = label; }
+    goPage('p10');
+    showSubmitMsg('err', '<div class="sm-title">⚠ L’envoi n’a pas abouti.</div><div class="sm-note">Votre fiche a été téléchargée sur votre appareil : veuillez réessayer dans un instant ou nous la transmettre par email.</div>');
   }
 }
 
@@ -1504,14 +1468,6 @@ function collectData(){
   };
 }
 
-function saveAll(){
-  const data=collectData();
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const nom=(data.identification.nom||'Projet').replace(/\s+/g,'_').substring(0,20);
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`IR_Projet_${nom}_${(data.meta.ref||'ref').replace(/[^a-zA-Z0-9]/g,'_')}.json`;a.click();URL.revokeObjectURL(a.href);
-  S.modified=false;const si=document.getElementById('save-ind');si.className='si si-ok';si.textContent='Sauvegardé ✓';
-  toast('Projet sauvegardé sur votre PC ✓');updCmd();
-}
 
 function doLoad(evt){
   const f=evt.target.files[0];if(!f)return;
@@ -1525,6 +1481,7 @@ function doLoad(evt){
         document.getElementById('capital').value=d.identification.capital||'';
         document.getElementById('emplois').value=d.identification.emplois||'';
         document.getElementById('description').value=d.identification.description||'';
+        const em=document.getElementById('email-contact');if(em)em.value=d.identification.email||'';
       }
       if(d.meta){
         document.getElementById('ref').value=d.meta.ref||'';
@@ -1680,6 +1637,119 @@ buildLangs();buildCapex();buildBPPages();buildDurChips();updCmd();
 // Fetch live exchange rates on load
 setTimeout(fetchRates, 500);
 </script>
+<script>
+/* ── Progression, brouillon automatique et protection contre les envois en double ── */
+(function(){
+  const KEY = 'si_ba_draft_v1', MAXAGE = 30 * 864e5;
+  const $ = id => document.getElementById(id);
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  const WL = ['#p1','#p2','#p3','#p4','#p6','#p7'];
+  const EXCL = new Set(['ref','version','date-etude','hp-website','sect-other','fx','fx-inv','fx-source','fx-inv-source']);
+  const CHIPS = { secteurs:'sect-chips', regions:'reg-chips', formes:'forme-chips', investisseurs:'inv-chips', ales:'ale-chips' };
+  const DEFAULTS = {};
+  function fieldEls(){
+    const a = [...document.querySelectorAll(WL.map(p => p+' input[id],'+p+' select[id],'+p+' textarea[id]').join(','))];
+    const n = $('doc-notes'); if (n) a.push(n);
+    return a.filter(e => !EXCL.has(e.id) && e.type !== 'file' && e.type !== 'button');
+  }
+  const fv = e => e.type === 'checkbox' ? e.checked : e.value;
+  fieldEls().forEach(e => { DEFAULTS[e.id] = fv(e); });
+
+  const val = id => { const e = $(id); return e ? String(e.value || '').trim() : ''; };
+  const chipsAny = ks => ks.some(k => (S[k] || []).length > 0);
+  const changed = ids => ids.some(id => { const e = $(id); return e && fv(e) !== DEFAULTS[id] && String(e.value).trim() !== ''; });
+  const capexTotal = () => parseFloat(($('cx-total').textContent || '').replace(/[^\d]/g, '')) || 0;
+  const CHECKS = {
+    p1: () => val('nom') && val('porteur') && EMAIL_RE.test(val('email-contact')),
+    p2: () => chipsAny(['secteurs','regions','formes','investisseurs']),
+    p3: () => capexTotal() > 0,
+    p4: () => val('ca1') !== '' || val('opex') !== '',
+    p5: () => capexTotal() > 0 && val('ca1') !== '',
+    p6: () => chipsAny(['ales']) || changed(['cri','zone','sh-codes']),
+    p7: () => val('expert-comment') !== '' || val('vigilance') !== '' || val('opport') !== '',
+    p8: () => (S.files || []).length > 0 || val('doc-notes') !== ''
+  };
+  function updateProgress(){
+    let n = 0; const keys = Object.keys(CHECKS);
+    keys.forEach(k => { const ok = !!CHECKS[k](); if (ok) n++; const d = $('dot-' + k); if (d) d.classList.toggle('filled', ok); });
+    const d10 = $('dot-p10'); if (d10) d10.classList.toggle('filled', !!S.sent);
+    const p = $('prog'); if (p) { p.textContent = n + '/' + keys.length + ' sections'; p.title = n + ' section(s) sur ' + keys.length + ' renseignée(s)'; }
+  }
+  window.siUpdateProgress = updateProgress;
+
+  /* Brouillon automatique (navigateur de l'appareil uniquement) */
+  function snapshot(){
+    const f = {}; fieldEls().forEach(e => { f[e.id] = fv(e); });
+    const cx = [];
+    document.querySelectorAll('.cx-table tbody tr[data-cxid]').forEach(tr => {
+      const i = tr.querySelectorAll('input');
+      if (i.length >= 3 && (i[0].value || i[1].value || i[2].value)) cx.push({ id: tr.dataset.cxid, l: i[0].value, v: i[1].value, n: i[2].value });
+    });
+    const s = {}; Object.keys(CHIPS).forEach(k => { s[k] = (S[k] || []).slice(); });
+    return { v: 1, t: Date.now(), f, cx, s };
+  }
+  function dirty(d){
+    return fieldEls().some(e => fv(e) !== DEFAULTS[e.id]) || d.cx.length > 0 || Object.keys(d.s).some(k => d.s[k].length > 0);
+  }
+  function saveDraft(){
+    if (S.sent || S.sending) return;
+    try { const d = snapshot(); if (dirty(d)) localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  window.siClearDraft = function(){ try { localStorage.removeItem(KEY); } catch (e) {} };
+  window.clearDraftAndReload = function(){ window.siClearDraft(); location.reload(); };
+  function restoreDraft(){
+    let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || d.v !== 1 || !d.f || Date.now() - d.t > MAXAGE) return;
+    fieldEls().forEach(e => { if (!(e.id in d.f)) return; if (e.type === 'checkbox') e.checked = !!d.f[e.id]; else e.value = d.f[e.id]; });
+    (d.cx || []).forEach(r => {
+      let tr = document.querySelector('.cx-table tr[data-cxid="' + r.id + '"]');
+      if (!tr) {
+        const m = /^c(\d+)-/.exec(r.id); if (!m) return;
+        const btn = document.querySelector('.btn-add-cx[onclick^="addCxRow(\'' + m[1] + '\'"]'); if (!btn) return;
+        tr = mkCxRow(r.l, r.v, r.n, r.id); const row = btn.closest('tr'); row.parentNode.insertBefore(tr, row);
+      }
+      const i = tr.querySelectorAll('input'); i[0].value = r.l; i[1].value = r.v; i[2].value = r.n;
+    });
+    Object.keys(CHIPS).forEach(k => {
+      const box = $(CHIPS[k]); if (!box) return;
+      const want = (d.s && d.s[k]) || []; S[k] = [];
+      box.querySelectorAll('.chip').forEach(c => {
+        const cl = c.cloneNode(true); cl.querySelectorAll('.chip-sub').forEach(x => x.remove());
+        const lab = cl.textContent.trim(), on = want.includes(lab);
+        c.classList.toggle('on', on); if (on) S[k].push(lab);
+      });
+      want.forEach(lab => {
+        if (S[k].includes(lab)) return;
+        const c = document.createElement('div'); c.className = 'chip on'; c.textContent = lab; S[k].push(lab);
+        c.onclick = () => { c.classList.toggle('on'); const i = S[k].indexOf(lab); if (i > -1) S[k].splice(i, 1); else S[k].push(lab); markMod(); };
+        box.appendChild(c);
+      });
+    });
+    try { updCxTotal(); updRef(); updVer(); } catch (e) {}
+    const si = $('save-ind'); si.className = 'si si-ok'; si.textContent = 'Brouillon restauré';
+    toast('Votre brouillon a été restauré ✓');
+  }
+
+  /* Un envoi n'est possible qu'une fois par version de la fiche */
+  const baseMark = window.markMod;
+  window.markMod = function(){
+    baseMark();
+    if (S.sent) { S.sent = false; setSubmitButtons('idle'); const m = $('submit-msg'); if (m) m.style.display = 'none'; }
+    schedule();
+  };
+
+  let t1, t2;
+  function schedule(){ clearTimeout(t1); clearTimeout(t2); t1 = setTimeout(updateProgress, 300); t2 = setTimeout(saveDraft, 1500); }
+  ['input','change','click'].forEach(ev => document.addEventListener(ev, schedule, true));
+  window.addEventListener('beforeunload', saveDraft);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveDraft(); });
+
+  document.querySelectorAll('[data-submit]').forEach(b => { b.dataset.label = b.innerHTML; });
+  restoreDraft();
+  updateProgress();
+})();
+</script>
+
 <script>
 const TICKER_ITEMS = [
   { label: 'MASI', value: '13 842 pts', delta: '+0.34%', dir: 'up' },
