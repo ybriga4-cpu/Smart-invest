@@ -6,1201 +6,322 @@
 <title>Smart-Invest.ia — Votre guide IA pour investir au Maroc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FAFAFC">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-/* ═══════════════════════════════════════════
-   DESIGN SYSTEM — Smart-Invest.ia
-   Variables CSS fondatrices (réutilisées dans tous les modules)
-════════════════════════════════════════════ */
-:root {
-  /* Thème sombre — palette « Smart-Invest.ia — Architecture en 3 axes » (mode sombre) */
-  --teal: #4FB3A9;        /* primaire (clair sur fond sombre) */
-  --teal-ink: #0E1716;    /* texte posé sur le teal */
-  --teal-deep: #2455F4;   /* teal profond pour aplats */
-  --ochre: #B97309;       /* accent */
-  --free: #5CCB92;
-  --pro: #4FB3A9;
-  --prem: #B97309;
-
-  /* Alias historiques (compatibilité des modules) */
-  --gold: var(--teal);
-  --gold-light: var(--ochre);
-  --gold-pale: #1D332E;
-  --ink: #EAF0EC;         /* texte principal clair */
-  --ink-mid: #D3DDD8;
-  --ink-soft: #B7C6BF;
-  --smoke: #9DB0A8;
-  --muted: #9DB0A8;
-  --bg: #0E1716;          /* fond sombre */
-  --bg2: #121D1B;
-  --bg-deep: #08100F;     /* bandeau, footer */
-  --white: #16231F;       /* ancien « blanc » = surface des tuiles */
-  --accent: var(--teal);
-  --success: var(--free);
-  --line: #2A3B36;
-  --border: #2A3B36;
-
-  /* Surfaces */
-  --surface: #16231F;
-  --surface2: #1B2A26;
-  --header-bg: rgba(14,23,22,0.94);
-  --hero-bg: #0E1716;
-  --hub-bg: #0E1716;
-  --section-dark-bg: #121D1B;
-  --footer-bg: #08100F;
-  --footer-text: rgba(234,240,236,0.6);
-
-  --font-title: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  color-scheme: dark;
-}
-
-/* ── RESET & BASE ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
-#hero, #features, #hub, #modules, #profils, #zones { scroll-margin-top: 106px; }
-body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--ink);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  padding-top: 96px; /* compense le bandeau ticker + header fixed */
-}
-a { text-decoration: none; color: inherit; }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--bg2); }
-::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
-
-/* ══════════════════════════════════════════
-   HEADER STICKY
-══════════════════════════════════════════ */
-/* ══════════════════════════════════════════
-   BANDEAU LIVE — données marché en continu
-══════════════════════════════════════════ */
-.ticker-bar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 101;
-  height: 32px;
-  display: flex; align-items: center;
-  background: var(--bg-deep);
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-  white-space: nowrap;
-}
-.ticker-track {
-  display: flex; align-items: center; gap: 40px;
-  animation: tickerScroll 32s linear infinite;
-  padding-left: 100%;
-}
-.ticker-bar:hover .ticker-track { animation-play-state: paused; }
-@keyframes tickerScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
-}
-.ticker-item {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--font-mono); font-size: 11px;
-  color: rgba(255,255,255,0.75);
-  letter-spacing: 0.02em;
-}
-.ticker-item strong { color: var(--gold-light); font-weight: 500; }
-.ticker-item .up { color: #4ADE80; }
-.ticker-item .down { color: #F87171; }
-.ticker-item .tag {
-  background: rgba(79,179,169,0.29); color: var(--gold-light);
-  padding: 1px 6px; border-radius: 3px; font-size: 9px;
-  letter-spacing: 0.06em;
-}
-
-.header {
-  position: fixed; top: 32px; left: 0; right: 0; z-index: 100;
-  height: 64px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 40px;
-  background: var(--header-bg);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(79,179,169,0.26);
-  box-shadow: 0 1px 16px rgba(0,0,0,0.07);
-  transition: all 0.3s;
-}
-
-.logo {
-  font-family: var(--font-title);
-  font-size: 20px; font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-  display: flex; align-items: center; gap: 2px;
-}
-.logo-dot { color: var(--gold); font-size: 28px; line-height: 0; position: relative; top: 2px; }
-.logo-ia { color: var(--gold-light); }
-
-.nav {
-  display: flex; align-items: center; gap: 4px;
-  flex: 1; justify-content: center;
-}
-/* Nav items transformés en tuiles cliquables premium */
-.nav-item {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 500;
-  color: var(--smoke);
-  padding: 7px 13px; border-radius: 7px;
-  transition: all 0.22s; white-space: nowrap;
-  letter-spacing: 0.01em; cursor: pointer;
-  border: 1px solid transparent;
-  position: relative;
-}
-.nav-item:hover {
-  color: var(--gold);
-  background: rgba(79,179,169,0.10);
-  border-color: rgba(79,179,169,0.26);
-}
-/* Variantes colorées par section — nav plus vivante, une teinte par ancre */
-.nav-item:nth-child(1) { background: rgba(120,150,230,.14); color: #9DB6F2; }
-.nav-item:nth-child(1):hover { background: rgba(120,150,230,.24); border-color: transparent; }
-.nav-item:nth-child(2) { background: rgba(220,120,175,.14); color: #EBA3CB; }
-.nav-item:nth-child(2):hover { background: rgba(220,120,175,.24); border-color: transparent; }
-.nav-item:nth-child(3) { background: rgba(92,203,146,.14); color: #7FDAAC; }
-.nav-item:nth-child(3):hover { background: rgba(92,203,146,.24); border-color: transparent; }
-.nav-item:nth-child(4) { background: rgba(226,169,59,.14); color: #E8BB66; }
-.nav-item:nth-child(4):hover { background: rgba(226,169,59,.24); border-color: transparent; }
-.nav-item:nth-child(5) { background: rgba(230,130,90,.14); color: #F0A585; }
-.nav-item:nth-child(5):hover { background: rgba(230,130,90,.24); border-color: transparent; }
-.nav-item:nth-child(6) { background: rgba(150,135,240,.14); color: #B8ADF5; }
-.nav-item:nth-child(6):hover { background: rgba(150,135,240,.24); border-color: transparent; }
-.nav-item:nth-child(7) { background: rgba(79,179,169,.14); color: #7FD3C9; }
-.nav-item:nth-child(7):hover { background: rgba(79,179,169,.24); border-color: transparent; }
-.nav-item .nav-icon {
-  width: 14px; height: 14px; opacity: 0.6;
-  transition: opacity 0.2s;
-}
-.nav-item:hover .nav-icon { opacity: 1; }
-.nav-item .nav-soon {
-  font-size: 8px; font-family: var(--font-mono);
-  background: rgba(79,179,169,0.16); color: var(--gold);
-  padding: 1px 5px; border-radius: 3px;
-  position: absolute; top: -6px; right: 4px;
-  letter-spacing: 0.06em;
-}
-
-.header-right {
-  display: flex; align-items: center; gap: 16px;
-}
-
-.lang-selector {
-  display: flex; gap: 4px;
-  font-family: var(--font-mono); font-size: 11px;
-}
-.lang-btn {
-  padding: 4px 8px; border-radius: 4px; cursor: pointer;
-  color: var(--smoke); transition: all 0.2s; border: none; background: none;
-}
-.lang-btn.active { color: var(--gold); background: rgba(79,179,169,0.13); }
-.lang-btn:hover:not(.active) { color: var(--ink); }
-
-.btn-cta-header {
-  font-size: 12.5px; font-weight: 600;
-  background: var(--teal);
-  color: var(--teal-ink);
-  padding: 9px 20px; border-radius: 8px;
-  cursor: pointer; border: none;
-  transition: all 0.2s;
-  font-family: var(--font-body);
-  white-space: nowrap;
-}
-.btn-cta-header:hover { background: var(--ochre); color: var(--teal-ink); transform: translateY(-1px); }
-
-/* ══════════════════════════════════════════
-   HERO SECTION
-══════════════════════════════════════════ */
-.hero {
-  background: radial-gradient(1200px 600px at 20% 0%, #15302C 0%, transparent 60%), linear-gradient(160deg, #0E1716 0%, #0F1B19 60%, #0B1413 100%);
-  display: flex; flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 36px;
-  padding: 36px 60px 44px;
-  position: relative;
-  overflow: hidden;
-}
-.hero-content {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 600px;
-  display: flex; flex-direction: column;
-  justify-content: center;
-}
-.hero-visual {
-  flex: 1 1 460px;
-  max-width: 480px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-}
-.hero-visual .invest-scanner {
-  margin-top: 0;
-  width: 100%;
-  max-width: 480px;
-}
-
-/* Grille de fond géométrique */
-.hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(79,179,169,0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(79,179,169,0.09) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-}
-
-/* Halo doré central */
-.hero::after {
-  content: '';
-  position: absolute;
-  top: -20%; right: -10%;
-  width: 700px; height: 700px;
-  background: radial-gradient(circle, rgba(79,179,169,0.13) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono); font-size: 11px;
-  color: var(--gold);
-  background: rgba(79,179,169,0.13);
-  border: 1px solid rgba(79,179,169,0.39);
-  padding: 6px 14px; border-radius: 100px;
-  margin-bottom: 18px;
-  width: fit-content;
-  animation: fadeUp 0.6s ease both;
-}
-.badge-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--gold);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.8); }
-}
-
-.hero-title {
-  font-family: var(--font-title);
-  font-size: clamp(24px, 3vw, 40px);
-  font-weight: 800;
-  color: var(--ink);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  max-width: 820px;
-  animation: fadeUp 0.6s ease 0.1s both;
-}
-.hero-title .gold { color: var(--gold); }
-
-.hero-sub {
-  font-size: 15.5px; font-weight: 400;
-  color: var(--smoke);
-  max-width: 560px;
-  line-height: 1.6;
-  margin-top: 14px;
-  animation: fadeUp 0.6s ease 0.2s both;
-}
-
-/* Stats clés */
-.hero-stats {
-  display: flex; gap: 40px;
-  margin-top: 48px;
-  animation: fadeUp 0.6s ease 0.3s both;
-}
-.stat-item {
-  display: flex; flex-direction: column; gap: 4px;
-}
-.stat-num {
-  font-family: var(--font-title);
-  font-size: 32px; font-weight: 800;
-  color: var(--gold);
-  line-height: 1;
-}
-.stat-label {
-  font-size: 12px; font-weight: 400;
-  color: var(--smoke);
-  font-family: var(--font-mono);
-  letter-spacing: 0.05em;
-  max-width: 120px;
-  line-height: 1.4;
-}
-.stat-divider {
-  width: 1px; background: rgba(255,255,255,0.13);
-  align-self: stretch;
-}
-
-/* CTAs */
-.hero-ctas {
-  display: flex; gap: 14px;
-  margin-top: 22px;
-  animation: fadeUp 0.6s ease 0.4s both;
-}
-.btn-primary {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 14px; font-weight: 600;
-  background: var(--teal);
-  color: var(--teal-ink);
-  padding: 14px 26px; border-radius: 10px;
-  cursor: pointer; border: none;
-  font-family: var(--font-body);
-  transition: all 0.25s;
-}
-.btn-primary:hover { background: var(--ochre); color: var(--teal-ink); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,179,169,0.39); }
-.btn-primary svg { transition: transform 0.2s; }
-.btn-primary:hover svg { transform: translateX(3px); }
-
-.btn-secondary {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 14px; font-weight: 500;
-  background: rgba(255,255,255,0.07);
-  color: var(--ink-soft);
-  padding: 14px 26px; border-radius: 10px;
-  cursor: pointer; border: 1px solid rgba(255,255,255,0.15);
-  font-family: var(--font-body);
-  transition: all 0.25s;
-}
-.btn-secondary:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.20); transform: translateY(-2px); }
-
-/* ══════════════════════════════════════════
-   MINI-SCANNER — Score de Maturité d'Investissement
-══════════════════════════════════════════ */
-.invest-scanner {
-  margin-top: 22px;
-  max-width: 560px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px 20px;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
-  animation: fadeUp 0.6s ease 0.3s both;
-}
-.scanner-head {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 16px;
-}
-.scanner-title {
-  font-family: var(--font-mono); font-size: 11px;
-  color: var(--smoke); letter-spacing: 0.06em;
-}
-.scanner-score {
-  font-family: var(--font-title); font-size: 20px; font-weight: 800;
-  color: var(--gold);
-}
-.scanner-reset {
-  font-family: var(--font-mono); font-size: 10.5px;
-  color: var(--smoke); background: transparent;
-  border: 1px solid var(--border); border-radius: 6px;
-  padding: 4px 10px; cursor: pointer; transition: all 0.18s;
-}
-.scanner-reset:hover { color: var(--gold); border-color: var(--gold); }
-.scanner-score.is-ready { color: var(--success); }
-.scanner-score.is-risk { color: #F28B7D; }
-.scanner-q { margin-bottom: 14px; }
-.scanner-q-label {
-  font-size: 13.5px; color: var(--ink-mid);
-  margin-bottom: 8px; line-height: 1.4;
-}
-.scanner-opts { display: flex; gap: 8px; flex-wrap: wrap; }
-.scanner-opt {
-  font-family: var(--font-body); font-size: 12.5px;
-  padding: 8px 14px; border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg2); color: var(--ink-soft);
-  cursor: pointer; transition: all 0.18s;
-}
-.scanner-opt:hover { border-color: var(--gold); color: var(--gold); }
-.scanner-opt.is-selected { background: var(--teal); color: var(--teal-ink); border-color: var(--gold); }
-.scanner-result {
-  margin-top: 6px; font-size: 12.5px; color: var(--smoke);
-  border-top: 1px solid var(--border); padding-top: 12px;
-}
-.scanner-result a { color: var(--gold); font-weight: 600; }
-@media (max-width: 860px) {
-  .invest-scanner { max-width: 100%; }
-}
-
-/* SVG décoratif étoile de chérifat */
-.hero-deco {
-  position: absolute; right: 80px; bottom: 60px;
-  opacity: 0.04; pointer-events: none;
-  animation: rotateSlow 60s linear infinite;
-}
-@keyframes rotateSlow { to { transform: rotate(360deg); } }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ══════════════════════════════════════════
-   MODULES HUB — Grille de tuiles cliquables
-══════════════════════════════════════════ */
-.hub-section {
-  padding: 36px 60px 56px;
-  background: var(--bg2);
-  position: relative; z-index: 2;
-}
-.hub-inner {
-  border: 1px solid rgba(79,179,169,0.26);
-  border-radius: 20px; overflow: hidden;
-  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
-  background: rgba(79,179,169,0.04);
-}
-.hub-label {
-  padding: 16px 28px;
-  border-bottom: 1px solid rgba(79,179,169,0.20);
-  display: flex; align-items: center; justify-content: space-between;
-  background: rgba(79,179,169,0.08);
-}
-.hub-label-text {
-  font-family: var(--font-mono); font-size: 10px;
-  color: var(--smoke); letter-spacing: 0.12em; text-transform: uppercase;
-}
-.hub-label-hint {
-  font-family: var(--font-mono); font-size: 10px;
-  color: var(--smoke);
-}
-.hub-grid {
-  display: grid; grid-template-columns: repeat(7, 1fr);
-  gap: 10px; padding: 14px;
-  background: rgba(79,179,169,0.05);
-}
-.hub-tile:nth-child(n+8) { border-top: none; }
-.hub-tile:nth-child(7n) { border-right: 1px solid rgba(255,255,255,0.07); }
-.hub-tile {
-  padding: 15px 14px;
-  border-right: 1px solid rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 12px;
-  cursor: pointer; transition: all 0.25s;
-  display: flex; flex-direction: column; gap: 6px;
-  position: relative; overflow: hidden;
-  text-decoration: none;
-  background: var(--surface);
-  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-}
-.hub-tile:last-child { border-right: none; }
-.hub-tile::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(79,179,169,0.08) 0%, transparent 60%);
-  opacity: 0; transition: opacity 0.25s;
-}
-/* ── COLORSHIFT hub-tiles — palette par badge ── */
-.hub-tile { transition: background-color 210ms ease, color 210ms ease, border-color 210ms ease, transform 210ms ease, box-shadow 210ms ease; }
-.hub-tile:hover { transform: translateY(-2px); }
-.hub-tile:hover::before { opacity: 1; }
-.hub-tile:hover .hub-tile-arrow { transform: translateX(3px); opacity: 1; }
-
-/* Gratuit → vert */
-.hub-tile[data-cs="free"]:hover { background-color: var(--free); color: #FFFFFF; box-shadow: 0 8px 24px rgba(92,203,146,0.29); }
-.hub-tile[data-cs="free"]:hover .hub-tile-name { color: #FFFFFF; }
-.hub-tile[data-cs="free"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
-.hub-tile[data-cs="free"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
-.hub-tile[data-cs="free"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
-.hub-tile[data-cs="free"]:hover .hub-tile-arrow { color: #FFFFFF; }
-
-/* IA → bleu profond */
-.hub-tile[data-cs="ai"]:hover { background-color: var(--teal); color: #FFFFFF; box-shadow: 0 8px 24px rgba(79,179,169,0.29); }
-.hub-tile[data-cs="ai"]:hover .hub-tile-name { color: #FFFFFF; }
-.hub-tile[data-cs="ai"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
-.hub-tile[data-cs="ai"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
-.hub-tile[data-cs="ai"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
-.hub-tile[data-cs="ai"]:hover .hub-tile-arrow { color: #FFFFFF; }
-
-/* Pro → or foncé */
-.hub-tile[data-cs="premium"]:hover { background-color: #8A5A00; color: #FFFFFF; box-shadow: 0 8px 24px rgba(138,90,0,.22); }
-.hub-tile[data-cs="premium"]:hover .hub-tile-name { color: #FFFFFF; }
-.hub-tile[data-cs="premium"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
-.hub-tile[data-cs="premium"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
-.hub-tile[data-cs="premium"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
-.hub-tile[data-cs="premium"]:hover .hub-tile-arrow { color: #FFFFFF; }
-
-/* Alerte/Fiscal → orange */
-.hub-tile[data-cs="alerte"]:hover { background-color: #C05820; color: #FFFFFF; box-shadow: 0 8px 24px rgba(192,88,32,.22); }
-.hub-tile[data-cs="alerte"]:hover .hub-tile-name { color: #FFFFFF; }
-.hub-tile[data-cs="alerte"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
-.hub-tile[data-cs="alerte"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
-.hub-tile[data-cs="alerte"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
-.hub-tile[data-cs="alerte"]:hover .hub-tile-arrow { color: #FFFFFF; }
-
-/* CGI → bleu marine données */
-.hub-tile[data-cs="cgi"]:hover { background-color: #1E3A6B; color: #FFFFFF; box-shadow: 0 8px 24px rgba(30,58,107,.22); }
-.hub-tile[data-cs="cgi"]:hover .hub-tile-name { color: #FFFFFF; }
-.hub-tile[data-cs="cgi"]:hover .hub-tile-desc { color: rgba(255,255,255,.75); }
-.hub-tile[data-cs="cgi"]:hover .hub-tile-icon { background: rgba(255,255,255,.15); }
-.hub-tile[data-cs="cgi"]:hover .hub-tile-footer { border-top-color: rgba(255,255,255,.15); }
-.hub-tile[data-cs="cgi"]:hover .hub-tile-arrow { color: #FFFFFF; }
-
-.hub-tile-icon {
-  width: 30px; height: 30px;
-  background: rgba(79,179,169,0.13);
-  border-radius: 7px;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.25s;
-  flex-shrink: 0;
-}
-.hub-tile:hover .hub-tile-icon { background: rgba(79,179,169,0.23); }
-
-.hub-tile-num {
-  font-family: var(--font-mono); font-size: 9px;
-  color: var(--smoke); letter-spacing: 0.06em;
-}
-.hub-tile-name {
-  font-family: var(--font-title); font-size: 13px; font-weight: 700;
-  color: var(--ink); line-height: 1.2;
-  transition: color 0.25s;
-}
-.hub-tile-desc {
-  font-size: 11px; color: var(--smoke); line-height: 1.5;
-}
-.hub-tile-footer {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-top: auto; padding-top: 7px;
-  border-top: 1px solid rgba(255,255,255,0.07);
-}
-.hub-tile-badge {
-  font-size: 9px; font-family: var(--font-mono);
-  padding: 2px 7px; border-radius: 100px;
-}
-.hbadge-free { background: rgba(92,203,146,0.16); color: var(--free); }
-.hbadge-ai { background: rgba(79,179,169,0.16); color: var(--teal); }
-.hbadge-premium { background: rgba(226,169,59,0.17); color: var(--prem); }
-.hbadge-soon { background: rgba(255,255,255,0.06); color: var(--smoke); }
-
-.hub-tile-arrow {
-  font-size: 14px; color: var(--gold);
-  opacity: 0; transition: all 0.25s;
-}
-
-/* Toast "bientôt disponible" */
-.hub-tile.coming-soon { cursor: default; }
-.hub-tile.coming-soon:hover { background: var(--surface); }
-.hub-tile.coming-soon::before { display: none; }
-.hub-tile.coming-soon:hover .hub-tile-name { color: var(--smoke); }
-
-@media (max-width: 1100px) {
-  .hub-section { padding: 0 24px 60px; }
-  .hub-grid { grid-template-columns: repeat(4, 1fr); }
-  .hub-tile { border-bottom: 1px solid rgba(255,255,255,0.07); }
-}
-@media (max-width: 768px) {
-  .hub-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* ══════════════════════════════════════════
-   TOAST NOTIFICATION
-══════════════════════════════════════════ */
-.toast {
-  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
-  background: var(--surface2); color: var(--ink);
-  font-family: var(--font-mono); font-size: 12px;
-  padding: 12px 20px; border-radius: 10px;
-  border: 1px solid rgba(79,179,169,0.52);
-  display: flex; align-items: center; gap: 10px;
-  z-index: 999; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  white-space: nowrap;
-}
-.toast:not(.show){opacity:0;pointer-events:none}
-.toast.show { transform: translateX(-50%) translateY(0); }
-.toast-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-.section { padding: 52px 60px; }
-.section-label {
-  font-family: var(--font-mono); font-size: 11px;
-  color: var(--gold); letter-spacing: 0.12em;
-  text-transform: uppercase; margin-bottom: 12px;
-}
-.section-title {
-  font-family: var(--font-title); font-size: clamp(28px, 3.5vw, 44px);
-  font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
-  margin-bottom: 16px;
-}
-.section-sub {
-  font-size: 16px; color: var(--smoke);
-  max-width: 520px; line-height: 1.7;
-}
-
-.profiles-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 20px; margin-top: 40px;
-}
-.profile-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 16px; padding: 32px;
-  cursor: pointer; transition: all 0.3s;
-  position: relative; overflow: hidden;
-}
-.profile-card::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(79,179,169,0.05) 0%, transparent 60%);
-  opacity: 0; transition: opacity 0.3s;
-}
-.profile-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
-}
-.profile-card:hover::before { opacity: 1; }
-
-.profile-icon {
-  width: 52px; height: 52px;
-  background: var(--gold-pale);
-  border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 20px;
-}
-.profile-type {
-  font-family: var(--font-mono); font-size: 10px;
-  color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.profile-name {
-  font-family: var(--font-title); font-size: 20px; font-weight: 700;
-  margin-bottom: 10px; line-height: 1.2;
-}
-.profile-desc {
-  font-size: 13.5px; color: var(--smoke); line-height: 1.65;
-  margin-bottom: 24px;
-}
-.profile-tags {
-  display: flex; flex-wrap: wrap; gap: 6px;
-}
-.ptag {
-  font-size: 11px; font-family: var(--font-mono);
-  background: var(--bg2); color: var(--ink-soft);
-  padding: 4px 10px; border-radius: 100px;
-}
-.profile-arrow {
-  position: absolute; right: 24px; top: 32px;
-  color: var(--gold); opacity: 0;
-  transition: all 0.3s; transform: translateX(-8px);
-}
-.profile-card:hover .profile-arrow { opacity: 1; transform: translateX(0); }
-
-/* ══════════════════════════════════════════
-   MODULES SECTION
-══════════════════════════════════════════ */
-.modules-section {
-  padding: 52px 60px;
-  background: var(--bg);
-}
-.modules-section .section-title { color: var(--ink); }
-.modules-section .section-sub { color: var(--smoke); }
-
-.modules-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 10px; margin-top: 24px;
-}
-.module-card {
-  background: var(--surface);
-  border: 1px solid rgba(79,179,169,0.20);
-  border-radius: 12px;
-  padding: 15px; cursor: pointer;
-  transition: all 0.25s; position: relative;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-}
-/* COLORSHIFT module-cards — palette sémantique complète */
-.module-card { transition: background-color 210ms ease, color 210ms ease, border-color 210ms ease, transform 210ms ease, box-shadow 210ms ease; }
-
-/* Gratuit → vert */
-.module-card[data-cs="free"]:hover { background-color:#0E8F63; color:#FFFFFF; border-color:#17603C; transform:translateY(-3px); box-shadow:0 8px 28px rgba(92,203,146,0.36); }
-.module-card[data-cs="free"]:hover .module-desc,
-.module-card[data-cs="free"]:hover .module-num,
-.module-card[data-cs="free"]:hover .module-badge { color:rgba(255,255,255,.8); }
-.module-card[data-cs="free"]:hover .module-icon-wrap { background:rgba(255,255,255,.15); }
-
-/* IA/Claude → bleu */
-.module-card[data-cs="ai"]:hover { background-color:#2455F4; color:#FFFFFF; border-color:#0A3836; transform:translateY(-3px); box-shadow:0 8px 28px rgba(79,179,169,0.36); }
-.module-card[data-cs="ai"]:hover .module-desc,
-.module-card[data-cs="ai"]:hover .module-num,
-.module-card[data-cs="ai"]:hover .module-badge { color:rgba(255,255,255,.8); }
-.module-card[data-cs="ai"]:hover .module-icon-wrap { background:rgba(255,255,255,.15); }
-
-/* Pro/Premium → or */
-.module-card[data-cs="premium"]:hover { background-color:#8A5A00; color:#FFFFFF; border-color:var(--ochre); transform:translateY(-3px); box-shadow:0 8px 28px rgba(138,90,0,.28); }
-.module-card[data-cs="premium"]:hover .module-desc,
-.module-card[data-cs="premium"]:hover .module-num,
-.module-card[data-cs="premium"]:hover .module-badge { color:rgba(255,255,255,.8); }
-.module-card[data-cs="premium"]:hover .module-icon-wrap { background:rgba(255,255,255,.15); }
-
-/* Admin → encre */
-.module-card[data-cs="admin"]:hover { background-color:#24332F; color:#FFFFFF; border-color:var(--line); transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,.22); }
-.module-card[data-cs="admin"]:hover .module-desc,
-.module-card[data-cs="admin"]:hover .module-num,
-.module-card[data-cs="admin"]:hover .module-badge { color:rgba(255,255,255,.75); }
-.module-card[data-cs="admin"]:hover .module-icon-wrap { background:rgba(255,255,255,.12); }
-.module-num {
-  font-family: var(--font-mono); font-size: 11px;
-  color: var(--smoke); margin-bottom: 8px;
-}
-.module-icon-wrap {
-  width: 30px; height: 30px;
-  background: rgba(79,179,169,0.13);
-  border-radius: 7px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 8px;
-}
-.module-name {
-  font-family: var(--font-title); font-size: 13px; font-weight: 700;
-  color: var(--ink); margin-bottom: 5px; line-height: 1.2;
-}
-.module-desc {
-  font-size: 11px; color: var(--smoke); line-height: 1.5;
-  margin-bottom: 8px;
-}
-.module-badge {
-  font-size: 9px; font-family: var(--font-mono);
-  padding: 2px 8px; border-radius: 100px; width: fit-content;
-}
-.badge-free { background: rgba(92,203,146,0.13); color: var(--free); }
-.badge-ai { background: rgba(79,179,169,0.13); color: var(--teal); }
-.badge-premium { background: rgba(226,169,59,0.17); color: var(--prem); }
-.badge-pro { background: rgba(79,179,169,0.13); color: var(--pro); }
-.badge-soon { background: rgba(255,255,255,0.06); color: var(--smoke); }
-
-/* ══════════════════════════════════════════
-   FEATURES / DIFFÉRENCIATEURS
-══════════════════════════════════════════ */
-.features-section { padding: 48px 60px; background: var(--bg2); }
-
-.features-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 56px; margin-top: 36px; align-items: center;
-}
-.feature-visual {
-  background: var(--surface); border-radius: 20px;
-  border: 1px solid rgba(79,179,169,0.23);
-  min-height: 340px; display: flex;
-  flex-direction: column; justify-content: flex-start;
-  padding: 28px; overflow: visible; position: relative;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-}
-#landing-chat-result {
-  max-height: 320px;
-  overflow-y: auto;
-}
-.feature-visual::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(79,179,169,0.08) 0%, transparent 50%);
-  border-radius: 20px;
-}
-.chat-bubble {
-  background: var(--surface);
-  border: 1px solid rgba(79,179,169,0.20);
-  border-radius: 12px; padding: 14px 16px;
-  font-size: 13px; color: var(--ink-soft);
-  line-height: 1.6; margin-bottom: 8px;
-  position: relative; z-index: 1;
-  animation: slidein 0.5s ease both;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
-}
-.chat-bubble.ai {
-  background: rgba(79,179,169,0.09);
-  border-color: rgba(79,179,169,0.33);
-  color: var(--ink);
-}
-.chat-label {
-  font-family: var(--font-mono); font-size: 10px;
-  margin-bottom: 4px; letter-spacing: 0.08em;
-}
-.chat-label.user { color: var(--smoke); }
-.chat-label.ai-label { color: var(--gold); }
-@keyframes slidein {
-  from { opacity: 0; transform: translateX(-8px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.features-list { display: flex; flex-direction: column; gap: 32px; }
-.feature-item { display: flex; gap: 20px; align-items: flex-start; }
-.feature-num {
-  font-family: var(--font-mono); font-size: 12px;
-  color: var(--gold); min-width: 28px; padding-top: 2px;
-}
-.feature-content {}
-.feature-title {
-  font-family: var(--font-title); font-size: 18px; font-weight: 700;
-  margin-bottom: 6px;
-}
-.feature-text { font-size: 14px; color: var(--smoke); line-height: 1.7; }
-
-/* ══════════════════════════════════════════
-   ZONES ÉCONOMIQUES PREVIEW
-══════════════════════════════════════════ */
-.zones-section { padding: 48px 60px; }
-.zones-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 16px; margin-top: 40px;
-}
-.zone-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 14px; padding: 24px;
-  cursor: pointer; transition: all 0.25s;
-}
-.zone-card:hover {
-  border-color: var(--gold); transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.07);
-}
-.zone-region {
-  font-family: var(--font-mono); font-size: 10px;
-  color: var(--smoke); letter-spacing: 0.08em;
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.zone-name {
-  font-family: var(--font-title); font-size: 15px; font-weight: 700;
-  margin-bottom: 14px; line-height: 1.3;
-}
-.zone-avantage {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 12px; color: var(--success); font-weight: 500;
-  margin-bottom: 4px;
-}
-.zone-avantage::before { content: '✓'; font-size: 11px; }
-.zone-tag {
-  margin-top: 14px;
-  font-size: 10px; font-family: var(--font-mono);
-  background: rgba(79,179,169,0.10); color: var(--accent);
-  padding: 4px 10px; border-radius: 100px;
-  display: inline-block;
-}
-
-/* ══════════════════════════════════════════
-   STATS / CHIFFRES CLÉS
-══════════════════════════════════════════ */
-.stats-section {
-  padding: 80px;
-  background: var(--gold-pale);
-  border-top: 1px solid rgba(79,179,169,0.20);
-  border-bottom: 1px solid rgba(79,179,169,0.20);
-}
-.stats-inner {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
-}
-.kpi-item { text-align: center; }
-.kpi-num {
-  font-family: var(--font-title); font-size: 40px; font-weight: 800;
-  color: var(--ink); line-height: 1;
-}
-.kpi-num span { color: var(--gold); }
-.kpi-label {
-  font-size: 13px; color: var(--smoke);
-  margin-top: 6px; line-height: 1.5;
-}
-
-/* ══════════════════════════════════════════
-   CTA SECTION FINALE
-══════════════════════════════════════════ */
-.cta-section {
-  padding: 52px 60px;
-  background: linear-gradient(160deg, #10201D 0%, #0B1513 100%);
-  text-align: center;
-  position: relative; overflow: hidden;
-  border-top: 1px solid rgba(79,179,169,0.26);
-}
-.cta-section::before {
-  content: '';
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 800px; height: 400px;
-  background: radial-gradient(ellipse, rgba(79,179,169,0.16) 0%, transparent 70%);
-  pointer-events: none;
-}
-.cta-section .section-title {
-  color: var(--ink); max-width: 620px; margin: 0 auto 16px;
-}
-.cta-section .section-sub {
-  color: var(--smoke); margin: 0 auto 40px;
-  max-width: 460px;
-}
-.cta-btns { display: flex; gap: 14px; justify-content: center; }
-
-/* ══════════════════════════════════════════
-   FOOTER
-══════════════════════════════════════════ */
-.footer {
-  background: var(--footer-bg);
-  padding: 60px 80px 40px;
-  border-top: 1px solid rgba(79,179,169,0.26);
-}
-.footer-grid {
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 40px; margin-bottom: 40px;
-}
-.footer-brand {}
-.footer-logo {
-  font-family: var(--font-title); font-size: 18px; font-weight: 800;
-  color: var(--ink); margin-bottom: 12px;
-}
-.footer-logo .gold { color: #B97309; }
-.footer-tagline {
-  font-size: 13px; color: rgba(255,255,255,0.45);
-  line-height: 1.65; max-width: 260px;
-}
-.footer-col-title {
-  font-family: var(--font-mono); font-size: 10px;
-  color: rgba(255,255,255,0.4); letter-spacing: 0.12em;
-  text-transform: uppercase; margin-bottom: 16px;
-}
-.footer-links { display: flex; flex-direction: column; gap: 10px; }
-.footer-link {
-  font-size: 13px; color: rgba(255,255,255,0.5);
-  transition: color 0.2s; cursor: pointer;
-}
-.footer-link:hover { color: #B97309; }
-
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.08);
-  padding-top: 24px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.footer-copy {
-  font-size: 12px; color: rgba(255,255,255,0.3);
-  font-family: var(--font-mono);
-}
-.footer-source {
-  font-size: 11px; color: rgba(255,255,255,0.3);
-  font-family: var(--font-mono); text-align: right;
-}
-
-/* ══════════════════════════════════════════
-   RESPONSIVE
-══════════════════════════════════════════ */
-@media (max-width: 1100px) {
-  .profiles-grid { grid-template-columns: 1fr 1fr; }
-  .modules-grid { grid-template-columns: 1fr 1fr; }
-  .zones-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 768px) {
-  .header { padding: 0 20px; }
-  .nav { display: none; }
-  .hero { padding: 40px 24px 60px; }
-  .hero-stats { flex-wrap: wrap; gap: 24px; }
-  .stat-divider { display: none; }
-  .hero-ctas { flex-direction: column; }
-  .section, .modules-section, .features-section, .zones-section, .stats-section, .cta-section { padding: 48px 20px; }
-  .hub-section { padding: 40px 16px 48px; }
-  .footer { padding: 40px 20px 24px; }
-  .profiles-grid, .modules-grid, .zones-grid { grid-template-columns: 1fr; }
-  .features-grid { grid-template-columns: 1fr; }
-  .stats-inner { grid-template-columns: 1fr 1fr; }
-  .footer { padding: 40px 24px 24px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
-}
-
-/* ═══ 3 PÔLES ═══ */
-.poles-section{padding:52px 60px;background:var(--bg2)}
-.pole-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:1px solid rgba(79,179,169,0.33);border-radius:14px;overflow:hidden;background:var(--surface)}
-.pole-tab{font-family:var(--font-body);text-align:left;background:transparent;border:0;border-right:1px solid rgba(79,179,169,0.26);padding:18px 22px;cursor:pointer;color:var(--ink);display:block;position:relative}
-.pole-tab:last-child{border-right:0}
-.pole-tab:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.pole-tab .pt-n{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke)}
-.pole-tab b{display:block;font-family:var(--font-title);font-size:22px;font-weight:800;margin:4px 0 2px}
-.pole-tab small{display:block;font-size:13px;color:var(--smoke)}
-.pole-tab .pt-c{position:absolute;top:16px;right:18px;font-family:var(--font-mono);font-size:11px;color:var(--gold)}
-.pole-tab[aria-selected="true"]{background:var(--teal);color:var(--teal-ink)}
-.pole-tab[aria-selected="true"] .pt-n,.pole-tab[aria-selected="true"] small{color:rgba(14,23,22,.75)}
-.pole-tab[aria-selected="true"] .pt-c{color:var(--teal-ink);font-weight:600}
-.pole-q{font-family:var(--font-title);font-size:24px;font-weight:700;margin:32px 0 4px}
-.pg-label{display:flex;align-items:center;gap:12px;margin:24px 0 10px}
-.pg-label span{font-family:var(--font-mono);font-size:10px;color:var(--smoke);letter-spacing:.1em;text-transform:uppercase}
-.pg-label i{flex:1;height:1px;background:var(--line)}
-.pole-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.pole-grid .module-card{display:flex;flex-direction:column;gap:6px}
-.pole-grid .module-desc{flex:1}
-.pc-comp:not(:hover){background:var(--bg2)!important;box-shadow:none!important}
-/* Color hover shift — tuiles « Pour aller plus loin » */
-.module-card.pc-comp{cursor:pointer;transition:background-color 220ms ease,color 220ms ease,border-color 220ms ease,transform 220ms ease,box-shadow 220ms ease}
-.module-card.pc-comp:hover .module-name{color:#FFFFFF}
-.module-card.pc-comp:hover .module-badge{background:rgba(255,255,255,.16)!important;color:#FFFFFF!important}
-.module-card.pc-comp:hover .also{color:rgba(255,255,255,.8)}
-.module-card.pc-comp:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
-.pc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
-.also{font-family:var(--font-mono);font-size:10px;color:var(--smoke)}
-.pole-next{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;padding:16px 20px;border:1px dashed rgba(79,179,169,0.59);border-radius:12px;color:var(--ink-soft)}
-.pole-legend{margin-top:20px;font-size:12px;color:var(--smoke);max-width:720px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-actions a{text-decoration:none;display:inline-flex;align-items:center}
-.hero-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--smoke)}
-.hero-steps a{color:var(--ink);text-decoration:none;border:1px solid var(--border);background:var(--white);border-radius:99px;padding:6px 14px}
-.hero-steps a:hover{border-color:var(--gold);color:var(--gold)}
-@media (max-width:900px){.poles-section{padding:40px 24px}.pole-tabs{grid-template-columns:1fr}.pole-tab{border-right:0;border-bottom:1px solid rgba(79,179,169,0.26)}.pole-tab:last-child{border-bottom:0}}
-
-/* ── Focus & sélection (charte Architecture 3 axes) ── */
-:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
-::selection { background: rgba(226,169,59,0.30); }
-
-/* ── Thème sombre : finitions ── */
-input, textarea, select { background: var(--bg2); color: var(--ink); border-color: var(--line); }
-input::placeholder, textarea::placeholder { color: var(--smoke); }
-::-webkit-scrollbar-track { background: var(--bg-deep); }
-img { opacity: .96; }
-
-/* ══════════════════════════════════════════
-   VOLET « JE SUIS… » — personnalisation par profil
-══════════════════════════════════════════ */
-.persona-section{padding:72px 60px 64px;background:radial-gradient(900px 420px at 85% 0%,rgba(79,179,169,.10),transparent 60%),var(--bg);border-top:1px solid var(--line)}
-.persona-head{max-width:760px}
-.persona-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 28px}
-.persona-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line);transition:background-color .22s,border-color .22s,transform .22s,box-shadow .22s}
-.persona-btn:hover{border-color:var(--teal);transform:translateY(-2px)}
-.persona-btn:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
-.persona-btn .pi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(226,169,59,.12)}
-.persona-btn .pk{display:block;font:500 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);margin-bottom:6px}
-.persona-btn b{display:block;font:700 17px/1.2 var(--font-title);color:var(--ink)}
-.persona-btn[aria-selected="true"]{background:var(--teal);border-color:var(--teal);box-shadow:0 10px 30px rgba(79,179,169,.25)}
-.persona-btn[aria-selected="true"] b,.persona-btn[aria-selected="true"] .pk{color:var(--teal-ink)}
-.persona-btn[aria-selected="true"] .pi{background:rgba(14,23,22,.14)}
-.persona-btn[aria-selected="true"] .pi svg *{stroke:var(--teal-ink)}
-.persona-panel{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;animation:pfade .35s ease}
-@keyframes pfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.pp-main,.pp-side{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
-.pp-promise{font:800 clamp(24px,2.6vw,32px)/1.12 var(--font-title);letter-spacing:-.02em;color:var(--ink);margin:0 0 10px}
-.pp-promise em{font-style:normal;color:var(--teal)}
-.pp-pain{color:var(--smoke);margin:0 0 22px;font-size:15px;line-height:1.6}
-.pp-benefits{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
-.pp-benefits li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-mid);font-size:15px;line-height:1.5}
-.pp-benefits li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:6px;background:rgba(92,203,146,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%235CCB92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.pp-path-label{font:500 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);margin:0 0 12px}
-.pp-path{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;counter-reset:st}
-.pp-step{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:14px 14px 14px 46px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--ink);transition:background-color .22s,border-color .22s,color .22s,transform .22s}
-.pp-step::before{counter-increment:st;content:counter(st);position:absolute;left:14px;top:13px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--font-mono);background:var(--teal);color:var(--teal-ink)}
-.pp-step small{display:block;color:var(--smoke);font-size:12px;margin-top:3px}
-.pp-step:hover{background:#2455F4;border-color:var(--teal);color:#fff;transform:translateY(-2px)}
-.pp-step:hover small{color:rgba(255,255,255,.8)}
-.pp-step:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
-.pp-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.pp-ctas .btn-ghost{color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:13px 20px;font-size:14px;font-weight:500;transition:border-color .2s,color .2s}
-.pp-ctas .btn-ghost:hover{border-color:var(--ochre);color:var(--ochre)}
-.pp-case{border-radius:12px;padding:20px;background:linear-gradient(160deg,rgba(226,169,59,.10),rgba(226,169,59,.02));border:1px solid rgba(226,169,59,.28);margin-bottom:18px}
-.pp-case .ck{font:500 10.5px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);margin-bottom:10px}
-.pp-case h4{font:700 17px/1.3 var(--font-title);color:var(--ink);margin:0 0 12px}
-.pp-case ol{margin:0;padding-left:18px;color:var(--ink-soft);font-size:14px;line-height:1.6}
-.pp-case ol li::marker{color:var(--ochre);font-weight:700}
-.pp-case .cr{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(226,169,59,.3);font-size:14px;color:var(--ink)}
-.pp-case .cr b{color:var(--ochre)}
-.pp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pp-kpi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center}
-.pp-kpi strong{display:block;font:800 26px/1 var(--font-title);color:var(--teal);margin-bottom:6px}
-.pp-kpi span{font-size:12px;color:var(--smoke);line-height:1.35;display:block}
-.pp-note{font-size:11.5px;color:var(--smoke);margin:12px 0 0;line-height:1.5}
-
-/* Zones : outil « Quel est votre secteur d’activité ? » */
-.zfind-section{padding:72px 60px;background:var(--bg2);border-top:1px solid var(--line)}
-.zf-chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 24px}
-.zf-chip{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-size:14px;transition:all .2s}
-.zf-chip:hover{border-color:var(--teal);color:var(--ink)}
-.zf-chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink);font-weight:600}
-.zf-chip:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
-.zf-count{font:500 12px/1 var(--font-mono);letter-spacing:.08em;color:var(--smoke);margin:0 0 14px}
-.zf-chips[hidden]+.zf-count{margin-top:26px}
-.zf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.zf-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .22s,transform .22s,box-shadow .22s;animation:pfade .3s ease}
-.zf-card:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
-.zf-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.zf-reg{font:500 10.5px/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--smoke)}
-.zf-type{font:600 11px/1 var(--font-body);padding:4px 9px;border-radius:99px;white-space:nowrap}
-.zf-type.t-zai{background:rgba(79,179,169,.16);color:var(--teal)}
-.zf-type.t-agro{background:rgba(92,203,146,.16);color:var(--free)}
-.zf-type.t-park{background:rgba(226,169,59,.16);color:var(--ochre)}
-.zf-type.t-cfc{background:rgba(157,182,242,.16);color:#9DB6F2}
-.zf-type.t-new{background:#B97309;color:#0E1716}
-.zf-card h4{font:700 18px/1.25 var(--font-title);color:var(--ink);margin:0}
-.zf-why{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--ink-soft);flex:1}
-.zf-why li{padding-left:16px;position:relative;line-height:1.45}
-.zf-why li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--ochre)}
-.zf-sect{font:500 11px/1.4 var(--font-mono);color:var(--smoke)}
-.zf-acts{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
-.zf-acts button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:8px;transition:all .2s}
-.zf-acts .a1{background:var(--teal);color:var(--teal-ink)}
-.zf-acts .a1:hover{background:var(--ochre)}
-.zf-acts .a2{border:1px solid var(--line);color:var(--ink-soft)}
-.zf-acts .a2:hover{border-color:var(--ochre);color:var(--ochre)}
-.zf-acts button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
-.zf-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;padding:16px 20px;border:1px dashed rgba(79,179,169,.45);border-radius:12px;color:var(--ink-soft)}
-@media (max-width:900px){.persona-section,.zfind-section{padding:48px 22px}.persona-switch,.pp-path{grid-template-columns:1fr}.persona-panel{grid-template-columns:1fr}.pp-kpis{grid-template-columns:repeat(3,1fr)}.pp-kpi strong{font-size:21px}.pp-kpi{padding:12px 6px}}
-
-
-/* Fiches pratiques zones */
-.zf-grid[hidden],.zf-chips[hidden],.zf-fiche[hidden]{display:none!important}
-.zf-fiche{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;animation:pfade .3s ease}
-.zfx-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--bg2)}
-.zfx-bar button{all:unset;cursor:pointer;font-size:13px;color:var(--ink-soft);padding:7px 12px;border-radius:8px;border:1px solid var(--line);transition:all .2s;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zfx-bar button:hover{border-color:var(--teal);color:var(--ink)}
-.zfx-bar button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
-.zfx-back{font-weight:600;color:var(--teal)!important;border-color:rgba(79,179,169,.45)!important}
-.zfx-pos{font:500 11px/1 var(--font-mono);letter-spacing:.1em;color:var(--smoke);text-transform:uppercase}
-.zfx-nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.zfx-head{padding:26px 28px 6px}
-.zfx-head h3{font:800 clamp(24px,2.6vw,32px)/1.15 var(--font-title);color:var(--ink);margin:10px 0 8px;letter-spacing:-.02em}
-.zfx-head p{color:var(--ink-soft);font-size:16px;line-height:1.55;margin:0 0 8px;max-width:60em}
-.zfx-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px 28px}
-.zfx-kpi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 14px}
-.zfx-kpi strong{display:block;font:800 24px/1.1 var(--font-title);color:var(--teal);margin-bottom:6px}
-.zfx-kpi span{font-size:12.5px;color:var(--smoke);line-height:1.4}
-.zfx-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:6px 28px 28px}
-.zfx-cols section{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.zfx-cols h5,.zfx-src h5{font:500 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);margin:0 0 12px}
-.zfx-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.zfx-cols li{position:relative;padding-left:16px;font-size:14px;line-height:1.5;color:var(--ink-mid)}
-.zfx-cols li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
-.zfx-cols p{margin:0 0 12px;font-size:14px;line-height:1.55;color:var(--ink-mid)}
-.zfx-vig{font-size:13.5px;line-height:1.5;color:var(--ink-soft);background:rgba(226,169,59,.08);border:1px solid rgba(226,169,59,.28);border-radius:10px;padding:12px 14px}
-.zfx-vig b{display:block;color:var(--ochre);font-size:12px;margin-bottom:4px}
-.zfx-src{padding:18px 28px 26px;border-top:1px solid var(--line);background:var(--bg2)}
-.zfx-src ol{margin:0 0 10px;padding-left:18px;display:grid;gap:6px}
-.zfx-src a{color:var(--teal);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
-.zfx-src a:hover{color:var(--ochre)}
-.zfx-src p{font-size:12px;color:var(--smoke);line-height:1.5;margin:0 0 16px}
-.zfx-acts{display:flex;gap:10px;flex-wrap:wrap}
-.zfx-ghost{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:13px 20px;border-radius:10px;border:1px solid var(--line);color:var(--ink)}
-.zfx-ghost:hover{border-color:var(--ochre);color:var(--ochre)}
-@media (max-width:900px){.zfx-kpis{grid-template-columns:repeat(2,1fr)}.zfx-cols{grid-template-columns:1fr}.zfx-head,.zfx-kpis,.zfx-cols,.zfx-src{padding-left:18px;padding-right:18px}.zfx-nav{margin-left:0}}
-
-
-/* Titre du hero sur deux lignes */
-.hero-title .ht-line{display:block}
-@media (min-width:1280px){
-  .hero-content{max-width:780px}
-  .hero-title{font-size:clamp(24px,2.05vw,34px);letter-spacing:-0.025em;line-height:1.18}
-  .hero-title .ht-line{white-space:nowrap}
-}
-@media (min-width:1600px){.hero-content{max-width:960px}}
-/* Hero empilé sur tablette et mobile */
-@media (max-width:900px){
-  .hero{flex-direction:column;align-items:stretch;padding:28px 20px 40px}
-  .hero-content,.hero-visual{max-width:none;width:100%;flex:none}
-  .hero-title{font-size:clamp(24px,6.4vw,32px);line-height:1.15}
-}
-
-/* ═══ ESSAI : titres des tuiles et des pôles en or ═══ */
-.pole-grid .module-card .module-name{color:var(--ochre)}
-.pole-grid .module-card:hover .module-name{color:#FFFFFF}
-.pole-tab b{color:var(--ochre)}
-.pole-tab:hover b{color:#2455F4}
-/* onglet actif : teal profond pour que l'or reste lisible */
-.pole-tab[aria-selected="true"]{background:var(--teal-deep);color:var(--ink);box-shadow:inset 0 -3px 0 var(--ochre)}
-.pole-tab[aria-selected="true"] b{color:var(--ochre)}
-.pole-tab[aria-selected="true"] .pt-n,.pole-tab[aria-selected="true"] small{color:rgba(234,240,236,.8)}
-.pole-tab[aria-selected="true"] .pt-c{color:var(--ink);font-weight:600}
+:root{
+  color-scheme:light;
+  --font-title:'Geist','Inter',system-ui,sans-serif;--font-body:'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --bg:#FAFAFC;--bg2:#F1F3F8;--surface:#FFFFFF;--text:#0B1020;--muted:#566075;
+  --line:#E2E6EE;--line2:#CBD2DF;--hover:rgba(11,16,32,.05);--grid:rgba(36,85,244,.07);
+  --accent:#2455F4;--on-accent:#FFFFFF;--tint:rgba(36,85,244,.08);--lp:'/ ';
+  --tick-bg:#0B1020;--tick-text:#9AA6BF;--tick-strong:#FFFFFF;
+  --c-free:#0E8F63;--c-ai:#2455F4;--c-premium:#B97309;--c-alerte:#D9480F;--c-cgi:#6D4AE0;--c-admin:#566075;
+  --b-free-bg:#DDF5EA;--b-free:#0A6B4A;--b-ai-bg:#E3EAFF;--b-ai:#1E3FBF;--b-prem-bg:#FFF0CC;--b-prem:#7A4A00;
+  --sh:0 1px 2px rgba(16,24,40,.05);--sh-hover:0 14px 34px -14px rgba(36,85,244,.35);--sh-lg:0 30px 70px -30px rgba(16,24,40,.28);
+}
+:root{
+  --gold:var(--accent);--gold-light:var(--accent);--gold-pale:var(--tint);--ink:var(--text);--ink-mid:var(--text);--ink-soft:var(--muted);--smoke:var(--muted);--success:var(--c-free);--border:var(--line);
+  --r:10px;--ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+#hero,#features,#profils,#zones,#etudes-marche,#investScanner{scroll-margin-top:110px}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:96px;line-height:1.55}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:var(--on-accent)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+
+/* TICKER */
+.ticker-bar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;display:flex;align-items:center;background:var(--tick-bg);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker-track{display:flex;align-items:center;gap:44px;animation:tickerScroll 40s linear infinite;padding-left:100%}
+.ticker-bar:hover .ticker-track{animation-play-state:paused}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--font-mono);color:var(--tick-text)}
+.ticker-item strong{color:var(--tick-strong);font-weight:500}
+.ticker-item .up{color:#4ADE80}.ticker-item .down{color:#F87171}
+.ticker-item .tag{border:1px solid var(--tick-text);color:var(--tick-strong);padding:0 6px;border-radius:4px;font-size:10px;letter-spacing:.08em;opacity:.85}
+
+/* HEADER */
+.header{position:fixed;top:32px;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 40px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.logo{font:700 20px var(--font-title);letter-spacing:-.03em;display:flex;align-items:center;color:var(--text);white-space:nowrap}
+.logo-ia{color:var(--accent)}
+.logo-dot{color:var(--muted);font-size:20px;margin:0 2px}
+.nav{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
+.nav-item{font-size:13.5px;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
+.nav-item:hover{color:var(--text);background:var(--hover)}
+.header-right{display:flex;align-items:center;gap:8px}
+.nav-state{display:inline-flex;gap:8px;align-items:center}
+.hr-link{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--muted);padding:9px 12px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
+.hr-link:hover{color:var(--text);background:var(--hover)}
+.btn-ghost{font:600 13.5px var(--font-body);color:var(--text);padding:9px 16px;border:1px solid var(--line2);border-radius:8px;background:transparent;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s;min-height:42px;display:inline-flex;align-items:center}
+.btn-ghost:hover{border-color:var(--accent);background:var(--tint)}
+.btn-cta-header{font:600 13.5px var(--font-body);background:var(--accent);color:var(--on-accent);padding:9px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--accent);white-space:nowrap;transition:filter .2s,transform .2s;min-height:42px;display:inline-flex;align-items:center}
+.btn-cta-header:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.user-chip{font-size:13.5px;font-weight:600;padding:9px 14px;background:var(--tint);border:1px solid var(--line2);border-radius:8px;white-space:nowrap}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:64px;padding:84px 64px 96px;position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+.hero::before,.cta-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(640px 320px at 18% 0%,var(--tint),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}
+.hero-deco{display:none}
+.hero-content{display:flex;flex-direction:column;min-width:0}
+.hero-visual{display:flex;justify-content:center;min-width:0}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--font-mono);letter-spacing:.06em;color:var(--muted);background:var(--surface);border:1px solid var(--line2);padding:7px 14px;border-radius:999px;width:fit-content;margin-bottom:26px;animation:fadeUp .6s var(--ease) both}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--c-free);box-shadow:0 0 0 0 color-mix(in srgb,var(--c-free) 60%,transparent);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c-free) 55%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero-title{font:600 clamp(34px,4.8vw,62px)/1.04 var(--font-title);letter-spacing:-.04em;color:var(--text);animation:fadeUp .6s var(--ease) .06s both}
+.hero-title .gold{color:var(--accent)}
+.hero-sub{font-size:17px;color:var(--muted);max-width:560px;line-height:1.7;margin-top:22px;animation:fadeUp .6s var(--ease) .12s both}
+.hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;animation:fadeUp .6s var(--ease) .18s both}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--font-body);padding:13px 24px;border-radius:10px;cursor:pointer;min-height:48px;transition:transform .2s var(--ease),filter .2s,border-color .2s,background .2s}
+.btn-primary{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);box-shadow:0 8px 28px -8px var(--accent)}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-primary svg{transition:transform .2s}.btn-primary:hover svg{transform:translateX(4px)}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn-secondary:hover{border-color:var(--accent);background:var(--tint);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:0;margin-top:52px;border:1px solid var(--line);border-radius:12px;background:var(--surface);width:fit-content;max-width:100%;flex-wrap:wrap;animation:fadeUp .6s var(--ease) .24s both}
+.stat-item{display:flex;flex-direction:column;gap:6px;padding:16px 24px;border-right:1px solid var(--line)}
+.stat-item:last-child{border-right:none}
+.stat-num{font:600 30px/1 var(--font-title);color:var(--text);letter-spacing:-.03em}
+.stat-num b{color:var(--accent);font-weight:600}
+.stat-label{font:400 12px var(--font-mono);color:var(--muted);max-width:130px;line-height:1.45}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* SCANNER */
+.invest-scanner{position:relative;width:100%;max-width:490px;background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:24px;box-shadow:var(--sh-lg);animation:fadeUp .7s var(--ease) .15s both}
+.invest-scanner::before,.invest-scanner::after{content:'';position:absolute;width:16px;height:16px;border:2px solid var(--accent);pointer-events:none}
+.invest-scanner::before{top:-1px;left:-1px;border-right:none;border-bottom:none;border-top-left-radius:14px}
+.invest-scanner::after{bottom:-1px;right:-1px;border-left:none;border-top:none;border-bottom-right-radius:14px}
+.scanner-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.scanner-title{font:500 11px var(--font-mono);color:var(--muted);letter-spacing:.1em;line-height:1.4}
+.scanner-score{font:600 26px var(--font-mono);color:var(--accent);white-space:nowrap}
+.scanner-score.is-ready{color:var(--c-free)}.scanner-score.is-risk{color:var(--c-alerte)}
+.scanner-reset{font:500 12px var(--font-mono);color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:32px;transition:all .2s}
+.scanner-reset:hover{color:var(--text);border-color:var(--accent)}
+.scanner-progress{height:3px;background:var(--line);margin-bottom:20px;overflow:hidden;border-radius:3px}
+.scanner-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s var(--ease)}
+.scanner-q{margin-bottom:16px}
+.scanner-q-label{font-size:14px;color:var(--text);margin-bottom:9px;line-height:1.45}
+.scanner-opts{display:flex;gap:8px;flex-wrap:wrap}
+.scanner-opt{font:500 13px var(--font-body);padding:9px 14px;min-height:40px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.scanner-opt:hover{border-color:var(--accent);color:var(--text);background:var(--tint)}
+.scanner-opt.is-selected{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.scanner-result{margin-top:4px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+.scanner-result a{color:var(--accent);font-weight:600;cursor:pointer;border-bottom:1px solid var(--accent)}
+
+/* SECTIONS */
+.section,.features-section,.zones-section{padding:96px 64px;position:relative}
+.section-label{display:flex;align-items:center;gap:10px;font:500 12px var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.section-label::before{content:var(--lp);color:var(--muted)}
+.section-title{font:600 clamp(28px,3.7vw,46px)/1.08 var(--font-title);letter-spacing:-.035em;margin-bottom:16px;color:var(--text)}
+.section-sub{font-size:17px;color:var(--muted);max-width:600px;line-height:1.7}
+.cat-head{display:flex;align-items:center;gap:14px;margin:48px 0 16px}
+.cat-head:first-of-type{margin-top:40px}
+.cat-head span{font:500 12px var(--font-mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.cat-head i{flex:1;height:1px;background:var(--line)}
+
+/* FEATURES */
+.features-section{background:var(--bg2);border-bottom:1px solid var(--line)}
+.features-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;margin-top:44px;align-items:start}
+.feature-visual{background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:20px 22px 22px;position:relative;min-height:340px;box-shadow:var(--sh-lg)}
+.feature-visual::before{content:'';display:block;width:9px;height:9px;border-radius:50%;background:var(--line2);box-shadow:16px 0 0 var(--line2),32px 0 0 var(--line2);margin-bottom:18px}
+.chat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.chat-avatar{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.chat-avatar svg path{fill:var(--on-accent)}
+.chat-name{font:600 16px var(--font-title);color:var(--text)}.chat-name span{color:var(--accent)}
+.chat-live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:500 11px var(--font-mono);color:var(--c-free)}
+.chat-live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c-free)}
+#landing-chat-status{font-size:12px;color:var(--muted);min-height:16px}
+#landing-chat-loading{display:none;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-top:6px}
+.spin{width:16px;height:16px;border:2px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:sia-spin-landing .7s linear infinite;flex-shrink:0}
+@keyframes sia-spin-landing{to{transform:rotate(360deg)}}
+#landing-chat-result{max-height:320px;overflow-y:auto;margin-top:6px}
+.chat-bubble{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--text);line-height:1.65;margin-bottom:8px;animation:slidein .5s ease both}
+.chat-bubble.ai{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.chat-label{font:500 11px var(--font-mono);margin-bottom:6px;letter-spacing:.08em}
+.chat-label.ai-label{color:var(--accent)}
+@keyframes slidein{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+#landing-chat-sources{font-size:12px;color:var(--muted);margin-top:6px}
+.chat-action{display:none;margin-top:12px;padding:9px 16px;font:600 13px var(--font-body);border-radius:8px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}
+.chat-action.contact{background:transparent;color:var(--accent)}
+.chat-btns{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.btn-mini{padding:8px 14px;font:500 12.5px var(--font-body);border-radius:8px;cursor:pointer;background:transparent;color:var(--text);border:1px solid var(--line2);min-height:36px;transition:all .2s}
+.btn-mini:hover{border-color:var(--accent);background:var(--tint)}
+.btn-mini.stop{color:var(--c-alerte)}
+.chat-form{display:flex;gap:8px;align-items:center;margin-top:18px}
+.icon-btn{width:46px;height:46px;border-radius:10px;background:transparent;color:var(--accent);border:1px solid var(--line2);cursor:pointer;flex-shrink:0;display:grid;place-items:center;transition:all .2s}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}.icon-btn.on{background:var(--accent);color:var(--on-accent);animation:pulse 1.4s infinite}
+#landing-chat-input{flex:1;min-width:0;height:46px;border:1px solid var(--line2);border-radius:10px;padding:0 14px;font:400 14px var(--font-body);background:var(--bg);color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
+#landing-chat-input::placeholder{color:var(--muted);opacity:.8}
+#landing-chat-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+#landing-chat-send{height:46px;border:none;border-radius:10px;background:var(--accent);color:var(--on-accent);padding:0 20px;font:600 13.5px var(--font-body);cursor:pointer;white-space:nowrap;transition:filter .2s}
+#landing-chat-send:hover{filter:brightness(1.1)}
+#landing-chat-send:disabled,#landing-chat-input:disabled{opacity:.55;cursor:wait}
+.features-list{display:flex;flex-direction:column;gap:12px}
+.feature-item{display:flex;gap:18px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .25s,transform .25s var(--ease)}
+.feature-item:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line2));transform:translateX(4px)}
+.feature-num{font:500 12px var(--font-mono);color:var(--accent);background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);min-width:34px;height:34px;border-radius:8px;display:grid;place-items:center}
+.feature-title{font:600 18px var(--font-title);margin-bottom:5px;letter-spacing:-.02em}
+.feature-text{font-size:14.5px;color:var(--muted);line-height:1.65}
+
+/* CTA */
+.cta-section{padding:96px 64px;text-align:center;position:relative;overflow:hidden;background:var(--bg);isolation:isolate;border-bottom:1px solid var(--line)}
+.cta-section>*{position:relative}
+.cta-section .section-label{justify-content:center}
+.cta-section .section-title{max-width:700px;margin:0 auto 16px}
+.cta-section .section-sub{margin:0 auto 36px;max-width:520px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.profile-card,.zone-card{--acc:var(--accent);position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;box-shadow:var(--sh);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}.profile-card::before,.zone-card::before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);z-index:2}.profile-card:hover,.zone-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 50%,var(--line2));box-shadow:var(--sh-hover)}.profile-card:hover::before,.zone-card:hover::before{transform:scaleX(1)}
+[data-cs="free"]{--acc:var(--c-free)}[data-cs="ai"]{--acc:var(--c-ai)}[data-cs="premium"]{--acc:var(--c-premium)}[data-cs="alerte"]{--acc:var(--c-alerte)}[data-cs="cgi"]{--acc:var(--c-cgi)}[data-cs="admin"]{--acc:var(--c-admin)}
+.hbadge-free,.badge-free{background:var(--b-free-bg);color:var(--b-free)}
+.hbadge-ai,.badge-ai{background:var(--b-ai-bg);color:var(--b-ai)}
+.hbadge-premium,.badge-premium{background:var(--b-prem-bg);color:var(--b-prem)}
+.hbadge-soon,.badge-soon{background:var(--hover);color:var(--muted)}
+
+/* Profils */
+.profiles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.profile-card{padding:28px}
+.profile-icon{width:50px;height:50px;border-radius:12px;background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);display:grid;place-items:center;margin-bottom:20px}
+.profile-icon svg *{stroke:var(--accent)}
+.profile-type{font:500 11px var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.profile-name{font:600 21px/1.15 var(--font-title);margin-bottom:12px;letter-spacing:-.025em}
+.profile-desc{font-size:14.5px;color:var(--muted);line-height:1.65;margin-bottom:20px}
+.profile-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{font:400 12px var(--font-mono);border:1px solid var(--line2);color:var(--muted);padding:4px 10px;border-radius:6px}
+.profile-arrow{position:absolute;right:24px;top:28px;color:var(--accent);opacity:0;transform:translateX(-8px);transition:all .3s}
+.profile-card:hover .profile-arrow{opacity:1;transform:none}
+
+/* Stats */
+.stats-section{padding:80px 64px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.kpi-item{text-align:left;padding:32px 28px;border-right:1px solid var(--line)}
+.kpi-item:last-child{border-right:none}
+.kpi-num{font:600 clamp(38px,4.4vw,56px)/1 var(--font-mono);letter-spacing:-.04em;color:var(--text)}
+.kpi-num span{color:var(--accent)}
+.kpi-label{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.55;max-width:230px}
+
+/* Zones */
+.zones-section{background:var(--bg);border-bottom:1px solid var(--line)}
+.zones-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:44px}
+.zone-card{--acc:var(--c-ai);padding:24px;cursor:default}
+.zone-region{font:500 11px var(--font-mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.zone-name{font:600 18px/1.2 var(--font-title);margin-bottom:16px;letter-spacing:-.015em}
+.zone-avantage{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--c-free);font-weight:500;margin-bottom:6px}
+.zone-avantage::before{content:'✓';font-size:12px}
+.zone-tag{margin-top:16px;font:400 12px var(--font-mono);background:var(--b-ai-bg);color:var(--b-ai);padding:4px 11px;border-radius:6px;display:inline-block}
+
+/* Footer */
+.footer{background:var(--bg2);padding:72px 64px 36px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.footer-logo{font:700 21px var(--font-title);color:var(--text);margin-bottom:14px;letter-spacing:-.03em}
+.footer-logo .gold{color:var(--accent)}
+.footer-tagline{font-size:14px;color:var(--muted);line-height:1.65;max-width:280px}
+.footer-col-title{font:500 12px var(--font-mono);color:var(--text);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.footer-links{display:flex;flex-direction:column;gap:11px}
+.footer-link{font-size:14px;color:var(--muted);transition:color .2s;cursor:pointer}
+.footer-link:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.footer-copy,.footer-source{font:400 12px var(--font-mono);color:var(--muted)}
+.footer-source{text-align:right}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--surface);color:var(--text);font:500 13px var(--font-mono);padding:13px 20px;border-radius:10px;border:1px solid var(--accent);box-shadow:var(--sh-lg);display:flex;align-items:center;gap:10px;z-index:999;transition:transform .35s cubic-bezier(.34,1.56,.64,1);max-width:calc(100vw - 32px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+/* RESPONSIVE */
+@media (max-width:1280px){.hr-link span{display:none}.hr-link{padding:9px}}
+@media (max-width:1100px){
+  .nav{display:none}
+  .hero{grid-template-columns:1fr;padding:56px 32px 72px}
+  .hero-visual{justify-content:flex-start}
+  .features-grid{grid-template-columns:1fr;gap:36px}
+  .profiles-grid{grid-template-columns:1fr 1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .kpi-item:nth-child(2){border-right:none}.kpi-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .section,.features-section,.zones-section,.cta-section,.stats-section,.footer{padding-left:32px;padding-right:32px}
+}
+@media (max-width:768px){
+  .header{padding:0 16px}
+  .hr-link{display:none}
+  .btn-ghost,.btn-cta-header{padding:9px 12px}
+  .hero{padding:40px 20px 56px}
+  .hero-stats{width:100%}
+  .stat-item{padding:14px 16px;flex:1}
+  .section,.features-section,.zones-section,.cta-section,.stats-section,.footer{padding:64px 20px}
+  .profiles-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .footer-source{text-align:center}
+  .invest-scanner{padding:18px}
+}
+@media (max-width:440px){.btn-ghost:not(#nav-logout-btn){display:none}.stats-inner{grid-template-columns:1fr}.kpi-item{border-right:none!important;border-bottom:1px solid var(--line)}.kpi-item:last-child{border-bottom:none}}
+
+.profile-card,.zone-card,.kpi-item,.feature-item{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .profile-card,.zone-card,.kpi-item,.feature-item{opacity:1!important}
+}
+/* ═══ Smart-Invest.ia — correctif : hero sombre à texte blanc + en-tête clair ═══
+   À coller en DERNIER dans le <style> de landing.html (ou dans un fichier CSS chargé en dernier). */
+:root{ --hdr:#FFFFFF; /* en-tête : #FFFFFF = blanc · #FAF7F0 = beige clair */ --on-dark:#FFFFFF; --accent-on-dark:#8FAEFF; }
+
+/* 1 · En-tête (là où sont les tuiles de navigation) : fond clair, texte sombre */
+.header{background:var(--hdr)!important;border-bottom:1px solid #E2E6EE!important;box-shadow:0 1px 0 rgba(11,16,32,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.header a:not(.btn-primary):not(.btn-cta-header),.header button:not(.btn-primary):not(.btn-cta-header),.header .nav-item{color:#0B1020!important}
+.header .nav-item{background:transparent!important;border-color:transparent!important}
+.header .nav-item:hover{background:rgba(11,16,32,.06)!important}
+.header .logo span{color:var(--accent)!important}
+
+/* 2 · Hero : fond sombre, titre et texte en blanc */
+.hero{background:#0B1020!important;background-image:radial-gradient(900px 420px at 18% 0%,rgba(36,85,244,.28),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important;background-size:auto,56px 56px,56px 56px!important;border-bottom:0!important}
+.hero-title,.hero-title *:not(.gold){color:var(--on-dark)!important}
+.hero-title .gold{color:var(--accent-on-dark)!important}
+.hero-sub{color:var(--on-dark)!important;opacity:.9}
+.hero-badge{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.24)!important;color:var(--on-dark)!important}
+.hero .btn-secondary{color:var(--on-dark)!important;border-color:rgba(255,255,255,.45)!important}
+.hero .btn-secondary:hover{background:rgba(255,255,255,.1)!important;border-color:#fff!important}
+.hero-stats{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important}
+.stat-item{border-color:rgba(255,255,255,.18)!important}
+.stat-num{color:var(--on-dark)!important}.stat-num b{color:var(--accent-on-dark)!important}
+.stat-label{color:rgba(255,255,255,.75)!important}
+
+/* 3 · Bandeau « Commencez votre projet en moins de 5 minutes » : fond sombre, texte blanc */
+.cta-section{background:#0B1020!important;border-bottom:0!important}
+.cta-section .section-title{color:var(--on-dark)!important}
+.cta-section .section-sub{color:var(--on-dark)!important;opacity:.88}
+.cta-section .section-label{color:var(--accent-on-dark)!important}
+.cta-section .btn-secondary{color:var(--on-dark)!important;border-color:rgba(255,255,255,.45)!important}
+.cta-section .btn-secondary:hover{background:rgba(255,255,255,.1)!important;border-color:#fff!important}
+
+
+/* ═══ Tuiles en gris clair (navigation, fonctionnalités, profils, zones) ═══ */
+:root{--tile:#EEF0F4;--tile-hover:#E3E6EC;--tile-line:#DADFE8}
+.header .nav .nav-item,.header .hr-link{background:var(--tile)!important}
+.header .nav .nav-item:hover,.header .hr-link:hover{background:var(--tile-hover)!important}
+.header .nav .nav-item.is-active{background:#E3EAFF!important;color:var(--accent)!important}
+.feature-item,.profile-card,.zone-card{background:var(--tile)!important;border-color:var(--tile-line)!important;box-shadow:none!important}
+.feature-item:hover,.profile-card:hover,.zone-card:hover{background:var(--tile-hover)!important}
+.header .nav{gap:6px!important}
+.tool[aria-current="true"] .module-badge{background:rgba(255,255,255,.96)!important;color:#0B1020!important}
+/* ═══ En-tête : tient sur une ligne entre 1101 et 1560 px (6 tuiles de menu) ═══ */
+@media (max-width:1560px){
+  .header{padding:0 20px!important;gap:12px!important}
+  .header .nav{gap:3px!important}
+  .header .nav .nav-item{padding:7px 9px!important;font-size:13px!important}
+  .header-right{gap:6px!important}
+  .header .hr-link{padding:8px 10px!important;font-size:13px!important;gap:5px!important}
+  .header .btn-ghost,.header .btn-cta-header{padding:9px 12px!important;font-size:13px!important}
+  .logo{font-size:19px!important}
+}
+@media (max-width:1200px){ .header .nav .nav-item{padding:7px 6px!important;font-size:12.5px!important} .header{padding:0 14px!important} }
+@media (max-width:1400px){ .header .hr-link span{display:none} .header .hr-link{padding:9px!important} }
 </style>
-<link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
 
@@ -1223,28 +344,23 @@ img { opacity: .96; }
 
   <nav class="nav">
     <a href="#hero" class="nav-item">Diagnostic</a>
-    <a href="#features" class="nav-item">Assistant IA</a>
-    <a href="#poles" class="nav-item" onclick="showPole(1)">1 · Explorer</a>
-    <a href="#poles" class="nav-item" onclick="showPole(2)">2 · Structurer</a>
-    <a href="#poles" class="nav-item" onclick="showPole(3)">3 · Piloter</a>
-    <a href="#profils" class="nav-item">Mon profil</a>
+    <a href="#features" class="nav-item">Assistant de recherche</a>
+    <a href="business_analyse_projet.html" class="nav-item">Business analyse</a>
+    <a href="dossier.html" class="nav-item">Initier votre dossier</a>
+    <a href="#profils" class="nav-item">Profils</a>
     <a href="#zones" class="nav-item">Zones</a>
   </nav>
 
   <div class="header-right">
-    <a href="mondoscope.html" target="_blank" style="font-size:15px;font-weight:600;color:var(--smoke);text-decoration:none;padding:10px 20px;border:1px solid rgba(255,255,255,0.17);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#2455F4';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#566075';this.style.borderColor='rgba(0,0,0,.15)'">🌍 Global MondoScope</a>
-    <a href="abonnements.html" target="_blank" style="font-size:12px;color:var(--smoke);text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,0.17);border-radius:6px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#2455F4';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#566075';this.style.borderColor='rgba(0,0,0,.15)'">💳 Mon compte</a>
-
-    <!-- Visiteur non connecté -->
-    <span id="nav-anon" style="display:inline-flex;gap:10px;align-items:center">
-      <a href="login.html" style="font-size:13px;font-weight:600;color:var(--smoke);text-decoration:none;padding:8px 16px;border:1px solid rgba(255,255,255,0.17);border-radius:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.color='#2455F4';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#566075';this.style.borderColor='rgba(0,0,0,.15)'">Connexion</a>
-      <a href="sign_in_register.html" class="btn-cta-header" style="text-decoration:none;display:inline-flex;align-items:center">Essai gratuit →</a>
+    <a href="mondoscope.html" target="_blank" rel="noopener" class="hr-link" aria-label="Global MondoScope"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h16M10 2a12 12 0 010 16A12 12 0 0110 2z" stroke="currentColor" stroke-width="1.5"/></svg><span>Global MondoScope</span></a>
+    <a href="abonnements.html" target="_blank" rel="noopener" class="hr-link" aria-label="Mon compte"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h16" stroke="currentColor" stroke-width="1.5"/></svg><span>Mon compte</span></a>
+    <span id="nav-anon" class="nav-state">
+      <a href="login.html" class="btn-ghost">Connexion</a>
+      <a href="sign_in_register.html" class="btn-cta-header">Essai gratuit →</a>
     </span>
-
-    <!-- Utilisateur connecté (masqué par défaut, affiché par JS en fin de page) -->
-    <span id="nav-user" style="display:none;gap:10px;align-items:center">
-      <span id="nav-user-name" style="font-size:13px;font-weight:600;color:var(--ink);padding:8px 12px;background:var(--gold-pale);border-radius:8px;white-space:nowrap"></span>
-      <button id="nav-logout-btn" style="font-size:13px;font-weight:600;color:var(--smoke);background:none;border:1px solid rgba(255,255,255,0.17);border-radius:8px;padding:8px 16px;cursor:pointer;white-space:nowrap" onmouseover="this.style.color='#2455F4';this.style.borderColor='rgba(79,179,169,0.52)'" onmouseout="this.style.color='#566075';this.style.borderColor='rgba(0,0,0,.15)'">Déconnexion</button>
+    <span id="nav-user" class="nav-state" style="display:none">
+      <span id="nav-user-name" class="user-chip"></span>
+      <button id="nav-logout-btn" class="btn-ghost" type="button">Déconnexion</button>
     </span>
   </div>
 </header>
@@ -1257,32 +373,25 @@ img { opacity: .96; }
 
   <!-- Étoile de chérifat SVG décorative -->
   <svg class="hero-deco" width="600" height="600" viewBox="0 0 600 600" fill="none">
-    <polygon points="300,40 350,220 520,140 400,280 560,320 380,340 440,520 300,400 160,520 220,340 40,320 200,280 80,140 250,220" stroke="rgba(79,179,169,0.33)" stroke-width="2" fill="none"/>
-    <circle cx="300" cy="300" r="200" stroke="rgba(79,179,169,0.23)" stroke-width="1.5" fill="none"/>
-    <circle cx="300" cy="300" r="120" stroke="rgba(79,179,169,0.16)" stroke-width="1" fill="none"/>
+    <polygon points="300,40 350,220 520,140 400,280 560,320 380,340 440,520 300,400 160,520 220,340 40,320 200,280 80,140 250,220" stroke="rgba(36,85,244,0.25)" stroke-width="2" fill="none"/>
+    <circle cx="300" cy="300" r="200" stroke="rgba(36,85,244,0.18)" stroke-width="1.5" fill="none"/>
+    <circle cx="300" cy="300" r="120" stroke="rgba(36,85,244,0.12)" stroke-width="1" fill="none"/>
   </svg>
 
   <!-- Colonne gauche : texte -->
   <div class="hero-content">
-    <div class="hero-badge">
-      <div class="badge-dot"></div>
-      DIAGNOSTIC GRATUIT · 2 MINUTES
+    <div class="hero-badge"><div class="badge-dot"></div>DIAGNOSTIC GRATUIT · 2 MINUTES</div>
+    <h1 class="hero-title">Choisissez le bon régime fiscal <span class="gold">avant d'investir</span> un dirham.</h1>
+    <p class="hero-sub">De l'idée à l'exploitation, Smart-Invest.ia vous accompagne en trois pôles : explorer, structurer, piloter. 28 modules et un assistant de recherche spécialisé en droit des affaires marocain, pour décider avant d'engager le moindre capital.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#investScanner">Calculer mon score en 2 minutes <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn-secondary" href="dossier.html">Initier votre dossier →</a>
     </div>
-
-    <h1 class="hero-title">
-      <span class="ht-line"><span class="gold">Avant d'investir :</span> Comment optimiser votre projet,</span>
-      <span class="ht-line">choisir les bons régimes et les outils les plus adaptés ?</span>
-    </h1>
-
-    <p class="hero-sub">
-      De l'idée à l'exploitation, Smart-Invest.ia vous accompagne en trois pôles : explorer, structurer, piloter. 28 modules et un assistant IA expert en droit des affaires marocain, pour décider avant d'engager le moindre capital.
-    </p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="#investScanner">Calculer mon score en 2 minutes</a>
-      <a class="btn-secondary" href="#poles">Voir les 3 pôles</a>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">15<b>+</b></div><div class="stat-label">programmes d'aides identifiés</div></div>
+      <div class="stat-item"><div class="stat-num">296</div><div class="stat-label">articles du CGI 2026 indexés</div></div>
+      <div class="stat-item"><div class="stat-num">32</div><div class="stat-label">zones économiques cartographiées</div></div>
     </div>
-    <div class="hero-steps" aria-label="Les trois pôles"><a href="#poles" onclick="showPole(1)">1 Explorer</a>→<a href="#poles" onclick="showPole(2)">2 Structurer</a>→<a href="#poles" onclick="showPole(3)">3 Piloter</a></div>
-
   </div><!-- /.hero-content -->
 
   <!-- Colonne droite : Scanner de Maturité d'Investissement -->
@@ -1295,6 +404,7 @@ img { opacity: .96; }
           <button class="scanner-reset" onclick="resetScanner()" type="button">Réinitialiser</button>
         </div>
       </div>
+      <div class="scanner-progress" aria-hidden="true"><i id="scannerBar"></i></div>
       <div class="scanner-body" id="scannerQuestions">
         <div class="scanner-q" data-q="1">
           <div class="scanner-q-label">1. Où en est votre régime fiscal (CGI, Charte 2023, zone franche) ?</div>
@@ -1352,11 +462,7 @@ img { opacity: .96; }
   </div>
 
 </section>
-
-
-<!-- ══════════════════════════════════════════
-     FEATURES / DIFFÉRENCIATEURS
-══════════════════════════════════════════ -->
+<!-- FEATURES / DIFFÉRENCIATEURS -->
 <section class="features-section" id="features">
   <div class="section-label">Pourquoi Smart-Invest.ia</div>
   <h2 class="section-title">Tout ce que les sites officiels<br>ne vous donnent pas</h2>
@@ -1365,36 +471,29 @@ img { opacity: .96; }
 
     <!-- Visual : question réelle → réponse IA, intégrée dans ce panneau (voir script en fin de page) -->
     <div class="feature-visual">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--teal-ink);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🤖</div>
-        <span style="font-family:inherit;font-weight:700;font-size:14px;color:var(--gold)">Invest<span style="color:var(--gold-light)">Bot</span></span>
+      <div class="chat-head">
+        <span class="chat-name">Assistant de recherche</span>
+        <span class="chat-live">en ligne</span>
       </div>
-      <div id="landing-chat-status" style="font-size:11px;color:var(--smoke);min-height:14px"></div>
-      <div id="landing-chat-loading" style="display:none;align-items:center;gap:8px;font-size:12px;color:var(--smoke)">
-        <span style="width:14px;height:14px;border:2px solid rgba(255,255,255,0.13);border-top-color:var(--gold);border-radius:50%;animation:sia-spin-landing .7s linear infinite;flex-shrink:0"></span>
-        Recherche dans la base documentaire…
-      </div>
-      <style>@keyframes sia-spin-landing { to { transform: rotate(360deg); } }</style>
+      <div id="landing-chat-status" aria-live="polite"></div>
+      <div id="landing-chat-loading"><span class="spin"></span>Recherche dans la base documentaire…</div>
 
-      <div id="landing-chat-result" style="display:none;position:relative;z-index:2">
+      <div id="landing-chat-result" style="display:none">
         <div class="chat-label ai-label">Smart-Invest.IA</div>
         <div class="chat-bubble ai" id="landing-chat-answer"></div>
-        <div id="landing-chat-sources" style="font-size:11px;color:var(--smoke);margin-top:6px"></div>
-        <a id="landing-chat-action" href="#" style="display:none;margin-top:10px;padding:7px 14px;font-size:12px;font-weight:600;border-radius:6px;text-decoration:none;background:var(--ink);color:var(--gold-pale);border:1px solid var(--ink)"></a>
-        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" id="landing-chat-listen" style="padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:var(--ink);color:var(--gold-pale);border:none">🔊 Écouter la réponse</button>
-          <button type="button" id="landing-chat-stop" style="display:none;padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:var(--surface);color:#F28B7D;border:1px solid rgba(181,3,44,.3)">⏹ Arrêter</button>
-          <button type="button" id="landing-chat-reset" style="padding:6px 12px;font-size:11px;letter-spacing:.03em;border-radius:6px;cursor:pointer;background:var(--surface);color:var(--ink-soft);border:1px solid rgba(255,255,255,0.17)">↻ Nouvelle question</button>
+        <div id="landing-chat-sources"></div>
+        <a id="landing-chat-action" class="chat-action" href="#"></a>
+        <div class="chat-btns">
+          <button type="button" id="landing-chat-listen" class="btn-mini">🔊 Écouter la réponse</button>
+          <button type="button" id="landing-chat-stop" class="btn-mini stop" style="display:none">⏹ Arrêter</button>
+          <button type="button" id="landing-chat-reset" class="btn-mini">↻ Nouvelle question</button>
         </div>
       </div>
 
-      <form id="landing-chat-form" style="display:flex;gap:8px;align-items:center;position:relative;z-index:2;margin-top:16px" onsubmit="return false;">
-        <button type="button" id="landing-chat-mic" title="Dicter votre question" style="background:var(--gold-pale);color:var(--gold);border:1px solid rgba(79,179,169,0.33);border-radius:8px;width:38px;font-size:15px;cursor:pointer;flex-shrink:0">🎙️</button>
-        <input id="landing-chat-input" type="text" placeholder="Posez votre question…"
-          style="flex:1;border:1px solid rgba(79,179,169,0.33);border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;background:var(--surface);color:var(--ink);outline:none">
-        <button type="submit" id="landing-chat-send" style="border:none;border-radius:8px;background:var(--teal);color:var(--teal-ink);padding:9px 16px;font-size:12px;letter-spacing:.04em;cursor:pointer;white-space:nowrap">
-          Envoyer
-        </button>
+      <form id="landing-chat-form" class="chat-form" onsubmit="return false;">
+        <button type="button" id="landing-chat-mic" class="icon-btn" title="Dicter votre question" aria-label="Dicter votre question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg></button>
+        <input id="landing-chat-input" type="text" placeholder="Posez votre question…" aria-label="Votre question">
+        <button type="submit" id="landing-chat-send">Envoyer</button>
       </form>
     </div>
 
@@ -1402,8 +501,8 @@ img { opacity: .96; }
       <div class="feature-item">
         <div class="feature-num">01</div>
         <div class="feature-content">
-          <div class="feature-title">IA entraînée sur les textes officiels marocains</div>
-          <div class="feature-text">L'assistant est alimenté par le Code Général des Impôts 2026, les guides AMDIE, la Charte de l'Investissement 2022 — pas par des résumés génériques.</div>
+          <div class="feature-title">Base de données complète des textes légaux et réglementaires.</div>
+          <div class="feature-text">L'assistant est alimenté par le Code Général des Impôts 2024, les guides AMDIE, la Charte de l'Investissement 2022 — pas par des résumés génériques.</div>
         </div>
       </div>
       <div class="feature-item">
@@ -1416,15 +515,15 @@ img { opacity: .96; }
       <div class="feature-item">
         <div class="feature-num">03</div>
         <div class="feature-content">
-          <div class="feature-title">Matching automatique profil → aides</div>
+          <div class="feature-title">Matching automatique profil → subventions et primes.</div>
           <div class="feature-text">En 4 questions, identifiez les 15+ programmes CCG, Maroc PME, FDII et Fonds Hassan II pour lesquels vous êtes éligible.</div>
         </div>
       </div>
       <div class="feature-item">
         <div class="feature-num">04</div>
         <div class="feature-content">
-          <div class="feature-title">Données sécurisées, hébergées en Europe</div>
-          <div class="feature-text">Comptes et projets hébergés sur une infrastructure sécurisée en Europe, connexion chiffrée, accès réservé à votre compte. Les simulations ponctuelles restent dans votre navigateur.</div>
+          <div class="feature-title">Données sécurisées, cessions individuelles.</div>
+          <div class="feature-text">Comptes et projets hébergés sur une infrastructure sécurisée, connexion chiffrée, accès réservé à votre compte. Les simulations ponctuelles restent dans votre navigateur.</div>
         </div>
       </div>
     </div>
@@ -1438,13 +537,13 @@ img { opacity: .96; }
   <h2 class="section-title">Commencez votre projet<br>en moins de 5 minutes</h2>
   <p class="section-sub">Choisissez votre premier outil ou laissez l'assistant IA vous guider vers les bonnes ressources.</p>
   <div class="cta-btns">
-    <button class="btn-secondary" style="background:rgba(255,255,255,0.07);color:var(--ink-soft);border:1px solid rgba(255,255,255,0.13);" onclick="navigateTo('Etude_de_projets.html','Étude de projet')">
-      Initier votre étude de projet
+    <a class="btn-secondary" href="business_analyse_projet.html">
+      Initier la business analyse de votre projet
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
         <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-    </button>
-    <button class="btn-primary" onclick="location.href='contact.html'">
+    </a>
+    <button class="btn-primary" onclick="window.open('mailto:contact@Smart-Invest.ia')">
       Contacter l'équipe
     </button>
   </div>
@@ -1452,19 +551,6 @@ img { opacity: .96; }
 
 
 
-
-
-<!-- ══════════════════════════════════════════
-     MODULES HUB — Tuiles d'accès rapide
-══════════════════════════════════════════ -->
-<section class="poles-section" id="poles">
-  <div class="section-label" style="color:var(--gold);">Votre parcours · 3 pôles · 28 modules</div>
-  <h2 class="section-title">Un projet, trois pôles.<br>Tous les outils au bon moment.</h2>
-  <p class="section-sub">Choisissez l’étape où vous en êtes. Chaque pôle réunit les modules par ordre de pertinence : l’essentiel d’abord, le reste ensuite.</p>
-  <div class="pole-tabs" role="tablist" aria-label="Pôles du projet"><button class="pole-tab" role="tab" id="tab-1" aria-controls="pole-1" aria-selected="true" data-pole="1"><span class="pt-n">Pôle 1</span><b>Explorer</b><small>Cadrage et décision</small><span class="pt-c">13 outils</span></button><button class="pole-tab" role="tab" id="tab-2" aria-controls="pole-2" aria-selected="false" data-pole="2"><span class="pt-n">Pôle 2</span><b>Structurer</b><small>Montage et financement</small><span class="pt-c">9 outils</span></button><button class="pole-tab" role="tab" id="tab-3" aria-controls="pole-3" aria-selected="false" data-pole="3"><span class="pt-n">Pôle 3</span><b>Piloter</b><small>Lancement, suivi et contrôle</small><span class="pt-c">10 outils</span></button></div>
-  <div class="pole-panel" role="tabpanel" id="pole-1" aria-labelledby="tab-1"><h3 class="pole-q">Où investir, sous quel statut, à quel coût ?</h3><div class="pg-label"><span>Essentiel à cette étape</span><i></i></div><div class="pole-grid"><div class="module-card pc-core" data-cs="free" onclick="navigateTo('Etude_de_projets.html','Étude de projet')"><div class="module-name">Étude de projet</div><div class="module-desc">Point de départ : cadrez votre idée et orientez-vous vers les bons outils.</div><div class="pc-foot"><span class="module-badge badge-soon">Point d'entrée</span></div></div><div class="module-card pc-core" data-cs="free" onclick="navigateTo('simulateur_fiscal.html','Simulateur Fiscal IS/IR/TVA')"><div class="module-name">Simulateur Fiscal IS/IR/TVA</div><div class="module-desc">Barèmes CGI 2026 intégrés : IS, IR, TVA et cotisation minimale. Régimes ZAI et CFC pris en compte.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="free" onclick="navigateTo('zones_economiques.html','Carte Zones Économiques')"><div class="module-name">Carte Zones Économiques</div><div class="module-desc">ZAI, zones franches, CFC. Carte interactive, avantages fiscaux et contacts CRI des 12 régions.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="free" onclick="navigateTo('formes_juridiques.html','Choix Forme Juridique')"><div class="module-name">Choix Forme Juridique</div><div class="module-desc">Arbre de décision SARL / SA / SAS / Succursale / Auto-entrepreneur.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span><span class="also">Aussi utile à l’étape 2</span></div></div><div class="module-card pc-core" data-cs="free" onclick="navigateTo('couts_installation.html','Calculateur Coûts d\&#x27;Installation')"><div class="module-name">Calculateur Coûts d&#x27;Installation</div><div class="module-desc">SMIG, CNSS, énergie, eau, télécoms. Benchmark des 12 régions.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('gis_foncier.html','GIS Foncier ZAI')"><div class="module-name">GIS Foncier ZAI</div><div class="module-desc">Disponibilités, prix au m² et contacts CRI dans les 18 Zones d&#x27;Accélération Industrielle.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span><span class="also">Aussi utile à l’étape 2</span></div></div></div><div class="pg-label"><span>Pour aller plus loin</span><i></i></div><div class="pole-grid"><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('simulateur_tnb.html','Simulateur TNB 2025')"><div class="module-name">Simulateur TNB 2025</div><div class="module-desc">Taxe sur Terrains Non Bâtis : taux progressifs 2025 par zone d&#x27;équipement.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('regime_de_change.html','Régime de Change')"><div class="module-name">Régime de Change</div><div class="module-desc">Règles Office des Changes, rapatriement des dividendes, sanctions.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span><span class="also">Aussi utile à l’étape 2</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('systeme_bancaire.html','Système Bancaire Marocain')"><div class="module-name">Système Bancaire Marocain</div><div class="module-desc">Banques, crédit d&#x27;investissement et finance participative.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span><span class="also">Aussi utile à l’étape 2</span></div></div><div class="module-card pc-comp" data-cs="ai" onclick="navigateTo('code_des_impots.html','Index du Code des Impôts')"><div class="module-name">Index du Code des Impôts</div><div class="module-desc">296 articles CGI 2026 : recherche hybride alimentée par IA.</div><div class="pc-foot"><span class="module-badge badge-ai">IA</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('alertes-fiscales.html','Alertes Fiscales')"><div class="module-name">Alertes Fiscales</div><div class="module-desc">Mesures de la Loi de Finances, circulaires DGI, modifications du CGI.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span><span class="also">Aussi utile à l’étape 3</span></div></div><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('live_data_invest.html','Dashboard Macro &amp; Données Live')"><div class="module-name">Dashboard Macro &amp; Données Live</div><div class="module-desc">KPIs BAM/HCP/OMPIC, taux de change, flux IDE, comparateur de régions.</div><div class="pc-foot"><span class="module-badge badge-premium">Premium · 990 MAD/mois</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('mondoscope.html','Global MondoScope')"><div class="module-name">Global MondoScope</div><div class="module-desc">Veille mondiale pour situer votre projet dans son marché. Connexion requise.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div></div><div class="pole-next"><span>Vous savez où et comment investir ? Passez au montage du projet.</span><button class="btn-primary" type="button" onclick="showPole(2,true)">Passer au pôle 2 · Structurer</button></div></div><div class="pole-panel" role="tabpanel" id="pole-2" aria-labelledby="tab-2" hidden><h3 class="pole-q">Comment financer, structurer et sécuriser le projet ?</h3><div class="pg-label"><span>Essentiel à cette étape</span><i></i></div><div class="pole-grid"><div class="module-card pc-core" data-cs="free" onclick="navigateTo('primes_et_financements.html','Matching Aides &amp; Financements')"><div class="module-name">Matching Aides &amp; Financements</div><div class="module-desc">Profilage en 4 étapes parmi 15+ programmes CCG, Maroc PME, FDII, MDM Invest.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('charte_investissements.html','Charte Investissement &amp; Primes')"><div class="module-name">Charte Investissement &amp; Primes</div><div class="module-desc">Calculateur MIP Loi 03-22, primes emploi/genre/avenir, ROI, break-even.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('van_et_tri.html','Ingénierie Financière')"><div class="module-name">Ingénierie Financière</div><div class="module-desc">VAN, TRI, score de vigilance, stress test, masse salariale, subventions.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('doc-generator.html','Générateur de Documents')"><div class="module-name">Générateur de Documents</div><div class="module-desc">Lettres d&#x27;intention, NDA, statuts SARL/SA, dossiers CRI pré-remplis.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span><span class="also">Aussi utile à l’étape 3</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('architecture_de_projets.html','Architecture de Projets')"><div class="module-name">Architecture de Projets</div><div class="module-desc">Organigramme, WBS, jalons, dépendances et livrables. Export PDF.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span><span class="also">Aussi utile à l’étape 3</span></div></div></div><div class="pg-label"><span>Pour aller plus loin</span><i></i></div><div class="pole-grid"><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('reglementation_urbanisme.html','Réglementation Urbanisme')"><div class="module-name">Réglementation Urbanisme</div><div class="module-desc">Permis de construire, zonage, COS/CUS, procédures et pièces requises.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('acceptabilite_environnementale.html','Acceptabilité Environnementale')"><div class="module-name">Acceptabilité Environnementale</div><div class="module-desc">Évaluation EIE, conformité, scoring d&#x27;impact et mesures d&#x27;atténuation.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('scoring_esg_rse.html','Scoring ESG / RSE')"><div class="module-name">Scoring ESG / RSE</div><div class="module-desc">21 critères E/S/G, taxonomie verte UE, GRI, label CGEM.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('rapports_b2b.html','Rapports IA &amp; Accompagnement B2B')"><div class="module-name">Rapports IA &amp; Accompagnement B2B</div><div class="module-desc">Rapports sectoriels IA et accompagnement par les consultants Structura.</div><div class="pc-foot"><span class="module-badge badge-premium">Premium · 990 MAD/mois</span><span class="also">Aussi utile à l’étape 3</span></div></div></div><div class="pole-next"><span>Dossier solide et financé ? Lancez et pilotez.</span><button class="btn-primary" type="button" onclick="showPole(3,true)">Passer au pôle 3 · Piloter</button></div></div><div class="pole-panel" role="tabpanel" id="pole-3" aria-labelledby="tab-3" hidden><h3 class="pole-q">Comment tenir délais, budget et qualité ?</h3><div class="pg-label"><span>Essentiel à cette étape</span><i></i></div><div class="pole-grid"><div class="module-card pc-core" data-cs="free" onclick="navigateTo('guide_de_creation.html','Tracker Dossier CRI')"><div class="module-name">Tracker Dossier CRI</div><div class="module-desc">Les 10 étapes de création au CRI : documents, délais, coûts, progression.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('dashboard_projets.html','Dashboard Mon Projet')"><div class="module-name">Dashboard Mon Projet</div><div class="module-desc">Suivi de A à Z : budget, calendrier des échéances, contacts, export JSON.</div><div class="pc-foot"><span class="module-badge badge-premium">Premium · 990 MAD/mois</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('cockpit_management.html','Cockpit de Management')"><div class="module-name">Cockpit de Management</div><div class="module-desc">EVM, Gantt, PERT, risques P×I, burn rate, Stop/Go.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-core" data-cs="ai" onclick="navigateTo('agent_ia_conseil.html','InvestPilot, Agent IA')"><div class="module-name">InvestPilot, Agent IA</div><div class="module-desc">Orchestre 4 modules, génère le business plan, veille réglementaire.</div><div class="pc-foot"><span class="module-badge badge-ai">IA</span></div></div><div class="module-card pc-core" data-cs="premium" onclick="navigateTo('options_contractuelles.html','Sélecteur de Contrat')"><div class="module-name">Sélecteur de Contrat</div><div class="module-desc">5 curseurs de risque : Forfait, T&amp;M, CPIF ou prix unitaire.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span><span class="also">Aussi utile à l’étape 2</span></div></div></div><div class="pg-label"><span>Pour aller plus loin</span><i></i></div><div class="pole-grid"><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('lean_six_sigma_tools.html','Lean Six Sigma')"><div class="module-name">Lean Six Sigma</div><div class="module-desc">AMDEC, SIPOC, Pareto, Ishikawa, DMAIC : 7 outils qualité.</div><div class="pc-foot"><span class="module-badge badge-pro">Pro · 500 MAD/mois</span></div></div><div class="module-card pc-comp" data-cs="premium" onclick="navigateTo('parcours_communaute.html','Parcours Guidés &amp; Communauté')"><div class="module-name">Parcours Guidés &amp; Communauté</div><div class="module-desc">8 parcours sectoriels, espace communauté, newsletter IA.</div><div class="pc-foot"><span class="module-badge badge-premium">Premium · 990 MAD/mois</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('abonnements.html','Gestion Abonnements &amp; Accès')"><div class="module-name">Gestion Abonnements &amp; Accès</div><div class="module-desc">Votre compte, vos accès et votre plan.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('pricing.html','Tarifs &amp; Plans')"><div class="module-name">Tarifs &amp; Plans</div><div class="module-desc">Gratuit, Pro 500 MAD/mois, Premium 990 MAD/mois. Annuel : 2 mois offerts.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div><div class="module-card pc-comp" data-cs="free" onclick="navigateTo('mapping_portal.html','Portail — Tous les modules')"><div class="module-name">Portail — Tous les modules</div><div class="module-desc">Vue d&#x27;ensemble et accès à l&#x27;ensemble des modules.</div><div class="pc-foot"><span class="module-badge badge-free">Gratuit</span></div></div></div></div>
-  <p class="pole-legend">Vert : gratuit · Teal : Pro et assistants IA · Ocre : Premium. Les modules marqués « aussi utile à l’étape » servent à plusieurs moments du projet.</p>
-</section>
 
 <!-- Toast notification -->
 <div class="toast" id="toast">
@@ -1476,47 +562,153 @@ img { opacity: .96; }
 
 
 
-
 <!-- ══════════════════════════════════════════
-     JE SUIS… — parcours personnalisé par profil
+     PROFILS — Qui êtes-vous ?
 ══════════════════════════════════════════ -->
-<section class="persona-section" id="profils">
-  <div class="persona-head">
-    <div class="section-label" style="color:var(--teal)">Votre situation · votre parcours</div>
-    <h2 class="section-title">Dites-nous qui vous êtes.<br>On vous montre par où commencer.</h2>
-    <p class="section-sub">Un investisseur étranger, un MRE et un dirigeant de PME ne se posent pas les mêmes questions. Choisissez votre profil : la plateforme vous propose le bon parcours.</p>
-  </div>
+<section class="section" id="profils">
+  <div class="section-label">Votre profil</div>
+  <h2 class="section-title">Une plateforme conçue<br>pour trois profils d'investisseurs</h2>
+  <p class="section-sub">Des parcours différents, des besoins différents. Smart-Invest.ia s'adapte à votre situation.</p>
 
-  <div class="persona-switch" role="tablist" aria-label="Votre profil">
-    <button class="persona-btn" role="tab" id="pb-ide" data-p="ide" aria-selected="true" aria-controls="persona-panel">
-      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#B97309" stroke-width="1.6"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#B97309" stroke-width="1.6"/></svg></span>
-      <span><span class="pk">Je suis</span><b>Investisseur étranger</b></span>
-    </button>
-    <button class="persona-btn" role="tab" id="pb-mre" data-p="mre" aria-selected="false" aria-controls="persona-panel">
-      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#B97309" stroke-width="1.6"/><path d="M9 22V12h6v10" stroke="#B97309" stroke-width="1.6"/></svg></span>
-      <span><span class="pk">Je suis</span><b>Marocain du monde (MRE)</b></span>
-    </button>
-    <button class="persona-btn" role="tab" id="pb-pme" data-p="pme" aria-selected="false" aria-controls="persona-panel">
-      <span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="#B97309" stroke-width="1.6"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4" stroke="#B97309" stroke-width="1.6"/></svg></span>
-      <span><span class="pk">Je dirige</span><b>Une TPE / PME marocaine</b></span>
-    </button>
-  </div>
+  <div class="profiles-grid">
 
-  <div id="persona-panel" class="persona-panel" role="tabpanel" aria-live="polite"></div>
+    <!-- IDE -->
+    <div class="profile-card" role="link" tabindex="0" onclick="window.location.href='dossier.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='dossier.html'}">
+      <div class="profile-arrow">→</div>
+      <div class="profile-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="#2455F4" stroke-width="1.5"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#2455F4" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="profile-type">Investisseur étranger</div>
+      <div class="profile-name">IDE — Investissement Direct Étranger</div>
+      <div class="profile-desc">Multinationale ou entrepreneur étranger souhaitant s'implanter au Maroc. Accès aux ZAI, avantages FDII, guide de création de filiale.</div>
+      <div class="profile-tags">
+        <span class="ptag">IS 0% → ZAI</span>
+        <span class="ptag">Charte Investissement</span>
+        <span class="ptag">Transfert de dividendes</span>
+      </div>
+    </div>
+
+    <!-- MRE -->
+    <div class="profile-card" role="link" tabindex="0" onclick="window.location.href='dossier.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='dossier.html'}">
+      <div class="profile-arrow">→</div>
+      <div class="profile-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#2455F4" stroke-width="1.5"/>
+          <path d="M9 22V12h6v10" stroke="#2455F4" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="profile-type">Marocain Résidant à l'Étranger</div>
+      <div class="profile-name">MRE — Diaspora Investisseur</div>
+      <div class="profile-desc">Marocain établi en Europe, Amérique ou Golfe voulant investir au pays. Programme MDM Invest, avantages spécifiques sur les transferts.</div>
+      <div class="profile-tags">
+        <span class="ptag">MDM Invest</span>
+        <span class="ptag">Transfert devises</span>
+        <span class="ptag">Compte MAD convertible</span>
+      </div>
+    </div>
+
+    <!-- PME Marocaine -->
+    <div class="profile-card" role="link" tabindex="0" onclick="window.location.href='dossier.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='dossier.html'}">
+      <div class="profile-arrow">→</div>
+      <div class="profile-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="7" width="20" height="14" rx="2" stroke="#2455F4" stroke-width="1.5"/>
+          <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4" stroke="#2455F4" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="profile-type">Entreprise Marocaine</div>
+      <div class="profile-name">TPE/PME — Croissance & Modernisation</div>
+      <div class="profile-desc">Entreprise marocaine en création ou extension cherchant des aides CCG, Maroc PME, subventions FDII et garanties bancaires.</div>
+      <div class="profile-tags">
+        <span class="ptag">CCG</span>
+        <span class="ptag">Imtiaz / Istitmar</span>
+        <span class="ptag">Maroc PME</span>
+      </div>
+    </div>
+
+  </div>
 </section>
 
+
 <!-- ══════════════════════════════════════════
-     ZONES — outil « Quel est votre secteur d’activité ? »
+     CHIFFRES CLÉS
 ══════════════════════════════════════════ -->
-<section class="zfind-section" id="zones">
-  <div class="section-label" style="color:var(--teal)">Implantation</div>
-  <h2 class="section-title">Quel est votre secteur d’activité ?</h2>
-  <p class="section-sub">Sélectionnez votre activité, puis ouvrez la fiche pratique d’une zone : chiffres clés, aménageur, entreprises de référence, accès, points de vigilance et sources.</p>
-  <div class="zf-chips" role="group" aria-label="Filtrer par secteur" id="zf-chips"></div>
-  <p class="zf-count" id="zf-count"></p>
-  <div class="zf-grid" id="zf-grid"></div>
-  <div class="zf-fiche" id="zf-fiche" hidden aria-live="polite"></div>
-  <div class="zf-foot"><span>Le régime fiscal de chaque zone est calculé à jour dans le simulateur (barèmes CGI 2026), et non affiché en dur ici.</span><button class="btn-primary" type="button" onclick="navigateTo('zones_economiques.html','Carte Zones Économiques')">Ouvrir la carte de toutes les zones</button></div>
+<section class="stats-section">
+  <div class="stats-inner">
+    <div class="kpi-item">
+      <div class="kpi-num">15<span>+</span></div>
+      <div class="kpi-label">Programmes d'aides identifiés automatiquement</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">0<span>%</span></div>
+      <div class="kpi-label">IS pendant 5 ans en Zone d'Accélération Industrielle</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">72<span>h</span></div>
+      <div class="kpi-label">Délai de création d'entreprise au Centre Régional d'Investissement</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">30<span>%</span></div>
+      <div class="kpi-label">Prime d'investissement Istitmar (TPE, plafond 2M MAD)</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULES
+══════════════════════════════════════════ -->
+
+
+
+<!-- ══════════════════════════════════════════
+
+
+<!-- ══════════════════════════════════════════
+     ZONES ÉCONOMIQUES PREVIEW
+══════════════════════════════════════════ -->
+<section class="zones-section" id="zones">
+  <div class="section-label">Zones économiques</div>
+  <h2 class="section-title">32 zones pour maximiser<br>vos avantages fiscaux</h2>
+  <p class="section-sub">Zones d'Accélération Industrielle, zones franches, parcs industriels. Choisissez selon votre secteur.</p>
+
+  <div class="zones-grid">
+    <div class="zone-card">
+      <div class="zone-region">Tanger-Tétouan-Al Hoceïma</div>
+      <div class="zone-name">ZAI Tanger — Meloussa</div>
+      <div class="zone-avantage">IS 0% pendant 5 ans</div>
+      <div class="zone-avantage">Suspension droits de douane</div>
+      <div class="zone-avantage">Liberté de rapatriement</div>
+      <div class="zone-tag">Automobile · Aéro · Textile</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-region">Casablanca-Settat</div>
+      <div class="zone-name">Casablanca Finance City</div>
+      <div class="zone-avantage">IS 15% sur bénéfices étrangers</div>
+      <div class="zone-avantage">IR 20% plafonné</div>
+      <div class="zone-avantage">Accès marchés africains</div>
+      <div class="zone-tag">Finance · Services · Holding</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-region">Rabat-Salé-Kénitra</div>
+      <div class="zone-name">ZAI Kénitra Atlantic Free Zone</div>
+      <div class="zone-avantage">IS 0% → 5 ans</div>
+      <div class="zone-avantage">Exo totale TVA à l'import</div>
+      <div class="zone-avantage">Terrain à coût préférentiel</div>
+      <div class="zone-tag">Automobile · PSA · Équipements</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-region">Casablanca-Settat</div>
+      <div class="zone-name">Zone Industrielle Settat</div>
+      <div class="zone-avantage">Coûts fonciers bas</div>
+      <div class="zone-avantage">Proxim. Casablanca (60 km)</div>
+      <div class="zone-avantage">Agroalimentaire prioritaire</div>
+      <div class="zone-tag">Agro · Logistique · Chimie</div>
+    </div>
+  </div>
 </section>
 
 <!-- ══════════════════════════════════════════
@@ -1531,7 +723,7 @@ img { opacity: .96; }
     <div>
       <div class="footer-col-title">Modules</div>
       <div class="footer-links">
-        <div class="footer-link">Assistant IA</div>
+        <div class="footer-link">Assistant de recherche</div>
         <div class="footer-link">Simulateur Fiscal</div>
         <div class="footer-link">Aides & Financements</div>
         <div class="footer-link">Zones Économiques</div>
@@ -1552,8 +744,8 @@ img { opacity: .96; }
       <div class="footer-links">
         <div class="footer-link">President</div>
         <div class="footer-link">Siège social</div>
-        <a class="footer-link" href="mailto:managersdumonde@gmail.com">Email</a>
-        <a class="footer-link" href="contact.html">Contactez-nous</a>
+        <div class="footer-link">Email</div>
+        <div class="footer-link">Contactez nous</div>
       </div>
     </div>
   </div>
@@ -1646,9 +838,6 @@ function showToast(msg) {
 }
 
 // Scroll to modules
-function scrollToModules() {
-  document.getElementById('hub').scrollIntoView({ behavior: 'smooth' });
-}
 
 // Sélecteur de langue (UI only — i18n à implémenter)
 function setLang(lang) {
@@ -1664,14 +853,14 @@ function setLang(lang) {
 const header = document.getElementById('mainHeader');
 window.addEventListener('scroll', () => {
   if (window.scrollY > 60) {
-    header.style.borderBottomColor = 'rgba(79,179,169,0.33)';
+    header.style.borderBottomColor = 'rgba(36,85,244,0.25)';
   } else {
-    header.style.borderBottomColor = 'rgba(79,179,169,0.20)';
+    header.style.borderBottomColor = 'rgba(36,85,244,0.15)';
   }
 });
 
 // Animation au scroll — Intersection Observer
-const animTargets = document.querySelectorAll('.profile-card, .module-card, .zone-card, .kpi-item, .feature-item');
+const animTargets = document.querySelectorAll('.profile-card, .zone-card, .kpi-item, .feature-item');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry, idx) => {
     if (entry.isIntersecting) {
@@ -1701,7 +890,7 @@ const kpiObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       const nums = entry.target.querySelectorAll('.kpi-num');
-      nums[0] && animateCounter(nums[0].firstChild || nums[0], 15, '+');
+      [15, 0, 72, 30].forEach((t, i) => nums[i] && nums[i].firstChild && animateCounter(nums[i].firstChild, t, ''));
       kpiObserver.unobserve(entry.target);
     }
   });
@@ -1873,9 +1062,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
     var isContact = action.type === 'contact';
     actionEl.textContent = (isContact ? '✉ ' : '→ ') + action.label;
     actionEl.href = action.url;
-    actionEl.style.background = isContact ? 'var(--surface2)' : 'var(--teal)';
-    actionEl.style.color = isContact ? 'var(--ink)' : 'var(--teal-ink)';
-    actionEl.style.borderColor = isContact ? 'var(--gold)' : 'var(--ink)';
+    actionEl.className = 'chat-action' + (isContact ? ' contact' : '');
     actionEl.style.display = 'inline-block';
   }
   var listenBtn = document.getElementById('landing-chat-listen');
@@ -1961,8 +1148,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
     };
     recognition.onend = function () {
       listening = false;
-      micBtn.style.background = 'var(--gold-pale)';
-      micBtn.style.color = 'var(--gold)';
+      micBtn.classList.remove('on');
     };
     recognition.onerror = function () {
       listening = false;
@@ -1972,8 +1158,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
     micBtn.addEventListener('click', function () {
       if (listening) { recognition.stop(); return; }
       listening = true;
-      micBtn.style.background = 'var(--gold)';
-      micBtn.style.color = 'var(--teal-ink)';
+      micBtn.classList.add('on');
       status.textContent = 'Je vous écoute…';
       recognition.start();
     });
@@ -1996,7 +1181,7 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
       if (!token) {
         aBubble.innerHTML = 'Connectez-vous pour utiliser l\'assistant IA. ' +
           '<a href="login.html?redirect=' + encodeURIComponent(window.location.pathname) + '" ' +
-          'style="color:#B97309;font-weight:600;text-decoration:none;">Se connecter →</a>';
+          'style="color:#2455F4;font-weight:600;text-decoration:none;">Se connecter →</a>';
         result.style.display = 'block';
         return;
       }
@@ -2035,196 +1220,32 @@ console.log('[Smart-Invest.ia] ✓ Scénario 3 : PME marocaine → voir Imtiaz/I
   });
 })();
 </script>
-<script>
-function showPole(n, scroll){
-  document.querySelectorAll('.pole-tab').forEach(function(t){t.setAttribute('aria-selected', String(+t.dataset.pole===n));});
-  document.querySelectorAll('.pole-panel').forEach(function(p){p.hidden = (p.id !== 'pole-'+n);});
-  if(scroll){document.getElementById('poles').scrollIntoView({behavior:'smooth'});}
-}
-document.querySelectorAll('.pole-tab').forEach(function(t){t.addEventListener('click',function(){showPole(+t.dataset.pole);});});
-</script>
 
 <script>
-/* ── Volet « Je suis… » ── */
-(function(){
-var P={
- ide:{promise:'Votre filiale au Maroc, <em>du choix de la zone au dossier CRI</em>.',
-  pain:'Quelle région, quel statut, quel coût réel, et comment rapatrier vos bénéfices ? Vous obtenez des réponses chiffrées avant d’engager un cabinet.',
-  ben:['Comparez zones et régimes avant de signer quoi que ce soit','Connaissez votre coût d’installation réel, région par région','Sachez comment rapatrier dividendes et capital, règles de l’Office des Changes à l’appui'],
-  path:[['Carte des zones','Où s’implanter','zones_economiques.html','Carte Zones Économiques'],['Coûts d’installation','Combien ça coûte','couts_installation.html','Calculateur Coûts d’Installation'],['Forme juridique','SARL, SA, succursale','formes_juridiques.html','Choix Forme Juridique']],
-  cta:['Démarrer mon parcours investisseur','zones_economiques.html','Carte Zones Économiques'],
-  cas:{t:'Équipementier européen, projet d’usine de 25 M MAD',s:['Trois zones présélectionnées selon le secteur et la logistique','Coûts salariaux et énergie comparés sur ces trois régions','Forme juridique et schéma de rapatriement arrêtés','Dossier CRI préparé et suivi étape par étape'],r:'Un dossier de décision prêt <b>avant</b> le premier rendez-vous au CRI.'},
-  kpi:[['12','régions comparées sur les coûts'],['18','ZAI cartographiées (foncier)'],['10','étapes CRI suivies']]},
- mre:{promise:'Investir au pays, <em>sans être sur place</em>.',
-  pain:'Transférer vos fonds dans les règles, trouver les programmes ouverts aux MRE et suivre votre dossier à distance : tout est réuni au même endroit.',
-  ben:['Transférez et rapatriez vos fonds en respectant la réglementation des changes','Identifiez les programmes d’aide accessibles aux MRE','Suivez la création de votre société à distance, étape par étape'],
-  path:[['Régime de change','Transférer, rapatrier','regime_de_change.html','Régime de Change'],['Aides & financements','Programmes MRE','primes_et_financements.html','Matching Aides & Financements'],['Tracker CRI','Créer à distance','guide_de_creation.html','Tracker Dossier CRI']],
-  cta:['Démarrer mon parcours MRE','regime_de_change.html','Régime de Change'],
-  cas:{t:'Ingénieure installée à Lyon, projet de gîte rural près d’Ifrane',s:['Montage du transfert de fonds et compte adapté','Programmes d’aide éligibles identifiés en 4 questions','Forme juridique choisie, statuts générés','Création suivie à distance jusqu’à l’immatriculation'],r:'Un projet monté <b>depuis l’étranger</b>, sans aller-retour inutile.'},
-  kpi:[['15+','programmes d’aide analysés'],['4','questions pour le matching'],['100%','suivi en ligne']]},
- pme:{promise:'Les aides auxquelles vous avez droit, <em>trouvées en 4 questions</em>.',
-  pain:'CCG, Maroc PME, Charte de l’investissement : les dispositifs existent, encore faut-il savoir lesquels vous concernent et monter un dossier qui convainc la banque.',
-  ben:['Repérez les programmes CCG, Maroc PME et Charte compatibles avec votre projet','Chiffrez VAN, TRI et primes avant d’aller voir votre banquier','Produisez un dossier de financement structuré et argumenté'],
-  path:[['Simulez vos primes','Vos programmes','primes_et_financements.html','Matching Aides & Financements'],['Charte & primes','Montant estimé','charte_investissements.html','Charte Investissement & Primes'],['Ingénierie financière','VAN, TRI, stress test','van_et_tri.html','Ingénierie Financière']],
-  cta:['Démarrer mon parcours PME','primes_et_financements.html','Matching Aides & Financements'],
-  cas:{t:'Atelier de confection à Fès, extension de 4 M MAD',s:['Programmes de garantie et d’appui éligibles identifiés','Primes de la Charte estimées selon emplois et région','Plan de financement testé en scénarios pessimiste et optimiste','Dossier bancaire structuré généré'],r:'Un dossier <b>bancable</b> plutôt qu’une demande de crédit à l’aveugle.'},
-  kpi:[['15+','programmes passés au crible'],['4','questions, 2 minutes'],['296','articles CGI indexés']]}
-};
-var panel=document.getElementById('persona-panel'),btns=document.querySelectorAll('.persona-btn');
-function esc(t){return String(t).replace(/'/g,"\\'")}
-function render(k){var d=P[k];
- btns.forEach(function(b){b.setAttribute('aria-selected',b.dataset.p===k)});
- var h='<div class="pp-main"><h3 class="pp-promise">'+d.promise+'</h3><p class="pp-pain">'+d.pain+'</p><ul class="pp-benefits">'+d.ben.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'
-  +'<p class="pp-path-label">Votre parcours conseillé</p><div class="pp-path">'+d.path.map(function(s){return '<button type="button" class="pp-step" onclick="navigateTo(\''+s[2]+'\',\''+esc(s[3])+'\')">'+s[0]+'<small>'+s[1]+'</small></button>'}).join('')+'</div>'
-  +'<div class="pp-ctas"><button class="btn-primary" type="button" onclick="navigateTo(\''+d.cta[1]+'\',\''+esc(d.cta[2])+'\')">'+d.cta[0]+' →</button><a class="btn-ghost" href="#hero">Faire d’abord le diagnostic (2 min)</a></div></div>'
-  +'<div class="pp-side"><div class="pp-case"><div class="ck">Cas type · exemple illustratif</div><h4>'+d.cas.t+'</h4><ol>'+d.cas.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="cr">'+d.cas.r+'</div></div>'
-  +'<div class="pp-kpis">'+d.kpi.map(function(x){return '<div class="pp-kpi"><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>'}).join('')+'</div>'
-  +'<p class="pp-note">Les chiffres ci-dessus décrivent la couverture de la plateforme. Les cas types sont illustratifs et ne constituent pas un résultat garanti.</p></div>';
- panel.innerHTML=h;}
-btns.forEach(function(b,i){b.addEventListener('click',function(){render(b.dataset.p)});
- b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+(e.key==='ArrowRight'?1:btns.length-1))%btns.length;btns[n].focus();render(btns[n].dataset.p)}})});
-render('ide');
-
-/* ── Zones par secteur ── */
-var S=['Tous','Automobile','Aéronautique','Agroalimentaire','Textile','Logistique','Services & finance','Offshoring & tech'];
-var Z=[
- {id:'tmz',n:'Plateforme industrielle Tanger Med',r:'Tanger-Tétouan-Al Hoceïma',t:['zai','ZAI'],s:['Automobile','Logistique','Textile','Aéronautique'],
-  w:['Plus de 1 400 entreprises sur environ 3 000 ha','Plus de 10 secteurs, de l’automobile à l’agroalimentaire','Adossée au complexe portuaire Tanger Med'],
-  pitch:'Le premier écosystème industriel exportateur du Maroc, intégré au port Tanger Med.',
-  kpi:[['~3 000 ha','empreinte développée'],['1 400+','entreprises installées'],['~130 000','emplois créés'],['174 MMDH','volume d’affaires 2024']],
-  id_:['Aménageur et gestionnaire : Tanger Med Zones, filiale du groupe Tanger Med','Plusieurs zones d’activités spécialisées, dont Tanger Free Zone, Tanger Automotive City et Tetouan Park'],
-  eco:['Secteurs : automobile, aéronautique, textile, santé, agroalimentaire, électronique, énergies…','Références citées par la presse : ZF, Mubea, Dachser, SFC Solutions, TI'],
-  acc:['Liaison directe avec le port Tanger Med (conteneurs et ro-ro)','Façade du détroit de Gibraltar, à proximité immédiate de l’Europe'],
-  pourqui:'Industriels exportateurs, équipementiers automobiles, logisticiens à flux Europe-Afrique.',
-  vig:'Forte concurrence pour les talents : les salaires en zone franche sont souvent supérieurs à ceux hors zone. Prévoir la disponibilité foncière selon la zone visée.',
-  src:[['TelQuel — Pôle industriel Tanger Med, 174 MMDH en 2024 (mars 2025)','https://telquel.ma/instant-t/2025/03/03/pole-industriel-du-groupe-tanger-med-174-mmdh-de-volume-daffaires-genere-en-2024_1920402/'],['La Vie Éco — acteurs installés (ZF, Mubea)','https://www.lavieeco.com/?p=398012'],['Jobsquare — travailler en zone franche (2026)','https://www.jobsquare.ma/blog/travailler-zone-franche-maroc/']]},
- {id:'tac',n:'Tanger Automotive City',r:'Tanger-Tétouan-Al Hoceïma',t:['zai','ZAI'],s:['Automobile'],
-  w:['Zone dédiée aux équipementiers automobiles','À environ 5 km de l’usine Renault de Melloussa','Superficie portée à 1 185 ha (décret 2024)'],
-  pitch:'La zone franche automobile née pour accueillir les fournisseurs de Renault Melloussa, devenue une plateforme d’export.',
-  kpi:[['1 185 ha','superficie autorisée (2024)'],['~5 km','de l’usine Renault Melloussa'],['70+','lots livrés (extension)'],['2012','création']],
-  id_:['Développée par Tanger Med Zones','Superficie passée de 517 ha à 1 185 ha par décret adopté en septembre 2024'],
-  eco:['Créée pour rapprocher les sous-traitants de l’usine Renault de Melloussa','Les équipementiers y produisent aussi pour leurs propres exportations'],
-  acc:['Usine Renault à environ 30 km des terminaux Tanger Med','Extension récente de 140 ha, dont 105 ha livrés, avec plus de 70 lots aménagés'],
-  pourqui:'Équipementiers automobiles de rang 1 à 3, fournisseurs des constructeurs installés au Maroc.',
-  vig:'Vocation strictement automobile : vérifiez l’éligibilité de votre activité auprès de l’aménageur.',
-  src:[['Challenge — extension de TAC à 1 185 ha (sept. 2024)','https://challenge.ma/le-gouvernement-approuve-un-important-agrandissement-de-tanger-automotive-city-286682'],['Tanger Med — nouvelle étape d’extension de TAC','https://www.tangermed.ma/en/a-new-step-in-the-expansion-of-tanger-automotive-city/'],['Automotive Logistics — origine de TAC','https://www.automotivelogistics.media/ports-and-processors/tangible-progress-morocco-boosts-automotive-production-and-logistics/191193']]},
- {id:'afz',n:'Atlantic Free Zone — Kénitra',r:'Rabat-Salé-Kénitra',t:['zai','ZAI'],s:['Automobile','Logistique'],
-  w:['Deuxième pôle automobile du Maroc, autour de Stellantis','Aménagée par MedZ (groupe CDG)','Entre Rabat et Tanger, reliée au rail'],
-  pitch:'Le pôle automobile du centre-atlantique, structuré autour de l’usine Stellantis (ex-PSA) et de ses fournisseurs.',
-  kpi:[['345 ha','superficie initiale, étendue depuis'],['+96 ha','dédiés aux fournisseurs PSA (2020)'],['1 350','emplois chez Dicastal seul'],['50 min','Kénitra–Tanger en TGV']],
-  id_:['Aménageur : MedZ, filiale de la CDG','Située à une dizaine de kilomètres de Kénitra (commune d’Amer Saflia)'],
-  eco:['Écosystème Stellantis et équipementiers','Références : Dicastal (jantes aluminium), Nexteer, Yazaki'],
-  acc:['Reliée directement au réseau ferroviaire','TGV : environ 50 minutes entre Kénitra et Tanger'],
-  pourqui:'Équipementiers automobiles, métallurgie, plasturgie, câblage.',
-  vig:'Plusieurs extensions successives témoignent d’une forte demande : anticipez la réservation foncière.',
-  src:[['Le360 — extension de 96 ha pour les fournisseurs PSA (déc. 2020)','https://fr.le360.ma/economie/le-complexe-psa-se-developpe-a-latlantic-free-zone-de-kenitra-228960/'],['SNRT News — l’exemple Dicastal (2022)','https://snrtnews.com/fr/article/investissement-latlantic-freezone-de-kenitra-comme-exemple'],['L’Économiste — dossier Kénitra (nov. 2021)','https://redac.leconomiste.com/sites/default/files/eco7/public/dossier_kenitra_2021.pdf']]},
- {id:'mid',n:'Midparc — Nouaceur',r:'Casablanca-Settat',t:['zai','ZAI'],s:['Aéronautique','Logistique'],
-  w:['Zone dédiée à l’aéronautique, au spatial et à la défense','À proximité de l’aéroport Mohammed V','Institut des métiers de l’aéronautique sur place'],
-  pitch:'La plateforme aéronautique de référence, au cœur du premier cluster aérospatial du Maroc.',
-  kpi:[['~128 ha','superficie'],['2013','inauguration'],['142','entreprises aéro au Maroc'],['20 000+','emplois du secteur']],
-  id_:['Aménagement par MedZ (groupe CDG)','Inaugurée en septembre 2013, en extension de la zone aéronautique Aéropôle'],
-  eco:['Aéronautique, spatial, défense, sécurité et industries technologiques','Références : Bombardier (premier client), Safran, Trelleborg, Shimco, Eaton'],
-  acc:['Proximité immédiate de l’aéroport Mohammed V et accès au port de Casablanca','Institut des métiers de l’aéronautique (IMA) à Nouaceur'],
-  pourqui:'Sous-traitants aéronautiques, MRO (maintenance), électronique embarquée.',
-  vig:'Le chiffre de 142 entreprises et 20 000 emplois concerne tout le secteur aéronautique marocain, pas uniquement Midparc.',
-  src:[['Infomédiaire — visite du pôle aéronautique de Nouaceur','https://www.infomediaire.net/?p=132557'],['Challenge — Safran s’installe au Midparc','https://www.challenge.ma/safran-sinstalle-au-midparc-pour-developper-un-nouvel-atelier-de-maintenance-aeronautique-290403'],['Médias24 — inauguration de Midparc (2013)','https://medias24.com/2013/10/01/le-roi-inaugure-midparc-et-lance-les-travaux-de-construction-de-lusine-bombardier-maroc/']]},
- {id:'cfc',n:'Casablanca Finance City',r:'Casablanca-Settat',t:['cfc','Statut CFC'],s:['Services & finance'],
-  w:['Place financière tournée vers l’Afrique','Statut accordé sur critères d’éligibilité','Régime fiscal réformé depuis 2020'],
-  pitch:'Un statut, plus qu’une zone : il s’adresse aux sièges régionaux et aux services financiers opérant vers l’Afrique.',
-  kpi:[['2010','création (loi 44-10)'],['220–300','entreprises membres selon les sources'],['~50','pays africains couverts'],['500','objectif de membres, visé pour 2030']],
-  id_:['Statut CFC encadré par la loi 44-10, modifiée par la loi 68-12','Piloté par Casablanca Finance City Authority (CFCA)'],
-  eco:['Membres cités : AIG, Allianz, Bank of China, BNP Paribas, Lloyd’s, Thomson Reuters','Environ 7 000 emplois créés en 2025 par les entreprises labellisées'],
-  acc:['Quartier d’affaires de Casablanca-Anfa','Service d’accompagnement au recrutement d’expatriés'],
-  pourqui:'Banques, assureurs, gestionnaires d’actifs, sièges régionaux, prestataires de services professionnels.',
-  vig:'Le statut n’est pas automatique : critères d’éligibilité à remplir. Le régime fiscal a été revu ; simulez-le selon votre date d’implantation.',
-  src:[['Bladi — 300 entreprises, objectif 500 reporté à 2030','https://www.bladi.net/maroc-visait-entreprises-casablanca-manque,124359.html'],['Challenge — bilan CFC fin 2025','https://www.challenge.ma/?p=317861'],['Maroc.ma — critères d’éligibilité du statut CFC','https://www.maroc.ma/fr/actualites/casablanca-finance-city-fer-de-lance-de-lintegration-economique-africaine']]},
- {id:'tec',n:'Technopolis — Rabat-Salé',r:'Rabat-Salé-Kénitra',t:['park','Parc technologique'],s:['Offshoring & tech','Services & finance'],
-  w:['Parc technologique de MedZ, à Salé','Offshoring, R&D, médias, microélectronique','À 5 km de l’aéroport de Rabat-Salé'],
-  pitch:'Le technoparc de la capitale : offshoring, R&D et services technologiques, près des universités.',
-  kpi:[['300 ha','superficie à terme'],['107 ha','première tranche (2008)'],['5 km','de l’aéroport de Rabat-Salé'],['6','pôles thématiques']],
-  id_:['Propriétaire et aménageur : MedZ (groupe CDG)','Lancé en 2007, première tranche inaugurée le 11 octobre 2008'],
-  eco:['Six pôles : recherche, académique, offshoring, médias, microélectronique, R&D','Locataires cités : Amazon, Sofrecom, Lear Corporation ; datacenter inwi'],
-  acc:['À l’intersection de trois autoroutes','Proximité de l’Université internationale de Rabat et des grandes écoles'],
-  pourqui:'Centres de services, sociétés IT, R&D, datacenters, activités audiovisuelles.',
-  vig:'Les chiffres de superficie datent du lancement ; vérifiez l’offre de plateaux disponible auprès de l’aménageur.',
-  src:[['Wikipédia — Technopolis (Morocco)','https://en.wikipedia.org/wiki/Technopolis_(Morocco)'],['Le Matin — inauguration de la 1re tranche (2008)','https://lematin.ma/journal/2008/Mise-en-oeuvre-des-orientations-royales-pour-faire-de-l-economie-marocaine-une-economie-emergente-fondee-sur-le-savoir-et-c_S-M--le-Roi-a-inaugure-a-Sale-la-1re-tranche-du-nouveau-Technopolis-au-coA-t-de-3314-milliards-DH/99812/amp'],['Aujourd’hui le Maroc — Rabat Technopolis','https://aujourdhui.ma/?p=136071']]},
- {id:'nwm',n:'Nador West Med — nouveau port',r:'Oriental',t:['new','Nouveau · oct. 2026'],s:['Logistique'],
-  w:['Premier terminal à conteneurs mis en service fin octobre 2026','3,5M EVP/an au terminal Est, 1,8M de plus en 2027','Port, zone industrielle et plateforme énergétique intégrés'],
-  pitch:'Le second grand port en eau profonde de la Méditerranée marocaine, complémentaire de Tanger Med, ouvert à l’export vers l’Europe et l’Afrique.',
-  kpi:[['3,5M EVP','terminal Est (Marsa Maroc – MSC)'],['5,3M EVP','capacité avec le terminal Ouest (2027)'],['54 Md MAD','investissement public et privé'],['14 000','emplois directs visés à court terme']],
-  id_:['Mise en service du premier terminal à conteneurs fin octobre 2026, après la séance de travail présidée par le Roi le 28 octobre 2026','Implanté dans la baie de Betoya, à environ 30 km à l’ouest de Nador'],
-  eco:['Terminal Est : Marsa Maroc et MSC · Terminal Ouest : Marsa Maroc et CMA CGM (T2 2027)','Zone industrielle opérationnelle avec une première usine en activité, trois autres en construction'],
-  acc:['Quai de 1 520 m, tirant d’eau de 18 m, bassin de 260 ha','Rail Selouane – port (49 km, 2028) et autoroute Guercif – port (105 km, juin 2029)'],
-  pourqui:'Logisticiens, chargeurs import-export, industriels cherchant un site portuaire méditerranéen alternatif à Tanger, énergéticiens.',
-  vig:'Le port monte en charge progressivement : les liaisons ferroviaire et autoroutière ne seront complètes qu’en 2028-2029. Vérifiez les lignes maritimes ouvertes et le régime de la zone industrielle visée.',
-  src:[['Le360 — Tanger Med 3 et Nador West Med (28 oct. 2026)','https://fr.le360.ma/economie/tanger-med-3-et-nador-west-med-investissements-capacites-calendrier-emplois-ce-quil-faut-retenir_YPKQVUKIKRF4PJQNHQXOZ6JA5Y'],['TelQuel — ouverture du terminal Est (sept. 2026)','https://telquel.ma/2026/09/17/nador-west-med-accueille-son-premier-navire-commercial-mais-le-terminal-gazier-reste-suspendu_2007868'],['Wikipédia — Nador West Med','https://en.wikipedia.org/wiki/Nador_West_Med']]},
- {id:'agm',n:'Agropolis — Meknès',r:'Fès-Meknès',t:['agro','Agropole'],s:['Agroalimentaire','Logistique'],
-  w:['Premier pôle de compétitivité dédié à l’agro-industrie','À 5 minutes de Meknès, près de l’autoroute Meknès-Fès','Plus de 125 clients installés ou en cours'],
-  pitch:'Le hub agro-industriel de la région Fès-Meknès, pensé pour transformer sur place les filières agricoles régionales.',
-  kpi:[['140 ha','superficie'],['125+','clients installés ou en cours'],['22 000+','emplois'],['5 min','du centre de Meknès']],
-  id_:['Aménageur-développeur : MedZ (groupe CDG), en partenariat public-privé avec l’État','Commercialisation lancée en 2010'],
-  eco:['Filières régionales : lait, céréales, viande, oléiculture, fruits et légumes','Références : Éléphant Vert, Fénie Brossette, Les Celliers de Meknès'],
-  acc:['À proximité de l’autoroute Meknès-Fès','Offre intégrée : foncier en cession ou location, logistique, fonctions support'],
-  pourqui:'Transformateurs agroalimentaires, conditionneurs, fournisseurs d’intrants et d’emballages.',
-  vig:'Les premières années ont été marquées par une commercialisation lente ; l’activité est aujourd’hui bien installée (données 2026).',
-  src:[['Le360 — Agropolis de Meknès, hub agro-industriel (mai 2026)','https://fr.le360.ma/economie/agropolis-de-meknes-un-hub-agro-industriel-au-service-de-lattractivite-de-la-region-fes-meknes_SSRAEGDBLRE4LM2ZIXRAUDPHNQ/'],['La Vie Éco — agropoles opérationnels','https://www.lavieeco.com/?p=109834'],['Le Matin — l’offre de valeur d’Agropolis','https://lematin.ma/journal/2012/Entretien-avec-Mouhssine-Semmar-directeur-Industrie-commerce-et-logistique-de-Medz_Le-defi-de-l-agropoleA-mobiliser-competences-et-reseaux-/166011/amp']]},
- {id:'agb',n:'Agropole — Berkane',r:'Oriental',t:['agro','Agropole'],s:['Agroalimentaire'],
-  w:['Spécialisé agrumes et transformation de légumes','À 10 km de Berkane et de la station de Saïdia','Deuxième tranche achevée, nouvelle extension prévue'],
-  pitch:'L’agropole de l’Oriental, centré sur les agrumes et les légumes, au plus près des producteurs.',
-  kpi:[['72 ha','première tranche équipée'],['+20 ha','extension annoncée'],['10 km','de Berkane et Saïdia'],['5 ha','acquis par Diana Holding']],
-  id_:['Aménageur : MedZ (groupe CDG)','Deuxième tranche achevée ; une extension supplémentaire est annoncée'],
-  eco:['Activités : conditionnement de fruits, fromagerie, irrigation, semences, aliments de bétail, froid','Références : Diana Holding (station de conditionnement), Agritrust'],
-  acc:['À 10 km de Berkane et de la station balnéaire de Saïdia','Lien direct avec les agriculteurs du bassin'],
-  pourqui:'Conditionneurs et exportateurs d’agrumes, transformateurs de fruits et légumes, entreposage frigorifique.',
-  vig:'Tissu composé surtout de PME et de coopératives : idéal pour la proximité des producteurs, moins pour un grand écosystème industriel.',
-  src:[['Le360 — MedZ accélère Berkane et Loukkos','https://fr.le360.ma/economie/medz-accelere-le-developpement-de-ses-agropoles-a-berkane-et-au-loukkos_L4UPQA4YCBENZPESAJNF44YNNA/'],['Aujourd’hui le Maroc — comment se porte l’agropole de Berkane','https://aujourdhui.ma/?p=242166'],['7news — extension de 20 ha','https://en.7news.ma/?p=18565']]},
- {id:'set',n:'Settat — Settapark & zone industrielle',r:'Casablanca-Settat',t:['park','Parc industriel'],s:['Agroalimentaire','Automobile','Logistique'],
-  w:['Lots et bâtiments industriels en location','Sortie sud de Settat, direction Marrakech','Proche de la zone industrielle de Berrechid'],
-  pitch:'Une alternative au foncier de Casablanca, avec des bâtiments prêts à l’emploi pour PME industrielles.',
-  kpi:[['20 ha','Settapark'],['85','entreprises (capacité)'],['60 ha','agropôle régional projeté'],['25 km','de Berrechid']],
-  id_:['Settapark : parc de nouvelle génération issu d’une coopération franco-marocaine','Agropôle régional de 60 ha projeté sur la route de Marrakech, géré par la FIASET'],
-  eco:['Demandes initiales : pièces automobiles, matériel électrique, agroalimentaire, second œuvre du bâtiment','Tissu local : transformation laitière, conditionnement de céréales, BTP'],
-  acc:['Sortie sud de la ville, direction Marrakech','À 25 km de la zone industrielle de Berrechid'],
-  pourqui:'PME industrielles cherchant un bâtiment locatif à coût maîtrisé dans la région Casablanca-Settat.',
-  vig:'Données en partie anciennes : confirmez l’avancement de l’agropôle et les disponibilités actuelles auprès du CRI Casablanca-Settat.',
-  src:[['Médias24 — Settapark, premières unités','https://medias24.com/2014/01/21/settaparc-les-premieres-unites-industrielles-pourront-sinstaller-en-septembre-prochain/'],['La Vie Éco — opérateurs intéressés par Settapark','https://www.lavieeco.com/?p=51110'],['Médias24 — agropôle régional de Settat','https://medias24.com/2019/05/20/casablanca-settat-deux-nouvelles-zones-industrielles-a-loyer-modere/']]},
- {id:'fes',n:'Fès Shore',r:'Fès-Meknès',t:['park','Parc offshoring'],s:['Offshoring & tech'],
-  w:['Parc dédié à l’offshoring (BPO, ITO, ESO, CRM)','Subvention d’installation jusqu’à 2 MDH (CRI)','10 min du centre-ville, 20 min de l’aéroport'],
-  pitch:'Le parc offshoring de Fès, avec des aides régionales à l’installation et à l’emploi.',
-  kpi:[['22 ha','superficie'],['25 000+ m²','de bureaux locatifs'],['4 000+','emplois directs'],['2 MDH','subvention d’installation max.']],
-  id_:['Géré par Ewane Assets, filiale de la CDG','Plateaux de bureaux à partir de 400 m², uniquement en location'],
-  eco:['Métiers : BPO, ITO, ESO, CRM','Références : Capgemini Engineering, CGI, Cnexia'],
-  acc:['10 minutes du centre-ville de Fès','20 minutes de l’aéroport international Fès-Saïss'],
-  pourqui:'Centres de services, ingénierie logicielle, relation client, traitement de données.',
-  vig:'Les aides (subvention d’installation, prime à l’emploi) passent par des appels à manifestation d’intérêt du CRI, avec des dates limites : vérifiez l’appel en cours.',
-  src:[['La Vie Éco — primes Fès-Shore','https://www.lavieeco.com/?p=457493'],['Le360 — subvention pour l’offshoring à Fès-Shore','https://fr.le360.ma/economie/une-subvention-pour-attirer-les-entreprises-de-loffshoring-a-fes-shore_5R2WU6BHFFHFRLN3IIHFEZKMPU/'],['Le Desk — AMI du CRI Fès-Meknès','https://ledesk.ma/?p=312923']]}
-];
-var cur='Tous',open=null,chips=document.getElementById('zf-chips'),grid=document.getElementById('zf-grid'),cnt=document.getElementById('zf-count'),fiche=document.getElementById('zf-fiche');
-chips.innerHTML=S.map(function(x){return '<button type="button" class="zf-chip" aria-pressed="'+(x===cur)+'" data-s="'+x+'">'+x+'</button>'}).join('');
-function list(){return Z.filter(function(z){return cur==='Tous'||z.s.indexOf(cur)>-1})}
-function li(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')}
-function draw(){var L=list();open=null;fiche.hidden=true;grid.hidden=false;chips.hidden=false;
- chips.querySelectorAll('.zf-chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.s===cur)});
- cnt.textContent=L.length+' zone'+(L.length>1?'s':'')+(cur==='Tous'?' présentées':' adaptées au secteur '+cur.toLowerCase());
- grid.innerHTML=L.map(function(z){return '<article class="zf-card"><div class="zf-top"><span class="zf-reg">'+z.r+'</span><span class="zf-type t-'+z.t[0]+'">'+z.t[1]+'</span></div><h4>'+z.n+'</h4><ul class="zf-why">'+li(z.w)+'</ul><div class="zf-sect">'+z.s.join(' · ')+'</div><div class="zf-acts"><button type="button" class="a1" data-f="'+z.id+'">Voir fiche</button></div></article>'}).join('');}
-function show(id){var L=list(),i=L.findIndex(function(z){return z.id===id}),z=L[i];if(!z)return;open=id;
- var prev=L[(i-1+L.length)%L.length],next=L[(i+1)%L.length];
- fiche.innerHTML='<div class="zfx-bar"><button type="button" class="zfx-back" data-back="1">← Retour aux secteurs</button><span class="zfx-pos">Fiche '+(i+1)+' / '+L.length+'</span><div class="zfx-nav">'+(L.length>2?'<button type="button" data-f="'+prev.id+'" aria-label="Fiche précédente">‹ '+prev.n+'</button>':'')+(L.length>1?'<button type="button" data-f="'+next.id+'" aria-label="Fiche suivante">'+next.n+' ›</button>':'')+'</div></div>'
-  +'<header class="zfx-head"><div class="zf-top"><span class="zf-reg">'+z.r+'</span><span class="zf-type t-'+z.t[0]+'">'+z.t[1]+'</span></div><h3>'+z.n+'</h3><p>'+z.pitch+'</p><div class="zf-sect">Secteurs : '+z.s.join(' · ')+'</div></header>'
-  +'<div class="zfx-kpis">'+z.kpi.map(function(k){return '<div class="zfx-kpi"><strong>'+k[0]+'</strong><span>'+k[1]+'</span></div>'}).join('')+'</div>'
-  +'<div class="zfx-cols"><section><h5>Identité</h5><ul>'+li(z.id_)+'</ul></section><section><h5>Écosystème & références</h5><ul>'+li(z.eco)+'</ul></section><section><h5>Accès & infrastructures</h5><ul>'+li(z.acc)+'</ul></section><section><h5>Pour qui ?</h5><p>'+z.pourqui+'</p><div class="zfx-vig"><b>Point de vigilance</b>'+z.vig+'</div></section></div>'
-  ;
- grid.hidden=true;chips.hidden=true;fiche.hidden=false;
- cnt.textContent='Fiche pratique · '+z.n;
- var sec=document.getElementById('zones');var top=sec.getBoundingClientRect().top+window.scrollY-110;if(Math.abs(window.scrollY-top)>200)window.scrollTo({top:top,behavior:'smooth'});
- fiche.querySelector('.zfx-back').focus({preventScroll:true});}
-chips.addEventListener('click',function(e){var b=e.target.closest('.zf-chip');if(!b)return;cur=b.dataset.s;draw()});
-grid.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b)show(b.dataset.f)});
-fiche.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){show(b.dataset.f);return}if(e.target.closest('[data-back]'))draw()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open)draw()});
-draw();
+(function () {
+  // Spotlight qui suit le curseur + accessibilité clavier sur les cartes cliquables
+  var cards = document.querySelectorAll('.profile-card, .zone-card');
+  cards.forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    if (c.hasAttribute('onclick')) {
+      c.setAttribute('tabindex', '0');
+      c.setAttribute('role', 'button');
+      c.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); }
+      });
+    }
+  });
+  // Progression du scanner
+  var bar = document.getElementById('scannerBar');
+  function syncBar() { if (bar) bar.style.width = (Object.keys(scannerAnswers).length / 6 * 100) + '%'; }
+  document.querySelectorAll('.scanner-opt').forEach(function (b) { b.addEventListener('click', syncBar); });
+  var _reset = window.resetScanner;
+  window.resetScanner = function () { _reset(); syncBar(); };
 })();
 </script>
-
 </body>
 </html>

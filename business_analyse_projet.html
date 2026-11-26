@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business analyse de votre projet — Smart-Invest.ia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#FAFAFC">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --font-title:'Geist','Inter',system-ui,sans-serif;--font-body:'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --bg:#FAFAFC;--bg2:#F1F3F8;--surface:#FFFFFF;--text:#0B1020;--muted:#566075;
+  --line:#E2E6EE;--line2:#CBD2DF;--hover:rgba(11,16,32,.05);--grid:rgba(36,85,244,.07);
+  --accent:#2455F4;--on-accent:#FFFFFF;--tint:rgba(36,85,244,.08);--lp:'/ ';
+  --tick-bg:#0B1020;--tick-text:#9AA6BF;--tick-strong:#FFFFFF;
+  --c-free:#0E8F63;--c-ai:#2455F4;--c-premium:#B97309;--c-alerte:#D9480F;--c-cgi:#6D4AE0;--c-admin:#566075;
+  --b-free-bg:#DDF5EA;--b-free:#0A6B4A;--b-ai-bg:#E3EAFF;--b-ai:#1E3FBF;--b-prem-bg:#FFF0CC;--b-prem:#7A4A00;
+  --sh:0 1px 2px rgba(16,24,40,.05);--sh-hover:0 14px 34px -14px rgba(36,85,244,.35);--sh-lg:0 30px 70px -30px rgba(16,24,40,.28);
+}
+:root{
+  --gold:var(--accent);--gold-light:var(--accent);--gold-pale:var(--tint);--ink:var(--text);--ink-mid:var(--text);--ink-soft:var(--muted);--smoke:var(--muted);--success:var(--c-free);--border:var(--line);
+  --r:10px;--ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+#hero,#features,#profils,#zones,#etudes-marche,#investScanner{scroll-margin-top:110px}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:96px;line-height:1.55}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:var(--on-accent)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+
+/* TICKER */
+.ticker-bar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;display:flex;align-items:center;background:var(--tick-bg);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker-track{display:flex;align-items:center;gap:44px;animation:tickerScroll 40s linear infinite;padding-left:100%}
+.ticker-bar:hover .ticker-track{animation-play-state:paused}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--font-mono);color:var(--tick-text)}
+.ticker-item strong{color:var(--tick-strong);font-weight:500}
+.ticker-item .up{color:#4ADE80}.ticker-item .down{color:#F87171}
+.ticker-item .tag{border:1px solid var(--tick-text);color:var(--tick-strong);padding:0 6px;border-radius:4px;font-size:10px;letter-spacing:.08em;opacity:.85}
+
+/* HEADER */
+.header{position:fixed;top:32px;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 40px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.logo{font:700 20px var(--font-title);letter-spacing:-.03em;display:flex;align-items:center;color:var(--text);white-space:nowrap}
+.logo-ia{color:var(--accent)}
+.logo-dot{color:var(--muted);font-size:20px;margin:0 2px}
+.nav{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
+.nav-item{font-size:13.5px;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
+.nav-item:hover{color:var(--text);background:var(--hover)}
+.header-right{display:flex;align-items:center;gap:8px}
+.nav-state{display:inline-flex;gap:8px;align-items:center}
+.hr-link{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--muted);padding:9px 12px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
+.hr-link:hover{color:var(--text);background:var(--hover)}
+.btn-ghost{font:600 13.5px var(--font-body);color:var(--text);padding:9px 16px;border:1px solid var(--line2);border-radius:8px;background:transparent;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s;min-height:42px;display:inline-flex;align-items:center}
+.btn-ghost:hover{border-color:var(--accent);background:var(--tint)}
+.btn-cta-header{font:600 13.5px var(--font-body);background:var(--accent);color:var(--on-accent);padding:9px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--accent);white-space:nowrap;transition:filter .2s,transform .2s;min-height:42px;display:inline-flex;align-items:center}
+.btn-cta-header:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.user-chip{font-size:13.5px;font-weight:600;padding:9px 14px;background:var(--tint);border:1px solid var(--line2);border-radius:8px;white-space:nowrap}
+
+/* Footer */
+.footer{background:var(--bg2);padding:72px 64px 36px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.footer-logo{font:700 21px var(--font-title);color:var(--text);margin-bottom:14px;letter-spacing:-.03em}
+.footer-logo .gold{color:var(--accent)}
+.footer-tagline{font-size:14px;color:var(--muted);line-height:1.65;max-width:280px}
+.footer-col-title{font:500 12px var(--font-mono);color:var(--text);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.footer-links{display:flex;flex-direction:column;gap:11px}
+.footer-link{font-size:14px;color:var(--muted);transition:color .2s;cursor:pointer}
+.footer-link:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.footer-copy,.footer-source{font:400 12px var(--font-mono);color:var(--muted)}
+.footer-source{text-align:right}
+
+/* 1 · En-tête (là où sont les tuiles de navigation) : fond clair, texte sombre */
+.header{background:var(--hdr)!important;border-bottom:1px solid #E2E6EE!important;box-shadow:0 1px 0 rgba(11,16,32,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.header a:not(.btn-primary):not(.btn-cta-header),.header button:not(.btn-primary):not(.btn-cta-header),.header .nav-item{color:#0B1020!important}
+.header .nav-item{background:transparent!important;border-color:transparent!important}
+.header .nav-item:hover{background:rgba(11,16,32,.06)!important}
+.header .logo span{color:var(--accent)!important}
+
+:root{--tile:#EEF0F4;--tile-hover:#E3E6EC;--tile-line:#DADFE8}
+.header .nav .nav-item,.header .hr-link{background:var(--tile)!important}
+.header .nav .nav-item:hover,.header .hr-link:hover{background:var(--tile-hover)!important}
+.header .nav .nav-item.is-active{background:#E3EAFF!important;color:var(--accent)!important}
+.header .nav{gap:6px!important}
+/* ═══ En-tête : tient sur une ligne entre 1101 et 1560 px (6 tuiles de menu) ═══ */
+@media (max-width:1560px){
+  .header{padding:0 20px!important;gap:12px!important}
+  .header .nav{gap:3px!important}
+  .header .nav .nav-item{padding:7px 9px!important;font-size:13px!important}
+  .header-right{gap:6px!important}
+  .header .hr-link{padding:8px 10px!important;font-size:13px!important;gap:5px!important}
+  .header .btn-ghost,.header .btn-cta-header{padding:9px 12px!important;font-size:13px!important}
+  .logo{font-size:19px!important}
+}
+@media (max-width:1200px){ .header .nav .nav-item{padding:7px 6px!important;font-size:12.5px!important} .header{padding:0 14px!important} }
+@media (max-width:1400px){ .header .hr-link span{display:none} .header .hr-link{padding:9px!important} }
+@media (max-width:1280px){.hr-link span{display:none}.hr-link{padding:9px}}
+@media (max-width:1100px){.nav{display:none}.footer{padding-left:32px;padding-right:32px}.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:768px){.header{padding:0 16px}.hr-link{display:none}.btn-ghost,.btn-cta-header{padding:9px 12px}.footer{padding:64px 20px}.footer-grid{grid-template-columns:1fr;gap:30px}.footer-bottom{flex-direction:column;text-align:center}.footer-source{text-align:center}}
+@media (max-width:440px){.btn-ghost:not(#nav-logout-btn){display:none}}
+
+/* ═══ FICHE PROJET — palette cobalt ═══ */
+:root{
+  /* alias fiche projet -> tokens cobalt de la landing */
+  --gold-l:#8FAEFF;--gold-p:var(--tint);--hdr:#FFFFFF;--gold-b:rgba(36,85,244,.22);
+  --ink-m:var(--text);--ink-s:var(--muted);--white:var(--surface);
+  --suc:var(--c-free);--acc:var(--accent);--bdr:var(--line);--danger:var(--c-alerte);
+  --ft:var(--font-title);--fb:var(--font-body);--fm:var(--font-mono);
+  --studio-top:96px;--studio-h:56px;
+}
+body{padding-top:96px}
+
+
+/* CARDS / SECTIONS */
+.card{background:var(--white);border:1px solid var(--bdr);border-radius:14px;margin-bottom:16px;overflow:hidden;}
+.card-hdr{padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:10px;}
+.card-num{width:26px;height:26px;border-radius:7px;background:var(--gold-p);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--gold);font-weight:500;flex-shrink:0;}
+.card-title{font-family:var(--font-title);font-size:13px;font-weight:600;color:var(--ink);}
+.card-body{padding:18px;}
+
+/* FORM */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.fg:last-child{margin-bottom:0;}
+.fg label{font-size:11px;color:var(--smoke);font-family:var(--font-mono);letter-spacing:.04em;text-transform:uppercase;}
+.req{color:var(--gold);margin-left:2px;}
+.fg input,.fg select,.fg textarea{width:100%;font-size:13px;padding:9px 12px;border-radius:9px;border:1.5px solid var(--bdr);background:var(--bg);color:var(--ink);font-family:var(--font-body);transition:all .15s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(36,85,244,.08);}
+.fg textarea{min-height:80px;resize:vertical;line-height:1.6;}
+.fg select option{background:var(--white);}
+
+/* CHIPS */
+.chip-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.chip{padding:6px 12px;border:1.5px solid var(--bdr);border-radius:8px;cursor:pointer;font-size:12px;color:var(--ink-s);background:var(--bg);transition:all .15s;user-select:none;}
+.chip:hover{border-color:var(--gold);color:var(--ink);}
+.chip.on{border-color:var(--gold);background:var(--gold-p);color:var(--ink-m);font-weight:500;}
+.chip-sub{font-family:var(--font-mono);font-size:9px;color:var(--gold);display:block;margin-bottom:1px;}
+.add-row{display:flex;gap:8px;margin-top:8px;}
+.add-row input{flex:1;font-size:12px;padding:7px 10px;border-radius:8px;border:1.5px dashed var(--bdr);background:var(--bg);color:var(--ink);font-family:var(--font-body);}
+.add-row input:focus{outline:none;border-color:var(--gold);}
+.btn-add{font-size:12px;padding:7px 12px;border-radius:8px;border:1.5px solid var(--gold-b);color:var(--gold);background:var(--gold-p);cursor:pointer;font-family:var(--font-body);white-space:nowrap;}
+
+/* CAPEX TABLE */
+.cx-table{width:100%;border-collapse:collapse;font-size:12px;}
+.cx-table th{text-align:left;padding:7px 10px;font-family:var(--font-mono);font-size:9px;color:var(--smoke);letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--bdr);}
+.cx-table td{padding:4px 6px;border-bottom:1px solid rgba(11,16,32,.06);}
+.cx-table input{width:100%;font-size:12px;padding:5px 8px;border-radius:7px;border:1.5px solid transparent;background:transparent;color:var(--ink);font-family:var(--font-body);}
+.cx-table input:hover,.cx-table input:focus{border-color:var(--gold);background:var(--white);outline:none;}
+.cx-table input[type=number]{text-align:right;}
+.cx-cat{background:var(--bg2);}
+.cx-cat td{padding:6px 10px;font-family:var(--font-mono);font-size:9px;color:var(--gold);font-weight:500;letter-spacing:.05em;}
+.btn-del-cx{width:22px;height:22px;border-radius:5px;border:1px solid var(--bdr);background:transparent;color:var(--smoke);cursor:pointer;font-size:13px;transition:all .15s;}
+.btn-del-cx:hover{border-color:var(--danger);color:var(--danger);}
+.btn-add-cx{font-size:11px;padding:5px 10px;border-radius:7px;border:1.5px dashed var(--bdr);color:var(--smoke);background:transparent;cursor:pointer;font-family:var(--font-mono);margin-top:6px;transition:all .15s;width:100%;}
+.btn-add-cx:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-p);}
+.cx-total{background:#0B1020;border-radius:10px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+.cxt-lbl{font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,.5);}
+.cxt-val{font-family:var(--font-mono);font-size:21px;font-weight:600;color:var(--gold-l);}
+
+/* LANG */
+.lang-grid{display:flex;flex-wrap:wrap;gap:7px;}
+.lang-btn{padding:7px 13px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--white);color:var(--ink-s);cursor:pointer;font-size:12px;display:flex;align-items:center;gap:6px;transition:all .15s;}
+.lang-btn.on{border-color:var(--gold);background:var(--gold-p);color:var(--ink-m);font-weight:500;}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--bdr);border-radius:10px;padding:22px;text-align:center;cursor:pointer;transition:all .2s;}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--gold);background:var(--gold-p);}
+.upload-zone p{font-size:12px;color:var(--smoke);margin-top:6px;}
+.file-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.file-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg2);border-radius:8px;font-size:12px;}
+.fext{font-family:var(--font-mono);font-size:10px;padding:2px 6px;border-radius:4px;font-weight:500;}
+.ext-pdf{background:rgba(217,72,15,.12);color:var(--danger);}
+.ext-xl{background:rgba(14,143,99,.12);color:var(--suc);}
+.ext-doc{background:rgba(36,85,244,.12);color:var(--acc);}
+.ext-oth{background:var(--bg);color:var(--smoke);}
+.fname{flex:1;color:var(--ink-m);}
+.fsize{color:var(--smoke);font-family:var(--font-mono);font-size:10px;}
+.btn-rm{padding:2px 7px;border-radius:5px;border:1px solid var(--bdr);background:transparent;cursor:pointer;font-size:11px;color:var(--smoke);}
+.btn-rm:hover{border-color:var(--danger);color:var(--danger);}
+
+/* ROI SCENARIOS */
+.sc-card{background:var(--white);border:1.5px solid var(--bdr);border-radius:10px;padding:14px;margin-bottom:8px;}
+.sc-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.sc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.sc-ttl{font-family:var(--font-title);font-size:13px;font-weight:600;}
+.sc-note{font-family:var(--font-mono);font-size:10px;color:var(--smoke);margin-left:auto;}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.kpi-box{background:var(--bg);border-radius:7px;padding:8px;text-align:center;}
+.kpi-lbl{font-family:var(--font-mono);font-size:9px;color:var(--smoke);letter-spacing:.04em;margin-bottom:3px;}
+.kpi-val{font-family:var(--font-title);font-size:15px;font-weight:600;}
+.chart-wrap{position:relative;width:100%;height:180px;margin-top:12px;}
+
+/* PAGE COUNT */
+.pg-sel{display:flex;gap:6px;flex-wrap:wrap;}
+.pg-chip{padding:5px 12px;border-radius:6px;border:1.5px solid var(--bdr);font-family:var(--font-mono);font-size:11px;color:var(--smoke);background:var(--white);cursor:pointer;transition:all .15s;}
+.pg-chip:hover{border-color:var(--gold);color:var(--gold);}
+.pg-chip.on{border-color:var(--gold);background:var(--gold-p);color:var(--gold);font-weight:600;}
+
+/* FORMAT CHIPS */
+.fmt-row{display:flex;gap:6px;flex-wrap:wrap;}
+.fmt-chip{padding:5px 11px;border-radius:7px;border:1.5px solid var(--bdr);font-family:var(--font-mono);font-size:11px;color:var(--smoke);cursor:pointer;background:var(--white);transition:all .15s;}
+.fmt-chip.on{border-color:var(--gold);background:var(--gold-p);color:var(--gold);font-weight:600;}
+
+/* BUTTONS */
+.btn-primary{padding:11px 20px;border-radius:10px;background:var(--gold);border:none;cursor:pointer;font-family:var(--font-title);font-size:13px;font-weight:600;color:var(--on-accent);transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-sec{padding:10px 16px;border-radius:10px;background:var(--bg2);border:1.5px solid var(--bdr);cursor:pointer;font-family:var(--font-body);font-size:12px;color:var(--ink-s);transition:all .2s;display:inline-flex;align-items:center;gap:5px;}
+.btn-sec:hover{border-color:var(--gold);color:var(--ink);}
+.btn-suc{padding:10px 18px;border-radius:10px;background:var(--suc);color:#fff;border:none;cursor:pointer;font-family:var(--font-title);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;}
+.btn-suc:hover{opacity:.88;}
+.action-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--bdr);}
+
+/* PROGRESS */
+.prog-wrap{background:var(--white);border:1px solid var(--bdr);border-radius:10px;padding:16px;margin-top:14px;}
+.prog-row{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--smoke);margin-bottom:4px;}
+.prog-track{background:var(--bg2);border-radius:3px;height:5px;overflow:hidden;margin-bottom:10px;}
+.prog-fill{height:5px;border-radius:3px;background:var(--gold);transition:width .8s;}
+.gen-log{font-family:var(--font-mono);font-size:11px;color:var(--smoke);max-height:130px;overflow-y:auto;line-height:2;margin-top:8px;border-top:1px solid var(--bdr);padding-top:8px;}
+.log-ok{color:var(--suc);}
+.log-warn{color:var(--gold);}
+
+/* FILE LIST (generate page) */
+.files-list{display:flex;flex-direction:column;gap:6px;}
+.file-item-gen{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--white);border:1px solid var(--bdr);border-radius:9px;transition:all .2s;}
+.file-item-gen.ready{border-color:rgba(14,143,99,.3);background:rgba(14,143,99,.04);}
+.fi-icon{font-size:15px;line-height:1;}
+.fi-name{flex:1;font-family:var(--font-mono);font-size:11px;color:var(--ink-m);}
+.fi-status{font-family:var(--font-mono);font-size:10px;padding:2px 8px;border-radius:100px;}
+.st-wait{background:var(--bg2);color:var(--smoke);}
+.st-ok{background:rgba(14,143,99,.12);color:var(--suc);font-weight:600;}
+.fi-dl{display:none;gap:5px;flex-shrink:0;}
+.fi-dl.show{display:flex;}
+.btn-dl-w{padding:4px 10px;border-radius:6px;border:1.5px solid var(--bdr);background:var(--white);color:var(--ink-s);cursor:pointer;font-family:var(--font-mono);font-size:10px;}
+.btn-dl-w:hover{border-color:var(--acc);color:var(--acc);}
+.btn-dl-p{padding:4px 10px;border-radius:6px;border:1.5px solid var(--bdr);background:var(--white);color:var(--ink-s);cursor:pointer;font-family:var(--font-mono);font-size:10px;}
+.btn-dl-p:hover{border-color:var(--gold);color:var(--gold);}
+
+/* DOWNLOAD ALL BAR */
+.dl-bar{background:var(--white);border:1.5px solid rgba(14,143,99,.25);border-radius:12px;padding:14px 18px;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;box-shadow:0 2px 12px rgba(14,143,99,.08);}
+.dl-bar.show{display:flex;}
+.dl-info{font-family:var(--font-title);font-size:14px;font-weight:600;color:var(--suc);}
+.dl-sub{font-family:var(--font-mono);font-size:11px;color:var(--smoke);margin-top:3px;}
+.dl-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-dl-all-w{padding:10px 18px;border-radius:9px;background:var(--bg2);border:1.5px solid var(--bdr);cursor:pointer;font-family:var(--font-title);font-size:12px;font-weight:600;color:var(--ink);transition:all .2s;display:flex;align-items:center;gap:6px;}
+.btn-dl-all-w:hover{border-color:var(--gold);background:var(--gold-p);}
+.btn-dl-all-p{padding:10px 18px;border-radius:9px;background:var(--gold);border:none;cursor:pointer;font-family:var(--font-title);font-size:12px;font-weight:600;color:var(--on-accent);transition:all .2s;display:flex;align-items:center;gap:6px;}
+.btn-dl-all-p:hover{filter:brightness(1.1);}
+
+/* BP EXPORT */
+.bp-bar{background:var(--white);border:1.5px solid rgba(14,143,99,.25);border-radius:12px;padding:14px 18px;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;}
+.bp-bar.show{display:flex;}
+.bp-info{font-family:var(--font-title);font-size:13px;font-weight:600;color:var(--suc);}
+.bp-sub{font-family:var(--font-mono);font-size:10px;color:var(--smoke);margin-top:2px;}
+.bp-btns{display:flex;gap:7px;}
+.btn-bp-w{padding:9px 16px;border-radius:9px;background:var(--bg2);border:1.5px solid var(--bdr);cursor:pointer;font-family:var(--font-title);font-size:12px;font-weight:600;color:var(--ink-m);display:flex;align-items:center;gap:5px;transition:all .2s;}
+.btn-bp-w:hover{border-color:var(--gold);}
+.btn-bp-p{padding:9px 16px;border-radius:9px;background:var(--suc);border:none;cursor:pointer;font-family:var(--font-title);font-size:12px;font-weight:600;color:#fff;display:flex;align-items:center;gap:5px;}
+.btn-bp-p:hover{opacity:.88;}
+
+/* DB TOGGLE */
+.db-toggle{background:var(--white);border:1.5px solid var(--bdr);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s;}
+.db-toggle.on{border-color:var(--gold);background:var(--gold-p);}
+.db-chk{width:18px;height:18px;border-radius:4px;border:2px solid var(--bdr);background:var(--white);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s;}
+.db-toggle.on .db-chk{border-color:var(--gold);background:var(--gold);}
+.db-chk-m{display:none;color:var(--on-accent);}
+.db-toggle.on .db-chk-m{display:block;}
+.db-ttl{font-family:var(--font-title);font-size:13px;font-weight:600;color:var(--ink-m);}
+.db-sub{font-family:var(--font-mono);font-size:10px;color:var(--smoke);margin-top:2px;}
+
+/* CONSOLE */
+.console-box{background:#0B1020;border-radius:12px;padding:16px;font-family:var(--font-mono);}
+.console-prompt{color:var(--gold-l);font-size:12px;margin-bottom:8px;}
+.console-input{width:100%;background:transparent;border:none;color:#e0e0d8;font-family:var(--font-mono);font-size:13px;line-height:1.7;resize:none;min-height:80px;}
+.console-input:focus{outline:none;}
+.console-hint{font-size:10px;color:rgba(255,255,255,.3);margin-top:8px;line-height:1.6;}
+.activation-cmd{background:var(--ink-m);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:12px;color:var(--gold-l);border-left:3px solid var(--gold);margin-bottom:12px;cursor:pointer;user-select:all;white-space:pre-wrap;line-height:1.8;}
+.activation-cmd:hover{background:#1B2547;}
+
+/* RECAP */
+.recap-box{background:var(--white);border:1px solid var(--bdr);border-radius:10px;padding:14px;}
+.recap-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--bdr);}
+.recap-row:last-child{border-bottom:none;}
+.recap-k{color:var(--smoke);font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;}
+.recap-v{color:var(--ink-m);font-weight:500;text-align:right;max-width:60%;}
+
+/* NOTES */
+/* DOC TILES */
+.doc-tile{background:var(--white);border:1.5px solid var(--bdr);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all .18s;position:relative;user-select:none;}
+.doc-tile:hover{border-color:var(--gold);background:var(--gold-p);}
+.doc-tile.on{border-color:var(--gold);background:var(--gold-p);}
+.dt-icon{font-size:22px;line-height:1;flex-shrink:0;margin-top:2px;}
+.dt-body{flex:1;}
+.dt-title{font-family:var(--font-title);font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.dt-sub{font-size:11px;color:var(--smoke);line-height:1.5;}
+.dt-cmd{font-family:var(--font-mono);font-size:10px;color:var(--gold);margin-top:6px;letter-spacing:.03em;}
+.dt-check{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--bdr);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;opacity:0;flex-shrink:0;transition:all .15s;margin-top:2px;}
+.doc-tile.on .dt-check{opacity:1;background:var(--gold);color:var(--on-accent);border-color:var(--gold);}
+.doc-tile.on .dt-title{color:var(--ink-m);}
+
+/* NOTES */
+.note{background:rgba(36,85,244,.06);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:9px 12px;font-size:12px;color:var(--acc);line-height:1.6;margin-bottom:14px;}
+.note-gold{background:var(--gold-p);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 12px;font-size:12px;color:var(--ink-m);line-height:1.6;margin-bottom:14px;}
+.note-ok{background:rgba(14,143,99,.06);border-left:3px solid var(--suc);border-radius:0 8px 8px 0;padding:9px 12px;font-size:12px;color:var(--suc);line-height:1.6;margin-bottom:14px;}
+.divider{border-top:1px solid var(--bdr);margin:14px 0;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:rgba(11,16,32,.96);color:#fff;padding:12px 24px;border-radius:100px;font-family:var(--font-mono);font-size:12px;z-index:9999;transition:transform .3s;border:1px solid rgba(36,85,244,.3);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* REF BAR */
+.ref-bar{background:var(--white);border:1px solid var(--bdr);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:12px;margin-bottom:20px;font-family:var(--font-mono);font-size:11px;flex-wrap:wrap;}
+.ref-k{color:var(--smoke);}
+.ref-v{color:var(--gold);font-weight:500;}
+
+
+/* ═══ STUDIO BAR (remplace l'ancien en-tête de la fiche) ═══ */
+.studio-bar{position:sticky;top:var(--studio-top);z-index:90;height:var(--studio-h);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px;background:var(--surface);border-bottom:1px solid var(--line)}
+.studio-id{display:flex;align-items:baseline;gap:14px;min-width:0}
+.studio-title{font:600 17px var(--font-title);letter-spacing:-.025em;white-space:nowrap}
+.studio-eyebrow{font:500 11px var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.studio-eyebrow::before{content:'/ ';color:var(--muted)}
+.studio-sub{font:400 11px var(--font-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-r{display:flex;align-items:center;gap:8px}
+.si{font:500 11px var(--font-mono);padding:5px 12px;border-radius:99px;border:1px solid;white-space:nowrap}
+.si-ok{color:var(--c-free);border-color:rgba(14,143,99,.3);background:rgba(14,143,99,.08)}
+.si-mod{color:var(--accent);border-color:rgba(36,85,244,.3);background:var(--tint)}
+.hbtn{padding:9px 16px;border-radius:8px;font:600 13px var(--font-body);cursor:pointer;border:1px solid transparent;transition:all .2s;white-space:nowrap}
+.hbtn-g{background:transparent;border-color:var(--line2);color:var(--text)}
+.hbtn-g:hover{border-color:var(--accent);background:var(--tint)}
+.hbtn-s{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.hbtn-s:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+/* ═══ SIDEBAR + CONTENU ═══ */
+.layout{display:flex;min-height:calc(100vh - 96px - var(--studio-h));background:var(--bg)}
+.sidebar{width:228px;background:var(--surface);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:calc(var(--studio-top) + var(--studio-h));height:calc(100vh - var(--studio-top) - var(--studio-h));overflow-y:auto;flex-shrink:0;align-self:flex-start}
+.sidebar-section{font:500 10px var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.12em;padding:16px 10px 6px}
+.sidebar-section:first-child{padding-top:2px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:500;transition:all .15s;margin-bottom:2px;border:1px solid transparent}
+.sb-item:hover{background:var(--hover);color:var(--text)}
+.sb-item.active{background:var(--tint);color:var(--accent);border-color:rgba(36,85,244,.22);font-weight:600}
+.sb-item.active .nav-num{color:var(--accent)}
+.nav-num{font:500 10px var(--font-mono);color:var(--muted);min-width:18px}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--line2);margin-left:auto;flex-shrink:0}
+.nav-dot.filled{background:var(--c-free)}
+.main-content{flex:1;min-width:0;padding:36px 44px 96px;max-width:960px}
+.page{display:none}
+.page.active{display:block}
+.page-hdr{margin-bottom:26px}
+.page-kicker{font:700 13px var(--font-mono);color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.page-kicker::before{content:'/ ';color:var(--muted)}
+.page-hdr h1{font:600 clamp(26px,3vw,34px)/1.1 var(--font-title);letter-spacing:-.035em;margin-bottom:8px;color:var(--text)}
+.page-hdr p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.card{box-shadow:var(--sh)}
+.card-hdr{background:var(--bg2)}
+.card-num{border:1px solid rgba(36,85,244,.25)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{box-shadow:0 0 0 3px var(--tint)}
+.fg input,.fg select,.fg textarea{background:var(--bg)}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--surface);color:var(--text);font:500 13px var(--font-mono);padding:13px 22px;border-radius:10px;border:1px solid var(--line2);box-shadow:var(--sh-lg);z-index:9999;transition:transform .3s var(--ease)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ═══ RESPONSIVE fiche ═══ */
+@media (max-width:1100px){
+  .studio-sub{display:none}
+  .main-content{padding:28px 28px 80px}
+}
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:sticky;top:calc(var(--studio-top) + var(--studio-h));z-index:80;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:10px 12px;border-right:none;border-bottom:1px solid var(--line);align-self:stretch}
+  .sidebar-section{display:none}
+  .sb-item{white-space:nowrap;margin-bottom:0;flex-shrink:0}
+  .nav-dot{display:none}
+  .row2,.row3{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .studio-bar{padding:0 16px}.studio-eyebrow{display:none}.si{display:none}.studio-title{font-size:15px}
+  .hbtn{padding:8px 11px;font-size:12px}
+  .main-content{padding:22px 16px 72px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+
+/* ═══ v2 : progression, message d'envoi, anti-robot ═══ */
+.studio-prog{font:500 11px var(--font-mono);color:var(--muted);white-space:nowrap}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden;opacity:0}
+.callout-ci{margin:0 0 20px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--tint);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.65;color:var(--text)}
+.callout-ci a{color:var(--accent);font-weight:600;white-space:nowrap}
+.submit-msg{margin-bottom:16px;padding:18px 20px;border-radius:12px;font-size:14px;line-height:1.65}
+.submit-msg.ok{border:1px solid rgba(14,143,99,.35);background:rgba(14,143,99,.08);color:#0A4F38}
+.submit-msg.err{border:1px solid rgba(217,72,15,.35);background:rgba(217,72,15,.07);color:#8A3210}
+.sm-title{font-weight:600;font-size:15px}
+.sm-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 4px;font:400 12.5px var(--font-mono)}
+.sm-steps{margin:10px 0 0;padding-left:20px}
+.sm-note{margin-top:10px;font-size:13px;opacity:.9}
+.btn-primary[disabled]{opacity:.6;cursor:not-allowed;transform:none;filter:none}
+.hbtn[disabled]{opacity:.6;cursor:not-allowed;transform:none;filter:none}
+@media (max-width:1100px){.studio-prog{display:none}}
+.studio-id{flex:1 1 auto}.studio-title{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:768px){.hbtn-load,.hbtn-copy{display:none}.studio-r{flex-shrink:0}}
+</style>
+</head>
+<body>
+
+<input type="file" id="load-input" accept=".json" style="display:none" onchange="doLoad(event)">
+<input type="file" id="doc-input" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt" multiple style="display:none" onchange="addFiles(event)">
+
+<div class="ticker-bar" id="tickerBar"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<header class="header" id="mainHeader">
+  <a class="logo" href="landing.html" aria-label="Smart-Invest.ia — accueil">Smart-<span class="logo-ia">Invest</span><span class="logo-dot">·</span><span class="logo-ia">ia</span></a>
+  <nav class="nav">
+    <a href="landing.html#hero" class="nav-item">Diagnostic</a>
+    <a href="landing.html#features" class="nav-item">Assistant de recherche</a>
+    <a href="business_analyse_projet.html" class="nav-item is-active" aria-current="page">Business analyse</a>
+    <a href="dossier.html" class="nav-item">Initier votre dossier</a>
+    <a href="landing.html#profils" class="nav-item">Profils</a>
+    <a href="landing.html#zones" class="nav-item">Zones</a>
+  </nav>
+  <div class="header-right">
+    <a href="mondoscope.html" target="_blank" rel="noopener" class="hr-link" aria-label="Global MondoScope"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h16M10 2a12 12 0 010 16A12 12 0 0110 2z" stroke="currentColor" stroke-width="1.5"/></svg><span>Global MondoScope</span></a>
+    <a href="abonnements.html" target="_blank" rel="noopener" class="hr-link" aria-label="Mon compte"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h16" stroke="currentColor" stroke-width="1.5"/></svg><span>Mon compte</span></a>
+    <span id="nav-anon" class="nav-state">
+      <a href="login.html" class="btn-ghost">Connexion</a>
+      <a href="sign_in_register.html" class="btn-cta-header">Essai gratuit →</a>
+    </span>
+    <span id="nav-user" class="nav-state" style="display:none">
+      <span id="nav-user-name" class="user-chip"></span>
+      <button id="nav-logout-btn" class="btn-ghost" type="button">Déconnexion</button>
+    </span>
+  </div>
+</header>
+
+<div class="studio-bar">
+  <div class="studio-id">
+    <span class="studio-title">Business analyse de votre projet</span>
+    <span class="studio-eyebrow">Fiche projet</span>
+    <span class="studio-sub">Analyst One · v2</span>
+  </div>
+  <div class="studio-r">
+    <span class="studio-prog" id="prog" title="Sections renseignées">0/8 sections</span>
+    <div class="si si-mod" id="save-ind">Non envoyé</div>
+    <button class="hbtn hbtn-g hbtn-load" onclick="document.getElementById('load-input').click()">↑ Charger</button>
+    <button class="hbtn hbtn-g hbtn-copy" onclick="saveAll()">⬇ Télécharger une copie</button>
+    <button class="hbtn hbtn-s" data-submit onclick="submitFiche()">Envoyer la demande</button>
+  </div>
+</div>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-section">Identification</div>
+  <div class="sb-item active" onclick="goPage('p1',this)" data-page="p1"><span class="nav-num">01</span>Projet & Porteur<div class="nav-dot" id="dot-p1"></div></div>
+  <div class="sb-item" onclick="goPage('p2',this)" data-page="p2"><span class="nav-num">02</span>Secteur & Région<div class="nav-dot" id="dot-p2"></div></div>
+
+  <div class="sidebar-section">Financier</div>
+  <div class="sb-item" onclick="goPage('p3',this)" data-page="p3"><span class="nav-num">03</span>CAPEX détaillé<div class="nav-dot" id="dot-p3"></div></div>
+  <div class="sb-item" onclick="goPage('p4',this)" data-page="p4"><span class="nav-num">04</span>Exploitation<div class="nav-dot" id="dot-p4"></div></div>
+  <div class="sb-item" onclick="goPage('p5',this)" data-page="p5"><span class="nav-num">05</span>Business Plan & ROI<div class="nav-dot" id="dot-p5"></div></div>
+
+  <div class="sidebar-section">Réglementaire</div>
+  <div class="sb-item" onclick="goPage('p6',this)" data-page="p6"><span class="nav-num">06</span>Douane & Fiscal<div class="nav-dot" id="dot-p6"></div></div>
+  <div class="sb-item" onclick="goPage('p7',this)" data-page="p7"><span class="nav-num">07</span>Expert & Terrain<div class="nav-dot" id="dot-p7"></div></div>
+
+  <div class="sidebar-section">Rapport</div>
+  <div class="sb-item" onclick="goPage('p8',this)" data-page="p8"><span class="nav-num">08</span>Documents joints<div class="nav-dot" id="dot-p8"></div></div>
+  <div class="sb-item" onclick="goPage('p9',this)" data-page="p9"><span class="nav-num">09</span>Langues & Options<div class="nav-dot" id="dot-p9"></div></div>
+  <div class="sb-item" onclick="goPage('p10',this)" data-page="p10"><span class="nav-num">▶</span>Générer & Télécharger<div class="nav-dot" id="dot-p10"></div></div>
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+
+<!-- PAGE 1 — IDENTIFICATION -->
+<div class="page active" id="p1">
+  <div class="page-hdr"><div class="page-kicker">Étudiez la faisabilité de votre projet</div><h1>Identification du projet</h1><p>Informations générales sur le porteur et le dossier</p></div>
+  <div class="callout-ci"><b>Premier contact rapide.</b> Seuls le nom du projet, le porteur et votre email sont nécessaires pour envoyer votre demande ; vous pouvez compléter les autres sections maintenant ou plus tard avec notre équipe. Vos saisies sont conservées automatiquement sur cet appareil. <a href="#" onclick="clearDraftAndReload();return false">Effacer le brouillon et recommencer</a></div>
+  <div class="ref-bar">
+    <span class="ref-k">Réf :</span><span class="ref-v" id="ref-display">IR-2026-001</span>
+    <span class="ref-k" style="margin-left:auto;">Date :</span><span class="ref-v" id="date-display"></span>
+    <span class="ref-k">Version :</span><span class="ref-v" id="ver-display">v1.0</span>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">A</div><div class="card-title">Identité du dossier</div></div>
+    <div class="card-body">
+      <div class="row3" style="margin-bottom:12px;">
+        <div class="fg"><label>Référence dossier</label><input type="text" id="ref" value="IR-2026-001" oninput="markMod();updRef()"></div>
+        <div class="fg"><label>Date de l'étude</label><input type="date" id="date-etude" oninput="markMod()"></div>
+        <div class="fg"><label>Version</label><input type="text" id="version" value="v1.0" oninput="markMod();updVer()"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">B</div><div class="card-title">Porteur du projet <span class="req">*</span></div></div>
+    <div class="card-body">
+      <div class="row2" style="margin-bottom:12px;">
+        <div class="fg"><label>Nom du projet <span class="req">*</span></label><input type="text" id="nom" placeholder="ex: Complexe logistique Tanger Med" oninput="markMod();updCmd()"></div>
+        <div class="fg"><label>Porteur / Société <span class="req">*</span></label><input type="text" id="porteur" placeholder="ex: Atlas Logistics Group SARL" oninput="markMod()"></div>
+      </div>
+      <div class="row2" style="margin-bottom:12px;">
+        <div class="fg"><label>Capital social (MAD)</label><input type="number" id="capital" placeholder="5 000 000" oninput="markMod()"></div>
+        <div class="fg"><label>Emplois directs prévus</label><input type="number" id="emplois" placeholder="ex: 150" oninput="markMod()"></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Site web<input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fg"><label>Email de contact <span class="req">*</span></label><input type="email" id="email-contact" placeholder="ex: contact@societe.ma" autocomplete="email" oninput="markMod()"></div>
+      <div class="fg"><label>Description courte <span class="req">*</span></label><textarea id="description" placeholder="Nature de l'activité, positionnement, ambition..." oninput="markMod()"></textarea></div>
+    </div>
+  </div>
+  <div class="action-bar"><button class="btn-primary" onclick="goPage('p2',null)">Suivant → Secteur & Région</button></div>
+</div>
+
+<!-- PAGE 2 — SECTEUR & RÉGION -->
+<div class="page" id="p2">
+  <div class="page-hdr"><h1>Secteur & Région</h1><p>Sélections multiples autorisées pour toutes les catégories</p></div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">A</div><div class="card-title">Secteur(s) d'activité <span class="req">*</span></div></div>
+    <div class="card-body">
+      <div class="chip-group" id="sect-chips"></div>
+      <div class="add-row"><input type="text" id="sect-other" placeholder="Autre secteur non listé..."><button class="btn-add" onclick="addChip('sect-chips','sect-other','secteurs')">+ Ajouter</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">B</div><div class="card-title">Région(s) & CRI compétent(s) <span class="req">*</span></div></div>
+    <div class="card-body"><div class="chip-group" id="reg-chips"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">C</div><div class="card-title">Forme(s) juridique(s) & Investisseur(s)</div></div>
+    <div class="card-body">
+      <div style="margin-bottom:14px;"><label style="font-size:11px;color:var(--smoke);font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px;">Forme juridique</label><div class="chip-group" id="forme-chips"></div></div>
+      <div><label style="font-size:11px;color:var(--smoke);font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px;">Type d'investisseur</label><div class="chip-group" id="inv-chips"></div></div>
+    </div>
+  </div>
+  <div class="action-bar"><button class="btn-sec" onclick="goPage('p1',null)">← Retour</button><button class="btn-primary" onclick="goPage('p3',null)">Suivant → CAPEX</button></div>
+</div>
+
+<!-- PAGE 3 — CAPEX -->
+<div class="page" id="p3">
+  <div class="page-hdr"><h1>Détail du CAPEX</h1><p>Renseignez chaque poste. Analyst One croisera avec vos devis uploadés.</p></div>
+  <div class="note">Les montants sont croisés automatiquement avec les devis et études joints (PDF/Excel). Les écarts &gt;10% sont signalés dans le rapport.</div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">€</div><div class="card-title">Postes d'investissement</div></div>
+    <div class="card-body"><div id="capex-container"></div></div>
+  </div>
+  <div class="cx-total"><div class="cxt-lbl">CAPEX TOTAL ESTIMÉ</div><div class="cxt-val" id="cx-total">0 MAD</div></div>
+  <div class="card" style="margin-top:14px;">
+    <div class="card-hdr"><div class="card-num">%</div><div class="card-title">Structure de financement</div></div>
+    <div class="card-body">
+      <div class="row3">
+        <div class="fg"><label>Fonds propres (%)</label><input type="number" id="fp-pct" value="40" min="0" max="100" step="5" oninput="markMod()"></div>
+        <div class="fg"><label>Dette bancaire (%)</label><input type="number" id="det-pct" value="60" min="0" max="100" step="5" oninput="markMod()"></div>
+        <div class="fg"><label>Primes / Subventions (%)</label><input type="number" id="sub-pct" value="0" min="0" max="30" step="5" oninput="markMod()"></div>
+      </div>
+      <div class="row2" style="margin-top:10px;">
+        <div class="fg"><label>Devise principale</label>
+          <select id="devise" onchange="markMod();fetchRates()">
+            <option value="MAD">MAD — Dirham marocain</option><option value="EUR">EUR — Euro</option>
+            <option value="USD">USD — Dollar américain</option><option value="SAR">SAR — Riyal saoudien</option>
+            <option value="AED">AED — Dirham EAU</option><option value="CNY">CNY — Yuan chinois</option>
+            <option value="GBP">GBP — Livre sterling</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Taux de change du jour (cours BAM)</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="fx" readonly placeholder="Chargement..." style="flex:1;background:var(--bg2);color:var(--ink-m);font-family:var(--fm);font-size:13px;border-color:var(--bdr);">
+            <button onclick="fetchRates()" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--bg);cursor:pointer;font-size:12px;white-space:nowrap;" title="Actualiser le cours">↻ Actualiser</button>
+          </div>
+          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-source">Source : Bank Al-Maghrib — cours du jour</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="action-bar"><button class="btn-sec" onclick="goPage('p2',null)">← Retour</button><button class="btn-primary" onclick="goPage('p4',null)">Suivant → Exploitation</button></div>
+</div>
+
+<!-- PAGE 4 — EXPLOITATION -->
+<div class="page" id="p4">
+  <div class="page-hdr"><h1>Données d'exploitation</h1><p>Paramètres financiers prévisionnels — base de calcul TRI/VAN/ROI</p></div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">CA</div><div class="card-title">Prévisions de chiffre d'affaires</div></div>
+    <div class="card-body">
+      <div class="row3">
+        <div class="fg"><label>CA prévisionnel An 1 (MAD) <span class="req">*</span></label><input type="number" id="ca1" placeholder="8 500 000" oninput="markMod()"></div>
+        <div class="fg"><label>Taux de croissance (%/an) <span class="req">*</span></label><input type="number" id="growth" value="14" oninput="markMod()"></div>
+        <div class="fg"><label>OpEx annuels (MAD) <span class="req">*</span></label><input type="number" id="opex" placeholder="3 200 000" oninput="markMod()"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">IS</div><div class="card-title">Paramètres fiscaux</div></div>
+    <div class="card-body">
+      <div class="row3">
+        <div class="fg"><label>IS An 1–5 (%)</label><input type="number" id="is1" value="0" step="1" oninput="markMod()"></div>
+        <div class="fg"><label>IS An 6+ (%)</label><input type="number" id="is2" value="17.5" step=".5" oninput="markMod()"></div>
+        <div class="fg"><label>Durée de projection</label>
+          <select id="duree" onchange="markMod()"><option value="5">5 ans</option><option value="7" selected>7 ans</option><option value="10">10 ans</option></select>
+        </div>
+      </div>
+      <div class="row2" style="margin-top:10px;">
+        <div class="fg"><label>Taux d'actualisation WACC (%)</label><input type="number" id="wacc" value="10" oninput="markMod()"></div>
+        <div class="fg">
+          <label>Taux de change EUR/MAD — cours BAM du jour</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="fx-inv" readonly placeholder="Chargement..." style="flex:1;background:var(--bg2);color:var(--ink-m);font-family:var(--fm);font-size:13px;border-color:var(--bdr);">
+            <button onclick="fetchRates()" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--bg);cursor:pointer;font-size:12px;white-space:nowrap;" title="Actualiser">↻</button>
+          </div>
+          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-inv-source">Source : Bank Al-Maghrib — cours officiel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="action-bar"><button class="btn-sec" onclick="goPage('p3',null)">← Retour</button><button class="btn-primary" onclick="goPage('p5',null)">Suivant → Business Plan & ROI</button></div>
+</div>
+
+<!-- PAGE 5 — BUSINESS PLAN & ROI -->
+<div class="page" id="p5">
+  <div class="page-hdr"><h1>Business Plan & ROI</h1><p>Scénarios calculés · Document autonome exportable en Word ou PDF</p></div>
+  <div class="note-gold">Le Business Plan est généré en document autonome séparé du rapport principal. Il inclut développements narratifs, tableaux de projections, courbes de progressions et analyses de scénarios.</div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">📊</div><div class="card-title">Scénarios de rentabilité — calculés automatiquement</div></div>
+    <div class="card-body">
+      <div class="row3" style="margin-bottom:14px;">
+        <div class="fg"><label>Horizon d'analyse (années)</label>
+          <div class="pg-sel" id="dur-chips" style="margin-top:4px;"></div>
+        </div>
+        <div class="fg"><label>Afficher les scénarios jusqu'à l'année</label>
+          <select id="roi-view-year" onchange="calcROI()" style="margin-top:4px;">
+            <option value="all">Toutes les années</option>
+            <option value="3">3 ans</option>
+            <option value="5">5 ans</option>
+            <option value="7">7 ans</option>
+            <option value="10">10 ans</option>
+          </select>
+        </div>
+        <div class="fg"><label>Graphique de progression</label>
+          <select id="roi-chart-type" onchange="calcROI()" style="margin-top:4px;">
+            <option value="cumul">Flux cumulés (MAD)</option>
+            <option value="annual">Flux annuels (MAD)</option>
+            <option value="roi">ROI cumulé (%)</option>
+          </select>
+        </div>
+      </div>
+      <div id="sc-cards"></div>
+      <div class="chart-wrap"><canvas id="roi-canvas" role="img" aria-label="Courbes ROI tri-scénario">Données ROI.</canvas></div>
+      <div style="margin-top:10px;background:var(--bg2);border-radius:8px;padding:10px 14px;font-family:var(--fm);font-size:11px;color:var(--smoke);" id="roi-table-container"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">📄</div><div class="card-title">Profondeur & format du Business Plan</div></div>
+    <div class="card-body">
+      <div style="margin-bottom:14px;">
+        <label style="font-size:11px;color:var(--smoke);font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:8px;">Nombre de pages cibles</label>
+        <div class="pg-sel" id="bp-pages"></div>
+        <div style="font-family:var(--fm);font-size:11px;color:var(--smoke);margin-top:8px;" id="bp-depth-desc">Sélectionnez le nombre de pages ci-dessus</div>
+      </div>
+      <div class="divider"></div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:11px;color:var(--smoke);font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px;">Format d'export</label>
+        <div class="fmt-row" id="bp-fmt">
+          <div class="fmt-chip on" onclick="selFmt('bp-fmt',this)">Word (.docx)</div>
+          <div class="fmt-chip" onclick="selFmt('bp-fmt',this)">PDF</div>
+          <div class="fmt-chip" onclick="selFmt('bp-fmt',this)">Word + PDF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">✓</div><div class="card-title">Contenu à inclure dans le Business Plan</div></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-vision" checked> Vision & proposition de valeur</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-modele" checked> Modèle économique (revenus, marges, BFR)</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-prev" checked> Tableau prévisionnel complet (7 ans)</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-scenarios" checked> Analyse tri-scénario avec courbes</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-financement" checked> Plan de financement & structure du capital</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-stress" checked> Stress-test risque de change EUR/MAD</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-banque"> Analyse de bancabilité (DSCR, ratios)</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-jalons"> Jalons opérationnels & KPIs de suivi</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-risques"> Analyse des risques financiers</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-exit"> Plan de sortie investisseur (exit strategy)</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-graphiques" checked> Graphiques, courbes & flowcharts illustrés</label>
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="bp-couleur" checked> Rapport coloré (mise en forme professionnelle)</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERATE BUTTON -->
+  <div style="background:var(--ink-m);border-radius:12px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+    <div>
+      <div style="font-family:var(--ft);font-size:14px;font-weight:700;color:var(--white);">Générer le rapport Business Plan & TRI</div>
+      <div style="font-family:var(--fm);font-size:10px;color:var(--gold-l);margin-top:3px;" id="bp-desc">Document coloré · Développements narratifs · Graphiques & courbes</div>
+    </div>
+    <button class="btn-primary" onclick="genBP()" id="btn-bp">Générer ↗</button>
+  </div>
+
+  <div class="bp-bar" id="bp-bar">
+    <div><div class="bp-info" id="bp-bar-title">✓ Business Plan généré</div><div class="bp-sub" id="bp-bar-sub">Prêt à l'export</div></div>
+    <div class="bp-btns">
+      <button class="btn-bp-w" onclick="dlBP('word')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Exporter Word</button>
+      <button class="btn-bp-p" onclick="dlBP('pdf')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Exporter PDF</button>
+    </div>
+  </div>
+  <div class="action-bar"><button class="btn-sec" onclick="goPage('p4',null)">← Retour</button><button class="btn-primary" onclick="goPage('p6',null)">Suivant → Douane & Fiscal</button></div>
+</div>
+
+<!-- PAGE 6 — DOUANE & FISCAL -->
+<div class="page" id="p6">
+  <div class="page-hdr"><h1>Données réglementaires & douanières</h1><p>Éléments pour l'optimisation fiscale et douanière</p></div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">🏛</div><div class="card-title">Implantation réglementaire</div></div>
+    <div class="card-body">
+      <div class="row2" style="margin-bottom:12px;">
+        <div class="fg"><label>CRI compétent</label>
+          <select id="cri" onchange="markMod()">
+            <option>CRI Casablanca-Settat</option><option>CRI Rabat-Salé-Kénitra</option>
+            <option>CRI Tanger-Tétouan-Al Hoceima</option><option>CRI Fès-Meknès</option>
+            <option>CRI Marrakech-Safi</option><option>CRI Souss-Massa</option>
+            <option>CRI Oriental</option><option>CRI Béni Mellal-Khénifra</option>
+            <option>CRI Drâa-Tafilalet</option><option>CRI Laâyoune</option>
+            <option>CRI Dakhla</option><option>CRI Guelmim</option>
+          </select>
+        </div>
+        <div class="fg"><label>Zone d'implantation</label>
+          <select id="zone" onchange="markMod()">
+            <option>Zone industrielle classique</option><option>Zone Franche Logistique (ZFL)</option>
+            <option>Zone d'Accélération Industrielle (ZAI)</option><option>Zone Économique Spéciale</option>
+            <option>Zone Franche d'Exportation</option><option>Hors zone</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Codes SH principaux (nomenclature douanière)</label>
+        <input type="text" id="sh-codes" placeholder="ex: 87.02, 61.01, 84.73 — séparés par des virgules" oninput="markMod()">
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">ALE</div><div class="card-title">Accords de libre-échange applicables</div></div>
+    <div class="card-body"><div class="chip-group" id="ale-chips"></div></div>
+  </div>
+  <div class="action-bar"><button class="btn-sec" onclick="goPage('p5',null)">← Retour</button><button class="btn-primary" onclick="goPage('p7',null)">Suivant → Expert & Terrain</button></div>
+</div>
+
+<!-- PAGE 7 — EXPERT & TERRAIN -->
+<div class="page" id="p7">
+  <div class="page-hdr"><h1>Commentaire expert & intuition terrain</h1><p>Informations non structurées — clé de valeur ajoutée du rapport</p></div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">💡</div><div class="card-title">Informations terrain confidentielles</div></div>
+    <div class="card-body">
+      <div class="fg" style="margin-bottom:12px;"><label>Contexte & opportunités identifiées</label>
+        <textarea id="expert-comment" rows="4" placeholder="Contacts CRI, opportunités de partenariat, timing marché, éléments favorables non publiés, avantages concurrentiels cachés..." oninput="markMod()"></textarea>
+      </div>
+      <div class="row2">
+        <div class="fg"><label>Points de vigilance & risques identifiés</label><textarea id="vigilance" rows="3" placeholder="Risques spécifiques, zones grises réglementaires, concurrents identifiés..." oninput="markMod()"></textarea></div>
+        <div class="fg"><label>Recommandations prioritaires terrain</label><textarea id="opport" rows="3" placeholder="Actions urgentes à initier, contacts à activer, décisions de timing..." oninput="markMod()"></textarea></div>
+      </div>
+    </div>
+  </div>
+  <div class="action-bar"><button class="btn-sec" onclick="goPage('p6',null)">← Retour</button><button class="btn-primary" onclick="goPage('p8',null)">Suivant → Documents</button></div>
+</div>
+
+<!-- PAGE 8 — DOCUMENTS -->
+<div class="page" id="p8">
+  <div class="page-hdr"><h1>Documents d'accompagnement</h1><p>À uploader dans la mémoire du projet Claude avec ce fichier JSON</p></div>
+  <div class="note">Ces fichiers seront lus et analysés par Analyst One. Il croisera automatiquement les montants des devis avec vos postes CAPEX, et extraira les données de marché des études jointes.</div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">📎</div><div class="card-title">Fichiers à joindre au projet</div></div>
+    <div class="card-body">
+      <div class="upload-zone" onclick="document.getElementById('doc-input').click()" id="upload-zone">
+        <svg style="width:28px;height:28px;opacity:.4;display:block;margin:0 auto 8px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <p><strong style="color:var(--gold);">Cliquez ou glissez vos fichiers ici</strong><br>PDF · Word (.docx) · Excel (.xlsx/.csv) · Texte</p>
+      </div>
+      <div class="file-list" id="file-list"></div>
+      <div class="fg" style="margin-top:14px;"><label>Notes sur les documents</label>
+        <textarea id="doc-notes" rows="2" placeholder="Précisions sur le contenu des fichiers joints, pages à analyser en priorité..." oninput="markMod()"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="action-bar"><button class="btn-sec" onclick="goPage('p7',null)">← Retour</button><button class="btn-primary" onclick="goPage('p9',null)">Suivant → Langues & Options</button></div>
+</div>
+
+<!-- PAGE 9 — LANGUES & OPTIONS -->
+<div class="page" id="p9">
+  <div class="page-hdr"><h1>Langues & options du rapport</h1><p>Un fichier distinct généré par langue sélectionnée</p></div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">🌍</div><div class="card-title">Langues de production</div></div>
+    <div class="card-body"><div class="lang-grid" id="lang-grid"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">📋</div><div class="card-title">Format & profondeur</div></div>
+    <div class="card-body">
+      <div style="margin-bottom:14px;">
+        <label style="font-size:11px;color:var(--smoke);font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px;">Format rapport principal</label>
+        <div class="fmt-row" id="main-fmt">
+          <div class="fmt-chip on" onclick="selFmt('main-fmt',this)">Word (.docx)</div>
+          <div class="fmt-chip" onclick="selFmt('main-fmt',this)">PDF</div>
+          <div class="fmt-chip" onclick="selFmt('main-fmt',this)">Word + PDF</div>
+          <div class="fmt-chip" onclick="selFmt('main-fmt',this)">Excel (données brutes)</div>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="font-size:11px;color:var(--smoke);font-family:var(--fm);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px;">Profondeur d'analyse</label>
+        <div class="chip-group" id="depth-chips"></div>
+      </div>
+      <div class="fg"><label>Destinataire principal</label>
+        <select id="destinataire" onchange="markMod()">
+          <option>Investisseur national</option><option>Investisseur étranger</option>
+          <option>Banque / Établissement financier</option><option>CRI / Administration</option>
+          <option>Partenaire stratégique</option><option>Usage interne</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">🏦</div><div class="card-title">Dossier bancaire</div></div>
+    <div class="card-body">
+      <div class="db-toggle" id="db-toggle" onclick="toggleDB()">
+        <div class="db-chk"><div class="db-chk-m">✓</div></div>
+        <div><div class="db-ttl">Inclure un dossier bancaire séparé</div><div class="db-sub">DSCR · Solvabilité · Garanties · Ratios bancaires · Fichier distinct</div></div>
+      </div>
+      <div style="display:none;margin-top:10px;align-items:center;gap:8px;" id="db-fmt-wrap">
+        <span style="font-family:var(--fm);font-size:11px;color:var(--smoke);">Format :</span>
+        <div class="fmt-row" id="db-fmt">
+          <div class="fmt-chip on" onclick="selFmt('db-fmt',this)">Word</div>
+          <div class="fmt-chip" onclick="selFmt('db-fmt',this)">PDF</div>
+          <div class="fmt-chip" onclick="selFmt('db-fmt',this)">Word + PDF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">⚙</div><div class="card-title">Options supplémentaires</div></div>
+    <div class="card-body">
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="opt-exec" checked> Synthèse exécutive séparée (1 page Go/No-Go)</label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="opt-sign" checked> Page de signature & Label Invest-Ready</label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="opt-conf" checked> Mention CONFIDENTIEL en en-tête de chaque page</label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="opt-annex"> Annexes techniques (codes SH, textes de loi cités)</label>
+      </div>
+    </div>
+  </div>
+  <div class="action-bar"><button class="btn-sec" onclick="goPage('p8',null)">← Retour</button><button class="btn-primary" onclick="goPage('p10',null)">Suivant → Générer</button></div>
+</div>
+
+<!-- PAGE 10 — GÉNÉRER & TÉLÉCHARGER -->
+<div class="page" id="p10">
+  <div class="page-hdr"><h1>Lancer la génération</h1><p>Sélectionnez les documents à générer · Exportez la fiche · Activez Analyst One</p></div>
+
+  <!-- RÉCAP -->
+  <div class="card">
+    <div class="card-hdr"><div class="card-num">📋</div><div class="card-title">Récapitulatif projet</div><button class="btn-sec" style="margin-left:auto;padding:5px 12px;font-size:11px;" onclick="buildRecap()">Actualiser</button></div>
+    <div class="card-body"><div class="recap-box" id="recap-box"><div style="font-size:12px;color:var(--smoke);font-style:italic;">Cliquez "Actualiser" pour voir le récapitulatif.</div></div></div>
+  </div>
+
+  <!-- SÉLECTION DES DOCUMENTS -->
+  <div class="card">
+    <div class="card-hdr">
+      <div class="card-num">📄</div>
+      <div class="card-title">Documents à générer</div>
+      <span style="font-family:var(--fm);font-size:10px;color:var(--smoke);margin-left:auto;">Sélection individuelle ou collective</span>
+    </div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="doc-tiles">
+
+        <!-- Tuile 1 — Rapport complet -->
+        <div class="doc-tile on" data-cmd="initiate report" onclick="toggleTile(this)" id="tile-report">
+          <div class="dt-icon">📊</div>
+          <div class="dt-body">
+            <div class="dt-title">Rapport d'investissement</div>
+            <div class="dt-sub">Analyse complète · TRI/VAN/ROI · Recommandations</div>
+            <div class="dt-cmd">initiate report</div>
+          </div>
+          <div class="dt-check">✓</div>
+        </div>
+
+        <!-- Tuile 2 — Executive Summary -->
+        <div class="doc-tile on" data-cmd="generate executive summary" onclick="toggleTile(this)" id="tile-exec">
+          <div class="dt-icon">📋</div>
+          <div class="dt-body">
+            <div class="dt-title">Executive Summary</div>
+            <div class="dt-sub">Synthèse Go/No-Go · 1 page · Décision rapide</div>
+            <div class="dt-cmd">generate executive summary</div>
+          </div>
+          <div class="dt-check">✓</div>
+        </div>
+
+        <!-- Tuile 3 — Business Plan -->
+        <div class="doc-tile on" data-cmd="generate business plan" onclick="toggleTile(this)" id="tile-bp">
+          <div class="dt-icon">📈</div>
+          <div class="dt-body">
+            <div class="dt-title">Business Plan</div>
+            <div class="dt-sub">Projections · Scénarios · Plan de financement</div>
+            <div class="dt-cmd">generate business plan</div>
+          </div>
+          <div class="dt-check">✓</div>
+        </div>
+
+        <!-- Tuile 4 — Dossier bancaire -->
+        <div class="doc-tile" data-cmd="generate dossier bancaire" onclick="toggleTile(this)" id="tile-bank">
+          <div class="dt-icon">🏦</div>
+          <div class="dt-body">
+            <div class="dt-title">Dossier Bancaire</div>
+            <div class="dt-sub">DSCR · Solvabilité · Ratios banques marocaines</div>
+            <div class="dt-cmd">generate dossier bancaire</div>
+          </div>
+          <div class="dt-check">✓</div>
+        </div>
+
+        <!-- Tuile 5 — Red Flag Audit -->
+        <div class="doc-tile" data-cmd="red flag audit" onclick="toggleTile(this)" id="tile-audit">
+          <div class="dt-icon">🚩</div>
+          <div class="dt-body">
+            <div class="dt-title">Red Flag Audit</div>
+            <div class="dt-sub">Zones de risque critique · Points de vigilance</div>
+            <div class="dt-cmd">red flag audit</div>
+          </div>
+          <div class="dt-check">✓</div>
+        </div>
+
+        <!-- Tuile 6 — Analyse douanière -->
+        <div class="doc-tile" data-cmd="analyse douanière complète" onclick="toggleTile(this)" id="tile-customs">
+          <div class="dt-icon">🛃</div>
+          <div class="dt-body">
+            <div class="dt-title">Analyse Douanière</div>
+            <div class="dt-sub">Codes SH · Droits de douane · ALE applicables</div>
+            <div class="dt-cmd">analyse douanière complète</div>
+          </div>
+          <div class="dt-check">✓</div>
+        </div>
+
+      </div>
+
+      <!-- Sélection collective -->
+      <div style="display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bdr);">
+        <button class="btn-sec" style="font-size:11px;padding:6px 14px;" onclick="selectAllTiles()">Tout sélectionner</button>
+        <button class="btn-sec" style="font-size:11px;padding:6px 14px;" onclick="deselectAllTiles()">Tout désélectionner</button>
+        <span style="font-family:var(--fm);font-size:11px;color:var(--smoke);margin-left:auto;align-self:center;" id="tile-count">3 documents sélectionnés</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden elements needed by JS -->
+  <div id="activation-cmd" style="display:none;"></div>
+  <textarea id="console-extra" style="display:none;"></textarea>
+  <div id="submit-msg" role="status" aria-live="polite" style="display:none"></div>
+  <div id="export-confirm" style="display:none;margin-bottom:12px;padding:10px 14px;background:rgba(26,107,60,.07);border:1px solid rgba(26,107,60,.2);border-radius:8px;font-size:12px;color:var(--suc);font-family:var(--fm);">
+    ✓ Fiche exportée — <span id="export-filename"></span>
+  </div>
+  <div class="files-list" id="files-list" style="display:none;"></div>
+
+  <div class="action-bar">
+    <button class="btn-primary" id="btn-submit-fiche" data-submit onclick="submitFiche()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Exporter la fiche projet
+    </button>
+    <button class="btn-sec" onclick="buildRecap()">Actualiser récapitulatif</button>
+  </div>
+</div>
+
+</div><!-- /main-content -->
+</div><!-- /layout -->
+
+<div class="toast" id="toast"></div>
+
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Smart-<span class="gold">Invest</span>.ia</div>
+      <div class="footer-tagline">La première plateforme IA dédiée aux investisseurs au Maroc.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Modules</div>
+      <div class="footer-links">
+        <div class="footer-link">Assistant de recherche</div>
+        <div class="footer-link">Simulateur Fiscal</div>
+        <div class="footer-link">Aides & Financements</div>
+        <div class="footer-link">Zones Économiques</div>
+        <div class="footer-link">Forme Juridique</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Profils</div>
+      <div class="footer-links">
+        <div class="footer-link">Investisseurs étrangers</div>
+        <div class="footer-link">MRE</div>
+        <div class="footer-link">TPE / PME marocaines</div>
+        <div class="footer-link">Start-ups</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Equipe</div>
+      <div class="footer-links">
+        <div class="footer-link">President</div>
+        <div class="footer-link">Siège social</div>
+        <div class="footer-link">Email</div>
+        <div class="footer-link">Contactez nous</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© Smart-Invest.ia — Tous droits réservés</div>
+    <div class="footer-source">Disclaimer : Informations à titre indicatif, non constitutives d'un conseil juridique ou fiscal.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>if(window.Chart){Chart.defaults.font.family="'Geist',system-ui,sans-serif";Chart.defaults.color='#566075';}</script>
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const SECTEURS=["Logistique & Transport","Industrie manufacturière","Agriculture / Agroalimentaire","Tech & Digital","Tourisme & Hôtellerie","Énergie & Environnement","Santé & Pharma","Immobilier & BTP","Commerce & Distribution","Services financiers","Éducation & Formation","Artisanat & Économie sociale","Mines & Carrières","Pêche & Aquaculture","Textile & Habillement","Aéronautique & Défense","Automobile & Équipementiers","Chimie & Parachimie","Télécoms","Hydrogène & Énergies futures","Agrotech & AgriNumérique","Tourisme médical","Économie verte & Recyclage"];
+const REGIONS=[{n:"Casablanca-Settat",cri:"CRI Casa"},{n:"Rabat-Salé-Kénitra",cri:"CRI RSK"},{n:"Tanger-Tétouan-Al Hoceima",cri:"CRI TTA"},{n:"Fès-Meknès",cri:"CRI Fès"},{n:"Marrakech-Safi",cri:"CRI Marrakech"},{n:"Souss-Massa",cri:"CRI Agadir"},{n:"Oriental",cri:"CRI Oriental"},{n:"Béni Mellal-Khénifra",cri:"CRI BMK"},{n:"Drâa-Tafilalet",cri:"CRI Drâa"},{n:"Laâyoune-Sakia El Hamra",cri:"CRI Laâyoune"},{n:"Dakhla-Oued Ed-Dahab",cri:"CRI Dakhla"},{n:"Guelmim-Oued Noun",cri:"CRI Guelmim"}];
+const FORMES=["SARL","SA","SAS","Succursale étrangère","Auto-entrepreneur","GIE","Coopérative","SNC","Holding"];
+const INVESTISSEURS=["National","Étranger (UE)","Étranger (USA)","Étranger (Golfe)","Étranger (Asie)","MRE","Mixte","Fonds d'investissement"];
+const ALE_LIST=["ALE UE-Maroc","ALE USA-Maroc","ALE Turquie-Maroc","GAFTA (pays arabes)","Accord Agadir","ZLECAF (Afrique)"];
+const LANGS=[{c:"fr",l:"Français",f:"🇫🇷"},{c:"en",l:"Anglais",f:"🇬🇧"},{c:"ar",l:"Arabe",f:"🇲🇦"},{c:"es",l:"Espagnol",f:"🇪🇸"},{c:"zh",l:"Chinois",f:"🇨🇳"},{c:"de",l:"Allemand",f:"🇩🇪"},{c:"it",l:"Italien",f:"🇮🇹"},{c:"pt",l:"Portugais",f:"🇵🇹"},{c:"ru",l:"Russe",f:"🇷🇺"}];
+const DEPTHS=["Complète (12 000–14 000 mots)","Dossier bancaire (8 000 mots)","Executive summary (3 000 mots)"];
+const BP_PAGES=[6,8,10,12,14,16,18,20];
+const CAPEX_CATS=[
+  {cat:"Foncier & Aménagement",items:["Acquisition / Bail du terrain","Travaux de viabilisation","Aménagement extérieur & clôture"]},
+  {cat:"Construction & Génie civil",items:["Bâtiment principal","Bureaux & sanitaires","Entrepôts / Hangars","Voiries & accès internes"]},
+  {cat:"Équipements & Matériels",items:["Équipements de production / exploitation","Matériel informatique & logiciels","Mobilier & aménagement intérieur","Matériel roulant"]},
+  {cat:"Infrastructures techniques",items:["Installations électriques & groupes","Réseau eau / assainissement","Climatisation & ventilation","Sécurité & surveillance"]},
+  {cat:"Frais d'établissement & divers",items:["Frais de constitution juridique","Études & ingénierie (MOE)","Formation du personnel","BFR initial (fonds de roulement)","Imprévus (5–10%)"]},
+];
+
+// ── STATE ──────────────────────────────────────────────────────────
+const S={secteurs:[],regions:[],formes:[],investisseurs:[],ales:[],langues:["fr"],depth:DEPTHS[0],fmt:"Word (.docx)",bpFmt:"Word (.docx)",bpPages:10,dbInclude:false,files:[],roiChart:null,modified:false,durYears:7};
+
+// ── HELPERS ────────────────────────────────────────────────────────
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+function markMod(){S.modified=true;const si=document.getElementById('save-ind');si.className='si si-mod';si.textContent='Modifié';}
+function updRef(){document.getElementById('ref-display').textContent=document.getElementById('ref').value||'IR-2026-001';updCmd();}
+function updVer(){document.getElementById('ver-display').textContent=document.getElementById('version').value||'v1.0';}
+
+function goPage(id,navEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
+  if(navEl){navEl.classList.add('active');}
+  else{document.querySelector(`[data-page="${id}"]`)?.classList.add('active');}
+  if(id==='p5')calcROI();
+  if(id==='p10')buildRecap();
+  window.scrollTo(0,0);
+}
+
+// ── CHIPS ──────────────────────────────────────────────────────────
+function mkChips(elId,items,key,getLabel){
+  const el=document.getElementById(elId);el.innerHTML='';
+  items.forEach(item=>{
+    const label=getLabel?getLabel(item):(typeof item==='string'?item:item.n);
+    const c=document.createElement('div');c.className='chip';
+    if(item&&item.cri)c.innerHTML=`<span class="chip-sub">${item.cri}</span>${label}`;
+    else c.textContent=label;
+    c.onclick=()=>{c.classList.toggle('on');const arr=S[key];const i=arr.indexOf(label);if(i>-1)arr.splice(i,1);else arr.push(label);markMod();};
+    el.appendChild(c);
+  });
+}
+function addChip(gId,iId,sk){
+  const val=document.getElementById(iId).value.trim();if(!val)return;
+  const el=document.getElementById(gId);
+  const c=document.createElement('div');c.className='chip on';c.textContent=val;
+  S[sk].push(val);c.onclick=()=>{c.classList.toggle('on');const i=S[sk].indexOf(val);if(i>-1)S[sk].splice(i,1);else S[sk].push(val);markMod();};
+  el.appendChild(c);document.getElementById(iId).value='';markMod();
+}
+function selFmt(gId,el){
+  document.getElementById(gId).querySelectorAll('.fmt-chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  if(gId==='main-fmt')S.fmt=el.textContent.trim();
+  if(gId==='bp-fmt')S.bpFmt=el.textContent.trim();
+}
+function toggleDB(){
+  const t=document.getElementById('db-toggle');t.classList.toggle('on');S.dbInclude=t.classList.contains('on');
+  document.getElementById('db-fmt-wrap').style.display=S.dbInclude?'flex':'none';markMod();
+}
+
+// ── CAPEX ──────────────────────────────────────────────────────────
+function buildCapex(){
+  const el=document.getElementById('capex-container');el.innerHTML='';
+  const tbl=document.createElement('table');tbl.className='cx-table';
+  tbl.innerHTML='<thead><tr><th style="width:44%">Désignation du poste</th><th style="width:28%">Montant (MAD)</th><th style="width:24%">Note / Source</th><th style="width:4%"></th></tr></thead>';
+  const tbody=document.createElement('tbody');tbl.appendChild(tbody);
+  CAPEX_CATS.forEach((cat,ci)=>{
+    const cr=document.createElement('tr');cr.className='cx-cat';cr.innerHTML=`<td colspan="4">${cat.cat}</td>`;tbody.appendChild(cr);
+    cat.items.forEach((item,ii)=>tbody.appendChild(mkCxRow(item,'','',`${ci}-${ii}`)));
+    const ab=document.createElement('tr');ab.innerHTML=`<td colspan="4"><button class="btn-add-cx" onclick="addCxRow('${ci}',this)">+ Ajouter un poste — ${cat.cat}</button></td>`;tbody.appendChild(ab);
+  });
+  el.appendChild(tbl);updCxTotal();
+}
+function mkCxRow(label,val,note,id){
+  const tr=document.createElement('tr');tr.dataset.cxid=id;
+  const i1=document.createElement('input');i1.type='text';i1.value=label;i1.placeholder='Désignation...';
+  const i2=document.createElement('input');i2.type='number';i2.value=val;i2.placeholder='0';i2.step='1000';i2.oninput=()=>{updCxTotal();markMod();};
+  const i3=document.createElement('input');i3.type='text';i3.value=note;i3.placeholder='Réf. devis...';
+  const del=document.createElement('button');del.className='btn-del-cx';del.textContent='×';del.onclick=()=>{tr.remove();updCxTotal();markMod();};
+  [i1,i3].forEach(i=>i.addEventListener('input',markMod));
+  [[i1],[i2],[i3],[del]].forEach(([el])=>{const td=document.createElement('td');td.appendChild(el);tr.appendChild(td);});
+  return tr;
+}
+function addCxRow(ci,btn){const tr=btn.closest('tr');tr.parentNode.insertBefore(mkCxRow('','','',`c${ci}-${Date.now()}`),tr);markMod();}
+function updCxTotal(){
+  let t=0;document.querySelectorAll('.cx-table input[type=number]').forEach(i=>t+=parseFloat(i.value||0));
+  document.getElementById('cx-total').textContent=Math.round(t).toLocaleString('fr-FR')+' MAD';
+}
+
+// ── LIVE EXCHANGE RATES ────────────────────────────────────────────
+const FALLBACK_RATES = { EUR: 11.02, USD: 10.12, SAR: 2.70, AED: 2.76, CNY: 1.40, GBP: 12.95, MAD: 1 };
+
+async function fetchRates() {
+  const deviseSel = document.getElementById('devise');
+  const devise = deviseSel ? deviseSel.value : 'EUR';
+  const fxEl = document.getElementById('fx');
+  const fxInvEl = document.getElementById('fx-inv');
+  const srcEl = document.getElementById('fx-source');
+  const srcInvEl = document.getElementById('fx-inv-source');
+
+  if (devise === 'MAD') {
+    if (fxEl) { fxEl.value = '1.00'; fxEl.style.color = 'var(--suc)'; }
+    if (fxInvEl) { fxInvEl.value = '1.00'; }
+    if (srcEl) srcEl.textContent = 'Devise locale — pas de conversion nécessaire';
+    if (srcInvEl) srcInvEl.textContent = 'Devise locale';
+    return;
+  }
+
+  if (fxEl) { fxEl.value = 'Chargement...'; fxEl.style.color = 'var(--smoke)'; }
+  if (fxInvEl) { fxInvEl.value = 'Chargement...'; }
+
+  try {
+    const today = new Date().toLocaleDateString('fr-FR');
+    // Try multiple free APIs
+    let rate = null;
+    const apis = [
+      `https://api.exchangerate-api.com/v4/latest/${devise}`,
+      `https://open.er-api.com/v6/latest/${devise}`
+    ];
+    for (const url of apis) {
+      try {
+        const resp = await fetch(url, { signal: AbortSignal.timeout(4000) });
+        if (resp.ok) {
+          const data = await resp.json();
+          rate = data.rates?.MAD || (data.conversion_rates?.MAD);
+          if (rate) break;
+        }
+      } catch(e) { continue; }
+    }
+
+    if (rate) {
+      const rateStr = rate.toFixed(4) + ' MAD';
+      if (fxEl) { fxEl.value = rateStr; fxEl.style.color = 'var(--suc)'; }
+      if (fxInvEl) { fxInvEl.value = rateStr; }
+      if (srcEl) srcEl.textContent = `Source : cours du marché en temps réel · Mis à jour : ${today}`;
+      if (srcInvEl) srcInvEl.textContent = `Cours du marché · ${today}`;
+    } else {
+      throw new Error('no rate');
+    }
+  } catch(e) {
+    const fallback = FALLBACK_RATES[devise] || 10;
+    const rateStr = fallback.toFixed(4) + ' MAD';
+    if (fxEl) { fxEl.value = rateStr; fxEl.style.color = 'var(--gold)'; }
+    if (fxInvEl) { fxInvEl.value = rateStr; }
+    if (srcEl) srcEl.textContent = `Source : cours indicatif BAM (connexion indisponible) · Vérifiez sur bkam.ma`;
+    if (srcInvEl) srcInvEl.textContent = `Cours indicatif · bkam.ma pour le cours officiel`;
+  }
+  markMod();
+}
+
+// ── DURATION CHIPS ─────────────────────────────────────────────────
+function buildDurChips() {
+  const el = document.getElementById('dur-chips');
+  if (!el) return;
+  el.innerHTML = '';
+  [3, 5, 7, 10, 15, 20].forEach(y => {
+    const c = document.createElement('div');
+    c.className = 'pg-chip' + (y === 7 ? ' on' : '');
+    c.textContent = y + ' ans';
+    if (y === 7) S.bpPages = 7;
+    c.onclick = () => {
+      el.querySelectorAll('.pg-chip').forEach(x => x.classList.remove('on'));
+      c.classList.add('on');
+      S.durYears = y;
+      // sync the exploitation duree select if exists
+      const dur = document.getElementById('duree');
+      if (dur) {
+        // update options
+        [...dur.options].forEach(o => { if (parseInt(o.value) === y) o.selected = true; });
+      }
+      calcROI();
+      markMod();
+    };
+    el.appendChild(c);
+  });
+  S.durYears = 7;
+}
+function buildLangs(){
+  const el=document.getElementById('lang-grid');el.innerHTML='';
+  LANGS.forEach(l=>{
+    const b=document.createElement('button');b.className='lang-btn'+(l.c==='fr'?' on':'');
+    b.innerHTML=`<span style="font-size:15px">${l.f}</span>${l.l}`;
+    if(l.c==='fr')S.langues=['fr'];
+    b.onclick=()=>{b.classList.toggle('on');const i=S.langues.indexOf(l.c);if(i>-1)S.langues.splice(i,1);else S.langues.push(l.c);markMod();};
+    el.appendChild(b);
+  });
+}
+
+// ── BP PAGES ───────────────────────────────────────────────────────
+function buildBPPages(){
+  const el=document.getElementById('bp-pages');el.innerHTML='';
+  BP_PAGES.forEach(p=>{
+    const c=document.createElement('div');c.className='pg-chip'+(p===10?' on':'');c.textContent=p+' pages';
+    if(p===10)S.bpPages=10;
+    c.onclick=()=>{el.querySelectorAll('.pg-chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');S.bpPages=p;updBPDesc();};
+    el.appendChild(c);
+  });updBPDesc();
+}
+function updBPDesc(){
+  const el=document.getElementById('bp-depth-desc');if(!el)return;
+  const p=S.bpPages;
+  el.textContent=`${p} pages · `+(p<=8?'Format synthétique — tableaux & scénarios clés, 2 graphiques':p<=12?'Format standard — analyse complète, modélisation, 4 graphiques & courbes':p<=16?'Format approfondi — rédaction narrative, benchmarks, 6 graphiques & flowcharts':'Format exhaustif — rapport complet + annexes, 8+ graphiques & illustrations');
+}
+
+// ── ROI CALC ───────────────────────────────────────────────────────
+function irr(cfs){let r=0.1;for(let i=0;i<200;i++){let n=0,d=0;for(let t=0;t<cfs.length;t++){n+=cfs[t]/Math.pow(1+r,t);d-=t*cfs[t]/Math.pow(1+r,t+1);}const nr=r-n/d;if(Math.abs(nr-r)<1e-9)break;r=nr;}return r;}
+function npv(r,cfs){return cfs.reduce((a,c,t)=>a+c/Math.pow(1+r,t),0);}
+
+
+function calcROI(){
+  const capex=parseFloat(document.getElementById('cx-total')?.textContent?.replace(/[^\d]/g,'')||25000000)||25000000;
+  const ca1=parseFloat(document.getElementById('ca1').value)||8500000;
+  const growth=parseFloat(document.getElementById('growth').value)/100||0.14;
+  const opex=parseFloat(document.getElementById('opex').value)||3200000;
+  const dur=parseInt(document.getElementById('duree').value)||7;
+  const is1=parseFloat(document.getElementById('is1').value)/100||0;
+  const is2=parseFloat(document.getElementById('is2').value)/100||0.175;
+  const disc=parseFloat(document.getElementById('wacc').value)/100||0.1;
+  const scens=[{l:"Pessimiste",g:growth*0.4,c:"#D9480F",lc:"#D9480F"},{l:"Réaliste",g:growth,c:"#0E8F63",lc:"#0E8F63"},{l:"Optimiste",g:growth*1.65,c:"#1E3FBF",lc:"#2455F4"}];
+  const el=document.getElementById('sc-cards');el.innerHTML='';const ds=[];const res=[];S.scen=res;
+  const labels=['A0',...Array.from({length:dur},(_,i)=>'A'+(i+1))];
+  scens.forEach(sc=>{
+    const cfs=[-capex];let total=0;
+    for(let y=1;y<=dur;y++){const caY=ca1*Math.pow(1+sc.g,y-1);const oY=opex*Math.pow(1.03,y-1);const net=Math.max(0,caY-oY)*(1-(y<=5?is1:is2));cfs.push(net);total+=net;}
+    const tri=irr(cfs);const van=npv(disc,cfs);let pb=0,cum=-capex;
+    for(let y=1;y<cfs.length;y++){cum+=cfs[y];if(cum>=0&&pb===0)pb=y;}if(!pb)pb=dur;
+    const roi=total/capex*100;res.push({l:sc.l,tri:tri*100,van:van,pb:pb,roi:roi});
+    const card=document.createElement('div');card.className='sc-card';card.style.borderLeft=`3px solid ${sc.lc}`;
+    card.innerHTML=`<div class="sc-hd"><div class="sc-dot" style="background:${sc.lc}"></div><div class="sc-ttl" style="color:${sc.c}">${sc.l}</div><div class="sc-note">Croissance : ${Math.round(sc.g*100)}%/an</div></div><div class="kpi-row"><div class="kpi-box"><div class="kpi-lbl">TRI</div><div class="kpi-val" style="color:${sc.c}">${(tri*100).toFixed(1)}%</div></div><div class="kpi-box"><div class="kpi-lbl">VAN</div><div class="kpi-val" style="color:${sc.c}">${(van/1000000).toFixed(1)}M</div></div><div class="kpi-box"><div class="kpi-lbl">ROI</div><div class="kpi-val" style="color:${sc.c}">${Math.round(roi)}%</div></div><div class="kpi-box"><div class="kpi-lbl">Payback</div><div class="kpi-val" style="color:${sc.c}">${pb} ans</div></div></div>`;
+    el.appendChild(card);
+    let cumArr=[-capex];cfs.slice(1).forEach((v,i)=>cumArr.push(cumArr[i]+v));
+    ds.push({label:sc.l,data:cumArr.map(v=>Math.round(v/100000)/10),borderColor:sc.lc,backgroundColor:'transparent',tension:0.4,pointRadius:3,pointBackgroundColor:sc.lc,borderDash:sc.l==='Pessimiste'?[4,3]:[]});
+  });
+  if(S.roiChart)S.roiChart.destroy();
+  const ctx=document.getElementById('roi-canvas');if(!ctx)return;
+  S.roiChart=new Chart(ctx.getContext('2d'),{type:'line',data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#566075',font:{size:10}},grid:{color:'rgba(11,16,32,.07)'}},y:{ticks:{color:'#566075',font:{size:10},callback:v=>v+'M'},grid:{color:'rgba(11,16,32,.07)'}}}}});
+}
+
+
+// ── ENVOI DE LA FICHE À L'ÉQUIPE ──────────────────────────────────
+const REPONSE_DELAI = "48 heures ouvrées"; // à garder aligné avec REPONSE_DELAI côté serveur (api/send-fiche.js)
+const SUBMIT_OK_MSG = "Votre demande a été prise en charge et nos équipes vont étudier votre étude de projet et élaborer un business plan adapté. Une réponse vous sera communiquée par email.";
+function escH(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function showSubmitMsg(kind, html){
+  const b = document.getElementById('submit-msg'); if (!b) return;
+  b.className = 'submit-msg ' + (kind === 'ok' ? 'ok' : 'err');
+  b.innerHTML = html; b.style.display = 'block';
+  b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function dlJson(filename, obj){
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 500);
+}
+// Scénarios de rentabilité joints à la demande — uniquement si le client a saisi CAPEX, CA et OPEX
+function buildResume(){
+  const num = id => parseFloat((document.getElementById(id) || {}).value);
+  const capex = parseFloat((document.getElementById('cx-total').textContent || '').replace(/[^\d]/g, '')) || 0;
+  if (!(capex > 0 && num('ca1') > 0 && !isNaN(num('opex')))) return null;
+  return (S.scen || []).filter(s => isFinite(s.tri) && isFinite(s.van))
+    .map(s => ({ l: s.l, tri: +s.tri.toFixed(1), van: Math.round(s.van), pb: s.pb, roi: Math.round(s.roi) }));
+}
+function setSubmitButtons(state){
+  document.querySelectorAll('[data-submit]').forEach(b => {
+    if (!b.dataset.label) b.dataset.label = b.innerHTML;
+    if (state === 'busy') { b.disabled = true; b.textContent = 'Envoi en cours…'; }
+    else if (state === 'sent') { b.disabled = true; b.textContent = 'Demande envoyée ✓'; }
+    else { b.disabled = false; b.innerHTML = b.dataset.label; }
+  });
+}
+async function submitFiche(){
+  if (S.sending) return;
+  if (S.sent && !S.modified) { toast('Votre demande a déjà été envoyée.'); return; }
+  const val = id => ((document.getElementById(id) || {}).value || '').trim();
+  const missing = [];
+  if (!val('nom')) missing.push('nom du projet');
+  if (!val('porteur')) missing.push('porteur / société');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email-contact'))) missing.push('email de contact valide');
+  if (missing.length) {
+    goPage('p1');
+    toast('À renseigner (étape 01) : ' + missing.join(', '));
+    return;
+  }
+  try { calcROI(); } catch (e) {}
+  const { filename, exportData } = exportForClaude({ build: true });
+  exportData.resume = buildResume();
+  const email = val('email-contact');
+  S.sending = true; setSubmitButtons('busy');
+  try {
+    const r = await fetch('/api/send-fiche', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filename, data: exportData, hp: val('hp-website') })
+    });
+    if (r.status === 429) {
+      goPage('p10');
+      showSubmitMsg('err', '<div class="sm-title">⚠ Votre demande vient d’être envoyée.</div><div class="sm-note">Merci de patienter une minute avant un nouvel envoi.</div>');
+      S.sending = false; setSubmitButtons('idle'); return;
+    }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json().catch(() => ({}));
+    S.sent = true; S.modified = false; S.sending = false;
+    if (window.siClearDraft) window.siClearDraft();
+    const si = document.getElementById('save-ind'); si.className = 'si si-ok'; si.textContent = 'Envoyé ✓';
+    setSubmitButtons('sent');
+    goPage('p10');
+    showSubmitMsg('ok',
+      '<div class="sm-title">✓ ' + SUBMIT_OK_MSG + '</div>' +
+      '<div class="sm-meta">' + (j.ref ? '<span>Référence <b>' + escH(j.ref) + '</b></span>' : '') +
+        '<span>Réponse sous <b>' + REPONSE_DELAI + '</b></span><span>À l’adresse <b>' + escH(email) + '</b></span></div>' +
+      '<ol class="sm-steps"><li>Notre équipe analyse votre fiche projet.</li><li>Elle élabore un business plan adapté à votre situation.</li><li>Vous recevez la réponse par email.</li></ol>' +
+      '<div class="sm-note">' + (j.confirmation ? 'Un email de confirmation vient de vous être envoyé (pensez à vérifier vos courriers indésirables).' : 'Conservez votre référence : elle facilitera nos échanges.') + '</div>');
+    toast('Demande envoyée ✓');
+    if (window.siUpdateProgress) window.siUpdateProgress();
+  } catch (e) {
+    S.sending = false; setSubmitButtons('idle');
+    dlJson(filename, exportData);
+    goPage('p10');
+    showSubmitMsg('err', '<div class="sm-title">⚠ L’envoi n’a pas abouti.</div><div class="sm-note">Votre fiche a été téléchargée sur votre appareil : veuillez réessayer dans un instant ou nous la transmettre par email.</div>');
+  }
+}
+
+// ── FILES ──────────────────────────────────────────────────────────
+function addFiles(evt){
+  Array.from(evt.target.files).forEach(f=>{if(!S.files.find(x=>x.name===f.name)){S.files.push({name:f.name,size:f.size,type:f.type});renderFileList();markMod();}});
+}
+function renderFileList(){
+  const el=document.getElementById('file-list');el.innerHTML='';
+  S.files.forEach((f,i)=>{
+    const ext=f.name.split('.').pop().toLowerCase();
+    const ec=ext==='pdf'?'ext-pdf':['xlsx','xls','csv'].includes(ext)?'ext-xl':['docx','doc'].includes(ext)?'ext-doc':'ext-oth';
+    el.innerHTML+=`<div class="file-item"><span class="fext ${ec}">.${ext}</span><span class="fname">${f.name}</span><span class="fsize">${(f.size/1024).toFixed(1)} KB</span><button class="btn-rm" onclick="removeFile(${i})">×</button></div>`;
+  });
+}
+function removeFile(i){S.files.splice(i,1);renderFileList();markMod();}
+
+// ── CMD ────────────────────────────────────────────────────────────
+function updCmd(){
+  const nom = document.getElementById('nom').value || '[Nom du projet]';
+  const ref = document.getElementById('ref').value || 'IR-2026-001';
+  const extra = document.getElementById('console-extra')?.value.trim() || '';
+  const langs = S.langues.map(c => LANGS.find(l => l.c === c)?.l || c).join(', ') || 'français';
+  const depth = S.depth || DEPTHS[0];
+  // Collect selected tiles
+  const selectedTiles = [...document.querySelectorAll('.doc-tile.on')].map(t => t.dataset.cmd).filter(Boolean);
+  const mainCmd = selectedTiles.length > 0 ? selectedTiles[0] : 'initiate report';
+  let cmd = `${mainCmd}\n\nProjet : "${nom}" · Réf. ${ref}\nLangues : ${langs}\nProfondeur : ${depth}`;
+  if (selectedTiles.length > 1) cmd += `\nInclure : ${selectedTiles.slice(1).join(', ')}`;
+  else if (S.dbInclude) cmd += '\nInclure : dossier bancaire';
+  if (extra) cmd += `\n\nInstructions supplémentaires :\n${extra}`;
+  const el = document.getElementById('activation-cmd');
+  if (el) el.textContent = cmd;
+}
+function copyCmd(el){navigator.clipboard.writeText(el.textContent).then(()=>toast('Commande copiée — collez dans votre projet Claude ✓'));}
+
+// ── RECAP ──────────────────────────────────────────────────────────
+function buildRecap(){
+  updCmd();
+  const nom=document.getElementById('nom').value||'—';
+  const porteur=document.getElementById('g-porteur')?.value||document.getElementById('porteur')?.value||'—';
+  const capex=document.getElementById('cx-total').textContent;
+  const sects=S.secteurs.length?S.secteurs.slice(0,2).join(', ')+(S.secteurs.length>2?` +${S.secteurs.length-2}`:''):'—';
+  const regs=S.regions.length?S.regions.slice(0,2).join(', ')+(S.regions.length>2?` +${S.regions.length-2}`:''):'—';
+  const langs=S.langues.map(c=>LANGS.find(l=>l.c===c)?.l||c).join(', ')||'—';
+  document.getElementById('recap-box').innerHTML=`
+    <div class="recap-row"><span class="recap-k">Projet</span><span class="recap-v">${nom}</span></div>
+    <div class="recap-row"><span class="recap-k">Porteur</span><span class="recap-v">${document.getElementById('porteur')?.value||'—'}</span></div>
+    <div class="recap-row"><span class="recap-k">Secteur(s)</span><span class="recap-v">${sects}</span></div>
+    <div class="recap-row"><span class="recap-k">Région(s)</span><span class="recap-v">${regs}</span></div>
+    <div class="recap-row"><span class="recap-k">CAPEX total</span><span class="recap-v" style="color:var(--gold);font-family:var(--fm);">${capex}</span></div>
+    <div class="recap-row"><span class="recap-k">Langues</span><span class="recap-v">${langs}</span></div>
+    <div class="recap-row"><span class="recap-k">Business Plan</span><span class="recap-v">${S.bpPages} pages · ${S.bpFmt}</span></div>
+    <div class="recap-row"><span class="recap-k">Dossier bancaire</span><span class="recap-v">${S.dbInclude?'Oui':'Non'}</span></div>
+    <div class="recap-row"><span class="recap-k">Documents joints</span><span class="recap-v">${S.files.length} fichier(s)</span></div>`;
+  buildFilesList(nom,false);
+}
+function buildFilesList(nom, ready) {
+  const fl = document.getElementById('files-list');
+  if (!fl) return;
+  fl.innerHTML = '';
+  const safe = (nom || 'Projet').replace(/\s+/g, '_').substring(0, 18);
+  const addFi = (icon, name, note) => {
+    const item = document.createElement('div');
+    item.className = 'file-item-gen';
+    item.style.cssText = 'display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg2);border-radius:7px;font-size:12px;';
+    item.innerHTML = `<span style="font-size:14px;">${icon}</span><span style="flex:1;font-family:var(--fm);color:var(--ink);">${name}</span><span style="font-size:10px;color:var(--smoke);">${note}</span>`;
+    fl.appendChild(item);
+  };
+  S.langues.forEach(lc => {
+    const l = LANGS.find(x => x.c === lc);
+    addFi(l?.f || '📄', `rapport_IR_${safe}_${lc}.docx`, 'généré par Claude');
+  });
+  const execEl = document.getElementById('opt-exec');
+  if (!execEl || execEl.checked) addFi('📋', `executive_summary_${safe}.docx`, 'généré par Claude');
+  addFi('📊', `business_plan_ROI_${S.bpPages}p.docx`, 'généré par Claude');
+  if (S.dbInclude) addFi('🏦', `dossier_bancaire_${safe}.docx`, 'généré par Claude');
+}
+
+// ── BP GENERATE ────────────────────────────────────────────────────
+let bpTimer=null;
+function genBP(){
+  const btn=document.getElementById('btn-bp');btn.textContent='En cours...';btn.disabled=true;btn.style.opacity='.6';
+  const desc=document.getElementById('bp-desc');const nom=document.getElementById('nom').value||'Projet';
+  const steps=[`Initialisation — ${S.bpPages} pages`,`Vision & modèle économique`,`Tableau prévisionnel ${document.getElementById('duree').value}`,`Analyse tri-scénario & courbes ROI`,`Plan de financement & capital`,`Stress-test EUR/MAD`,`Graphiques, courbes & flowcharts`,`Mise en forme colorée & humanisation`,`✓ Business Plan "${nom}" — ${S.bpPages} pages — prêt`];
+  let i=0;clearInterval(bpTimer);
+  bpTimer=setInterval(()=>{
+    if(i<steps.length){desc.textContent=steps[i];i++;}
+    else{
+      clearInterval(bpTimer);btn.textContent='Générer ↗';btn.disabled=false;btn.style.opacity='1';
+      const bar=document.getElementById('bp-bar');bar.classList.add('show');
+      document.getElementById('bp-bar-title').textContent=`✓ Business Plan prêt — ${S.bpPages} pages`;
+      document.getElementById('bp-bar-sub').textContent=`business_plan_ROI_${S.bpPages}p · Rapport coloré avec graphiques · Choisissez le format`;
+    }
+  },750);
+}
+function dlBP(fmt){
+  toast('Business Plan généré par Claude — exportez la fiche et tapez "generate business plan"');
+  copyText('generate business plan');
+}
+
+// startGen remplacé par exportForClaude — voir page 10
+
+// ── SAVE / LOAD ────────────────────────────────────────────────────
+function collectData(){
+  const cxRows=[];
+  document.querySelectorAll('.cx-table tbody tr:not(.cx-cat)').forEach(tr=>{
+    const inputs=[...tr.querySelectorAll('input')];
+    if(inputs.length>=2&&(inputs[0].value||inputs[1].value))cxRows.push({designation:inputs[0].value,montant:parseFloat(inputs[1].value||0),note:inputs[2]?.value||''});
+  });
+  return {
+    meta:{ref:document.getElementById('ref').value,date:document.getElementById('date-etude').value,version:document.getElementById('version').value,saved_at:new Date().toISOString()},
+    identification:{nom:document.getElementById('nom').value,email:(document.getElementById('email-contact')||{}).value||'',porteur:document.getElementById('porteur').value,capital:document.getElementById('capital').value,emplois:document.getElementById('emplois').value,description:document.getElementById('description').value,secteurs:S.secteurs,regions:S.regions,formes:S.formes,investisseurs:S.investisseurs},
+    capex:{postes:cxRows,total_mad:parseFloat(document.getElementById('cx-total').textContent.replace(/[^\d]/g,'')||0),fp_pct:document.getElementById('fp-pct').value,dette_pct:document.getElementById('det-pct').value,sub_pct:document.getElementById('sub-pct').value,devise:document.getElementById('devise').value,fx:document.getElementById('fx').value},
+    exploitation:{ca_an1:document.getElementById('ca1').value,croissance:document.getElementById('growth').value,opex:document.getElementById('opex').value,duree:document.getElementById('duree').value,is1:document.getElementById('is1').value,is2:document.getElementById('is2').value,wacc:document.getElementById('wacc').value,fx_inv:document.getElementById('fx-inv').value},
+    business_plan:{pages:S.bpPages,format:S.bpFmt},
+    reglementaire:{cri:document.getElementById('cri').value,zone:document.getElementById('zone').value,sh_codes:document.getElementById('sh-codes').value,ale:S.ales},
+    expert:{commentaire:document.getElementById('expert-comment').value,vigilance:document.getElementById('vigilance').value,opportunites:document.getElementById('opport').value},
+    rapport:{langues:S.langues,profondeur:S.depth,destinataire:document.getElementById('destinataire').value,dossier_bancaire:S.dbInclude,instructions_sup:document.getElementById('console-extra')?.value||''},
+    documents:{fichiers:S.files,notes:document.getElementById('doc-notes').value},
+    activation_command:document.getElementById('activation-cmd')?.textContent||''
+  };
+}
+
+
+function doLoad(evt){
+  const f=evt.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(d.identification){
+        document.getElementById('nom').value=d.identification.nom||'';
+        document.getElementById('porteur').value=d.identification.porteur||'';
+        document.getElementById('capital').value=d.identification.capital||'';
+        document.getElementById('emplois').value=d.identification.emplois||'';
+        document.getElementById('description').value=d.identification.description||'';
+        const em=document.getElementById('email-contact');if(em)em.value=d.identification.email||'';
+      }
+      if(d.meta){
+        document.getElementById('ref').value=d.meta.ref||'';
+        document.getElementById('version').value=d.meta.version||'';
+        document.getElementById('date-etude').value=d.meta.date||'';
+      }
+      if(d.capex){
+        document.getElementById('fp-pct').value=d.capex.fp_pct||40;
+        document.getElementById('det-pct').value=d.capex.dette_pct||60;
+        document.getElementById('sub-pct').value=d.capex.sub_pct||0;
+        document.getElementById('devise').value=d.capex.devise||'MAD — Dirham marocain';
+        document.getElementById('fx').value=d.capex.fx||11.02;
+      }
+      if(d.exploitation){
+        document.getElementById('ca1').value=d.exploitation.ca_an1||'';
+        document.getElementById('growth').value=d.exploitation.croissance||14;
+        document.getElementById('opex').value=d.exploitation.opex||'';
+        document.getElementById('is1').value=d.exploitation.is1||0;
+        document.getElementById('is2').value=d.exploitation.is2||17.5;
+        document.getElementById('wacc').value=d.exploitation.wacc||10;
+        document.getElementById('fx-inv').value=d.exploitation.fx_inv||11.02;
+      }
+      if(d.reglementaire){document.getElementById('sh-codes').value=d.reglementaire.sh_codes||'';}
+      if(d.expert){
+        document.getElementById('expert-comment').value=d.expert.commentaire||'';
+        document.getElementById('vigilance').value=d.expert.vigilance||'';
+        document.getElementById('opport').value=d.expert.opportunites||'';
+      }
+      if(d.rapport){
+        document.getElementById('destinataire').value=d.rapport.destinataire||'Investisseur national';
+        const consoleEl=document.getElementById('console-extra');if(consoleEl)consoleEl.value=d.rapport.instructions_sup||'';
+      }
+      if(d.documents?.fichiers)S.files=d.documents.fichiers;
+      renderFileList();updRef();updVer();updCmd();
+      S.modified=false;const si=document.getElementById('save-ind');si.className='si si-ok';si.textContent='Chargé ✓';
+      toast('Projet chargé avec succès ✓');
+    }catch(err){toast('Erreur de lecture — fichier invalide');}
+  };
+  r.readAsText(f);
+}
+
+// ── EXPORT POUR CLAUDE PROJECT ─────────────────────────────────────
+function exportForClaude(opts) {
+  const data = collectData();
+  const nom = (data.identification.nom || 'Projet').replace(/\s+/g, '_').substring(0, 20);
+  const ref = (data.meta.ref || 'IR-2026').replace(/[^a-zA-Z0-9-]/g, '_');
+  const filename = `IR_${nom}_${ref}.json`;
+
+  // JSON enrichi avec instructions pour Claude
+  const exportData = {
+    ...data,
+    _analyst_one: {
+      version: '1.0',
+      instructions: 'Lis ce fichier JSON, charge tes formules depuis la mémoire du projet, et génère le rapport demandé.',
+      commande_activation: data.activation_command || 'initiate report',
+      documents_produits: [
+        ...data.rapport.langues.map(lc => `rapport_IR_${nom}_${lc}.docx`),
+        `executive_summary_${nom}.docx`,
+        `business_plan_ROI_${data.business_plan?.pages || 10}p.docx`,
+        ...(data.rapport.dossier_bancaire ? [`dossier_bancaire_${nom}.docx`] : [])
+      ]
+    }
+  };
+
+  if (opts && opts.build) return { filename, exportData };
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 500);
+
+  // Confirmer l'export
+  const conf = document.getElementById('export-confirm');
+  const fn = document.getElementById('export-filename');
+  if (conf) { conf.style.display = 'block'; }
+  if (fn) { fn.textContent = filename; }
+
+  // Mettre à jour la commande d'activation
+  updCmd();
+  S.modified = false;
+  const si = document.getElementById('save-ind');
+  si.className = 'si si-ok'; si.textContent = 'Exporté ✓';
+  toast(`Fiche exportée : ${filename} ✓`);
+}
+
+// Copie un texte dans le clipboard
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => toast(`"${text}" copié — collez dans Claude ✓`));
+}
+
+// Copie le contenu d'un élément
+function copyEl(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => toast('System prompt copié ✓'));
+}
+
+// saveAll conservé pour compatibilité (alias exportForClaude)
+function saveAll() { exportForClaude(); }
+
+// ── DRAG & DROP ────────────────────────────────────────────────────
+const dz=document.getElementById('upload-zone');
+if(dz){
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');const fi=document.getElementById('doc-input');const dt=new DataTransfer();Array.from(e.dataTransfer.files).forEach(f=>dt.items.add(f));fi.files=dt.files;addFiles({target:fi});});
+}
+
+// ── DOC TILES ──────────────────────────────────────────────────────
+function toggleTile(el) {
+  el.classList.toggle('on');
+  updTileCount();
+  updCmd();
+}
+function selectAllTiles() {
+  document.querySelectorAll('.doc-tile').forEach(t => t.classList.add('on'));
+  updTileCount(); updCmd();
+}
+function deselectAllTiles() {
+  document.querySelectorAll('.doc-tile').forEach(t => t.classList.remove('on'));
+  updTileCount(); updCmd();
+}
+function updTileCount() {
+  const n = document.querySelectorAll('.doc-tile.on').length;
+  const el = document.getElementById('tile-count');
+  if (el) el.textContent = n === 0 ? 'Aucun document sélectionné' : `${n} document${n > 1 ? 's' : ''} sélectionné${n > 1 ? 's' : ''}`;
+}
+
+// ── INIT ───────────────────────────────────────────────────────────
+document.getElementById('nom').addEventListener('input',updCmd);
+document.getElementById('ref').addEventListener('input',updRef);
+document.getElementById('version').addEventListener('input',updVer);
+document.getElementById('date-etude').value=new Date().toISOString().split('T')[0];
+document.getElementById('date-display').textContent=new Date().toLocaleDateString('fr-FR');
+
+mkChips('sect-chips',SECTEURS,'secteurs');
+mkChips('reg-chips',REGIONS,'regions',i=>i.n);
+mkChips('forme-chips',FORMES,'formes');
+mkChips('inv-chips',INVESTISSEURS,'investisseurs');
+mkChips('ale-chips',ALE_LIST,'ales');
+
+const depthEl=document.getElementById('depth-chips');
+DEPTHS.forEach((d,i)=>{
+  const c=document.createElement('div');c.className='chip'+(i===0?' on':'');c.textContent=d;
+  if(i===0)S.depth=d;
+  c.onclick=()=>{depthEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');S.depth=d;markMod();};
+  depthEl.appendChild(c);
+});
+
+buildLangs();buildCapex();buildBPPages();buildDurChips();updCmd();
+// Fetch live exchange rates on load
+setTimeout(fetchRates, 500);
+</script>
+<script>
+/* ── Progression, brouillon automatique et protection contre les envois en double ── */
+(function(){
+  const KEY = 'si_ba_draft_v1', MAXAGE = 30 * 864e5;
+  const $ = id => document.getElementById(id);
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  const WL = ['#p1','#p2','#p3','#p4','#p6','#p7'];
+  const EXCL = new Set(['ref','version','date-etude','hp-website','sect-other','fx','fx-inv','fx-source','fx-inv-source']);
+  const CHIPS = { secteurs:'sect-chips', regions:'reg-chips', formes:'forme-chips', investisseurs:'inv-chips', ales:'ale-chips' };
+  const DEFAULTS = {};
+  function fieldEls(){
+    const a = [...document.querySelectorAll(WL.map(p => p+' input[id],'+p+' select[id],'+p+' textarea[id]').join(','))];
+    const n = $('doc-notes'); if (n) a.push(n);
+    return a.filter(e => !EXCL.has(e.id) && e.type !== 'file' && e.type !== 'button');
+  }
+  const fv = e => e.type === 'checkbox' ? e.checked : e.value;
+  fieldEls().forEach(e => { DEFAULTS[e.id] = fv(e); });
+
+  const val = id => { const e = $(id); return e ? String(e.value || '').trim() : ''; };
+  const chipsAny = ks => ks.some(k => (S[k] || []).length > 0);
+  const changed = ids => ids.some(id => { const e = $(id); return e && fv(e) !== DEFAULTS[id] && String(e.value).trim() !== ''; });
+  const capexTotal = () => parseFloat(($('cx-total').textContent || '').replace(/[^\d]/g, '')) || 0;
+  const CHECKS = {
+    p1: () => val('nom') && val('porteur') && EMAIL_RE.test(val('email-contact')),
+    p2: () => chipsAny(['secteurs','regions','formes','investisseurs']),
+    p3: () => capexTotal() > 0,
+    p4: () => val('ca1') !== '' || val('opex') !== '',
+    p5: () => capexTotal() > 0 && val('ca1') !== '',
+    p6: () => chipsAny(['ales']) || changed(['cri','zone','sh-codes']),
+    p7: () => val('expert-comment') !== '' || val('vigilance') !== '' || val('opport') !== '',
+    p8: () => (S.files || []).length > 0 || val('doc-notes') !== ''
+  };
+  function updateProgress(){
+    let n = 0; const keys = Object.keys(CHECKS);
+    keys.forEach(k => { const ok = !!CHECKS[k](); if (ok) n++; const d = $('dot-' + k); if (d) d.classList.toggle('filled', ok); });
+    const d10 = $('dot-p10'); if (d10) d10.classList.toggle('filled', !!S.sent);
+    const p = $('prog'); if (p) { p.textContent = n + '/' + keys.length + ' sections'; p.title = n + ' section(s) sur ' + keys.length + ' renseignée(s)'; }
+  }
+  window.siUpdateProgress = updateProgress;
+
+  /* Brouillon automatique (navigateur de l'appareil uniquement) */
+  function snapshot(){
+    const f = {}; fieldEls().forEach(e => { f[e.id] = fv(e); });
+    const cx = [];
+    document.querySelectorAll('.cx-table tbody tr[data-cxid]').forEach(tr => {
+      const i = tr.querySelectorAll('input');
+      if (i.length >= 3 && (i[0].value || i[1].value || i[2].value)) cx.push({ id: tr.dataset.cxid, l: i[0].value, v: i[1].value, n: i[2].value });
+    });
+    const s = {}; Object.keys(CHIPS).forEach(k => { s[k] = (S[k] || []).slice(); });
+    return { v: 1, t: Date.now(), f, cx, s };
+  }
+  function dirty(d){
+    return fieldEls().some(e => fv(e) !== DEFAULTS[e.id]) || d.cx.length > 0 || Object.keys(d.s).some(k => d.s[k].length > 0);
+  }
+  function saveDraft(){
+    if (S.sent || S.sending) return;
+    try { const d = snapshot(); if (dirty(d)) localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  window.siClearDraft = function(){ try { localStorage.removeItem(KEY); } catch (e) {} };
+  window.clearDraftAndReload = function(){ window.siClearDraft(); location.reload(); };
+  function restoreDraft(){
+    let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || d.v !== 1 || !d.f || Date.now() - d.t > MAXAGE) return;
+    fieldEls().forEach(e => { if (!(e.id in d.f)) return; if (e.type === 'checkbox') e.checked = !!d.f[e.id]; else e.value = d.f[e.id]; });
+    (d.cx || []).forEach(r => {
+      let tr = document.querySelector('.cx-table tr[data-cxid="' + r.id + '"]');
+      if (!tr) {
+        const m = /^c(\d+)-/.exec(r.id); if (!m) return;
+        const btn = document.querySelector('.btn-add-cx[onclick^="addCxRow(\'' + m[1] + '\'"]'); if (!btn) return;
+        tr = mkCxRow(r.l, r.v, r.n, r.id); const row = btn.closest('tr'); row.parentNode.insertBefore(tr, row);
+      }
+      const i = tr.querySelectorAll('input'); i[0].value = r.l; i[1].value = r.v; i[2].value = r.n;
+    });
+    Object.keys(CHIPS).forEach(k => {
+      const box = $(CHIPS[k]); if (!box) return;
+      const want = (d.s && d.s[k]) || []; S[k] = [];
+      box.querySelectorAll('.chip').forEach(c => {
+        const cl = c.cloneNode(true); cl.querySelectorAll('.chip-sub').forEach(x => x.remove());
+        const lab = cl.textContent.trim(), on = want.includes(lab);
+        c.classList.toggle('on', on); if (on) S[k].push(lab);
+      });
+      want.forEach(lab => {
+        if (S[k].includes(lab)) return;
+        const c = document.createElement('div'); c.className = 'chip on'; c.textContent = lab; S[k].push(lab);
+        c.onclick = () => { c.classList.toggle('on'); const i = S[k].indexOf(lab); if (i > -1) S[k].splice(i, 1); else S[k].push(lab); markMod(); };
+        box.appendChild(c);
+      });
+    });
+    try { updCxTotal(); updRef(); updVer(); } catch (e) {}
+    const si = $('save-ind'); si.className = 'si si-ok'; si.textContent = 'Brouillon restauré';
+    toast('Votre brouillon a été restauré ✓');
+  }
+
+  /* Un envoi n'est possible qu'une fois par version de la fiche */
+  const baseMark = window.markMod;
+  window.markMod = function(){
+    baseMark();
+    if (S.sent) { S.sent = false; setSubmitButtons('idle'); const m = $('submit-msg'); if (m) m.style.display = 'none'; }
+    schedule();
+  };
+
+  let t1, t2;
+  function schedule(){ clearTimeout(t1); clearTimeout(t2); t1 = setTimeout(updateProgress, 300); t2 = setTimeout(saveDraft, 1500); }
+  ['input','change','click'].forEach(ev => document.addEventListener(ev, schedule, true));
+  window.addEventListener('beforeunload', saveDraft);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveDraft(); });
+
+  document.querySelectorAll('[data-submit]').forEach(b => { b.dataset.label = b.innerHTML; });
+  restoreDraft();
+  updateProgress();
+})();
+</script>
+
+<script>
+const TICKER_ITEMS = [
+  { label: 'MASI', value: '13 842 pts', delta: '+0.34%', dir: 'up' },
+  { label: 'MAD/EUR', value: '10.82', delta: '+0.12%', dir: 'up' },
+  { label: 'MAD/USD', value: '9.97', delta: '-0.08%', dir: 'down' },
+  { label: 'Taux directeur BAM', value: '2.25%', tag: 'INCHANGÉ' },
+  { label: 'CGI 2026', value: 'IS PME 20% jusqu\'à 1M MAD', tag: 'À JOUR' },
+  { label: 'Charte Investissement', value: 'Prime cumulée jusqu\'à 30%', tag: 'RAPPEL' },
+];
+(function(){var t=document.getElementById('tickerTrack');if(!t)return;
+var h=TICKER_ITEMS.map(function(i){return '<span class="ticker-item">'+(i.tag?'<span class="tag">'+i.tag+'</span>':'')+i.label+' <strong>'+i.value+'</strong>'+(i.delta?'<span class="'+i.dir+'">'+i.delta+'</span>':'')+'</span>';}).join('');
+t.innerHTML=h+h;})();
+</script>
+<script src='lib/config.js'></script>
+<script src='lib/auth.js'></script>
+<script src='lib/notifications.js'></script>
+<script src='lib/analytics.js'></script>
+<script>
+(function () {
+  var navAnon=document.getElementById('nav-anon'),navUser=document.getElementById('nav-user'),navUserName=document.getElementById('nav-user-name'),logoutBtn=document.getElementById('nav-logout-btn');
+  if (!window.AuthService) return;
+  AuthService.getCurrentUser().then(function (user) {
+    if (user) {navAnon.style.display='none';navUser.style.display='inline-flex';navUserName.textContent='👤 '+(user.name||user.email);}
+    else {navAnon.style.display='inline-flex';navUser.style.display='none';}
+  }).catch(function () {navAnon.style.display='inline-flex';navUser.style.display='none';});
+  logoutBtn.addEventListener('click', function () { AuthService.logout(); });
+})();
+</script>
+</body>
+</html>
