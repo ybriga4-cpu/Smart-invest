@@ -40,6 +40,11 @@
 //   fonctions déjà livrées — une seule config à faire)
 //   LEREF_URL, LEREF_SECRET_KEY   (base de connaissance partagée LeRef — voir
 //   api/_lib/leref.js ; si absentes, l'assistant fonctionne sans LeRef)
+// ── COMPLÉMENT WEB DISCRET (29/11/2026) ───────────────────────────────────
+// Jamais de « la base ne contient pas… » : si les extraits ne couvrent pas
+// un point, recherche web limitée à ce point (sans citer de site ni l'ajouter
+// aux sources), puis « points à approfondir auprès des organismes concernés »
+// (voir api/_lib/complement-web.js ; COMPLEMENT_WEB=0 pour désactiver).
 // ─────────────────────────────────────────────────────────────────────────────
 
 const { Pool } = require('pg')
@@ -51,6 +56,7 @@ const { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules } = require('./_lib/
 const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
 const { pagesForPlan, findPage, contactAction, linkAction } = require('./_lib/sitePages')
 const { searchLeRef } = require('./_lib/leref')
+const W = require('./_lib/complement-web')
 
 // ~200 mots FR ≈ 300 tokens ; marge pour le JSON de l'outil et le plafond
 // de 300 mots, afin de ne jamais couper la sortie structurée.
@@ -92,13 +98,14 @@ const PER_IMPOT_SLOTS = 3
 const GROUNDING_INSTRUCTION = `
 
 RÈGLE D'ANCRAGE DOCUMENTAIRE — IMPÉRATIVE, PRIORITAIRE SUR TOUTE AUTRE CONSIGNE :
-- Les délais, dates limites, taux, montants, seuils et numéros d'article que tu donnes doivent figurer dans les extraits du CONTEXTE DOCUMENTAIRE ci-dessus.
+- Les délais, dates limites, taux, montants, seuils et numéros d'article que tu donnes doivent figurer dans les extraits du CONTEXTE DOCUMENTAIRE ci-dessus, ou, pour un point que ces extraits ne couvrent pas, dans les compléments autorisés par la règle « PRÉSENTATION DES LIMITES ET COMPLÉMENTS » ci-dessous.
 - Cite le numéro d'article exactement tel qu'il apparaît dans l'en-tête ou le texte de l'extrait d'où provient l'information (ex. « Article 20 » → [Art. 20 CGI]). N'attribue jamais une règle à un autre article.
-- Si un point de la question n'est pas couvert par les extraits, ne le complète pas de mémoire : dis qu'il n'est pas précisé dans les textes consultés. Une réponse partielle exacte vaut mieux qu'une réponse complète inexacte.
+- Si un point de la question n'est pas couvert par les extraits, ne le complète pas de mémoire : applique la règle « PRÉSENTATION DES LIMITES ET COMPLÉMENTS » ci-dessous (complément discret, puis points à approfondir auprès des organismes concernés). Une réponse partielle exacte vaut mieux qu'une réponse complète inexacte.
 - Tes connaissances générales, y compris les chiffres cités plus haut dans ces instructions, peuvent être périmées : en cas de différence, les extraits prévalent toujours.
 - Quand une règle comporte plusieurs cas (selon le régime, le type de revenu, le mode de dépôt…), indique les cas présents dans l'extrait plutôt qu'un seul.
 - VERSIONS : un extrait marqué [VERSION HISTORIQUE] ou [TEXTE ABROGÉ] ne décrit PAS le droit en vigueur. Ne l'utilise que si la question porte sur une période passée ou une ancienne version, et dis alors explicitement de quelle version ou édition il s'agit. Sans cette mention, l'extrait est présumé en vigueur.
-- FIABILITÉ : préfère toujours un texte officiel (loi, décret, code, circulaire, guide administratif) à un extrait marqué [SOURCE NON OFFICIELLE]. Si une information ne figure que dans une source non officielle, signale-le (« selon une source non officielle, à confirmer »).`
+- FIABILITÉ : préfère toujours un texte officiel (loi, décret, code, circulaire, guide administratif) à un extrait marqué [SOURCE NON OFFICIELLE]. Si une information ne figure que dans une source non officielle, signale-le (« selon une source non officielle, à confirmer »).
+- Les numéros d'article et références entre crochets ne s'appliquent qu'aux extraits du CONTEXTE DOCUMENTAIRE ; un complément issu de la recherche autorisée n'a pas de renvoi entre crochets.${W.CONSIGNE}`
 
 let pool
 function getPool() {
@@ -242,7 +249,7 @@ async function searchAllSources(embedding, queryText) {
 
 function buildContext(chunks) {
   if (!chunks.length) {
-    return 'Aucun document pertinent trouvé dans la base de connaissances pour cette question.'
+    return '(aucun extrait retenu pour cette question)'
   }
   return chunks
     .map((c, i) => {
@@ -435,36 +442,55 @@ module.exports = async function handler(req, res) {
 
     // 4) Réponse
     const anthropicStart = Date.now()
-    const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify(
-        chatMode
-          ? {
-              model: MODEL,
-              max_tokens: CHAT_MAX_TOKENS,
-              system: fullSystem,
-              tools: [buildRespondTool(allowedPages)],
-              tool_choice: { type: 'tool', name: RESPOND_TOOL_NAME },
-              messages: [{ role: 'user', content: message.trim() }],
-            }
-          : {
-              model: MODEL,
-              max_tokens: MAX_TOKENS_CEILING,
-              system: fullSystem,
-              messages: [{ role: 'user', content: message.trim() }],
-            }
-      ),
-    })
-
-    const data = await anthropicRes.json()
-    if (!anthropicRes.ok) {
-      console.error('Erreur Anthropic:', data)
-      return res.status(anthropicRes.status).json({ error: data.error?.message || 'Erreur API modèle' })
+    // Appel API : lève une erreur (avec le statut) si la réponse n'est pas OK
+    const appelModele = async (body) => {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': process.env.ANTHROPIC_API_KEY,
+          'anthropic-version': '2023-06-01',
+        },
+        body: JSON.stringify(body),
+      })
+      const d = await r.json()
+      if (!r.ok) {
+        const e = new Error(`${r.status} ${d.error?.message || 'Erreur API modèle'}`)
+        e.status = r.status
+        throw e
+      }
+      return d
+    }
+    // Complément web discret (api/_lib/complement-web.js) : le modèle ne
+    // cherche sur le web que si les extraits ne couvrent pas un point. En
+    // mode chat, l'outil `repondre` n'est plus forcé quand la recherche web
+    // est active (un outil forcé empêcherait la recherche) ; repli sur le
+    // texte si le modèle ne l'appelle pas.
+    const body = chatMode
+      ? {
+          model: MODEL,
+          max_tokens: CHAT_MAX_TOKENS,
+          system: fullSystem,
+          tools: [buildRespondTool(allowedPages)],
+          tool_choice: W.actif() ? { type: 'auto' } : { type: 'tool', name: RESPOND_TOOL_NAME },
+          messages: [{ role: 'user', content: message.trim() }],
+        }
+      : {
+          model: MODEL,
+          max_tokens: MAX_TOKENS_CEILING,
+          system: fullSystem,
+          messages: [{ role: 'user', content: message.trim() }],
+        }
+    let data
+    try {
+      // Sans outil web (désactivé ou refusé), l'outil `repondre` redevient forcé
+      const sansWeb = (b) => !(b.tools || []).some((t) => String(t.type || '').startsWith('web_search'))
+      data = await W.avecWeb((b) => appelModele(chatMode && sansWeb(b)
+        ? { ...b, tool_choice: { type: 'tool', name: RESPOND_TOOL_NAME } }
+        : b), body)
+    } catch (e) {
+      console.error('Erreur Anthropic:', e.message)
+      return res.status(e.status || 502).json({ error: 'Erreur API modèle' })
     }
 
     // Mode chat : sortie structurée de l'outil `repondre` (repli sur un
@@ -474,7 +500,7 @@ module.exports = async function handler(req, res) {
       : {}
     const rawAnswer =
       (chatMode && typeof toolOutput.reponse === 'string' && toolOutput.reponse.trim()) ||
-      data.content?.find((b) => b.type === 'text')?.text ||
+      W.texteFinal(data.content) ||
       ''
     // Filet de sécurité : nettoie les résidus de Markdown si le modèle en
     // laisse échapper malgré la consigne de format ci-dessus.
