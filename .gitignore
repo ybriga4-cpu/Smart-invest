@@ -20,3 +20,6 @@ desktop.ini
 Icon.ico
 .hidden
 backend/data/
+
+# Sauvegardes locales
+*.bak
