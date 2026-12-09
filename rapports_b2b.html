@@ -245,7 +245,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 </style>
 <script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
-<script src='lib/guard.js' data-plan="premium"></script>
+<script src='lib/guard.js' data-plan="gratuit"></script>
 <script src='lib/upgrade-modal.js'></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,7 +262,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
     <a href="landing.html" class="back-btn">← Retour</a>
     <div class="logo">Smart-<span>Invest</span>.ia</div>
     <div class="mbadge mbadge-gold">Module 09</div>
-    <div class="mbadge mbadge-prem">⭐ Premium · 990 MAD/mois</div>
+    <div class="mbadge mbadge-prem">Quota selon votre plan</div>
   </div>
   <div class="quota-bar">
     <div class="quota-dot"></div>
@@ -322,13 +322,6 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
       <button class="profil-btn" onclick="selectProfil('mre',this)">🌍 MRE — Diaspora marocaine</button>
     </div>
 
-    <!-- API BANNER -->
-    <div class="api-banner" id="apiBanner">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a3 3 0 00-3 3v1H3a1 1 0 00-1 1v6a1 1 0 001 1h8a1 1 0 001-1V6a1 1 0 00-1-1h-1V4a3 3 0 00-3-3z" fill="#B97309"/></svg>
-      Clé API Anthropic pour générer les rapports :
-      <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-...">
-      <button class="api-save" onclick="saveApiKey()">Enregistrer</button>
-    </div>
 
     <button class="gen-btn" id="genBtn" onclick="genererRapport()">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 9h3l1-2.5 2 6 1-3h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
@@ -469,16 +462,21 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 
 let selectedSecteur = 'auto';
 let selectedProfil = 'multinationale';
-let apiKey = localStorage.getItem('Smart-Invest_api_key') || '';
 let quotaUsed = parseInt(localStorage.getItem('Smart-Invest_quota_rapports') || '0');
 let rapportHistory = JSON.parse(localStorage.getItem('Smart-Invest_rapport_history') || '[]');
 let currentPage = 1;
 const PER_PAGE = 6;
 let contactExpertName = '';
 
-const QUOTA_MAX = 3;
+// Quotas mensuels annoncés dans la grille tarifaire (Gratuit 3, Pro 20, Premium illimité).
+// Contrôle côté navigateur uniquement : à doubler côté serveur (voir CHANGELOG).
+const QUOTAS = { gratuit: 3, pro: 20, premium: Infinity };
+function currentPlan() {
+  try { return (window.AuthService && AuthService.getCurrentPlanCached && AuthService.getCurrentPlanCached()) || 'gratuit'; }
+  catch (e) { return 'gratuit'; }
+}
+function quotaMax() { var q = QUOTAS[currentPlan()]; return q === undefined ? QUOTAS.gratuit : q; }
 
-if (apiKey) document.getElementById('apiBanner').style.display = 'none';
 updateQuota();
 renderHistory();
 
@@ -490,18 +488,6 @@ function switchPageTab(tab, btn) {
   if (tab === 'annuaire') { renderExperts(); }
 }
 
-// ── API KEY ──
-function saveApiKey() {
-  const v = document.getElementById('apiKeyInput').value.trim();
-  if (v.startsWith('sk-ant-')) {
-    apiKey = v;
-    localStorage.setItem('Smart-Invest_api_key', v);
-    document.getElementById('apiBanner').style.display = 'none';
-  } else {
-    document.getElementById('apiKeyInput').style.borderColor = 'var(--danger)';
-    setTimeout(() => { document.getElementById('apiKeyInput').style.borderColor = ''; }, 1500);
-  }
-}
 
 // ── SECTEUR / PROFIL ──
 function selectSecteur(id, el) {
@@ -517,11 +503,13 @@ function selectProfil(id, el) {
 
 // ── QUOTA ──
 function updateQuota() {
-  const remaining = Math.max(0, QUOTA_MAX - quotaUsed);
-  document.getElementById('quotaNum').textContent = remaining;
-  document.getElementById('quotaLabel').textContent = `Rapports : ${remaining}/${QUOTA_MAX} disponibles`;
+  const max = quotaMax();
+  const unlimited = max === Infinity;
+  const remaining = unlimited ? Infinity : Math.max(0, max - quotaUsed);
+  document.getElementById('quotaNum').textContent = unlimited ? '∞' : remaining;
+  document.getElementById('quotaLabel').textContent = unlimited ? 'Rapports : illimités' : `Rapports : ${remaining}/${max} disponibles`;
   const pills = document.getElementById('quotaPills');
-  pills.innerHTML = Array.from({length: QUOTA_MAX}, (_, i) =>
+  pills.innerHTML = unlimited ? '' : Array.from({length: Math.min(max, 20)}, (_, i) =>
     `<div class="quota-pill ${i >= remaining ? 'used' : ''}"></div>`).join('');
   document.getElementById('genBtn').disabled = remaining === 0;
 }
@@ -575,13 +563,10 @@ RÈGLES :
 
 // ── GÉNÉRER RAPPORT ──
 async function genererRapport() {
-  if (!apiKey) {
-    document.getElementById('apiBanner').style.display = 'flex';
-    document.getElementById('apiKeyInput').focus();
-    return;
-  }
-  if (quotaUsed >= QUOTA_MAX) {
-    showToast('Quota mensuel atteint. Passez à Premium pour un accès illimité.');
+  const token = window.AuthService ? await AuthService.getAccessToken() : null;
+  if (!token) { window.location.href = 'login.html?return=' + encodeURIComponent(window.location.pathname) + '&reason=auth'; return; }
+  if (quotaUsed >= quotaMax()) {
+    showToast('Quota mensuel atteint. Passez à un plan supérieur pour plus de rapports.');
     return;
   }
 
@@ -594,7 +579,7 @@ async function genererRapport() {
       <div class="rapport-header">
         <div class="rapport-sector-badge">Génération en cours...</div>
         <div class="rapport-title">Rapport ${secteurLabel}</div>
-        <div class="rapport-meta"><span>Pour : ${profilLabel}</span><span>Alimenté par Claude Sonnet 4</span></div>
+        <div class="rapport-meta"><span>Pour : ${profilLabel}</span><span>Alimenté par l'assistant Smart-Invest</span></div>
       </div>
       <div style="padding:32px">
         ${Array.from({length:8},(_,i)=>`
@@ -608,21 +593,21 @@ async function genererRapport() {
   document.getElementById('genBtn').textContent = '⏳ Génération en cours...';
 
   try {
-    const resp = await fetch('/.netlify/functions/claude-proxy', {
+    const resp = await fetch('/api/assistant', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 2000,
+        module: 'rapports_b2b',
         system: buildSystemPrompt(selectedSecteur, selectedProfil),
-        messages: [{ role: 'user', content: `Génère le rapport complet pour le secteur ${secteurLabel}, profil ${profilLabel}. Commence directement par le HTML structuré sans préambule.` }]
+        message: `Génère le rapport complet pour le secteur ${secteurLabel}, profil ${profilLabel}. Commence directement par le HTML structuré sans préambule.`
       })
     });
 
     const data = await resp.json();
-    if (!resp.ok) throw new Error(data.error?.message || 'Erreur API');
+    if (!resp.ok) throw new Error(data.error || 'Erreur du service');
 
-    const rapportHtml = data.content[0].text;
+    const rapportHtml = data.answer;
+    if (!rapportHtml) throw new Error('Réponse vide');
     const now = new Date();
     const dateStr = now.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
     const timeStr = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -635,7 +620,7 @@ async function genererRapport() {
           <div class="rapport-meta">
             <span>Profil : ${profilLabel}</span>
             <span>Généré le ${dateStr} à ${timeStr}</span>
-            <span>Claude Sonnet 4 · Corpus réglementaire Maroc 2024</span>
+            <span>Corpus réglementaire Maroc</span>
           </div>
         </div>
         <div class="rapport-body">${rapportHtml}</div>
@@ -664,7 +649,7 @@ async function genererRapport() {
   } catch(err) {
     document.getElementById('rapportWrap').innerHTML = `
       <div style="background:rgba(234,113,113,0.08);border:1px solid rgba(234,113,113,0.26);border-radius:12px;padding:20px;color:var(--danger)">
-        ⚠️ Erreur : ${err.message}. Vérifiez votre clé API Anthropic.
+        ⚠️ Erreur : ${err.message}. Réessayez dans un instant ou contactez l'équipe si le problème persiste.
       </div>`;
   }
 
@@ -826,7 +811,6 @@ console.log('[Module 09] ✓ Scénario 2 : Filtre Annuaire par "Tanger" + "avoca
 console.log('[Module 09] ✓ Scénario 3 : Formulaire contact expert → modal + validation + toast confirmation');
 </script>
 <script src='lib/auth.js'></script>
-<script src='lib/guard.js' data-plan="pro"></script>
 <script src='lib/upgrade-modal.js'></script>
 <script src='lib/notifications.js'></script>
 <!-- ← data-plan="pro" -->
