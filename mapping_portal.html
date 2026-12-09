@@ -100,9 +100,9 @@
   <div class="hero-inner">
     <div><div class="hero-title">&#128225; Portail Smart-Invest.ia</div><div class="hero-sub">Tous vos outils d'investissement au Maroc en un seul endroit.<br>Cliquez sur n'importe quelle carte pour ouvrir le module correspondant.</div></div>
     <div class="hero-stats">
-      <div class="hs"><div class="hs-n">38</div><div class="hs-l">Modules actifs</div></div>
+      <div class="hs"><div class="hs-n">34</div><div class="hs-l">Modules actifs</div></div>
       <div class="hs"><div class="hs-n">4</div><div class="hs-l">Clusters</div></div>
-      <div class="hs"><div class="hs-n">8</div><div class="hs-l">Outils gratuits</div></div>
+      <div class="hs"><div class="hs-n">12</div><div class="hs-l">Outils gratuits</div></div>
       <div class="hs"><div class="hs-n">IA</div><div class="hs-l">Claude Sonnet 4</div></div>
     </div>
   </div>
@@ -122,7 +122,7 @@
     <div class="qs-link qs-cgi" onclick="openModule('code_des_impots.html')">📘 CGI 2026</div>
     <div class="qs-link qs-pilotage" onclick="openModule('architecture_de_projets.html')">🏗️ Architecture projet</div>
     <div class="qs-link qs-pilotage" onclick="openModule('doc-generator.html')">📄 Générateur docs</div>
-    <div class="qs-link qs-fiscal" onclick="openModule('pricing.html')">💳 Tarifs & Plans</div>
+    <div class="qs-link qs-fiscal" onclick="openModule('abonnements.html')">💳 Tarifs & Plans</div>
   </div>
 </div>
 
@@ -140,7 +140,7 @@
 <!-- CARTE DE NAVIGATION -->
 <div class="nav-map-section">
   <div class="nav-map-title">&#128506; Carte de navigation du site</div>
-  <div class="nav-map-sub">Vue d'ensemble des 22 modules répartis en 4 clusters thématiques. Survolez pour l'effet colorshift, cliquez pour ouvrir le module.</div>
+  <div class="nav-map-sub">Vue d'ensemble des 34 modules répartis en 4 clusters thématiques. Survolez pour l'effet colorshift, cliquez pour ouvrir le module.</div>
   <svg width="100%" viewBox="0 0 680 450" xmlns="http://www.w3.org/2000/svg">
     <defs><marker id="nma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 
@@ -214,7 +214,7 @@
     <g class="nm-mod nm-coral" onclick="scrollToTab('ia')"><rect x="426" y="386" width="232" height="16" rx="4" fill="#3A2018" stroke="none"/><text x="542" y="394" text-anchor="middle" dominant-baseline="central" font-size="9" fill="#E88F73" font-family="'IBM Plex Sans',sans-serif">Mécanismes de soutien</text></g>
     <rect x="418" y="298" width="248" height="116" rx="8" fill="none" stroke="#E59276" stroke-width="0.8"/>
 
-    <text x="340" y="440" text-anchor="middle" font-size="8.5" fill="#9DB0A8" font-family="'JetBrains Mono',monospace">38 modules · cliquez pour naviguer vers l'onglet</text>
+    <text x="340" y="440" text-anchor="middle" font-size="8.5" fill="#9DB0A8" font-family="'JetBrains Mono',monospace">34 modules · cliquez pour naviguer vers l'onglet</text>
   </svg>
 </div>
 
@@ -229,7 +229,7 @@
 
   <!-- PANEL 1: FISCAL -->
   <div class="cluster-panel active" id="panel-fiscal">
-    <div class="cluster-header"><span class="cluster-icon">&#128202;</span><div class="cluster-title">Fiscal &amp; Juridique</div><span class="cluster-count">14 modules</span><span class="cluster-desc">Simulateurs fiscaux, TVA, CNSS, RH, Comptabilité, TNB, formes juridiques, CGI 2026, tarifs, urbanisme</span></div>
+    <div class="cluster-header"><span class="cluster-icon">&#128202;</span><div class="cluster-title">Fiscal &amp; Juridique</div><span class="cluster-count">10 modules</span><span class="cluster-desc">Simulateurs fiscaux, TVA, CNSS, RH, Comptabilité, TNB, formes juridiques, CGI 2026, tarifs, urbanisme</span></div>
     <div class="modules-grid">
       <div class="mc fiscal" data-cs="fiscal" onclick="openModule('simulateur_fiscal.html')">
         <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(226,169,59,0.13)">&#129518;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access gratuit">Gratuit</span></div></div>
@@ -266,33 +266,13 @@
         <div><div class="mc-num">MODULE RÉFÉRENCE</div><div class="mc-name">CGI 2026 — Recherche Intelligente</div><div class="mc-desc">Moteur de recherche fulltext dans le Code Général des Impôts 2026. Accès instantané aux articles et dispositions fiscales.</div><div class="mc-tags"><span class="mc-tag">CGI 2026</span><span class="mc-tag">Fulltext</span><span class="mc-tag">Articles</span><span class="mc-tag">IS/IR/TVA</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Code complet — 750 articles</span><span class="mc-arrow">&#8594;</span></div>
       </div>
-      <div class="mc fiscal" data-cs="fiscal" onclick="openModule('pricing.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(226,169,59,0.13)">&#128179;</div><div class="mc-badges"><div class="status-dot new"></div><span class="pill pill-new">NOUVEAU</span></div></div>
-        <div><div class="mc-num">MODULE 26</div><div class="mc-name">Tarifs &amp; Plans</div><div class="mc-desc">Comparez les offres Gratuit, Pro 199 MAD/mois et Enterprise 990 MAD/mois. Tableau complet des fonctionnalités par plan.</div><div class="mc-tags"><span class="mc-tag">Gratuit</span><span class="mc-tag">Pro</span><span class="mc-tag">Enterprise</span><span class="mc-tag">Plans</span></div></div>
-        <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Accès immédiat</span><span class="mc-arrow">&#8594;</span></div>
-      </div>
       <div class="mc fiscal" data-cs="fiscal" onclick="openModule('regime_de_change.html')">
         <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(226,169,59,0.13)">&#128178;</div><div class="mc-badges"><div class="status-dot new"></div><span class="pill pill-new">NOUVEAU</span></div></div>
         <div><div class="mc-num">MODULE 28</div><div class="mc-name">Régime de Change</div><div class="mc-desc">Règles Office des Changes 2025 — convertibilité du compte capital, rapatriement dividendes, dotations IDE à l'étranger, infractions et sanctions.</div><div class="mc-tags"><span class="mc-tag">Office des Changes</span><span class="mc-tag">Devises</span><span class="mc-tag">IDE</span><span class="mc-tag">Dividendes</span></div></div>
-        <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Pro · 199 MAD/mois</span><span class="mc-arrow">&#8594;</span></div>
-      </div>
-      <div class="mc fiscal" data-cs="fiscal" onclick="openModule('comptabilite GA.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(226,169,59,0.13)">&#128217;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
-        <div><div class="mc-num">MODULE COMPTA</div><div class="mc-name">Comptabilité Générale &amp; Analytique</div><div class="mc-desc">Saisie comptable PCM/CGNC, grand livre, balance, journaux, états de synthèse. Comptabilité analytique par axe.</div><div class="mc-tags"><span class="mc-tag">PCM</span><span class="mc-tag">CGNC</span><span class="mc-tag">Grand livre</span><span class="mc-tag">Analytique</span></div></div>
-        <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Normes marocaines</span><span class="mc-arrow">&#8594;</span></div>
-      </div>
-      <div class="mc fiscal" data-cs="fiscal" onclick="openModule('RH manager.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(226,169,59,0.13)">&#128101;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
-        <div><div class="mc-num">MODULE RH</div><div class="mc-name">RH Manager — SIRH</div><div class="mc-desc">Gestion collaborateurs, contrats, congés, absences, bulletins de paie CNSS/IR. SIRH adapté au droit du travail marocain.</div><div class="mc-tags"><span class="mc-tag">SIRH</span><span class="mc-tag">Paie</span><span class="mc-tag">Congés</span><span class="mc-tag">Code du travail</span></div></div>
-        <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Droit travail marocain</span><span class="mc-arrow">&#8594;</span></div>
-      </div>
-      <div class="mc alerte" data-cs="alerte" onclick="openModule('reglementation_tourisme.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(232,156,115,0.13)">&#127965;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
-        <div><div class="mc-num">MODULE TOURISME</div><div class="mc-name">Réglementation Tourisme</div><div class="mc-desc">Cadre légal hôtellerie, résidences touristiques, agences de voyages. Classement, licences, obligations réglementaires ONMT.</div><div class="mc-tags"><span class="mc-tag">Hôtellerie</span><span class="mc-tag">ONMT</span><span class="mc-tag">Licences</span><span class="mc-tag">Classement</span></div></div>
-        <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Réglementation complète</span><span class="mc-arrow">&#8594;</span></div>
+        <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Accès libre</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc fiscal" data-cs="fiscal" onclick="openModule('reglementation_urbanisme.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(226,169,59,0.13)">&#127961;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(226,169,59,0.13)">&#127961;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access gratuit">Gratuit</span></div></div>
         <div><div class="mc-num">MODULE URBANISME</div><div class="mc-name">Réglementation Urbanisme &amp; Foncier</div><div class="mc-desc">Code de l'urbanisme marocain, permis de construire, titres fonciers, servitudes, procédures d'expropriation.</div><div class="mc-tags"><span class="mc-tag">Urbanisme</span><span class="mc-tag">Foncier</span><span class="mc-tag">Permis</span><span class="mc-tag">TF</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Droit foncier marocain</span><span class="mc-arrow">&#8594;</span></div>
       </div>
@@ -319,12 +299,12 @@
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">12 régions couvertes</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc teal" data-cs="teal" onclick="openModule('gis_foncier.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128205;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access gratuit">Gratuit</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128205;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
         <div><div class="mc-num">MODULE 22</div><div class="mc-name">GIS Foncier ZAI</div><div class="mc-desc">Localisation et caractéristiques des zones d'accélération industrielle. Filtre par région, disponibilité foncière, coût terrain.</div><div class="mc-tags"><span class="mc-tag">ZAI</span><span class="mc-tag">Foncier</span><span class="mc-tag">Régions</span><span class="mc-tag">Terrain</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Données ONHYM / CRI</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc pilotage" data-cs="pilotage" onclick="openModule('guide_de_creation.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128203;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128203;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access gratuit">Gratuit</span></div></div>
         <div><div class="mc-num">MODULE 21</div><div class="mc-name">Tracker Dossier CRI</div><div class="mc-desc">Suivi pas-à-pas du dossier d'investissement auprès des Centres Régionaux. Alertes délais, documents requis.</div><div class="mc-tags"><span class="mc-tag">CRI</span><span class="mc-tag">Dossier</span><span class="mc-tag">Délais</span><span class="mc-tag">Alertes</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">12 CRI couverts</span><span class="mc-arrow">&#8594;</span></div>
       </div>
@@ -383,30 +363,30 @@
       <div class="mc pilotage" data-cs="pilotage" onclick="openModule('systeme_bancaire.html')">
         <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#127981;</div><div class="mc-badges"><div class="status-dot new"></div><span class="pill pill-new">NOUVEAU</span></div></div>
         <div><div class="mc-num">MODULE 29</div><div class="mc-name">Système Bancaire Marocain</div><div class="mc-desc">Cartographie banques BAM, financement projet, taux directeur, ratios Bâle III, finance participative et produits Mourabaha.</div><div class="mc-tags"><span class="mc-tag">BAM</span><span class="mc-tag">Financement</span><span class="mc-tag">Bâle III</span><span class="mc-tag">Mourabaha</span></div></div>
-        <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Pro · 199 MAD/mois</span><span class="mc-arrow">&#8594;</span></div>
+        <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Accès libre</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc pilotage" data-cs="pilotage" onclick="openModule('dashboard_projets.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128293;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128293;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Premium</span></div></div>
         <div><div class="mc-num">MODULE DASH</div><div class="mc-name">Dashboard Projets</div><div class="mc-desc">Vue consolidée de tous vos projets d'investissement. Suivi budget, avancement, alertes et indicateurs clés en temps réel.</div><div class="mc-tags"><span class="mc-tag">Dashboard</span><span class="mc-tag">KPI</span><span class="mc-tag">Portefeuille</span><span class="mc-tag">Alertes</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Vue multi-projets</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc pilotage" data-cs="pilotage" onclick="openModule('mondoscope.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#127758;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#127758;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access gratuit">Gratuit</span></div></div>
         <div><div class="mc-num">MODULE GLOBAL</div><div class="mc-name">MondoScope</div><div class="mc-desc">Veille et benchmarking international — comparatifs fiscaux, environnement des affaires, données macro par pays.</div><div class="mc-tags"><span class="mc-tag">International</span><span class="mc-tag">Benchmark</span><span class="mc-tag">Macro</span><span class="mc-tag">Pays</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Données mondiales</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc pilotage" data-cs="pilotage" onclick="openModule('live_data_invest.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128201;</div><div class="mc-badges"><div class="status-dot beta"></div><span class="mc-access pro">Pro</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128201;</div><div class="mc-badges"><div class="status-dot beta"></div><span class="mc-access pro">Premium</span></div></div>
         <div><div class="mc-num">MODULE LIVE</div><div class="mc-name">Live Data Invest</div><div class="mc-desc">Tableaux de bord en temps réel — taux BAM, cours devises, indices boursiers, données macro HCP fraîches.</div><div class="mc-tags"><span class="mc-tag">BAM</span><span class="mc-tag">Devises</span><span class="mc-tag">HCP</span><span class="mc-tag">Live</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Données temps réel</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc pilotage" data-cs="pilotage" onclick="openModule('parcours_communaute.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128101;</div><div class="mc-badges"><div class="status-dot beta"></div><span class="mc-access gratuit">Gratuit</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128101;</div><div class="mc-badges"><div class="status-dot beta"></div><span class="mc-access pro">Premium</span></div></div>
         <div><div class="mc-num">MODULE COMMUNAUTÉ</div><div class="mc-name">Parcours Communauté</div><div class="mc-desc">Espace collaboratif investisseurs, partage d'expériences, réseau MRE et IDE, accès aux événements CRI et AMDIE.</div><div class="mc-tags"><span class="mc-tag">Communauté</span><span class="mc-tag">MRE</span><span class="mc-tag">Réseau</span><span class="mc-tag">Événements</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Bêta — accès libre</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc pilotage" data-cs="pilotage" onclick="openModule('abonnements.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128274;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Pro</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(79,179,169,0.13)">&#128274;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access gratuit">Gratuit</span></div></div>
         <div><div class="mc-num">MODULE COMPTE</div><div class="mc-name">Abonnements &amp; Accès</div><div class="mc-desc">Gestion de votre abonnement, activation des modules Pro, historique de facturation et paramètres du compte.</div><div class="mc-tags"><span class="mc-tag">Abonnement</span><span class="mc-tag">Compte</span><span class="mc-tag">Facturation</span><span class="mc-tag">Pro</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Gestion compte</span><span class="mc-arrow">&#8594;</span></div>
       </div>
@@ -423,12 +403,12 @@
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Clé API Anthropic requise</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc ia" data-cs="ia" onclick="openModule('agent_ia_conseil.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(234,113,113,0.13)">&#129504;</div><div class="mc-badges"><div class="status-dot beta"></div><span class="mc-access ia">IA</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(234,113,113,0.13)">&#129504;</div><div class="mc-badges"><div class="status-dot beta"></div><span class="mc-access pro">Premium</span></div></div>
         <div><div class="mc-num">MODULE 12</div><div class="mc-name">InvestPilot — Agent IA</div><div class="mc-desc">Agent multi-étapes : veille sectorielle → analyse risques → business plan automatisé → recommandations stratégiques.</div><div class="mc-tags"><span class="mc-tag">Agent</span><span class="mc-tag">Pipeline</span><span class="mc-tag">Business plan</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Clé API requise · Mode avancé</span><span class="mc-arrow">&#8594;</span></div>
       </div>
       <div class="mc ia" data-cs="ia" onclick="openModule('rapports_b2b.html')">
-        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(234,113,113,0.13)">&#128209;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access ia">IA</span></div></div>
+        <div class="mc-top"><div class="mc-icon-wrap" style="background:rgba(234,113,113,0.13)">&#128209;</div><div class="mc-badges"><div class="status-dot active"></div><span class="mc-access pro">Premium</span></div></div>
         <div><div class="mc-num">MODULE 13</div><div class="mc-name">Rapports IA + Annuaire B2B</div><div class="mc-desc">Génération rapports sectoriels PDF par IA. Annuaire experts-comptables, avocats fiscalistes, experts CFC. Contacts CRI.</div><div class="mc-tags"><span class="mc-tag">Rapports PDF</span><span class="mc-tag">B2B</span><span class="mc-tag">Experts</span></div></div>
         <div class="mc-footer"><span style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg)">Rapport prêt en 30s</span><span class="mc-arrow">&#8594;</span></div>
       </div>
