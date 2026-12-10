@@ -80,7 +80,7 @@ dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin-bottom:14px;
   'use strict';
   var STAT = ['nouvelle','qualifiee','devis_envoye','acceptee','en_cours','livree','perdue','annulee'];
   var LABEL = {nouvelle:'Nouvelle',qualifiee:'Qualifiée',devis_envoye:'Devis envoyé',acceptee:'Acceptée',en_cours:'En cours',livree:'Livrée',perdue:'Perdue',annulee:'Annulée'};
-  var PACK = {eligibilite:'Éligibilité',faisabilite:'Faisabilité',dossier:'Dossier bancaire / CRI'};
+  var PACK = {eligibilite:'Éligibilité',faisabilite:'Faisabilité',dossier:'Dossier bancaire / CRI / Douane'};
   var state = { statut: '', items: [], counts: {}, sel: null, token: null };
   function $(id){ return document.getElementById(id); }
   // Les données viennent de formulaires publics : TOUJOURS textContent, jamais innerHTML.

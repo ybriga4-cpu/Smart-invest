@@ -125,7 +125,7 @@ ul.pts{margin-left:18px;color:var(--ink-soft);font-size:14.5px}ul.pts li{margin-
     if (a.m2 <= 2 || a.m6 <= 2) return 'dossier';
     return 'pilotage';
   }
-  function etapeOf(pack) { return pack === 'dossier' ? 'structurer' : pack === 'pilotage' ? 'piloter' : 'explorer'; }
+  function etapeOf(pack) { return pack === 'faisabilite' ? 'structurer' : (pack === 'dossier' || pack === 'pilotage') ? 'piloter' : 'explorer'; }
   function score(a) { var s = 0; MATURITE.forEach(function (m) { s += a[m.id]; }); return Math.round(s / 18 * 100); }
   window.SIDiag = { recommend: recommend, score: score, etapeOf: etapeOf };
 
