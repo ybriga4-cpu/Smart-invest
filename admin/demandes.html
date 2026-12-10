@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Suivi des demandes — Smart-Invest.ia</title>
+<style>
+:root{--bg:#0E1716;--bg2:#121D1B;--surface:#16231F;--surface2:#1B2A26;--line:#2A3B36;--ink:#EAF0EC;--soft:#B7C6BF;--muted:#9DB0A8;--teal:#4FB3A9;--teal-ink:#0E1716;--ochre:#B97309;--danger:#F28B7D;--ok:#5CCB92;--warn:#E3B04B}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+header h1{font-size:17px;font-weight:700}
+header a{color:var(--soft);text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+header a:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
+#gate{max-width:520px;margin:60px auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
+#gate h2{font-size:18px;margin-bottom:8px}#gate p{color:var(--soft);margin-bottom:12px}
+.btn{background:var(--teal);color:var(--teal-ink);border:0;border-radius:8px;padding:9px 14px;font:600 13px system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--ochre);color:var(--ochre)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--surface);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.chip b{color:var(--ink);margin-left:4px}.chip.on{border-color:var(--teal);color:var(--ink);background:rgba(79,179,169,.14)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,179,169,.45)}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font:600 11px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--surface2)}tr.row.sel td{background:rgba(79,179,169,.1)}
+.ref{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--soft)}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px;color:var(--soft)}
+.badge.nouvelle{color:var(--warn);border-color:rgba(227,176,75,.5)}.badge.livree,.badge.acceptee{color:var(--ok);border-color:rgba(92,203,146,.5)}.badge.perdue,.badge.annulee{color:var(--danger);border-color:rgba(242,139,125,.5)}
+.detail{padding:16px}.detail h2{font-size:16px;margin-bottom:2px}.detail .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin-bottom:14px;font-size:13px}dt{color:var(--muted)}dd{overflow-wrap:anywhere}
+.msg{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;margin-bottom:14px;font-size:13px}
+.form{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.form label{display:grid;gap:4px;font-size:12px;color:var(--muted)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hist{font-size:12px;color:var(--muted);margin-top:12px}.hist div{margin-bottom:3px}
+.note{padding:14px 16px;color:var(--muted);font-size:13px}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--surface2);border:1px solid var(--teal);padding:10px 14px;border-radius:10px;display:none}
+.toast.ko{border-color:var(--danger)}
+[hidden]{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}main{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Suivi des demandes</h1>
+  <a href="index.html">← Administration</a>
+</header>
+<main>
+  <section id="gate" hidden>
+    <h2 id="gateTitle"></h2><p id="gateText"></p>
+    <a class="btn" id="gateBtn" href="../login.html?redirect=admin%2Fdemandes.html">Se connecter</a>
+  </section>
+
+  <section id="app" hidden>
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Rechercher (nom, e-mail, société, référence)" style="min-width:280px">
+      <select id="src"><option value="">Toutes les sources</option><option value="prestations">Prestations</option><option value="diagnostic">Diagnostic</option><option value="business_analyse">Business analyse</option></select>
+      <button class="btn ghost" id="refresh" type="button">Actualiser</button>
+      <a class="btn ghost" id="csv" href="#">Exporter CSV</a>
+    </div>
+    <div class="layout">
+      <div class="panel"><table><thead><tr><th>Référence</th><th>Demandeur</th><th>Pack</th><th>Statut</th><th>Reçue</th></tr></thead><tbody id="rows"></tbody></table><div class="note" id="empty" hidden>Aucune demande.</div></div>
+      <div class="panel" id="side"><div class="note">Sélectionnez une demande pour la consulter et la mettre à jour.</div></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../lib/config.js"></script>
+<script src="../lib/auth.js"></script>
+<script>
+(function () {
+  'use strict';
+  var STAT = ['nouvelle','qualifiee','devis_envoye','acceptee','en_cours','livree','perdue','annulee'];
+  var LABEL = {nouvelle:'Nouvelle',qualifiee:'Qualifiée',devis_envoye:'Devis envoyé',acceptee:'Acceptée',en_cours:'En cours',livree:'Livrée',perdue:'Perdue',annulee:'Annulée'};
+  var PACK = {eligibilite:'Éligibilité',faisabilite:'Faisabilité',dossier:'Dossier bancaire / CRI'};
+  var state = { statut: '', items: [], counts: {}, sel: null, token: null };
+  function $(id){ return document.getElementById(id); }
+  // Les données viennent de formulaires publics : TOUJOURS textContent, jamais innerHTML.
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function fdate(s){ if (!s) return ''; var d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }); }
+  function toast(msg, ko){ var t = $('toast'); t.textContent = msg; t.className = 'toast' + (ko ? ' ko' : ''); t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(function(){ t.style.display = 'none'; }, 3500); }
+  function gate(title, text, btn){ $('app').hidden = true; $('gate').hidden = false; $('gateTitle').textContent = title; $('gateText').textContent = text; $('gateBtn').hidden = !btn; }
+
+  function api(path, opt){
+    opt = opt || {}; opt.headers = Object.assign({ Authorization: 'Bearer ' + state.token, 'Content-Type': 'application/json' }, opt.headers || {});
+    return fetch('../api/demandes' + path, opt).then(function (r) { return r.json().catch(function(){ return {}; }).then(function (j) { return { status: r.status, j: j }; }); });
+  }
+
+  function renderChips(){
+    var box = $('chips'); box.textContent = '';
+    var total = STAT.reduce(function (s, k) { return s + (state.counts[k] || 0); }, 0);
+    [['', 'Toutes', total]].concat(STAT.map(function (k) { return [k, LABEL[k], state.counts[k] || 0]; })).forEach(function (c) {
+      var b = el('button', 'chip' + (state.statut === c[0] ? ' on' : ''), c[1]); b.type = 'button'; b.appendChild(el('b', null, String(c[2])));
+      b.addEventListener('click', function () { state.statut = c[0]; load(); }); box.appendChild(b);
+    });
+  }
+  function renderRows(){
+    var tb = $('rows'); tb.textContent = ''; $('empty').hidden = state.items.length > 0;
+    state.items.forEach(function (it) {
+      var tr = el('tr', 'row' + (state.sel === it.id ? ' sel' : ''));
+      var c1 = el('td'); c1.appendChild(el('div', 'ref', it.reference)); c1.appendChild(el('div', null, it.source === 'business_analyse' ? 'Business analyse' : it.source === 'diagnostic' ? 'Diagnostic' : 'Prestation'));
+      var c2 = el('td'); c2.appendChild(el('div', null, it.nom)); c2.appendChild(el('div', 'ref', it.societe || it.projet || it.email));
+      var c3 = el('td', null, PACK[it.pack] || '—');
+      var c4 = el('td'); c4.appendChild(el('span', 'badge ' + it.statut, LABEL[it.statut] || it.statut));
+      var c5 = el('td', null, fdate(it.created_at));
+      [c1, c2, c3, c4, c5].forEach(function (c) { tr.appendChild(c); });
+      tr.addEventListener('click', function () { openDetail(it.id); });
+      tb.appendChild(tr);
+    });
+  }
+
+  function load(){
+    var p = new URLSearchParams(); if (state.statut) p.set('statut', state.statut); if ($('src').value) p.set('source', $('src').value); if ($('q').value.trim()) p.set('q', $('q').value.trim());
+    return api('?' + p.toString()).then(function (r) {
+      if (r.status === 401) return gate('Connexion requise', 'Connectez-vous avec votre compte administrateur.', true);
+      if (r.status === 403) return gate('Accès refusé', 'Ce compte n’est pas autorisé. L’adresse doit figurer dans la variable ADMIN_EMAILS.', false);
+      if (r.status === 503) return gate('Service non configuré', (r.j && r.j.error) || 'Configuration serveur incomplète.', false);
+      if (!r.j.ok) return toast('Erreur de chargement', true);
+      $('gate').hidden = true; $('app').hidden = false;
+      state.items = r.j.items; state.counts = r.j.counts; renderChips(); renderRows();
+    });
+  }
+
+  function field(dl, k, v){ if (v == null || v === '') return; dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, String(v))); }
+  function openDetail(id){
+    state.sel = id; renderRows();
+    api('?id=' + encodeURIComponent(id)).then(function (r) {
+      if (!r.j.ok) return toast('Demande introuvable', true);
+      var d = r.j.demande, side = $('side'); side.textContent = '';
+      var box = el('div', 'detail');
+      box.appendChild(el('h2', null, d.nom)); box.appendChild(el('div', 'sub', d.reference + ' · reçue le ' + fdate(d.created_at)));
+      var dl = el('dl');
+      field(dl, 'E-mail', d.email); field(dl, 'Téléphone', d.telephone); field(dl, 'Société', d.societe); field(dl, 'Projet', d.projet);
+      field(dl, 'Pack', PACK[d.pack]); field(dl, 'Profil', d.profil); field(dl, 'Secteur', d.secteur); field(dl, 'Montant', d.montant);
+      if (d.diagnostic && d.diagnostic.score != null) field(dl, 'Diagnostic', d.diagnostic.score + '/100 · étape ' + (d.diagnostic.etape || '') + ((d.diagnostic.points_faibles || []).length ? ' · à sécuriser : ' + d.diagnostic.points_faibles.join(', ') : ''));
+      if (d.fiche) field(dl, 'Fiche', 'Business analyse jointe (JSON, ' + Math.round(JSON.stringify(d.fiche).length / 1024) + ' Ko)');
+      box.appendChild(dl);
+      if (d.message) box.appendChild(el('div', 'msg', d.message));
+      var f = el('div', 'form');
+      var sel = el('select'); STAT.forEach(function (k) { var o = el('option', null, LABEL[k]); o.value = k; if (k === d.statut) o.selected = true; sel.appendChild(o); });
+      var prix = el('input'); prix.type = 'number'; prix.min = '0'; prix.step = '100'; prix.value = d.prix_mad == null ? '' : d.prix_mad;
+      var dv = el('input'); dv.type = 'date'; dv.value = d.devis_envoye_le ? String(d.devis_envoye_le).slice(0, 10) : '';
+      var dl2 = el('input'); dl2.type = 'date'; dl2.value = d.livre_le ? String(d.livre_le).slice(0, 10) : '';
+      var notes = el('textarea'); notes.rows = 4; notes.value = d.notes_internes || '';
+      function lab(t, c){ var l = el('label', null, t); l.appendChild(c); return l; }
+      f.appendChild(lab('Statut', sel));
+      var g = el('div', 'g2'); g.appendChild(lab('Prix convenu (MAD)', prix)); g.appendChild(lab('Devis envoyé le', dv)); f.appendChild(g);
+      f.appendChild(lab('Livrée le', dl2)); f.appendChild(lab('Notes internes', notes));
+      var save = el('button', 'btn', 'Enregistrer'); save.type = 'button';
+      save.addEventListener('click', function () {
+        save.disabled = true;
+        api('?id=' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ statut: sel.value, prix_mad: prix.value === '' ? null : Number(prix.value), devis_envoye_le: dv.value || null, livre_le: dl2.value || null, notes_internes: notes.value }) })
+          .then(function (r2) { save.disabled = false; if (r2.j.ok) { toast('Enregistré'); load().then(function () { openDetail(id); }); } else toast('Échec : ' + (r2.j.error || r2.status), true); });
+      });
+      f.appendChild(save); box.appendChild(f);
+      var h = el('div', 'hist'); (Array.isArray(d.historique) ? d.historique.slice().reverse() : []).forEach(function (x) { h.appendChild(el('div', null, fdate(x.at) + ' — ' + (LABEL[x.statut] || x.statut) + (x.par ? ' (' + x.par + ')' : ''))); });
+      box.appendChild(h); side.appendChild(box);
+    });
+  }
+
+  $('refresh').addEventListener('click', load);
+  $('src').addEventListener('change', load);
+  var qt; $('q').addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(load, 300); });
+  $('csv').addEventListener('click', function (e) {
+    e.preventDefault();
+    // Neutralise l'injection de formules dans Excel (= + - @) et échappe les guillemets.
+    function cell(v){ v = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+    var head = ['reference','source','statut','pack','nom','email','telephone','societe','projet','secteur','montant','prix_mad','created_at'];
+    var lines = [head.join(',')].concat(state.items.map(function (it) { return head.map(function (k) { return cell(it[k]); }).join(','); }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'demandes.csv'; a.click();
+  });
+
+  function init(){
+    if (!window.AuthService || !AuthService.getAccessToken) return gate('Erreur', 'Module d’authentification indisponible.', false);
+    Promise.resolve(AuthService.getAccessToken()).then(function (t) {
+      if (!t) return gate('Connexion requise', 'Connectez-vous avec votre compte administrateur.', true);
+      state.token = t; return load();
+    }).catch(function () { gate('Erreur', 'Impossible de vérifier la session.', true); });
+  }
+  init();
+})();
+</script>
+</body>
+</html>

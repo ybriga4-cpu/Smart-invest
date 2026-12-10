@@ -44,3 +44,15 @@ Base : dépôt `ybriga4-cpu/Smart-invest`, branche `main`, commit `92f1d54`. Cha
 - `Icon.ico` est référencé par plusieurs pages mais exclu par `.gitignore` : à ajouter au dépôt.
 - Secteurs : onboarding (12), primes (15) et rapports (8) utilisent encore leurs propres listes ; le référentiel en fixe 8 + « Autre ».
 - Mini-diagnostic unifié et paiement en ligne : phase suivante.
+
+## Lot 1 — Mini-diagnostic unifié (branche feat/mini-diagnostic)
+- `diagnostic.html` : 9 questions, une par écran (profil, secteur, montant, 6 points de maturité). Score sur 100, étape, points à sécuriser, pack recommandé et outils adaptés. Règle de recommandation : régime fiscal non identifié → Éligibilité ; pas de chiffrage → Faisabilité ; forme juridique ou autorisations non arrêtées → Dossier ; sinon → pilotage.
+- `lib/referentiel.js` : lecture du référentiel unique (valeurs de secours uniquement ici). `prestations.html` s'en sert, préremplit pack/profil/secteur/montant depuis le diagnostic et le joint à la demande.
+- Lien « Diagnostic personnalisé » sous le scanner de la landing (le scanner existant est conservé).
+
+## Lot 2 — Suivi des demandes (branche feat/suivi-demandes)
+- Table `public.demandes` créée dans Supabase (RLS sans politique, aucun droit pour anon/authenticated). Référence `SI-AAAA-00001`.
+- `api/contact.js` enregistre les demandes de prestation avant l'envoi de l'e-mail (la demande n'est jamais perdue si l'e-mail échoue ; l'e-mail part même si la base est indisponible) et renvoie la référence. **Correctif** : il lisait `SMTP_USER/SMTP_PASS`, absentes de Vercel ; repli sur `GMAIL_USER/GMAIL_APP_PASSWORD` et `MAIL_TO`.
+- `api/send-fiche.js` enregistre aussi les fiches Business analyse (même référence BA-…), sans jamais bloquer l'envoi.
+- `api/demandes.js` + `admin/demandes.html` : liste filtrable, détail, statut, prix, dates, notes, historique, export CSV. Accès serveur par `ADMIN_EMAILS`.
+- Constat : les pages `admin/index.html` et `admin/db.html` s'appuient sur un contournement « OWNER » côté navigateur, qui ne protège rien. À remplacer par un contrôle serveur.

@@ -246,6 +246,21 @@ module.exports = async function handler(req, res) {
   }
   recent.set(key, now);
 
+  // 1 bis) Suivi : enregistrement de la demande (au mieux : n'annule jamais la demande si la base est indisponible)
+  if (process.env.DATABASE_URL) {
+    try {
+      const { getPool } = require('./_lib/memory');
+      const { insertDemande } = require('./_lib/demandes');
+      await insertDemande(getPool(), {
+        source: 'business_analyse', reference: ref, nom: porteur, email, projet: nom,
+        telephone: id.telephone || id.tel || '', societe: id.societe || id.entreprise || '',
+        secteur: id.secteur || '', fiche: JSON.parse(json), consentement: false,
+      });
+    } catch (e) {
+      console.error('send-fiche (suivi):', e && e.message);
+    }
+  }
+
   // 2) Confirmation au client : un échec ici n'annule pas la demande
   let confirmation = false;
   try {
