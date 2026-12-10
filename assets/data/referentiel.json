@@ -52,7 +52,7 @@
     },
     {
       "id": "dossier",
-      "label": "Pack Dossier bancaire / CRI / Douane",
+      "label": "Pack Pilotage projet",
       "etape": "piloter",
       "promesse": "Dossiers complets, cohérents et prêts à déposer pour votre banque, votre CRI et les institutions.",
       "livrable": "Dossiers pratiques (PDF + annexes éditables) : business plan, prévisionnel, plan de financement, tableau des aides, check-list de dépôt. Accompagnement douanier initial et gestion des comptes.",

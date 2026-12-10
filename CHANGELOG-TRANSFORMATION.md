@@ -27,7 +27,7 @@ Base : dépôt `ybriga4-cpu/Smart-invest`, branche `main`, commit `92f1d54`. Cha
 
 ## Étape 5 — Offre de services
 - `assets/data/referentiel.json` : profils, secteurs, plans, étapes, packs.
-- `prestations.html` : trois packs (Éligibilité, Faisabilité, Dossier bancaire/CRI/Douane) et formulaire de demande vers `/api/contact` (consentement, anti-robot, anti-abus déjà gérés). **Prix non publiés** : `prix_mad: null` affiche « Tarif communiqué sur demande ». Renseigner un nombre dans le référentiel pour afficher un prix.
+- `prestations.html` : trois packs (Éligibilité, Faisabilité, Pilotage projet) et formulaire de demande vers `/api/contact` (consentement, anti-robot, anti-abus déjà gérés). **Prix non publiés** : `prix_mad: null` affiche « Tarif communiqué sur demande ». Renseigner un nombre dans le référentiel pour afficher un prix.
 - Lien « Prestations » ajouté au menu (landing, dossier, business analyse). README réécrit.
 
 ## À tester avant mise en production
