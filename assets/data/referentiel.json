@@ -1,0 +1,64 @@
+{
+  "version": "2026-12-09",
+  "note": "Référentiel unique de Smart-Invest.ia : profils, secteurs, plans, étapes, packs. À modifier ICI en premier, puis répercuter dans les pages qui n'en lisent pas encore le contenu (voir CHANGELOG-TRANSFORMATION.md).",
+  "modules_total": 34,
+  "etapes": [
+    { "id": "explorer",   "label": "Explorer",   "sous_titre": "Cadrage et décision" },
+    { "id": "structurer", "label": "Structurer", "sous_titre": "Montage et financement" },
+    { "id": "piloter",    "label": "Piloter",    "sous_titre": "Lancement, suivi et contrôle" }
+  ],
+  "profils": [
+    { "id": "ide",       "label": "Investisseur étranger (IDE)" },
+    { "id": "mre",       "label": "Marocain résidant à l'étranger (MRE)" },
+    { "id": "entreprise","label": "Entreprise marocaine (TPE/PME, start-up)" },
+    { "id": "conseiller","label": "Conseiller / expert (cabinet, avocat, CRI)" }
+  ],
+  "secteurs": [
+    { "id": "automobile",  "label": "Automobile & équipements" },
+    { "id": "aeronautique","label": "Aéronautique" },
+    { "id": "agro",        "label": "Agroalimentaire" },
+    { "id": "tourisme",    "label": "Tourisme & hôtellerie" },
+    { "id": "tic",         "label": "Offshoring, TIC & numérique" },
+    { "id": "enr",         "label": "Énergies renouvelables" },
+    { "id": "pharma",      "label": "Pharmacie & santé" },
+    { "id": "immobilier",  "label": "Immobilier" },
+    { "id": "autre",       "label": "Autre secteur" }
+  ],
+  "plans": {
+    "gratuit": { "label": "Gratuit",  "mensuel_mad": 0,   "annuel_mad": 0,    "rapports_ia_par_mois": 3,    "assistant": "10 messages/jour" },
+    "pro":     { "label": "Pro",      "mensuel_mad": 500, "annuel_mad": 5000, "rapports_ia_par_mois": 20,   "assistant": "100 messages/mois" },
+    "premium": { "label": "Premium",  "mensuel_mad": 990, "annuel_mad": 9900, "rapports_ia_par_mois": null, "assistant": "illimité" }
+  },
+  "packs": [
+    {
+      "id": "eligibilite",
+      "label": "Pack Éligibilité",
+      "etape": "explorer",
+      "promesse": "Savoir à quel régime, quelles primes et quelle zone votre projet peut prétendre, avant d'engager le moindre dirham.",
+      "livrable": "Note de 3 à 5 pages (PDF) : test d'éligibilité à la Charte, aides applicables, zones envisageables, trois prochaines étapes datées.",
+      "delai": "48 h ouvrées",
+      "prix_mad": null,
+      "statut": "pilote"
+    },
+    {
+      "id": "faisabilite",
+      "label": "Pack Faisabilité",
+      "etape": "explorer",
+      "promesse": "Savoir si votre projet tient financièrement, avec des chiffres que votre banque et le CRI peuvent lire.",
+      "livrable": "Rapport de 12 à 20 pages + classeur Excel : CAPEX, prévisionnel, VAN/TRI, trois scénarios, structure de financement, risques.",
+      "delai": "5 à 7 jours ouvrés après réception d'une fiche complète",
+      "prix_mad": null,
+      "statut": "pilote"
+    },
+    {
+      "id": "dossier",
+      "label": "Pack Dossier bancaire / CRI",
+      "etape": "structurer",
+      "promesse": "Un dossier complet, cohérent et prêt à déposer pour votre banque, votre CRI ou votre fonds.",
+      "livrable": "Dossier de 25 à 40 pages (PDF + annexes éditables) : business plan, prévisionnel, plan de financement, tableau des aides, check-list de dépôt.",
+      "delai": "10 à 15 jours ouvrés",
+      "prix_mad": null,
+      "statut": "pilote"
+    }
+  ]
+}
