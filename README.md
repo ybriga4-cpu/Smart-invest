@@ -16,10 +16,18 @@ Plateforme d'aide à l'investissement au Maroc : simulateurs, matching d'aides, 
 
 ## Variables d'environnement (Vercel)
 
-`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DATABASE_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`, `CONTACT_FROM`, `LEREF_URL`, `LEREF_SECRET_KEY` (voir l'en-tête de chaque fichier `api/`). Ne jamais commiter de secret.
+`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DATABASE_URL`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `MAIL_TO` (ou `SMTP_*` / `CONTACT_TO` / `CONTACT_FROM`, qui priment s'ils existent), `RESEND_API_KEY`, `MAIL_FROM`, `LEREF_URL`, `LEREF_SECRET_KEY`, `ADMIN_EMAILS` (adresses autorisées sur le suivi des demandes, séparées par des virgules ; sans elle, personne n'a accès). Voir l'en-tête de chaque fichier `api/`. Ne jamais commiter de secret. Les variables ne sont définies qu'en Production : cocher « Preview » pour tester une branche.
 
 ## Conventions
 
 - Fichiers `*.bak` exclus du suivi (`.gitignore`).
 - Toute nouvelle page payante : ajouter le garde d'accès **et** l'entrée `IM_MODULES`.
 - Tout nouveau module : l'ajouter à `POLES` dans `dossier.html` et au portail `mapping_portal.html`, puis mettre à jour les compteurs.
+
+## Suivi des demandes
+
+Table Supabase `public.demandes` (migration : `supabase/migrations/20261210_demandes.sql`). RLS activée sans politique : seul le serveur y accède (`DATABASE_URL`). Alimentée par `/api/contact` (demandes de prestations, avec diagnostic joint) et `/api/send-fiche` (Business analyse). Administration : `admin/demandes.html` → `/api/demandes` (accès par `ADMIN_EMAILS`).
+
+## Tests
+
+`node tests/demandes.test.js`, `node tests/contact.test.js`, `node tests/api-demandes.test.js` (sans dépendance) ; `tests/recette-front.js` (diagnostic et prestations, demande `jsdom` et un serveur statique sur le port 8099).

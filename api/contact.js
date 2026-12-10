@@ -18,7 +18,11 @@
 
 const nodemailer = require('nodemailer')
 
-const CONTACT_TO = process.env.CONTACT_TO || 'managersdumonde@gmail.com'
+// Repli sur les variables déjà utilisées par /api/send-fiche (GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO) :
+// un seul jeu d'identifiants à maintenir sur Vercel.
+const CONTACT_TO = process.env.CONTACT_TO || process.env.MAIL_TO || 'managersdumonde@gmail.com'
+const mailUser = () => process.env.SMTP_USER || process.env.GMAIL_USER
+const mailPass = () => process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD
 const MAX = { nom: 120, email: 160, telephone: 40, societe: 160, profil: 80, objet: 120, message: 5000 }
 
 // Anti-abus : 5 envois max par IP et par heure (mémoire de l'instance)
@@ -65,6 +69,14 @@ module.exports = async function handler(req, res) {
     objet: clean(b.objet, MAX.objet),
     message: String(b.message || '').trim().slice(0, MAX.message),
   }
+  // Demande de prestation (page prestations.html) : champs structurés optionnels, enregistrés en base de suivi
+  const demande = {
+    pack: clean(b.pack, 20),
+    secteur: clean(b.secteur, 80),
+    montant: clean(b.montant, 60),
+    diagnostic: b.diagnostic && typeof b.diagnostic === 'object' ? b.diagnostic : null,
+    source: b.source === 'diagnostic' ? 'diagnostic' : 'prestations',
+  }
 
   const errors = []
   if (f.nom.length < 2) errors.push('nom')
@@ -77,8 +89,24 @@ module.exports = async function handler(req, res) {
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim()
   if (rateLimited(ip)) return res.status(429).json({ ok: false, error: 'Trop de messages envoyés. Réessayez plus tard.' })
 
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    console.error('[contact] SMTP_USER / SMTP_PASS non configurés')
+  // Suivi : une demande de prestation est enregistrée AVANT l'envoi de l'e-mail, pour ne jamais perdre un contact
+  // (si DATABASE_URL est absente ou si la base est indisponible, on continue avec l'e-mail seul).
+  let reference = ''
+  if (demande.pack && process.env.DATABASE_URL) {
+    try {
+      const { getPool } = require('./_lib/memory')
+      const { insertDemande } = require('./_lib/demandes')
+      const row = await insertDemande(getPool(), { ...f, ...demande, consentement: true })
+      reference = row.reference
+    } catch (err) {
+      console.error('[contact] enregistrement de la demande impossible :', err && err.message)
+    }
+  }
+
+  if (!mailUser() || !mailPass()) {
+    console.error('[contact] identifiants e-mail non configurés (SMTP_USER/SMTP_PASS ou GMAIL_USER/GMAIL_APP_PASSWORD)')
+    // Demande déjà enregistrée : le contact n'est pas perdu, l'équipe la retrouve dans le suivi.
+    if (reference) return res.status(200).json({ ok: true, reference })
     return res.status(503).json({ ok: false, error: 'Service email non configuré' })
   }
 
@@ -87,33 +115,37 @@ module.exports = async function handler(req, res) {
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
     port,
     secure: port === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    auth: { user: mailUser(), pass: mailPass() },
   })
 
   const date = new Date().toLocaleString('fr-FR', { timeZone: 'Africa/Casablanca' })
+  const dg = demande.diagnostic
+  const diagLine = dg && Number.isFinite(Number(dg.score)) ? `${Math.round(Number(dg.score))}/100 · étape ${clean(dg.etape, 20)}` : ''
   const row = (k, v) => v ? `<tr><td style="padding:6px 12px 6px 0;color:#55645F;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0;color:#13201F">${esc(v)}</td></tr>` : ''
   const html = `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;border:1px solid #D5DBD6;border-radius:10px;overflow:hidden">
   <div style="background:#0E1716;color:#EAF0EC;padding:16px 22px;font-size:17px;font-weight:bold">Smart-<span style="color:#E2A93B">Invest</span>.ia — Nouveau message de contact</div>
   <div style="padding:20px 22px">
     <table style="border-collapse:collapse;font-size:14px">
-      ${row('Nom', f.nom)}${row('Email', f.email)}${row('Téléphone', f.telephone)}${row('Société', f.societe)}${row('Profil', f.profil)}${row('Objet', f.objet)}${row('Reçu le', date)}
+      ${row('Nom', f.nom)}${row('Email', f.email)}${row('Téléphone', f.telephone)}${row('Société', f.societe)}${row('Profil', f.profil)}${row('Référence', reference)}${row('Pack', demande.pack)}${row('Secteur', demande.secteur)}${row('Montant', demande.montant)}${row('Diagnostic', diagLine)}${row('Objet', f.objet)}${row('Reçu le', date)}
     </table>
     <div style="margin-top:16px;padding:14px 16px;background:#F2F4F1;border-radius:8px;font-size:14px;line-height:1.6;color:#13201F;white-space:pre-wrap">${esc(f.message)}</div>
     <p style="font-size:12px;color:#55645F;margin-top:16px">Répondez directement à cet email pour écrire à ${esc(f.nom)}.</p>
   </div></div>`
-  const text = `Nouveau message de contact — Smart-Invest.ia\n\nNom : ${f.nom}\nEmail : ${f.email}\nTéléphone : ${f.telephone || '—'}\nSociété : ${f.societe || '—'}\nProfil : ${f.profil || '—'}\nObjet : ${f.objet}\nReçu le : ${date}\n\n${f.message}\n`
+  const text = `Nouveau message de contact — Smart-Invest.ia\n\nNom : ${f.nom}\nEmail : ${f.email}\nTéléphone : ${f.telephone || '—'}\nSociété : ${f.societe || '—'}\nProfil : ${f.profil || '—'}\nObjet : ${f.objet}\n${reference ? 'Référence : ' + reference + '\n' : ''}${demande.pack ? 'Pack : ' + demande.pack + '\n' : ''}${diagLine ? 'Diagnostic : ' + diagLine + '\n' : ''}Reçu le : ${date}\n\n${f.message}\n`
 
   try {
     await transporter.sendMail({
-      from: `"Smart-Invest.ia — Contact" <${process.env.CONTACT_FROM || process.env.SMTP_USER}>`,
+      from: `"Smart-Invest.ia — Contact" <${process.env.CONTACT_FROM || mailUser()}>`,
       to: CONTACT_TO,
       replyTo: `"${f.nom.replace(/"/g, '')}" <${f.email}>`,
-      subject: `[Contact Smart-Invest] ${f.objet} — ${f.nom}`,
+      subject: `[${reference ? 'Prestation ' + reference : 'Contact Smart-Invest'}] ${f.objet} — ${f.nom}`,
       text, html,
     })
-    return res.status(200).json({ ok: true })
+    return res.status(200).json(reference ? { ok: true, reference } : { ok: true })
   } catch (err) {
     console.error('[contact] échec envoi :', err && err.message)
+    // La demande est enregistrée : on ne la signale pas comme perdue au visiteur.
+    if (reference) return res.status(200).json({ ok: true, reference })
     return res.status(502).json({ ok: false, error: 'Envoi impossible pour le moment' })
   }
 }
