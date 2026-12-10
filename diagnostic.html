@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic de votre projet — Smart-Invest.ia</title>
+<meta name="description" content="Neuf questions, deux minutes : votre profil, votre secteur et la maturité de votre projet d’investissement au Maroc, avec la prestation et les outils adaptés.">
+<meta name="theme-color" content="#0E1716">
+<link rel="icon" href="Icon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-dark.css">
+<style>
+:root{
+  --bg:#0E1716;--bg2:#121D1B;--surface:#16231F;--surface2:#1B2A26;--line:#2A3B36;
+  --ink:#EAF0EC;--ink-soft:#B7C6BF;--muted:#9DB0A8;
+  --teal:#4FB3A9;--teal-ink:#0E1716;--ochre:#B97309;--danger:#F28B7D;--ok:#5CCB92;--warn:#E3B04B;
+  --ft:'Bricolage Grotesque',system-ui,sans-serif;--fb:'IBM Plex Sans',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 520px at 85% -10%,rgba(79,179,169,.10),transparent 60%),var(--bg);color:var(--ink);font:400 15px/1.6 var(--fb);min-height:100vh}
+a{color:inherit;text-decoration:none}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(14,23,22,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1000px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:800 21px/1 var(--ft);letter-spacing:-.02em}.logo .g{color:var(--ochre)}
+.hdr-nav{display:flex;gap:10px;flex-wrap:wrap}
+.hdr-nav a{font-size:13.5px;color:var(--ink-soft);padding:8px 14px;border:1px solid var(--line);border-radius:8px}
+.hdr-nav a:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+.eyebrow{font:500 11px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+h1{font:800 clamp(26px,3.2vw,38px)/1.12 var(--ft);letter-spacing:-.025em;margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:22px;font:500 12px/1 var(--fm);color:var(--muted)}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .35s}
+.q{font:700 21px/1.3 var(--ft);margin-bottom:6px}
+.hint{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:500 15px/1.4 var(--fb);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover,.opt:focus-visible{border-color:var(--teal);background:var(--surface2);outline:none}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:rgba(79,179,169,.14)}
+.nav{display:flex;justify-content:space-between;margin-top:20px}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink-soft);border-radius:10px;padding:10px 16px;font:500 13.5px var(--fb);cursor:pointer}
+.ghost:hover{border-color:var(--ochre);color:var(--ochre)}.ghost[disabled]{opacity:.4;cursor:default}
+.score{display:flex;align-items:center;gap:18px;margin-bottom:18px;flex-wrap:wrap}
+.big{font:800 52px/1 var(--ft);letter-spacing:-.03em}
+.big small{font:500 16px var(--fm);color:var(--muted)}
+.tag{display:inline-block;font:500 11px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:7px 12px;border:1px solid var(--line);color:var(--ink-soft)}
+.tag.ok{color:var(--ok);border-color:rgba(92,203,146,.4)}.tag.mid{color:var(--warn);border-color:rgba(227,176,75,.4)}.tag.low{color:var(--danger);border-color:rgba(242,139,125,.4)}
+h2{font:700 17px/1.3 var(--ft);margin:22px 0 10px}
+ul.pts{margin-left:18px;color:var(--ink-soft);font-size:14.5px}ul.pts li{margin-bottom:4px}
+.rec{background:var(--bg2);border:1px solid var(--teal);border-radius:14px;padding:20px;margin-top:6px}
+.rec .name{font:700 19px/1.2 var(--ft);margin-bottom:6px}
+.rec p{color:var(--ink-soft);font-size:14.5px;margin-bottom:8px}
+.rec dl{display:grid;gap:8px;margin:12px 0 16px;font-size:13.5px}
+.rec dt{font:500 10.5px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.rec dd{color:var(--ink-soft)}
+.cta{display:inline-block;border:0;cursor:pointer;background:var(--teal);color:var(--teal-ink);font:700 14.5px/1 var(--ft);padding:14px 20px;border-radius:10px}
+.cta:hover{filter:brightness(1.08)}
+.tools{display:grid;gap:8px}
+.tool{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px;background:var(--bg)}
+.tool:hover{border-color:var(--teal)}
+.tool span{font:500 10.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.note{margin-top:22px;font-size:12.5px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+[hidden]{display:none!important}
+@media(max-width:600px){main{padding:30px 16px 60px}.card{padding:20px}.big{font-size:42px}.hdr-in{padding:12px 16px}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="landing.html">Smart-<span class="g">Invest</span>.ia</a>
+    <nav class="hdr-nav" aria-label="Navigation">
+      <a href="landing.html">← Accueil</a>
+      <a href="prestations.html">Prestations</a>
+      <a href="dossier.html">Outils</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow">Diagnostic · 2 minutes · sans inscription</div>
+  <h1>Où en est votre projet d’investissement ?</h1>
+  <p class="lead">Neuf questions pour situer votre projet et vous orienter vers la prestation et les outils qui vous font avancer.</p>
+
+  <section class="card" id="quiz" aria-live="polite">
+    <div class="prog"><span id="progLabel">Question 1 / 9</span><div class="bar"><i id="progBar"></i></div></div>
+    <div class="q" id="qText"></div>
+    <div class="hint" id="qHint"></div>
+    <div class="opts" id="qOpts" role="group"></div>
+    <div class="nav"><button class="ghost" id="backBtn" type="button">← Précédent</button><span></span></div>
+  </section>
+
+  <section class="card" id="result" hidden></section>
+</main>
+
+<script src="lib/referentiel.js"></script>
+<script>
+(function () {
+  'use strict';
+  var MONTANTS = ['Moins de 500 000 MAD', '500 000 à 2 M MAD', '2 à 10 M MAD', '10 à 50 M MAD', 'Plus de 50 M MAD', 'Je ne sais pas encore'];
+  var MATURITE = [
+    { id: 'm1', label: 'Régime fiscal et aides', q: 'Où en est votre régime fiscal et votre éligibilité aux aides (Charte de l’investissement, zone franche) ?', o: ['Pas identifié', 'En cours d’analyse', 'Validé'] },
+    { id: 'm2', label: 'Forme juridique et financement', q: 'Votre forme juridique et votre structure de financement sont-elles arrêtées ?', o: ['Non, pas encore', 'En réflexion', 'Oui, actées'] },
+    { id: 'm3', label: 'Chiffrage (VAN/TRI)', q: 'Avez-vous chiffré la rentabilité de votre projet (VAN/TRI) et les aides mobilisables ?', o: ['Jamais fait', 'Estimation grossière', 'Chiffré précisément'] },
+    { id: 'm4', label: 'Étude de marché', q: 'Avez-vous validé la taille et la demande réelle de votre marché cible ?', o: ['Pas encore étudié', 'Étude préliminaire', 'Étude de marché validée'] },
+    { id: 'm5', label: 'Équipe', q: 'Votre équipe et vos compétences clés sont-elles en place ?', o: ['Pas encore recrutée', 'Recrutement en cours', 'Équipe constituée'] },
+    { id: 'm6', label: 'Autorisations et permis', q: 'Les autorisations nécessaires (CRI, urbanisme, environnement) sont-elles identifiées ?', o: ['Non identifiées', 'En cours d’instruction', 'Obtenues'] }
+  ];
+  var TOOLS = {
+    eligibilite: [['guide_des_investissements.html', 'Guide des investissements (IDE)', 'Gratuit'], ['primes_et_financements.html', 'Matching aides et financements', 'Gratuit'], ['zones_economiques.html', 'Carte des zones économiques', 'Gratuit']],
+    faisabilite: [['simulateur_fiscal.html', 'Simulateur fiscal IS / IR / TVA', 'Gratuit'], ['couts_installation.html', 'Coûts d’installation', 'Gratuit'], ['van_et_tri.html', 'Ingénierie financière (VAN/TRI)', 'Pro']],
+    dossier: [['systeme_bancaire.html', 'Système bancaire marocain', 'Gratuit'], ['guide_de_creation.html', 'Tracker dossier CRI', 'Gratuit'], ['reglementation_urbanisme.html', 'Réglementation urbanisme', 'Gratuit']],
+    pilotage: [['cockpit_management.html', 'Cockpit de management', 'Pro'], ['guide_de_creation.html', 'Tracker dossier CRI', 'Gratuit'], ['alertes-fiscales.html', 'Alertes fiscales', 'Gratuit']]
+  };
+  var PROFIL_TOOL = { mre: ['regime_de_change.html', 'Régime de change', 'Gratuit'], entreprise: ['simulateur_charges_sociales.html', 'Simulateur CNSS et paie', 'Gratuit'] };
+
+  // Règle de recommandation (valeurs 1 à 3 ; 1 = pas fait). Ordre de priorité volontairement simple et lisible.
+  function recommend(a) {
+    if (a.m1 <= 1) return 'eligibilite';
+    if (a.m3 <= 1) return 'faisabilite';
+    if (a.m2 <= 2 || a.m6 <= 2) return 'dossier';
+    return 'pilotage';
+  }
+  function etapeOf(pack) { return pack === 'dossier' ? 'structurer' : pack === 'pilotage' ? 'piloter' : 'explorer'; }
+  function score(a) { var s = 0; MATURITE.forEach(function (m) { s += a[m.id]; }); return Math.round(s / 18 * 100); }
+  window.SIDiag = { recommend: recommend, score: score, etapeOf: etapeOf };
+
+  var REF = SIRef.FALLBACK, answers = {}, step = 0, steps = [];
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function buildSteps() {
+    steps = [
+      { key: 'profil', q: 'Quel est votre profil ?', hint: 'Il adapte les outils que nous vous suggérons.', opts: REF.profils.map(function (p) { return { v: p.id, l: p.label }; }) },
+      { key: 'secteur', q: 'Dans quel secteur se situe votre projet ?', hint: 'Choisissez le plus proche.', opts: REF.secteurs.map(function (p) { return { v: p.id, l: p.label }; }) },
+      { key: 'montant', q: 'Quel montant d’investissement envisagez-vous ?', hint: 'Une estimation suffit.', opts: MONTANTS.map(function (m) { return { v: m, l: m }; }) }
+    ].concat(MATURITE.map(function (m) {
+      return { key: m.id, q: m.q, hint: '', opts: m.o.map(function (l, i) { return { v: i + 1, l: l }; }) };
+    }));
+  }
+
+  function renderStep() {
+    var s = steps[step], n = steps.length;
+    $('progLabel').textContent = 'Question ' + (step + 1) + ' / ' + n;
+    $('progBar').style.width = (step / n * 100) + '%';
+    $('qText').textContent = s.q; $('qHint').textContent = s.hint;
+    $('qOpts').innerHTML = s.opts.map(function (o, i) {
+      return '<button type="button" class="opt" data-i="' + i + '" aria-pressed="' + (answers[s.key] === o.v) + '">' + esc(o.l) + '</button>';
+    }).join('');
+    $('backBtn').disabled = step === 0;
+    Array.prototype.forEach.call($('qOpts').querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () {
+        answers[s.key] = s.opts[+b.getAttribute('data-i')].v;
+        if (step < n - 1) { step++; renderStep(); } else { showResult(); }
+      });
+    });
+  }
+  $('backBtn').addEventListener('click', function () { if (step > 0) { step--; renderStep(); } });
+
+  function toolLink(t) { return '<a class="tool" href="' + t[0] + '"><b style="font-weight:500">' + esc(t[1]) + '</b><span>' + t[2] + '</span></a>'; }
+
+  function showResult() {
+    var sc = score(answers), pack = recommend(answers), etape = etapeOf(pack);
+    var etapeLabel = (REF.etapes.filter(function (e) { return e.id === etape; })[0] || {}).label || '';
+    var band = sc >= 75 ? ['ok', 'Projet solide'] : sc >= 45 ? ['mid', 'À sécuriser'] : ['low', 'À structurer'];
+    var faibles = MATURITE.filter(function (m) { return answers[m.id] === 1; }).map(function (m) { return m.label; });
+    var diag = {
+      version: 1, at: new Date().toISOString(), score: sc, etape: etape, etape_label: etapeLabel, pack_recommande: pack,
+      profil: answers.profil, secteur: answers.secteur, montant: answers.montant,
+      reponses: { m1: answers.m1, m2: answers.m2, m3: answers.m3, m4: answers.m4, m5: answers.m5, m6: answers.m6 }, points_faibles: faibles
+    };
+    try { sessionStorage.setItem('si_diag', JSON.stringify(diag)); } catch (e) {}
+
+    var packObj = REF.packs.filter(function (p) { return p.id === pack; })[0];
+    var tools = (TOOLS[pack] || []).slice();
+    if (PROFIL_TOOL[answers.profil]) tools.push(PROFIL_TOOL[answers.profil]);
+
+    var html = '<div class="score"><div class="big">' + sc + '<small>/100</small></div><div><span class="tag ' + band[0] + '">' + band[1] + '</span>'
+      + '<div style="margin-top:8px;color:var(--ink-soft);font-size:14px">Étape recommandée : <b>' + esc(etapeLabel) + '</b></div></div></div>';
+    html += '<h2>Points à sécuriser en priorité</h2>';
+    html += faibles.length ? '<ul class="pts">' + faibles.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'
+      : '<p style="color:var(--ink-soft);font-size:14.5px">Aucun point critique déclaré. Les prochains gains se jouent dans le pilotage et le suivi de votre projet.</p>';
+    html += '<h2>La suite que nous vous proposons</h2>';
+    if (packObj) {
+      html += '<div class="rec"><div class="name">' + esc(packObj.label) + '</div><p>' + esc(packObj.promesse) + '</p>'
+        + '<dl><div><dt>Livrable</dt><dd>' + esc(packObj.livrable) + '</dd></div><div><dt>Délai</dt><dd>' + esc(packObj.delai) + '</dd></div></dl>'
+        + '<a class="cta" id="ctaPack" href="prestations.html?pack=' + encodeURIComponent(pack) + '">Demander ce pack →</a></div>';
+    } else {
+      html += '<div class="rec"><div class="name">Pilotez votre projet avec les outils Pro</div><p>Votre projet est bien avancé. Le cockpit de management, le suivi de votre dossier CRI et les alertes fiscales vous aident à tenir le cap.</p>'
+        + '<a class="cta" href="abonnements.html">Voir les abonnements →</a></div>';
+    }
+    html += '<h2>Pour avancer dès maintenant</h2><div class="tools">' + tools.map(toolLink).join('') + '</div>';
+    html += '<div class="row"><button type="button" class="ghost" id="redo">Refaire le diagnostic</button>'
+      + '<a class="ghost" href="prestations.html">Voir toutes les prestations</a></div>';
+    html += '<p class="note">Ce diagnostic est indicatif : il se fonde uniquement sur vos réponses et ne constitue pas un avis juridique, fiscal ou financier.</p>';
+    $('result').innerHTML = html; $('quiz').hidden = true; $('result').hidden = false;
+    $('progBar').style.width = '100%';
+    $('redo').addEventListener('click', function () { answers = {}; step = 0; $('result').hidden = true; $('quiz').hidden = false; try { sessionStorage.removeItem('si_diag'); } catch (e) {} renderStep(); });
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  SIRef.load().then(function (j) { REF = j; }).then(function () { buildSteps(); renderStep(); });
+})();
+</script>
+</body>
+</html>

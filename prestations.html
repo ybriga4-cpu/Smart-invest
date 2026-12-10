@@ -59,6 +59,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,179,169,.45);b
 .field.err input,.field.err select,.field.err textarea{border-color:var(--danger)}
 .msg{display:none;font-size:12px;color:var(--danger);margin-top:5px}.field.err .msg{display:block}
 .trap{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+.diagbanner{background:rgba(79,179,169,.1);border:1px solid rgba(79,179,169,.35);color:var(--ink-soft);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft);margin:6px 0 18px}
 .consent input{width:auto;margin-top:3px}
 .submit{border:0;cursor:pointer;background:var(--teal);color:var(--teal-ink);font:700 15px/1 var(--ft);padding:14px 22px;border-radius:10px}
@@ -97,6 +98,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12.5px;color
 
   <section class="card" id="demande" aria-labelledby="ftitle">
     <h2 id="ftitle">Demander une prestation</h2>
+    <div id="diagBanner" class="diagbanner" hidden></div>
     <p class="sub">Dites-nous où vous en êtes. Nous revenons vers vous sous 48 h ouvrées avec le périmètre et le tarif applicables. Les champs <span class="req">*</span> sont obligatoires.</p>
 
     <form id="packForm" novalidate>
@@ -135,29 +137,11 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12.5px;color
 
 <footer>© Smart-Invest.ia — Informations à titre indicatif, non constitutives d’un conseil juridique ou fiscal.</footer>
 
+<script src="lib/referentiel.js"></script>
 <script>
 (function () {
   'use strict';
-  // Valeurs de secours si assets/data/referentiel.json est indisponible.
-  // Source de référence : assets/data/referentiel.json (à modifier en premier).
-  var FALLBACK = {
-    profils: [
-      {id:'ide',label:'Investisseur étranger (IDE)'},{id:'mre',label:'Marocain résidant à l\'étranger (MRE)'},
-      {id:'entreprise',label:'Entreprise marocaine (TPE/PME, start-up)'},{id:'conseiller',label:'Conseiller / expert'}
-    ],
-    secteurs: [
-      {id:'automobile',label:'Automobile & équipements'},{id:'aeronautique',label:'Aéronautique'},{id:'agro',label:'Agroalimentaire'},
-      {id:'tourisme',label:'Tourisme & hôtellerie'},{id:'tic',label:'Offshoring, TIC & numérique'},{id:'enr',label:'Énergies renouvelables'},
-      {id:'pharma',label:'Pharmacie & santé'},{id:'immobilier',label:'Immobilier'},{id:'autre',label:'Autre secteur'}
-    ],
-    etapes: [{id:'explorer',label:'Explorer'},{id:'structurer',label:'Structurer'},{id:'piloter',label:'Piloter'}],
-    packs: [
-      {id:'eligibilite',label:'Pack Éligibilité',etape:'explorer',promesse:'Savoir à quel régime, quelles primes et quelle zone votre projet peut prétendre, avant d\'engager le moindre dirham.',livrable:'Note de 3 à 5 pages (PDF) : test d\'éligibilité à la Charte, aides applicables, zones envisageables, trois prochaines étapes datées.',delai:'48 h ouvrées',prix_mad:null},
-      {id:'faisabilite',label:'Pack Faisabilité',etape:'explorer',promesse:'Savoir si votre projet tient financièrement, avec des chiffres que votre banque et le CRI peuvent lire.',livrable:'Rapport de 12 à 20 pages + classeur Excel : CAPEX, prévisionnel, VAN/TRI, trois scénarios, structure de financement, risques.',delai:'5 à 7 jours ouvrés après réception d\'une fiche complète',prix_mad:null},
-      {id:'dossier',label:'Pack Dossier bancaire / CRI',etape:'structurer',promesse:'Un dossier complet, cohérent et prêt à déposer pour votre banque, votre CRI ou votre fonds.',livrable:'Dossier de 25 à 40 pages (PDF + annexes éditables) : business plan, prévisionnel, plan de financement, tableau des aides, check-list de dépôt.',delai:'10 à 15 jours ouvrés',prix_mad:null}
-    ]
-  };
-  var REF = FALLBACK;
+  var REF = SIRef.FALLBACK;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function etapeLabel(id){ var e=(REF.etapes||[]).filter(function(x){return x.id===id;})[0]; return e?e.label:''; }
@@ -188,9 +172,23 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12.5px;color
         setTimeout(function(){ $('nom').focus(); }, 450);
       });
     });
-    var q = new URLSearchParams(location.search).get('pack');
-    if (q) $('pack').value = q;
+    var qs = new URLSearchParams(location.search);
+    var diag = readDiag();
+    var pk = qs.get('pack') || (diag && diag.pack_recommande) || '';
+    var pf = qs.get('profil') || (diag && diag.profil) || '';
+    var sc = qs.get('secteur') || (diag && diag.secteur) || '';
+    var mt = qs.get('montant') || (diag && diag.montant) || '';
+    if (pk) $('pack').value = pk;
+    if (pf) $('profil').value = pf;
+    if (sc) $('secteur').value = sc;
+    if (mt) $('montant').value = mt;
+    if (diag && typeof diag.score === 'number') {
+      var b = $('diagBanner');
+      b.hidden = false;
+      b.textContent = 'Résultat de votre diagnostic : ' + diag.score + '/100 · étape ' + (diag.etape_label || '') + '. Ces informations seront jointes à votre demande.';
+    }
   }
+  function readDiag(){ try { var d = JSON.parse(sessionStorage.getItem('si_diag') || 'null'); return d && typeof d === 'object' ? d : null; } catch (e) { return null; } }
   function label(list, id){ var x=list.filter(function(i){return i.id===id;})[0]; return x?x.label:''; }
   function setErr(name, on){ var el=document.querySelector('[data-f="'+name+'"]'); if(el) el.classList.toggle('err', !!on); }
   function status(kind, text){ var s=$('status'); s.className='status '+kind; s.textContent=text; }
@@ -223,11 +221,13 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12.5px;color
       body: JSON.stringify({
         nom: v.nom, email: v.email, telephone: v.telephone, societe: v.societe,
         profil: label(REF.profils, v.profil), objet: 'Demande de prestation — ' + packLabel,
-        message: lines.join('\n'), consentement: true, website: v.website
+        message: lines.join('\n'), consentement: true, website: v.website,
+        pack: v.pack, secteur: v.secteur ? label(REF.secteurs, v.secteur) : '', montant: v.montant,
+        diagnostic: readDiag(), source: readDiag() ? 'diagnostic' : 'prestations'
       })
     }).then(function (r) { return r.json().catch(function(){ return {}; }).then(function (d) { return {ok: r.ok && d.ok !== false, status: r.status, d: d}; }); })
       .then(function (res) {
-        if (res.ok) { $('packForm').reset(); status('ok', 'Merci, votre demande est bien partie. Nous revenons vers vous sous 48 h ouvrées.'); }
+        if (res.ok) { $('packForm').reset(); try { sessionStorage.removeItem('si_diag'); } catch (e) {} $('diagBanner').hidden = true; status('ok', 'Merci, votre demande est bien partie' + (res.d && res.d.reference ? ' (référence ' + res.d.reference + ')' : '') + '. Nous revenons vers vous sous 48 h ouvrées.'); }
         else if (res.status === 429) status('ko', 'Trop de demandes envoyées depuis cette connexion. Réessayez dans une heure.');
         else if (res.status === 503) status('ko', 'Le service d’envoi est momentanément indisponible. Écrivez-nous depuis la page Contact.');
         else status('ko', 'Votre demande n’a pas pu être envoyée. Vérifiez les champs ou réessayez.');
@@ -236,10 +236,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12.5px;color
       .then(function () { btn.disabled = false; });
   });
 
-  fetch('assets/data/referentiel.json', {cache: 'no-cache'})
-    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-    .then(function (j) { if (j && j.packs && j.profils && j.secteurs) REF = j; })
-    .catch(function () { /* valeurs de secours */ })
+  SIRef.load()
+    .then(function (j) { REF = j; })
     .then(render);
 })();
 </script>
