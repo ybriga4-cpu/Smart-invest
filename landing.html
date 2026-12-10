@@ -292,8 +292,8 @@ a{text-decoration:none;color:inherit}
 .stat-label{color:rgba(255,255,255,.75)!important}
 /* 4 · Bandeau SMART (hero) : cinq engagements, tuiles compactes */
 .hero{row-gap:30px!important}
-.smart-strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.smart-tile{box-sizing:border-box;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
+.smart-strip{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.smart-tile{box-sizing:border-box;flex:0 1 142px;max-width:142px;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
 .smart-tile b{display:flex;align-items:center;gap:6px;font:600 12px/1.2 var(--font-title);color:#fff;margin-bottom:2px}
 .smart-tile b i{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--accent);color:#fff;font:500 9px var(--font-mono);font-style:normal;flex-shrink:0}
 .smart-tile span{display:block;font-size:11px;line-height:1.4;color:rgba(255,255,255,.78)}
