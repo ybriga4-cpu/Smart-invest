@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InvestPilot IA — Agent Autonome · Smart-Invest.ia V2</title>
+<title>InvestPilot IA — Agent Autonome · Smart-Invest·agency V2</title>
 <style>
 :root{
   --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
@@ -301,7 +301,7 @@ let isRunning = false;
 renderMemory();
 
 // ── SYSTEM PROMPT AGENT ──
-const AGENT_SYSTEM = `Tu es InvestPilot, un agent IA autonome de la plateforme Smart-Invest.ia. Tu dois ANALYSER le projet de l'investisseur et produire une RÉPONSE STRUCTURÉE complète couvrant automatiquement :
+const AGENT_SYSTEM = `Tu es InvestPilot, un agent IA autonome de la plateforme Smart-Invest·agency. Tu dois ANALYSER le projet de l'investisseur et produire une RÉPONSE STRUCTURÉE complète couvrant automatiquement :
 
 1. PROFIL DÉTECTÉ — Résume les données extraites du projet
 2. SIMULATION FISCALE — Calcule IS/IR selon CGI 2024 avec le bon régime (normal/ZAI/export/CFC...) pour le montant estimé
@@ -323,7 +323,7 @@ DONNÉES CONTEXTE :
 - Charte 2022 : Prime si investissement ≥ 20M MAD ou ≥ 50 emplois`;
 
 // ── VEILLE RÉGLEMENTAIRE ──
-const VEILLE_SYSTEM = `Tu es un agent de veille réglementaire pour Smart-Invest.ia. Génère un bulletin de veille réglementaire JSON structuré couvrant les dernières actualités fiscales et juridiques impactant les investisseurs au Maroc (CGI, CCG, Office des Changes, Code du Travail). 
+const VEILLE_SYSTEM = `Tu es un agent de veille réglementaire pour Smart-Invest·agency. Génère un bulletin de veille réglementaire JSON structuré couvrant les dernières actualités fiscales et juridiques impactant les investisseurs au Maroc (CGI, CCG, Office des Changes, Code du Travail). 
 
 Réponds UNIQUEMENT en JSON avec ce format :
 {

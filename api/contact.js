@@ -93,7 +93,7 @@ module.exports = async function handler(req, res) {
   const date = new Date().toLocaleString('fr-FR', { timeZone: 'Africa/Casablanca' })
   const row = (k, v) => v ? `<tr><td style="padding:6px 12px 6px 0;color:#55645F;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0;color:#13201F">${esc(v)}</td></tr>` : ''
   const html = `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;border:1px solid #D5DBD6;border-radius:10px;overflow:hidden">
-  <div style="background:#0E1716;color:#EAF0EC;padding:16px 22px;font-size:17px;font-weight:bold">Smart-<span style="color:#E2A93B">Invest</span>.ia — Nouveau message de contact</div>
+  <div style="background:#0E1716;color:#EAF0EC;padding:16px 22px;font-size:17px;font-weight:bold">Smart-<span style="color:#E2A93B">Invest</span>·agency — Nouveau message de contact</div>
   <div style="padding:20px 22px">
     <table style="border-collapse:collapse;font-size:14px">
       ${row('Nom', f.nom)}${row('Email', f.email)}${row('Téléphone', f.telephone)}${row('Société', f.societe)}${row('Profil', f.profil)}${row('Objet', f.objet)}${row('Reçu le', date)}
@@ -101,11 +101,11 @@ module.exports = async function handler(req, res) {
     <div style="margin-top:16px;padding:14px 16px;background:#F2F4F1;border-radius:8px;font-size:14px;line-height:1.6;color:#13201F;white-space:pre-wrap">${esc(f.message)}</div>
     <p style="font-size:12px;color:#55645F;margin-top:16px">Répondez directement à cet email pour écrire à ${esc(f.nom)}.</p>
   </div></div>`
-  const text = `Nouveau message de contact — Smart-Invest.ia\n\nNom : ${f.nom}\nEmail : ${f.email}\nTéléphone : ${f.telephone || '—'}\nSociété : ${f.societe || '—'}\nProfil : ${f.profil || '—'}\nObjet : ${f.objet}\nReçu le : ${date}\n\n${f.message}\n`
+  const text = `Nouveau message de contact — Smart-Invest·agency\n\nNom : ${f.nom}\nEmail : ${f.email}\nTéléphone : ${f.telephone || '—'}\nSociété : ${f.societe || '—'}\nProfil : ${f.profil || '—'}\nObjet : ${f.objet}\nReçu le : ${date}\n\n${f.message}\n`
 
   try {
     await transporter.sendMail({
-      from: `"Smart-Invest.ia — Contact" <${process.env.CONTACT_FROM || process.env.SMTP_USER}>`,
+      from: `"Smart-Invest·agency — Contact" <${process.env.CONTACT_FROM || process.env.SMTP_USER}>`,
       to: CONTACT_TO,
       replyTo: `"${f.nom.replace(/"/g, '')}" <${f.email}>`,
       subject: `[Contact Smart-Invest] ${f.objet} — ${f.nom}`,

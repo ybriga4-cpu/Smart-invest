@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convertit une page HTML Smart-Invest.ia au thème sombre (charte « Architecture en 3 axes »).
+"""Convertit une page HTML Smart-Invest·agency au thème sombre (charte « Architecture en 3 axes »).
 
 Principe : chaque couleur trouvée (CSS, style inline, JS) est transformée selon le
 rôle déduit de la propriété qui la précède (fond, texte, bordure, auto).

@@ -1,4 +1,4 @@
-﻿# Smart-Invest.ia — Scénarios d'Évaluation InvestBot
+﻿# Smart-Invest·agency — Scénarios d'Évaluation InvestBot
 # Version: 1.0 | 30 scénarios de validation
 # Usage: Tester InvestBot avant mise en production
 #        Réponse attendue = réponse correcte de référence

@@ -64,7 +64,7 @@ for fname in all_files:
 
 # ── REPORT ──────────────────────────────────────────────────────
 print("=" * 60)
-print("  AUDIT COMPLET CONNECTIVITE - Smart-Invest.ia")
+print("  AUDIT COMPLET CONNECTIVITE - Smart-Invest·agency")
 print("=" * 60)
 print(f"  Pages HTML trouvees : {len(all_files)}")
 print(f"  Fichiers admin      : {len(admin_files)}")
@@ -97,7 +97,7 @@ print(f"  Pages bien liees    : {len(all_files) - len(orphans)}")
 # Write log
 log_path = os.path.join(ROOT, "_audit_connectivite.txt")
 lines = []
-lines.append("AUDIT CONNECTIVITE - Smart-Invest.ia")
+lines.append("AUDIT CONNECTIVITE - Smart-Invest·agency")
 lines.append("=" * 60)
 for fname, data in results.items():
     if data["broken"]:

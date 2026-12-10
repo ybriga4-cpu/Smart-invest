@@ -1,4 +1,4 @@
-﻿# Smart-Invest.ia — Backend v2.0
+﻿# Smart-Invest·agency — Backend v2.0
 ## Guide de déploiement complet
 
 ---
