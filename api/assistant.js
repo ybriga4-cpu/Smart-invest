@@ -2,7 +2,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Route : POST /api/assistant
 //
-// C'est le pendant, pour Smart-Invest.ia, de pages/api/chat-homepage.ts sur
+// C'est le pendant, pour Smart-Invest agency, de pages/api/chat-homepage.ts sur
 // trans-txp : ANALYSE de la question → RECHERCHE RAG → RÉPONSE sourcée.
 // api/agent-proxy.js (livré précédemment) ne faisait que relayer la question
 // telle quelle à Claude, sans jamais consulter la base documentaire — ce
@@ -125,7 +125,7 @@ function getDefaultSystemPrompt() {
     cachedDefaultSystem = fs.readFileSync(filePath, 'utf-8')
   } catch (err) {
     console.error('Impossible de lire docs/investmaroc_system_prompt.md, repli sur un prompt minimal:', err.message)
-    cachedDefaultSystem = 'Tu es InvestBot, assistant IA de Smart-Invest.ia spécialisé en investissement et fiscalité au Maroc. Réponds en français de façon précise et sourcée.'
+    cachedDefaultSystem = 'Tu es InvestBot, assistant IA de Smart-Invest agency spécialisé en investissement et fiscalité au Maroc. Réponds en français de façon précise et sourcée.'
   }
   return cachedDefaultSystem
 }
@@ -431,7 +431,7 @@ module.exports = async function handler(req, res) {
     const limits = limitsForPlan(auth.plan)
     const chatRules = chatMode ? buildChatRules(limits.target, allowedPages) : ''
 
-    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest.ia) :\n${context}${GROUNDING_INSTRUCTION}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}`
+    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest agency) :\n${context}${GROUNDING_INSTRUCTION}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}`
 
     // 4) Réponse
     const anthropicStart = Date.now()

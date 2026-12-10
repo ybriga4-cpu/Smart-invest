@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — Routes Abonnements
+ * Smart-Invest agency — Routes Abonnements
  * GET  /api/subscriptions/plans
  * POST /api/subscriptions/upgrade
  * POST /api/subscriptions/cancel

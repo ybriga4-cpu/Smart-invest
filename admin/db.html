@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ma Base de Données — Smart-Invest.ia</title>
+<title>Ma Base de Données — Smart-Invest agency</title>
 <style>
 :root{
   --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
@@ -158,7 +158,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold-xbd)}
 </head>
 <body>
 <script>
-/* ══ GARDE-SESSION Smart-Invest.ia ══
+/* ══ GARDE-SESSION Smart-Invest agency ══
    OWNER : jamais redirigé — accès permanent en développement  */
 (function(){
   var s = JSON.parse(localStorage.getItem('im_session') || 'null');
@@ -318,7 +318,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold-xbd)}
   <!-- ══════════ PANEL PROFIL ══════════ -->
   <div class="t-panel" id="panel-profile">
     <div class="card">
-      <div class="card-title">👤 Profil abonné Smart-Invest.ia</div>
+      <div class="card-title">👤 Profil abonné Smart-Invest agency</div>
       <div class="card-sub">Ces informations sont stockées localement et injectées automatiquement dans chaque conversation IA pour des réponses personnalisées.</div>
       <div class="form-grid">
         <div class="field">
@@ -561,7 +561,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold-xbd)}
 
 <script>
 /* ══════════════════════════════════════
-   Smart-Invest.IA — BASE DE DONNÉES PHASE 1
+   Smart-Invest agency — BASE DE DONNÉES PHASE 1
    localStorage — 5 tables relationnelles
    ══════════════════════════════════════ */
 
@@ -978,7 +978,7 @@ function importAll(event) {
 }
 
 function clearAll() {
-  if(!confirm('Supprimer TOUTES les données Smart-Invest.ia de ce navigateur ? Cette action est irréversible.')) return;
+  if(!confirm('Supprimer TOUTES les données Smart-Invest agency de ce navigateur ? Cette action est irréversible.')) return;
   if(!confirm('Dernière confirmation — êtes-vous certain ?')) return;
   Object.values(DB_KEYS).forEach(k => localStorage.removeItem(k));
   initAll();

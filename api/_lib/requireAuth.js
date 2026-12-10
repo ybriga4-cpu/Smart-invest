@@ -11,7 +11,7 @@
 // Avant ce module, ces routes ne vérifiaient qu'un rate-limit par IP très
 // contournable (changement d'IP, instances serverless multiples) : n'importe
 // qui sur Internet pouvait les appeler directement sans jamais passer par
-// une page du site, consommant le crédit API payé par Smart-Invest.ia.
+// une page du site, consommant le crédit API payé par Smart-Invest agency.
 //
 // Comment ça marche : le front envoie le token de session Supabase dans
 // l'en-tête "Authorization: Bearer <token>" (voir AuthService.getAccessToken()

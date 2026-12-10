@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lean Six Sigma — Control Cockpit · Smart-Invest.ia</title>
+<title>Lean Six Sigma — Control Cockpit · Smart-Invest agency</title>
 <style>
 /* ════════════════════════════════════════
    LEAN SIX SIGMA — CONTROL COCKPIT
-   Smart-Invest.ia · Design System v2
+   Smart-Invest agency · Design System v2
 ════════════════════════════════════════ */
 :root{
   --gold:#4FB3A9;--gold-xbg:#1D6A64;--gold-xfg:#4FB3A9;--gold-xbd:#4FB3A9; --gold-l:#B97309;--gold-l-xbg:#1D6A64;--gold-l-xfg:#B97309;--gold-l-xbd:#B97309; --gold-p:#1D332E;--gold-p-xbg:#1D332E;--gold-p-xfg:#B97309;--gold-p-xbd:#2F4A43;
@@ -266,7 +266,7 @@ table.dt tr:hover td{background:var(--gold-p-xbg)}
       </select>
     </div>
     <div class="pb-sp"></div>
-    <div class="pb-badge">Smart-Invest.ia · Lean Six Sigma</div>
+    <div class="pb-badge">Smart-Invest agency · Lean Six Sigma</div>
   </div>
 
   <div class="content">
@@ -591,7 +591,7 @@ table.dt tr:hover td{background:var(--gold-p-xbg)}
 
 <!-- ════════════════════════ SCRIPT ════════════════════════ -->
 <script>
-// ══ COLORS (aligned with Smart-Invest.ia palette) ══
+// ══ COLORS (aligned with Smart-Invest agency palette) ══
 const C={
   gold:'#B97309',goldD:'#4FB3A9',goldP:'#1D332E',
   ink:'#EAF0EC',soft:'#D3DDD8',smoke:'#B7C6BF',
@@ -966,7 +966,7 @@ function renderActions(){
 // ══════════════════════════════════
 function getProjectInfo(){
   return {
-    nom:document.getElementById('pb_projet').value||'Smart-Invest.ia',
+    nom:document.getElementById('pb_projet').value||'Smart-Invest agency',
     secteur:document.getElementById('pb_secteur').value||'—',
     resp:document.getElementById('pb_resp').value||'—',
     phase:document.getElementById('pb_phase').value||'—',
@@ -1016,7 +1016,7 @@ function printBase(title,bodyHTML,landscape=false){
     <div><div class="ph-logo">Smart-<em>Invest</em>.ia</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--smoke-xfg)">Lean Six Sigma · Control Cockpit</div></div>
     <div class="ph-meta"><strong>${title}</strong><br>Projet : ${p.nom} · ${p.secteur}<br>Responsable : ${p.resp} · Phase : ${p.phase}<br>Exporté le ${p.date}</div>
   </div>
-  <div class="badge">Smart-Invest.ia · ${title}</div>
+  <div class="badge">Smart-Invest agency · ${title}</div>
   ${bodyHTML}
   <script>window.onload=function(){setTimeout(()=>{window.print();},700)}<\/script>
 </body></html>`);

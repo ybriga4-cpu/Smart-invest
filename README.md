@@ -1,4 +1,4 @@
-# Smart-Invest.ia
+# Smart-Invest agency
 
 Plateforme d'aide à l'investissement au Maroc (site statique HTML + backend Express/SQLite), déployée sur Netlify.
 

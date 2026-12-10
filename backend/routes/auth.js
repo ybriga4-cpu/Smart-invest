@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — Routes Auth
+ * Smart-Invest agency — Routes Auth
  * POST /api/auth/register
  * POST /api/auth/login
  * POST /api/auth/logout

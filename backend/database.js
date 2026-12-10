@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — Base de données SQLite
+ * Smart-Invest agency — Base de données SQLite
  * Compatible PostgreSQL via migration (même schéma)
  */
 

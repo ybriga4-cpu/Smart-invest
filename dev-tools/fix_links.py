@@ -99,7 +99,7 @@ def process_dir(root):
     html_files.sort()
 
     print(f"\n{'='*55}")
-    print(f"  Smart-Invest.ia - Correction liens internes")
+    print(f"  Smart-Invest agency - Correction liens internes")
     print(f"{'='*55}")
     print(f"  Dossier  : {root}")
     print(f"  Fichiers : {len(html_files)} pages HTML")

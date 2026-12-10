@@ -183,8 +183,8 @@ function clientEmail(d, ref, delai) {
     <p style="margin-bottom:4px"><b>Prochaines étapes</b></p>
     <ol style="margin-top:0;padding-left:20px"><li>Notre équipe analyse votre fiche projet.</li><li>Elle élabore un business plan adapté à votre situation.</li><li>Vous recevez la réponse par email à cette adresse.</li></ol>
     <p>Conservez votre référence <b>${esc(ref)}</b> : elle facilitera nos échanges.</p>
-    <p style="color:#566075">L'équipe Smart-Invest.ia<br><span style="font-size:12px">Informations à titre indicatif, non constitutives d'un conseil juridique ou fiscal.</span></p></div>`;
-  const text = `Bonjour,\n\nVotre demande a été prise en charge et nos équipes vont étudier votre étude de projet et élaborer un business plan adapté. Une réponse vous sera communiquée par email.\n\nRéférence : ${ref}\nProjet : ${clean(id.nom, 120)}\nDélai de réponse : sous ${delai}\n\nL'équipe Smart-Invest.ia`;
+    <p style="color:#566075">L'équipe Smart-Invest agency<br><span style="font-size:12px">Informations à titre indicatif, non constitutives d'un conseil juridique ou fiscal.</span></p></div>`;
+  const text = `Bonjour,\n\nVotre demande a été prise en charge et nos équipes vont étudier votre étude de projet et élaborer un business plan adapté. Une réponse vous sera communiquée par email.\n\nRéférence : ${ref}\nProjet : ${clean(id.nom, 120)}\nDélai de réponse : sous ${delai}\n\nL'équipe Smart-Invest agency`;
   return { html, text };
 }
 

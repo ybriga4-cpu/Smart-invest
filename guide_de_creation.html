@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tracker CRI — Création d'Entreprise · Smart-Invest.ia</title>
+<title>Tracker CRI — Création d'Entreprise · Smart-Invest agency</title>
 <style>
 :root{
   --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gl:#B97309;--gl-xbg:#1D6A64;--gl-xfg:#B97309;--gl-xbd:#B97309;--gp:#3A3118;--gp-xbg:#3A3118;--gp-xfg:#FBF0D0;--gp-xbd:#DDB33C;
@@ -349,7 +349,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
 <header class="hdr">
   <div class="hdr-l">
-    <div class="logo">Smart-<span>Invest</span>.ia</div>
+    <div class="logo">Smart-<span>Invest</span>·agency</div>
     <span class="badge">MODULE 21 · TRACKER CRI</span>
   </div>
   <div class="save-indicator">
@@ -1071,7 +1071,7 @@ function exportDossier() {
   const pct = Math.round(done/10*100);
   const f = FORME_DATA[forme];
 
-  let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Dossier CRI — Smart-Invest.ia</title>
+  let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Dossier CRI — Smart-Invest agency</title>
   <style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;color:#EAF0EC;font-size:13px}
   h1{font-size:22px;color:#B97309;border-bottom:2px solid #B97309;padding-bottom:8px}
   h2{font-size:15px;color:#4FB3A9;margin:20px 0 8px}
@@ -1082,7 +1082,7 @@ function exportDossier() {
   .badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:100px;background:#3A3118;color:#B97309;margin-left:8px}
   .footer{margin-top:40px;font-size:10px;color:#9DB0A8;border-top:1px solid #2A3B36;padding-top:12px}
   @media print{body{margin:20px}}</style></head><body>
-  <h1>Dossier Création d'Entreprise — Smart-Invest.ia</h1>
+  <h1>Dossier Création d'Entreprise — Smart-Invest agency</h1>
   <div style="font-size:11px;color:#9DB0A8;margin-bottom:20px">Généré le ${new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
   <h2>Informations dossier</h2>
   <div class="kv"><span>Centre Régional d'Investissement</span><span>${cri.name}</span></div>
@@ -1107,7 +1107,7 @@ function exportDossier() {
     </div>`;
   });
 
-  html += `<div class="footer">Smart-Invest.ia · Outil indicatif · Informations CRI 2024-2025 · Pour usage personnel uniquement.</div></body></html>`;
+  html += `<div class="footer">Smart-Invest agency · Outil indicatif · Informations CRI 2024-2025 · Pour usage personnel uniquement.</div></body></html>`;
 
   const w = window.open('','_blank');
   w.document.write(html);

@@ -1,6 +1,6 @@
 // api/_lib/chatRules.js
 // ============================================================
-// Règles du MODE CHAT de l'assistant Smart-Invest.ia (api/assistant.js).
+// Règles du MODE CHAT de l'assistant Smart-Invest agency (api/assistant.js).
 //
 // Le mode chat s'applique aux widgets de conversation (landing.html,
 // assistant-ia.js, InvestBot de van_et_tri.html). Il NE s'applique PAS aux

@@ -1,4 +1,4 @@
-﻿# Smart-Invest.ia — Backend v2.0
+﻿# Smart-Invest agency — Backend v2.0
 ## Guide de déploiement complet
 
 ---
@@ -145,7 +145,7 @@ Dans `.env` :
 ```env
 FRONTEND_URL=http://localhost:5500
 # En production :
-# FRONTEND_URL=https://www.Smart-Invest.ia
+# FRONTEND_URL=https://www.Smart-Invest agency
 ```
 
 ### Étape 4 : Tester

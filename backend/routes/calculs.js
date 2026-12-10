@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — Moteur de Calcul Fiscal (Côté Serveur)
+ * Smart-Invest agency — Moteur de Calcul Fiscal (Côté Serveur)
  * ⚠️  CE FICHIER N'EST JAMAIS ENVOYÉ AU NAVIGATEUR
  *
  * Routes :
