@@ -1,4 +1,4 @@
-# Smart-Invest.ia
+# Smart-Invest·agency
 
 Plateforme d'aide à l'investissement au Maroc : simulateurs, matching d'aides, zones, assistant IA, et prestations packagées.
 

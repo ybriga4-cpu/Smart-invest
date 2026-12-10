@@ -1,6 +1,6 @@
 {
   "version": "2026-12-09",
-  "note": "Référentiel unique de Smart-Invest.ia : profils, secteurs, plans, étapes, packs. À modifier ICI en premier, puis répercuter dans les pages qui n'en lisent pas encore le contenu (voir CHANGELOG-TRANSFORMATION.md).",
+  "note": "Référentiel unique de Smart-Invest·agency : profils, secteurs, plans, étapes, packs. À modifier ICI en premier, puis répercuter dans les pages qui n'en lisent pas encore le contenu (voir CHANGELOG-TRANSFORMATION.md).",
   "modules_total": 34,
   "etapes": [
     { "id": "explorer",   "label": "Explorer",   "sous_titre": "Cadrage et décision" },

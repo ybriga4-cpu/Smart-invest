@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — Service Email
+ * Smart-Invest·agency — Service Email
  * Nodemailer + templates HTML
  */
 
@@ -25,7 +25,7 @@ function getTransporter() {
 function layout(content, preheader = '') {
   return `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width">
-<title>Smart-Invest.ia</title>
+<title>Smart-Invest·agency</title>
 <style>
   body{margin:0;padding:0;background:#F7F6F1;font-family:'Segoe UI',Arial,sans-serif}
   .wrap{max-width:580px;margin:32px auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08)}
@@ -53,8 +53,8 @@ function layout(content, preheader = '') {
   <div class="header"><div class="logo">Invest<span>Maroc</span>.ia</div></div>
   <div class="body">${content}</div>
   <div class="footer">
-    © ${new Date().getFullYear()} Smart-Invest.ia · Casablanca, Maroc<br>
-    Vous recevez cet email car vous avez un compte sur Smart-Invest.ia.<br>
+    © ${new Date().getFullYear()} Smart-Invest·agency · Casablanca, Maroc<br>
+    Vous recevez cet email car vous avez un compte sur Smart-Invest·agency.<br>
     <a href="${process.env.FRONTEND_URL}/unsubscribe" style="color:#B8862A">Se désabonner des emails</a>
   </div>
 </div>
@@ -71,7 +71,7 @@ function tplBienvenue({ name, plan, trialDays }) {
 
   return layout(`
     <h1>Bienvenue, ${name} ! 🎉</h1>
-    <p>Votre compte Smart-Invest.ia est créé avec succès. Vous avez maintenant accès à notre plateforme d'outils pour investir au Maroc.</p>
+    <p>Votre compte Smart-Invest·agency est créé avec succès. Vous avez maintenant accès à notre plateforme d'outils pour investir au Maroc.</p>
     <p>Plan actuel : ${planBadge}</p>
     ${trialNote}
     <div class="info-box">
@@ -82,7 +82,7 @@ function tplBienvenue({ name, plan, trialDays }) {
     <a href="${process.env.FRONTEND_URL}/Smart-Invest_onboarding.html" class="btn">Configurer mon profil →</a>
     <div class="divider"></div>
     <p style="font-size:12px;color:#7A7A70">Besoin d'aide ? Répondez directement à cet email.</p>
-  `, `Bienvenue sur Smart-Invest.ia — votre compte est prêt`);
+  `, `Bienvenue sur Smart-Invest·agency — votre compte est prêt`);
 }
 
 function tplResetPassword({ name, resetUrl, expiryMinutes = 60 }) {
@@ -96,7 +96,7 @@ function tplResetPassword({ name, resetUrl, expiryMinutes = 60 }) {
       Si vous n'avez pas demandé cette réinitialisation, ignorez cet email. Votre mot de passe reste inchangé.
     </div>
     <p style="font-size:12px;color:#7A7A70">Lien alternatif : <code>${resetUrl}</code></p>
-  `, `Réinitialisez votre mot de passe Smart-Invest.ia`);
+  `, `Réinitialisez votre mot de passe Smart-Invest·agency`);
 }
 
 function tplUpgradeConfirmation({ name, plan, amount, billingCycle, nextRenewal }) {
@@ -154,7 +154,7 @@ function tplLimitAtteinte({ name, type, used, limit, plan, upgradeUrl }) {
 
 function tplFacture({ name, amount, plan, period, paymentId, invoiceUrl }) {
   return layout(`
-    <h1>Votre facture Smart-Invest.ia</h1>
+    <h1>Votre facture Smart-Invest·agency</h1>
     <p>Bonjour ${name},</p>
     <p>Merci pour votre paiement. Voici votre reçu pour la période <strong>${period}</strong>.</p>
     <div class="info-box">
@@ -166,7 +166,7 @@ function tplFacture({ name, amount, plan, period, paymentId, invoiceUrl }) {
     </div>
     ${invoiceUrl ? `<a href="${invoiceUrl}" class="btn">Télécharger la facture PDF →</a>` : ''}
     <p style="font-size:12px;color:#7A7A70">Conservez cet email comme justificatif comptable.</p>
-  `, `Facture Smart-Invest.ia — ${amount} MAD`);
+  `, `Facture Smart-Invest·agency — ${amount} MAD`);
 }
 
 // ── SEND ─────────────────────────────────────────────────────────────────────
@@ -180,7 +180,7 @@ async function send({ to, subject, html }) {
   try {
     const t = getTransporter();
     const info = await t.sendMail({
-      from: `"${process.env.EMAIL_FROM_NAME || 'Smart-Invest.ia'}" <${process.env.EMAIL_FROM}>`,
+      from: `"${process.env.EMAIL_FROM_NAME || 'Smart-Invest·agency'}" <${process.env.EMAIL_FROM}>`,
       to,
       subject,
       html,
@@ -197,11 +197,11 @@ async function send({ to, subject, html }) {
 module.exports = {
   send,
   templates: {
-    bienvenue:          (data) => ({ subject: 'Bienvenue sur Smart-Invest.ia ! 🎉',                html: tplBienvenue(data) }),
+    bienvenue:          (data) => ({ subject: 'Bienvenue sur Smart-Invest·agency ! 🎉',                html: tplBienvenue(data) }),
     resetPassword:      (data) => ({ subject: 'Réinitialisation de votre mot de passe',           html: tplResetPassword(data) }),
     upgradeConfirm:     (data) => ({ subject: `✅ Abonnement ${data.plan} activé`,                 html: tplUpgradeConfirmation(data) }),
     trialExpiring:      (data) => ({ subject: `⏱ Votre essai expire dans ${data.daysLeft} jour${data.daysLeft>1?'s':''}`, html: tplTrialExpiring(data) }),
     limitAtteinte:      (data) => ({ subject: `Limite IA atteinte — Upgradez pour continuer`,     html: tplLimitAtteinte(data) }),
-    facture:            (data) => ({ subject: `Facture Smart-Invest.ia — ${data.amount} MAD`,       html: tplFacture(data) }),
+    facture:            (data) => ({ subject: `Facture Smart-Invest·agency — ${data.amount} MAD`,       html: tplFacture(data) }),
   },
 };

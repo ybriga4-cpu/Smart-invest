@@ -1,7 +1,7 @@
 {
   "name": "smart-invest-backend",
   "version": "1.0.0",
-  "description": "Smart-Invest.ia — API backend (Express + SQLite natif Node.js)",
+  "description": "Smart-Invest·agency — API backend (Express + SQLite natif Node.js)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

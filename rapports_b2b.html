@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rapports Sectoriels IA + Annuaire B2B — Smart-Invest.ia</title>
+<title>Rapports Sectoriels IA + Annuaire B2B — Smart-Invest·agency</title>
 <style>
 /* ══════════════════════════════════════════
-   DESIGN SYSTEM — Smart-Invest.ia — Module 09
+   DESIGN SYSTEM — Smart-Invest·agency — Module 09
    Rapports Sectoriels IA + Annuaire B2B
 ══════════════════════════════════════════ */
 :root{
@@ -260,7 +260,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 <header class="header">
   <div class="header-left">
     <a href="landing.html" class="back-btn">← Retour</a>
-    <div class="logo">Smart-<span>Invest</span>.ia</div>
+    <div class="logo">Smart-<span>Invest</span>·agency</div>
     <div class="mbadge mbadge-gold">Module 09</div>
     <div class="mbadge mbadge-prem">Quota selon votre plan</div>
   </div>
@@ -346,7 +346,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
   <div style="margin-bottom:24px">
     <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold-xfg);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Annuaire qualifié</div>
     <h2 style="font-family:var(--font-title);font-size:28px;font-weight:800;margin-bottom:8px;line-height:1.1">Experts en investissement au Maroc</h2>
-    <p style="font-size:14px;color:var(--smoke-xfg);max-width:560px;line-height:1.7">Avocats, experts-comptables, notaires, fiduciaires et conseillers spécialisés. Tous vérifiés et notés par la communauté Smart-Invest.ia.</p>
+    <p style="font-size:14px;color:var(--smoke-xfg);max-width:560px;line-height:1.7">Avocats, experts-comptables, notaires, fiduciaires et conseillers spécialisés. Tous vérifiés et notés par la communauté Smart-Invest·agency.</p>
   </div>
 
   <!-- Filtres -->
@@ -521,7 +521,7 @@ const PROFIL_LABELS = { multinationale:'Multinationale étrangère', 'pme-region
 
 // ── SYSTEM PROMPT ──
 function buildSystemPrompt(secteur, profil) {
-  return `Tu es un analyste économique senior spécialisé en investissement au Maroc pour Smart-Invest.ia. Tu maîtrises parfaitement le CGI 2024, les guides AMDIE, la Charte de l'Investissement 2022 et les dispositifs CCG/Maroc PME/FDII.
+  return `Tu es un analyste économique senior spécialisé en investissement au Maroc pour Smart-Invest·agency. Tu maîtrises parfaitement le CGI 2024, les guides AMDIE, la Charte de l'Investissement 2022 et les dispositifs CCG/Maroc PME/FDII.
 
 Génère un rapport d'opportunité d'investissement dans le secteur "${SECT_LABELS[secteur]}" pour un investisseur de type "${PROFIL_LABELS[profil]}".
 

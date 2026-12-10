@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — Middleware Auth JWT
+ * Smart-Invest·agency — Middleware Auth JWT
  */
 
 const jwt = require('jsonwebtoken');

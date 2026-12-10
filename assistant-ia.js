@@ -1,5 +1,5 @@
 /**
- * Smart-Invest.ia — Widget Assistant IA (réutilisable sur toute page statique)
+ * Smart-Invest·agency — Widget Assistant IA (réutilisable sur toute page statique)
  * ────────────────────────────────────────────────────────────────────
  * Appelle /api/assistant (analyse de la question → recherche RAG dans
  * chunks_juridiques/sources_juridiques → réponse Claude sourcée) et
@@ -168,7 +168,7 @@
     fab.setAttribute('aria-label', "Ouvrir l'assistant IA");
 
     var panel = el('div', 'sia-panel');
-    var header = el('div', 'sia-header', '<b>Assistant IA · Smart-Invest.ia</b>');
+    var header = el('div', 'sia-header', '<b>Assistant IA · Smart-Invest·agency</b>');
     var closeBtn = el('button', 'sia-close', '✕');
     header.appendChild(closeBtn);
 

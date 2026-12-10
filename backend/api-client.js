@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — API Client Frontend v2
+ * Smart-Invest·agency — API Client Frontend v2
  * Remplace auth.js localStorage par des vraies appels API
  *
  * INSTALLATION : remplacer auth.js par ce fichier (renommer en auth.js)

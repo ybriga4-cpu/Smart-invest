@@ -1,6 +1,6 @@
 // api/_lib/sitePages.js
 // ============================================================
-// Catalogue des pages Smart-Invest.ia vers lesquelles l'assistant peut
+// Catalogue des pages Smart-Invest·agency vers lesquelles l'assistant peut
 // rediriger l'utilisateur (mode chat d'api/assistant.js).
 //
 // Principe de sécurité : le modèle ne génère JAMAIS d'URL. Il choisit un

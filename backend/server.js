@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — Serveur Principal
+ * Smart-Invest·agency — Serveur Principal
  * Node.js + Express + SQLite
  *
  * Démarrage : node server.js
@@ -114,7 +114,7 @@ const PORT = process.env.PORT || 3001;
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`
 ╔══════════════════════════════════════════════════════╗
-║  Smart-Invest.ia — Serveur Backend v2.0               ║
+║  Smart-Invest·agency — Serveur Backend v2.0               ║
 ║  Port   : ${PORT}                                       ║
 ║  Mode   : ${(process.env.NODE_ENV || 'development').padEnd(43)}║
 ║  DB     : SQLite (${process.env.DB_PATH || './data/Smart-Invest.db'})    ║

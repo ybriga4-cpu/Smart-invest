@@ -1,5 +1,5 @@
 ﻿/**
- * Smart-Invest.ia — Routes Admin
+ * Smart-Invest·agency — Routes Admin
  * GET  /api/admin/stats
  * GET  /api/admin/users
  * PATCH /api/admin/users/:id
