@@ -448,6 +448,23 @@ a{text-decoration:none;color:inherit}
 .si-compact .tool .also{font-size:9.5px}
 .si-compact .pole-detail{padding:20px 24px}
 @media (max-width:980px){.si-compact .si-head{flex-direction:column;align-items:flex-start;gap:4px}.si-compact .si-head-aside{text-align:left;white-space:normal}.si-compact .pole-tab{display:flex}.si-compact .pole-layout{grid-template-columns:1fr}.si-compact .pole-detail{padding:18px 16px}}
+
+/* Fiche outil compacte (déc. 2026) : 2 lignes au lieu d'un bloc de ~400 px */
+.si-compact .pole-detail{padding:10px 14px;min-height:0}
+.si-compact .d-head{display:flex;flex-direction:column;gap:6px}
+.si-compact .d-line1{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.si-compact .pole-detail h2{font-size:20px;line-height:1.2;margin:0}
+.si-compact .d-kicker{margin-left:auto;font-size:10px;letter-spacing:.08em}
+.si-compact .d-line2{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.si-compact .d-desc{flex:1 1 280px;min-width:0;margin:0;font-size:13px;line-height:1.4;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-compact .d-actions{margin:0;gap:6px}
+.si-compact .d-actions button{min-height:0;padding:6px 12px;font-size:13px;border-radius:8px}
+.si-compact .d-nav{margin:0;padding:0;border:0;gap:6px;align-items:center}
+.si-compact .d-nav button{padding:5px 10px;font-size:13px;border-radius:8px}
+.si-compact .d-help{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);font:600 13px var(--font-body);color:var(--accent);margin:0}
+.si-compact .d-soon{margin:0;font-size:12.5px}
+.si-compact .embed{margin-top:10px}
+@media (max-width:760px){.si-compact .d-kicker{margin-left:0;flex-basis:100%;order:-1}.si-compact .d-desc{white-space:normal;flex-basis:100%}}
 </style>
 
 <style id="si-footer">/* Pied de page sur une ligne, plus compact (déc. 2026) */
@@ -692,17 +709,20 @@ function fitFrame(fr){
 }
 function renderDetail(){
   var P = POLES[cur.p], t = P.tools[cur.i], ok = !!MODULE_FILES[t.f], n = P.tools.length;
-  var h = '<div class="d-kicker">Pôle '+cur.p+' · '+P.name+' — outil '+(cur.i+1)+' sur '+n+'</div>'
-    + '<h2>'+esc(t.n)+'</h2>'
-    + '<div class="d-badges"><span class="module-badge '+t.bc+'">'+esc(t.bt)+'</span>'+(t.also?'<span class="also">Aussi utile à l’étape '+t.also+'</span>':'')+'</div>'
-    + '<p class="d-desc">'+esc(t.d)+'</p>'
+  var nextLbl = cur.i<n-1 ? 'Outil suivant →' : (cur.p<3 ? 'Pôle '+(cur.p+1)+' · '+POLES[cur.p+1].name+' →' : 'Retour au pôle 1 →');
+  var h = '<div class="d-head">'
+    + '<div class="d-line1"><h2>'+esc(t.n)+'</h2>'
+    + '<span class="module-badge '+t.bc+'">'+esc(t.bt)+'</span>'+(t.also?'<span class="also">Aussi utile à l’étape '+t.also+'</span>':'')
+    + '<span class="d-kicker">Pôle '+cur.p+' · '+P.name+' — outil '+(cur.i+1)+' sur '+n+'</span></div>'
+    + '<div class="d-line2"><p class="d-desc" title="'+esc(t.d)+'">'+esc(t.d)+'</p>'
     + '<div class="d-actions"><button type="button" class="btn-primary" id="dOpen"'+(ok?'':' disabled')+'>Ouvrir l’outil ↗</button>'
     + '<button type="button" class="btn-secondary" id="dEmbed"'+(ok?'':' disabled')+'>Afficher dans la page</button></div>'
+    + '<div class="d-nav"><button type="button" id="dPrev" title="Outil précédent"'+(cur.i===0?' hidden':'')+'>←</button>'
+    + '<button type="button" id="dNext" title="'+nextLbl+'">'+(cur.i<n-1?'→':nextLbl)+'</button>'
+    + '<a class="d-help" href="landing.html#features" title="Une question sur cette étape ? L’Assistant de recherche vous répond.">?</a></div></div>'
     + (ok?'':'<p class="d-soon">Ce module est en cours de développement : il sera disponible prochainement.</p>')
-    + '<div class="embed" id="dFrame" hidden><div class="embed-bar"><span>/'+esc(t.f)+'</span><a href="'+BASE+esc(t.f)+'" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a></div><div id="dFrameBody"></div></div>'
-    + '<div class="d-nav"><button type="button" id="dPrev"'+(cur.i===0?' hidden':'')+'>← Outil précédent</button>'
-    + '<button type="button" id="dNext">'+(cur.i<n-1?'Outil suivant →':(cur.p<3?'Pôle '+(cur.p+1)+' · '+POLES[cur.p+1].name+' →':'Retour au pôle 1 →'))+'</button></div>'
-    + '<p class="d-help">Une question sur cette étape ? <a href="landing.html#features">L’Assistant de recherche</a> vous répond.</p>';
+    + '</div>'
+    + '<div class="embed" id="dFrame" hidden><div class="embed-bar"><span>/'+esc(t.f)+'</span><a href="'+BASE+esc(t.f)+'" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a></div><div id="dFrameBody"></div></div>';
   el('poleDetail').innerHTML = h;
   var o = el('dOpen'); if (o && ok) o.onclick = function(){ window.open(BASE+t.f,'_blank'); };
   var e = el('dEmbed'); if (e && ok) e.onclick = function(){
