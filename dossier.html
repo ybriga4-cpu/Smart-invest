@@ -353,7 +353,7 @@ a{text-decoration:none;color:inherit}
 .embed{margin-top:22px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--bg2)}
 .embed-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;background:var(--tile);border-bottom:1px solid var(--line);font:400 12px var(--font-mono);color:var(--muted)}
 .embed-bar a{color:var(--accent);font-weight:500;white-space:nowrap}
-.embed iframe{display:block;width:100%;height:660px;border:0;background:#fff}
+.embed iframe{display:block;width:100%;height:660px;border:0;background:#fff;overflow:hidden}
 .embed-msg{padding:14px;font-size:13px;color:var(--muted)}
 .d-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
 .d-nav button{font:600 14px var(--font-body);background:var(--tile);border:1px solid var(--tile-line);color:var(--text);padding:10px 16px;border-radius:9px;cursor:pointer}
@@ -650,13 +650,52 @@ function renderList(){
   });
   el('plItems').innerHTML = h; el('plCount').textContent = P.tools.length;
 }
+/* Outil intégré : l'iframe prend la hauteur complète de la page de l'outil
+   (pas de barre de défilement interne, comme dans un nouvel onglet). */
+function fitFrame(fr){
+  var last = 0, grow = 0, stop = false, obs = [];
+  function measure(){
+    if (stop || !fr.isConnected) { obs.forEach(function(o){ o.disconnect(); }); clearInterval(timer); return; }
+    var d; try { d = fr.contentDocument; } catch(e){ return; }
+    if (!d || !d.body) return;
+    var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+    if (Math.abs(h - last) < 6) { grow = 0; return; }
+    /* garde-fou : une page en 100vh grandirait sans fin avec son cadre */
+    if (h > last && last > 0 && Math.abs((h - last) - fr.__lastDelta) < 6) { if (++grow > 4) { stop = true; return; } } else grow = 0;
+    fr.__lastDelta = h - last; last = Math.min(h, 30000);
+    fr.style.height = last + 'px';
+  }
+  /* hauteur de départ = la zone visible de l'écran, comme un nouvel onglet */
+  var V = Math.max(480, window.innerHeight - 110);
+  fr.style.height = V + 'px';
+  var timer = setInterval(measure, 500);
+  fr.addEventListener('load', function(){
+    var m = document.getElementById('dMsg'); if (m) m.remove();
+    try {
+      var d = fr.contentDocument, w = fr.contentWindow;
+      /* les panneaux calés sur la hauteur d'écran (100vh, colonnes collantes à défilement propre)
+         gardent la taille qu'ils auraient dans un onglet, sinon ils grandiraient avec le cadre */
+      Array.prototype.forEach.call(d.querySelectorAll('body *'), function(x){
+        var cs = w.getComputedStyle(x), h = x.getBoundingClientRect().height;
+        if (h < V * 0.4 || h > V + 2) return;
+        if (cs.position === 'sticky' || cs.position === 'fixed' || cs.overflowY === 'auto' || cs.overflowY === 'scroll' || Math.abs(h - V) < 2) {
+          x.style.height = h + 'px'; x.style.maxHeight = h + 'px';
+        }
+      });
+      d.documentElement.style.overflowY = 'hidden';
+      if (window.ResizeObserver){ var ro = new ResizeObserver(measure); ro.observe(d.body); obs.push(ro); }
+      var mo = new MutationObserver(measure); mo.observe(d.body, {childList:true, subtree:true, attributes:true}); obs.push(mo);
+    } catch(e){ fr.removeAttribute('scrolling'); fr.style.height = '80vh'; }
+    measure();
+    var box = document.getElementById('dFrame') || fr; var y = box.getBoundingClientRect().top + window.scrollY - 108; window.scrollTo({top:y, behavior:'smooth'});
+  });
+}
 function renderDetail(){
   var P = POLES[cur.p], t = P.tools[cur.i], ok = !!MODULE_FILES[t.f], n = P.tools.length;
   var h = '<div class="d-kicker">Pôle '+cur.p+' · '+P.name+' — outil '+(cur.i+1)+' sur '+n+'</div>'
     + '<h2>'+esc(t.n)+'</h2>'
     + '<div class="d-badges"><span class="module-badge '+t.bc+'">'+esc(t.bt)+'</span>'+(t.also?'<span class="also">Aussi utile à l’étape '+t.also+'</span>':'')+'</div>'
     + '<p class="d-desc">'+esc(t.d)+'</p>'
-    + '<div class="d-meta"><div><span>Étape</span><b>'+P.name+' · '+P.sub+'</b></div><div><span>Accès</span><b>'+esc(PLAN(t.bt))+'</b></div><div><span>Statut</span><b>'+(ok?'Disponible':'En développement')+'</b></div></div>'
     + '<div class="d-actions"><button type="button" class="btn-primary" id="dOpen"'+(ok?'':' disabled')+'>Ouvrir l’outil ↗</button>'
     + '<button type="button" class="btn-secondary" id="dEmbed"'+(ok?'':' disabled')+'>Afficher dans la page</button></div>'
     + (ok?'':'<p class="d-soon">Ce module est en cours de développement : il sera disponible prochainement.</p>')
@@ -669,7 +708,8 @@ function renderDetail(){
   var e = el('dEmbed'); if (e && ok) e.onclick = function(){
     var fr = el('dFrame'), body = el('dFrameBody');
     if (fr.hidden){ fr.hidden = false; e.textContent = 'Masquer l’outil';
-      body.innerHTML = '<div class="embed-msg" id="dMsg">Chargement de l’outil…</div><iframe title="'+esc(t.n)+'" src="'+BASE+esc(t.f)+'" loading="lazy" onload="var m=document.getElementById(\'dMsg\');if(m)m.remove()"></iframe>';
+      body.innerHTML = '<div class="embed-msg" id="dMsg">Chargement de l’outil…</div><iframe title="'+esc(t.n)+'" src="'+BASE+esc(t.f)+'" scrolling="no"></iframe>';
+      fitFrame(body.querySelector('iframe'));
     } else { fr.hidden = true; e.textContent = 'Afficher dans la page'; body.innerHTML = ''; }
   };
   el('dPrev').onclick = function(){ select(cur.p, cur.i-1, true); };
