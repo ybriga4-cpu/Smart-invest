@@ -264,8 +264,21 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 @media (prefers-reduced-motion:reduce){.carte-nouveau{animation:none}}
 </style>
 <link rel="stylesheet" href="theme-cobalt.css">
+
+<style id="si-fullwidth">/* Pleine largeur (déc. 2026) : remplace le max-width ~1100-1200px du conteneur */
+.hdr-inner,.wrap{max-width:1920px;margin-left:auto;margin-right:auto;padding-left:clamp(16px,2.6vw,48px);padding-right:clamp(16px,2.6vw,48px);box-sizing:border-box}
+</style>
+
+<style id="si-compact">/* En-tête compact (déc. 2026) — appliqué uniquement aux pages body.si-compact */
+.si-compact .wrap .hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 14px;padding:8px 14px;margin:0 0 12px;min-height:0;text-align:left;max-width:none}
+.si-compact .wrap .hero h1{font-size:22px!important;line-height:1.2!important;margin:0!important;letter-spacing:-.02em}
+.si-compact .si-br{display:none}
+.si-compact .wrap .hero>p{font-size:13px!important;line-height:1.4!important;margin:0!important;flex:1 1 280px;min-width:0;max-width:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-compact .wrap .hero .hero-meta{order:4;margin:0 0 0 auto!important;zoom:.6;flex-wrap:nowrap}
+@media (max-width:760px){.si-compact .wrap .hero>p{white-space:normal;flex-basis:100%}.si-compact .wrap .hero .hero-meta{flex-wrap:wrap;margin:0!important}}
+</style>
 </head>
-<body>
+<body class="si-compact">
 
 <div class="hdr">
   <div class="hdr-inner">
@@ -302,7 +315,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 <div id="section-bureaux" class="section active">
   <div class="hero">
     <h1>Zones Économiques — <em>Référentiel 2025</em></h1>
-    <p>Cartographie complète des zones d'investissement au Maroc : ZAI, Zones Franches, CFC et Pôles régionaux. Régimes fiscaux, primes Charte 03-22, foncier et connectivité logistique.</p>
+    <p title="Cartographie complète des zones d&#x27;investissement au Maroc : ZAI, Zones Franches, CFC et Pôles régionaux. Régimes fiscaux, primes Charte 03-22, foncier et connectivité logistique.">Cartographie complète des zones d'investissement au Maroc : ZAI, Zones Franches, CFC et Pôles régionaux. Régimes fiscaux, primes Charte 03-22, foncier et connectivité logistique.</p>
     <div class="hero-meta">
       <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Art. 6 CGI 2024</span>
       <span class="htag" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">Charte Invest. Loi 03-22</span>

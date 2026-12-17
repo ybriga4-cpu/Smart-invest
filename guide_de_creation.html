@@ -344,8 +344,31 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
+
+<style id="si-fullwidth">/* Pleine largeur (déc. 2026) : remplace le max-width ~1100-1200px du conteneur */
+.page{max-width:1920px;margin-left:auto;margin-right:auto;padding-left:clamp(16px,2.6vw,48px);padding-right:clamp(16px,2.6vw,48px);box-sizing:border-box}
+</style>
+
+<style id="si-compact">/* En-tête compact (déc. 2026) — appliqué uniquement aux pages body.si-compact */
+.si-compact .page>.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 14px;padding:8px 14px;margin:0 0 12px;min-height:0;text-align:left;max-width:none}
+.si-compact .hero-title{font-size:22px!important;line-height:1.2!important;margin:0!important;letter-spacing:-.02em}
+.si-compact .si-br{display:none}
+.si-compact .hero-sub{font-size:13px!important;line-height:1.4!important;margin:0!important;flex:1 1 280px;min-width:0;max-width:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-compact .hero-kicker{order:3;margin:0 0 0 auto!important;font-size:10.5px!important;padding-top:0;padding-bottom:0;white-space:nowrap}
+.si-compact .page{padding-top:14px}
+.si-compact .progress-bar-wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:6px 14px;margin-bottom:14px}
+.si-compact .pb-header{display:contents}
+.si-compact .pb-header>div:first-child{display:flex;align-items:baseline;gap:10px}
+.si-compact .pb-title{font-size:13px}
+.si-compact #pb-sub{margin-top:0!important;font-size:11px!important}
+.si-compact .pb-pct{font-size:15px;order:3}
+.si-compact .pb-track{flex:1 1 200px;height:6px;margin:0;order:2}
+.si-compact .pb-meta{order:4;gap:12px;font-size:11px}
+.si-compact .pb-meta .pb-stat[style*="margin-left"]{margin-left:0!important}
+@media (max-width:760px){.si-compact .hero-sub{white-space:normal;flex-basis:100%}.si-compact .hero-kicker{order:0;margin:0!important;flex-basis:100%;white-space:normal}}
+</style>
 </head>
-<body>
+<body class="si-compact">
 
 <header class="hdr">
   <div class="hdr-l">
@@ -363,7 +386,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <div class="hero">
     <div class="hero-kicker">Création d'entreprise · Guichet Unique CRI Maroc</div>
     <h1 class="hero-title">Guide Opérationnel de Création</h1>
-    <p class="hero-sub">Checklist personnalisée par profil, coordonnées réelles de votre CRI, guide sectoriel des autorisations, et assistant IA pour débloquer chaque étape. Votre progression est sauvegardée automatiquement.</p>
+    <p class="hero-sub" title="Checklist personnalisée par profil, coordonnées réelles de votre CRI, guide sectoriel des autorisations, et assistant IA pour débloquer chaque étape. Votre progression est sauvegardée automatiquement.">Checklist personnalisée par profil, coordonnées réelles de votre CRI, guide sectoriel des autorisations, et assistant IA pour débloquer chaque étape. Votre progression est sauvegardée automatiquement.</p>
   </div>
 
   <!-- PROGRESS -->

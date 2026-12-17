@@ -838,8 +838,18 @@ input.has-suffix { padding-right: 44px; }
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
+
+<style id="si-compact">/* En-tête compact (déc. 2026) — appliqué uniquement aux pages body.si-compact */
+.si-compact section.module-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 14px;padding:8px 14px;margin:0 0 12px;min-height:0;text-align:left;max-width:none}
+.si-compact .module-hero .hero-title{font-size:22px!important;line-height:1.2!important;margin:0!important;letter-spacing:-.02em}
+.si-compact .si-br{display:none}
+.si-compact .module-hero .hero-sub{font-size:13px!important;line-height:1.4!important;margin:0!important;flex:1 1 280px;min-width:0;max-width:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-compact .module-hero .hero-badge{order:3;margin:0 0 0 auto!important;font-size:10.5px!important;padding-top:0;padding-bottom:0;white-space:nowrap}
+.si-compact .module-hero .hero-kpis{order:4;margin:0!important;zoom:.6;flex-wrap:nowrap}
+@media (max-width:760px){.si-compact .module-hero .hero-sub{white-space:normal;flex-basis:100%}.si-compact .module-hero .hero-badge{order:0;margin:0!important;flex-basis:100%;white-space:normal}.si-compact .module-hero .hero-kpis{flex-wrap:wrap;margin:0!important}}
+</style>
 </head>
-<body>
+<body class="si-compact">
 
 <!-- ══ HEADER ══ -->
 <header class="header">
@@ -865,9 +875,9 @@ input.has-suffix { padding-right: 44px; }
     MODULE 23 · INGÉNIERIE FINANCIÈRE
   </div>
   <h1 class="hero-title">
-    Smart-Invest — <span class="gold">Simulateur</span><br>d'Investissement
+    Smart-Invest — <span class="gold">Simulateur</span> <br class="si-br">d'Investissement
   </h1>
-  <p class="hero-sub">
+  <p class="hero-sub" title="VAN, TRI, Score de Vigilance, Stress Test, ESG/RSE, masse salariale et subventions Charte 2022. Tout sur une page.">
     VAN, TRI, Score de Vigilance, Stress Test, ESG/RSE, masse salariale et subventions Charte 2022. Tout sur une page.
   </p>
   <div class="hero-kpis">

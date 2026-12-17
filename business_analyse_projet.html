@@ -407,8 +407,42 @@ body{padding-top:96px}
 .studio-id{flex:1 1 auto}.studio-title{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:768px){.hbtn-load,.hbtn-copy{display:none}.studio-r{flex-shrink:0}}
 </style>
+
+<style id="si-fullwidth">/* Pleine largeur (déc. 2026) */
+.main-content{max-width:1920px}
+</style>
+
+<style id="si-compact">/* En-têtes d'étape compacts + navigation gauche réduite de 40 % (déc. 2026) — limité à body.si-compact */
+.si-compact{--studio-h:44px}
+.si-compact .studio-bar{padding:0 clamp(16px,2.6vw,48px)}
+.si-compact .studio-bar button,.si-compact .studio-bar .btn,.si-compact .studio-bar a{padding-top:6px;padding-bottom:6px;font-size:13px}
+.si-compact .sidebar{width:137px;padding:10px 6px}
+.si-compact .sidebar-section{font-size:9px;padding:10px 6px 4px;letter-spacing:.08em}
+.si-compact .sb-item{font-size:11.5px;gap:5px;padding:5px 6px;line-height:1.25}
+.si-compact .nav-num{font-size:9px;min-width:14px}
+.si-compact .nav-dot{width:5px;height:5px}
+.si-compact .main-content{padding:14px clamp(16px,2.6vw,48px) 72px}
+.si-compact .page-hdr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px;padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.si-compact .page-hdr h1{font-size:22px;line-height:1.2;margin:0}
+.si-compact .page-hdr p{font-size:13px;line-height:1.4;margin:0}
+.si-compact .page-kicker{order:3;margin:0 0 0 auto;font-size:10.5px;font-weight:500;letter-spacing:.06em}
+.si-compact .callout-ci{padding:7px 12px;font-size:12.5px;line-height:1.5;margin-bottom:12px}
+@media (max-width:1100px){.si-compact .sidebar{width:100%;padding:8px 10px}.si-compact .page-kicker{order:0;margin:0;flex-basis:100%}}
+</style>
+
+<style id="si-footer">/* Pied de page sur une ligne, plus compact (déc. 2026) */
+.footer{padding:36px clamp(16px,2.6vw,48px) 22px}
+.footer-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px;margin:0 auto 22px;max-width:1920px}
+.footer-bottom{max-width:1920px;margin:0 auto;padding-top:16px}
+.footer-logo{margin-bottom:8px}
+.footer-col-title{margin-bottom:10px}
+.footer-links{gap:6px}
+.footer-link{font-size:13.5px;line-height:1.35}
+.footer-tagline{line-height:1.5}
+@media (max-width:760px){.footer{padding:28px 16px 18px}.footer-grid{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:20px 16px}.footer-brand{grid-column:1 / -1}}
+</style>
 </head>
-<body>
+<body class="si-compact">
 
 <input type="file" id="load-input" accept=".json" style="display:none" onchange="doLoad(event)">
 <input type="file" id="doc-input" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt" multiple style="display:none" onchange="addFiles(event)">
