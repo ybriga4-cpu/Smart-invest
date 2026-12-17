@@ -171,8 +171,22 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
+
+<style id="si-fullwidth">/* Pleine largeur (déc. 2026) : remplace le max-width ~1100-1200px du conteneur */
+.page{max-width:1920px;margin-left:auto;margin-right:auto;padding-left:clamp(16px,2.6vw,48px);padding-right:clamp(16px,2.6vw,48px);box-sizing:border-box}
+</style>
+
+<style id="si-compact">/* En-tête compact (déc. 2026) — appliqué uniquement aux pages body.si-compact */
+.si-compact .page-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 14px;padding:8px 14px;margin:0 0 12px;min-height:0;text-align:left;max-width:none}
+.si-compact .page-title{font-size:22px!important;line-height:1.2!important;margin:0!important;letter-spacing:-.02em}
+.si-compact .si-br{display:none}
+.si-compact .page-sub{font-size:13px!important;line-height:1.4!important;margin:0!important;flex:1 1 280px;min-width:0;max-width:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-compact .page-label{order:3;margin:0 0 0 auto!important;font-size:10.5px!important;padding-top:0;padding-bottom:0;white-space:nowrap}
+.si-compact .page{padding-top:14px}
+@media (max-width:760px){.si-compact .page-sub{white-space:normal;flex-basis:100%}.si-compact .page-label{order:0;margin:0!important;flex-basis:100%;white-space:normal}}
+</style>
 </head>
-<body>
+<body class="si-compact">
 
 <header class="header">
   <div class="header-left">
@@ -188,8 +202,8 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
   <!-- HERO -->
   <div class="page-hero">
     <div class="page-label">Durabilité & Gouvernance</div>
-    <h1 class="page-title">Scoring ESG / RSE<br>pour investisseurs au Maroc</h1>
-    <p class="page-sub">Évaluez votre projet sur 21 critères ESG (Environnement · Social · Gouvernance). Obtenez un score, un grade et des recommandations alignées sur les exigences des fonds institutionnels européens et des accords Maroc–UE.</p>
+    <h1 class="page-title">Scoring ESG / RSE <br class="si-br">pour investisseurs au Maroc</h1>
+    <p class="page-sub" title="Évaluez votre projet sur 21 critères ESG (Environnement · Social · Gouvernance). Obtenez un score, un grade et des recommandations alignées sur les exigences des fonds institutionnels européens et des accords Maroc–UE.">Évaluez votre projet sur 21 critères ESG (Environnement · Social · Gouvernance). Obtenez un score, un grade et des recommandations alignées sur les exigences des fonds institutionnels européens et des accords Maroc–UE.</p>
   </div>
 
   <!-- STEPS NAV -->
