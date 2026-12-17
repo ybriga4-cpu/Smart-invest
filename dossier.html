@@ -465,6 +465,21 @@ a{text-decoration:none;color:inherit}
 .si-compact .d-soon{margin:0;font-size:12.5px}
 .si-compact .embed{margin-top:10px}
 @media (max-width:760px){.si-compact .d-kicker{margin-left:0;flex-basis:100%;order:-1}.si-compact .d-desc{white-space:normal;flex-basis:100%}}
+
+/* Onglets des pôles : une couleur légère par pôle (déc. 2026) */
+.si-compact .pole-tabs{border:0;gap:8px;display:grid;background:transparent;overflow:visible}
+.si-compact .pole-tab{--pc:#2455F4;--pt:#EAF0FF;background:var(--pt);border:1px solid color-mix(in srgb,var(--pc) 22%,transparent);border-left:4px solid var(--pc);border-radius:9px}
+.si-compact .pole-tab[data-pole="2"]{--pc:#0E8F63;--pt:#E5F6EE}
+.si-compact .pole-tab[data-pole="3"]{--pc:#6D4AE0;--pt:#EFEAFD}
+.si-compact .pole-tab:last-child{border-right:1px solid color-mix(in srgb,var(--pc) 22%,transparent)}
+.si-compact .pole-tab:hover{background:color-mix(in srgb,var(--pt) 70%,var(--pc) 12%)}
+.si-compact .pole-tab b{color:var(--pc)}
+.si-compact .pole-tab .pt-n,.si-compact .pole-tab .pt-c{white-space:nowrap}
+.si-compact .pole-tab .pt-c{color:var(--pc)}
+.si-compact .pole-tab[aria-selected="true"]{background:var(--pc);border-color:var(--pc);color:#fff;box-shadow:0 8px 20px -12px var(--pc)}
+.si-compact .pole-tab[aria-selected="true"] b,.si-compact .pole-tab[aria-selected="true"] .pt-c{color:#fff}
+.si-compact .pole-tab[aria-selected="true"] .pt-n,.si-compact .pole-tab[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+@media (max-width:980px){.si-compact .pole-tab{border-bottom:1px solid color-mix(in srgb,var(--pc) 22%,transparent)}.si-compact .pole-tab:last-child{border-bottom:1px solid color-mix(in srgb,var(--pc) 22%,transparent)}}
 </style>
 
 <style id="si-footer">/* Pied de page sur une ligne, plus compact (déc. 2026) */
