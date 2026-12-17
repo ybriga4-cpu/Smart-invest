@@ -704,7 +704,6 @@ function fitFrame(fr){
       var mo = new MutationObserver(measure); mo.observe(d.body, {childList:true, subtree:true, attributes:true}); obs.push(mo);
     } catch(e){ fr.removeAttribute('scrolling'); fr.style.height = '80vh'; }
     measure();
-    var box = document.getElementById('dFrame') || fr; var y = box.getBoundingClientRect().top + window.scrollY - 108; window.scrollTo({top:y, behavior:'smooth'});
   });
 }
 function renderDetail(){
@@ -715,23 +714,20 @@ function renderDetail(){
     + '<span class="module-badge '+t.bc+'">'+esc(t.bt)+'</span>'+(t.also?'<span class="also">Aussi utile à l’étape '+t.also+'</span>':'')
     + '<span class="d-kicker">Pôle '+cur.p+' · '+P.name+' — outil '+(cur.i+1)+' sur '+n+'</span></div>'
     + '<div class="d-line2"><p class="d-desc" title="'+esc(t.d)+'">'+esc(t.d)+'</p>'
-    + '<div class="d-actions"><button type="button" class="btn-primary" id="dOpen"'+(ok?'':' disabled')+'>Ouvrir l’outil ↗</button>'
-    + '<button type="button" class="btn-secondary" id="dEmbed"'+(ok?'':' disabled')+'>Afficher dans la page</button></div>'
+    + '<div class="d-actions"><button type="button" class="btn-secondary" id="dOpen" title="Ouvrir cet outil seul, dans un nouvel onglet du navigateur"'+(ok?'':' disabled')+'>Ouvrir dans un nouvel onglet ↗</button></div>'
     + '<div class="d-nav"><button type="button" id="dPrev" title="Outil précédent"'+(cur.i===0?' hidden':'')+'>←</button>'
     + '<button type="button" id="dNext" title="'+nextLbl+'">'+(cur.i<n-1?'→':nextLbl)+'</button>'
     + '<a class="d-help" href="landing.html#features" title="Une question sur cette étape ? L’Assistant de recherche vous répond.">?</a></div></div>'
     + (ok?'':'<p class="d-soon">Ce module est en cours de développement : il sera disponible prochainement.</p>')
     + '</div>'
-    + '<div class="embed" id="dFrame" hidden><div class="embed-bar"><span>/'+esc(t.f)+'</span><a href="'+BASE+esc(t.f)+'" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a></div><div id="dFrameBody"></div></div>';
+    + (ok ? '<div class="embed" id="dFrame"><div id="dFrameBody"></div></div>' : '');
   el('poleDetail').innerHTML = h;
   var o = el('dOpen'); if (o && ok) o.onclick = function(){ window.open(BASE+t.f,'_blank'); };
-  var e = el('dEmbed'); if (e && ok) e.onclick = function(){
-    var fr = el('dFrame'), body = el('dFrameBody');
-    if (fr.hidden){ fr.hidden = false; e.textContent = 'Masquer l’outil';
-      body.innerHTML = '<div class="embed-msg" id="dMsg">Chargement de l’outil…</div><iframe title="'+esc(t.n)+'" src="'+BASE+esc(t.f)+'" scrolling="no"></iframe>';
-      fitFrame(body.querySelector('iframe'));
-    } else { fr.hidden = true; e.textContent = 'Afficher dans la page'; body.innerHTML = ''; }
-  };
+  /* l'outil s'affiche toujours dans la page, sur toute sa hauteur */
+  if (ok){ var body = el('dFrameBody');
+    body.innerHTML = '<div class="embed-msg" id="dMsg">Chargement de l’outil…</div><iframe title="'+esc(t.n)+'" src="'+BASE+esc(t.f)+'" scrolling="no"></iframe>';
+    fitFrame(body.querySelector('iframe'));
+  }
   el('dPrev').onclick = function(){ select(cur.p, cur.i-1, true); };
   el('dNext').onclick = function(){ if (cur.i<n-1) select(cur.p, cur.i+1, true); else select(cur.p<3?cur.p+1:1, 0, true); };
 }
