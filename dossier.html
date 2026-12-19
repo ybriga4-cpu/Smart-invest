@@ -313,12 +313,12 @@ a{text-decoration:none;color:inherit}
 .pole-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surface)}
 .pole-tab{font-family:var(--font-body);text-align:left;background:var(--tile);border:0;border-right:1px solid var(--line);padding:16px 22px;cursor:pointer;color:var(--text);display:block;position:relative;transition:background .2s}
 .pole-tab:last-child{border-right:0}
-.pole-tab:hover{background:var(--line)}
+.pole-tab[data-pole="1"]{background:#E8EEFE}.pole-tab[data-pole="1"]:hover{background:#D9E3FD}.pole-tab[data-pole="2"]{background:#FDF1DC}.pole-tab[data-pole="2"]:hover{background:#FAE6C3}.pole-tab[data-pole="3"]{background:#E3F4EC}.pole-tab[data-pole="3"]:hover{background:#D1ECDF}
 .pole-tab .pt-n{font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .pole-tab b{display:block;font:600 21px var(--font-title);letter-spacing:-.025em;margin:3px 0 1px}
 .pole-tab small{display:block;font-size:13px;color:var(--muted)}
 .pole-tab .pt-c{position:absolute;top:14px;right:18px;font:500 11px var(--font-mono);color:var(--accent)}
-.pole-tab[aria-selected="true"]{background:#0B1020;color:#fff}
+.pole-tab[aria-selected="true"],.pole-tab[aria-selected="true"]:hover{background:#0B1020;color:#fff}
 .pole-tab[aria-selected="true"] .pt-n,.pole-tab[aria-selected="true"] small{color:rgba(255,255,255,.78)}
 .pole-tab[aria-selected="true"] .pt-c{color:#8FAEFF}
 .pole-q{font:600 24px var(--font-title);letter-spacing:-.025em;margin:30px 0 16px}
