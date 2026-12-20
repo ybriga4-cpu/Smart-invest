@@ -307,7 +307,7 @@ a{text-decoration:none;color:inherit}
 
 /* ═══ DOSSIER · 3 PÔLES (liste à gauche, outil au centre) ═══ */
 :root{--tile:#EEF0F4;--tile-hover:#E3E6EC;--tile-line:#DADFE8}
-.poles-section{padding:48px 64px 80px;background:var(--bg);min-height:80vh}
+.poles-section{padding:40px 24px 64px;background:var(--bg);min-height:80vh}
 .back{display:inline-block;margin-bottom:22px;font:500 13px var(--font-body);color:var(--muted)}
 .back:hover{color:var(--accent)}
 .pole-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surface)}
@@ -322,8 +322,8 @@ a{text-decoration:none;color:inherit}
 .pole-tab[aria-selected="true"] .pt-n,.pole-tab[aria-selected="true"] small{color:rgba(255,255,255,.78)}
 .pole-tab[aria-selected="true"] .pt-c{color:#8FAEFF}
 .pole-q{font:600 24px var(--font-title);letter-spacing:-.025em;margin:30px 0 16px}
-.pole-layout{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);gap:24px;align-items:start}
-.pole-list{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px}
+.pole-layout{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);gap:24px;align-items:stretch}
+.pole-list{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px;height:0;min-height:100%;overflow-y:auto;box-sizing:border-box}
 .pl-head{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 10px;font:500 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .pl-head b{color:var(--accent);font-weight:500}
 .pl-group{font:500 10.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 10px 6px}
@@ -338,7 +338,7 @@ a{text-decoration:none;color:inherit}
 .tool .module-badge{font-size:10.5px;padding:2px 8px}
 .tool[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 10px 24px -12px var(--accent)}
 .tool[aria-current="true"] .n,.tool[aria-current="true"] small{color:rgba(255,255,255,.86)}
-.pole-detail{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px 36px;min-height:420px}
+.pole-detail{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 32px;min-height:380px}
 .d-kicker{font:500 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .pole-detail h2{font:600 clamp(26px,3vw,34px)/1.1 var(--font-title);letter-spacing:-.03em;margin:10px 0 12px}
 .d-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
@@ -350,10 +350,10 @@ a{text-decoration:none;color:inherit}
 .d-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
 .d-actions button[disabled]{opacity:.45;cursor:not-allowed;transform:none;filter:none}
 .d-soon{font-size:13.5px;color:var(--muted);margin:8px 0 0}
-.embed{margin-top:22px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.embed{margin-top:20px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--bg2)}
 .embed-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;background:var(--tile);border-bottom:1px solid var(--line);font:400 12px var(--font-mono);color:var(--muted)}
 .embed-bar a{color:var(--accent);font-weight:500;white-space:nowrap}
-.embed iframe{display:block;width:100%;height:660px;border:0;background:#fff}
+.embed iframe{display:block;width:100%;height:calc(100vh - 90px);min-height:560px;border:0;background:#fff}
 .embed-msg{padding:14px;font-size:13px;color:var(--muted)}
 .d-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
 .d-nav button{font:600 14px var(--font-body);background:var(--tile);border:1px solid var(--tile-line);color:var(--text);padding:10px 16px;border-radius:9px;cursor:pointer}
@@ -363,7 +363,7 @@ a{text-decoration:none;color:inherit}
 .d-help a{color:var(--accent);font-weight:500}
 .also{font:400 11px var(--font-mono);color:var(--muted)}
 .pole-legend{margin-top:24px;font-size:12px;color:var(--muted);max-width:720px}
-@media (max-width:980px){.poles-section{padding:36px 24px 64px}.pole-tabs{grid-template-columns:1fr}.pole-tab{border-right:0;border-bottom:1px solid var(--line)}.pole-tab:last-child{border-bottom:0}.pole-layout{grid-template-columns:1fr}.pole-detail{padding:24px 20px}.d-meta{grid-template-columns:1fr}.embed iframe{height:520px}}
+@media (max-width:980px){.poles-section{padding:36px 24px 64px}.pole-tabs{grid-template-columns:1fr}.pole-tab{border-right:0;border-bottom:1px solid var(--line)}.pole-tab:last-child{border-bottom:0}.pole-layout{grid-template-columns:1fr}.pole-list{height:auto;min-height:0;max-height:420px}.pole-detail{padding:24px 20px}.d-meta{grid-template-columns:1fr}.embed iframe{height:calc(100vh - 70px)}}
 
 /* ═══ Smart-Invest·agency — correctif : hero sombre à texte blanc + en-tête clair ═══
    À coller en DERNIER dans le <style> de landing.html (ou dans un fichier CSS chargé en dernier). */
@@ -474,6 +474,7 @@ a{text-decoration:none;color:inherit}
     <aside class="pole-list" aria-label="Outils du pôle"><div class="pl-head"><span>Outils du pôle</span><b id="plCount"></b></div><div id="plItems"></div></aside>
     <article class="pole-detail" id="poleDetail" aria-live="polite"></article>
   </div>
+  <div class="embed" id="dFrame" hidden><div class="embed-bar"><span id="dFramePath"></span></div><div id="dFrameBody"></div></div>
   <p class="pole-legend">Vert : gratuit · Ambre : plans Pro et Premium · Bleu : assistants IA. Les modules marqués « aussi utile à l’étape » servent à plusieurs moments du projet.</p>
 </section>
 
@@ -612,23 +613,45 @@ function renderDetail(){
     + '<div class="d-badges"><span class="module-badge '+t.bc+'">'+esc(t.bt)+'</span>'+(t.also?'<span class="also">Aussi utile à l’étape '+t.also+'</span>':'')+'</div>'
     + '<p class="d-desc">'+esc(t.d)+'</p>'
     + '<div class="d-meta"><div><span>Étape</span><b>'+P.name+' · '+P.sub+'</b></div><div><span>Accès</span><b>'+esc(PLAN(t.bt))+'</b></div><div><span>Statut</span><b>'+(ok?'Disponible':'En développement')+'</b></div></div>'
-    + '<div class="d-actions"><button type="button" class="btn-primary" id="dOpen"'+(ok?'':' disabled')+'>Ouvrir l’outil ↗</button>'
-    + '<button type="button" class="btn-secondary" id="dEmbed"'+(ok?'':' disabled')+'>Afficher dans la page</button></div>'
+    + '<div class="d-actions"><button type="button" class="btn-primary" id="dOpen"'+(ok?'':' disabled')+'>Ouvrir dans un nouvel onglet ↗</button></div>'
     + (ok?'':'<p class="d-soon">Ce module est en cours de développement : il sera disponible prochainement.</p>')
-    + '<div class="embed" id="dFrame" hidden><div class="embed-bar"><span>/'+esc(t.f)+'</span><a href="'+BASE+esc(t.f)+'" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a></div><div id="dFrameBody"></div></div>'
     + '<div class="d-nav"><button type="button" id="dPrev"'+(cur.i===0?' hidden':'')+'>← Outil précédent</button>'
     + '<button type="button" id="dNext">'+(cur.i<n-1?'Outil suivant →':(cur.p<3?'Pôle '+(cur.p+1)+' · '+POLES[cur.p+1].name+' →':'Retour au pôle 1 →'))+'</button></div>'
     + '<p class="d-help">Une question sur cette étape ? <a href="landing.html#features">L’Assistant de recherche</a> vous répond.</p>';
   el('poleDetail').innerHTML = h;
   var o = el('dOpen'); if (o && ok) o.onclick = function(){ window.open(BASE+t.f,'_blank'); };
-  var e = el('dEmbed'); if (e && ok) e.onclick = function(){
-    var fr = el('dFrame'), body = el('dFrameBody');
-    if (fr.hidden){ fr.hidden = false; e.textContent = 'Masquer l’outil';
-      body.innerHTML = '<div class="embed-msg" id="dMsg">Chargement de l’outil…</div><iframe title="'+esc(t.n)+'" src="'+BASE+esc(t.f)+'" loading="lazy" onload="var m=document.getElementById(\'dMsg\');if(m)m.remove()"></iframe>';
-    } else { fr.hidden = true; e.textContent = 'Afficher dans la page'; body.innerHTML = ''; }
-  };
+  showFrame(ok ? t : null);
   el('dPrev').onclick = function(){ select(cur.p, cur.i-1, true); };
   el('dNext').onclick = function(){ if (cur.i<n-1) select(cur.p, cur.i+1, true); else select(cur.p<3?cur.p+1:1, 0, true); };
+}
+var frameFile = '';
+function fitFrame(ifr){
+  // Ajuste la hauteur du cadre au contenu de l'outil : pas de défilement interne.
+  var n = 0;
+  function fit(){
+    try {
+      var d = ifr.contentDocument; if (!d || !d.documentElement) return;
+      var h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
+      var cur = ifr.getBoundingClientRect().height;
+      if (h > cur + 2 && n < 25 && h < 12000){ n++; ifr.style.height = h + 'px'; }
+    } catch(e){}
+  }
+  fit();
+  try { var W = ifr.contentWindow; if (W && W.ResizeObserver){ new W.ResizeObserver(fit).observe(ifr.contentDocument.documentElement); } } catch(e){}
+  setTimeout(fit, 600); setTimeout(fit, 2000);
+}
+function showFrame(t){
+  var fr = el('dFrame'), body = el('dFrameBody');
+  if (!t){ fr.hidden = true; body.innerHTML = ''; frameFile = ''; return; }
+  fr.hidden = false;
+  if (frameFile === t.f) return;
+  frameFile = t.f;
+  el('dFramePath').textContent = t.n + ' · /' + t.f;
+  body.innerHTML = '<div class="embed-msg" id="dMsg">Chargement de l’outil…</div>';
+  var ifr = document.createElement('iframe');
+  ifr.title = t.n; ifr.src = BASE + t.f;
+  ifr.onload = function(){ var m = el('dMsg'); if (m) m.remove(); fitFrame(ifr); };
+  body.appendChild(ifr);
 }
 function select(p, i, scroll){
   cur.p = p; cur.i = i;
