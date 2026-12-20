@@ -30,6 +30,8 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 .badge.warn{color:#E7B155;background:rgba(231,177,85,0.16);border-color:rgba(231,177,85,0.39)}
 .disc{font-size:10px;color:rgba(255,255,255,0.22);font-family:var(--fm)}
 
+html.embedded .hdr{display:none}
+
 /* ── Nav ancres ─────────────────────────────────────── */
 .subnav{background:rgba(10,18,16,0.97);border-bottom:1px solid rgba(226,169,59,0.16);
   display:flex;gap:8px;padding:10px 28px;overflow-x:auto;align-items:center;flex-wrap:wrap}
@@ -37,17 +39,12 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   padding:9px 18px;letter-spacing:.02em;white-space:nowrap;
   border-radius:8px;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px;
   line-height:1}
-.subnav a:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 4px 14px rgba(0,0,0,0.35)}
+.subnav a:hover{transform:translateY(-1px)}
 .subnav a:active{transform:translateY(0)}
 
-/* Couleurs individuelles par module */
-.subnav a[href="#sec-is"]   {background:linear-gradient(135deg,#1D6A64,#775E22);color:#EAF0EC}
-.subnav a[href="#sec-ir"]   {background:linear-gradient(135deg,#2455F4,#265C7D);color:#FFFFFF}
-.subnav a[href="#sec-tva"]  {background:linear-gradient(135deg,#0E8F63,#20834A);color:#FFFFFF}
-.subnav a[href="#sec-comp"] {background:linear-gradient(135deg,#4B3073,#462D6C);color:#FFFFFF}
-.subnav a[href="#sec-consol"]{background:linear-gradient(135deg,#0D6E6E,#188B8B);color:#FFFFFF}
-.subnav a[href="#sec-charte"]{background:linear-gradient(135deg,#802323,#772222);color:#FFFFFF}
-.subnav a[href="#sec-ae"]   {background:linear-gradient(135deg,#7A5200,#8B6418);color:#FFFFFF}
+/* Tuiles gris clair */
+nav.subnav a[href]{background:#EEF0F4;color:#1B2422}
+nav.subnav a[href]:hover{background:#E2E6EE;color:#0B1020}
 
 @media(max-width:860px){
   .subnav{gap:6px;padding:8px 14px}
@@ -204,6 +201,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <body>
 
 <!-- ══ HEADER ══════════════════════════════════════════════════════ -->
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('embedded')}catch(e){document.documentElement.classList.add('embedded')}</script>
 <header class="hdr">
   <div class="hdr-l">
     <div class="logo">Smart-<span>Invest</span>·agency</div>
@@ -213,13 +211,13 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <div class="disc">⚖ Outil indicatif — non opposable à l'administration fiscale</div>
 </header>
 <nav class="subnav">
-  <a href="#sec-is">🏢 IS — Sociétés</a>
-  <a href="#sec-ir">👤 IR — Revenus</a>
-  <a href="#sec-tva">🔄 TVA</a>
-  <a href="#sec-comp">⚖️ IS vs IR</a>
-  <a href="#sec-consol">💼 Charge Dirigeant</a>
-  <a href="#sec-charte">🏆 Charte Invest.</a>
-  <a href="#sec-ae">🚀 Auto-Entrepreneur</a>
+  <a href="#sec-is">IS — Sociétés</a>
+  <a href="#sec-ir">IR — Revenus</a>
+  <a href="#sec-tva">TVA</a>
+  <a href="#sec-comp">IS vs IR</a>
+  <a href="#sec-consol">Charge Dirigeant</a>
+  <a href="#sec-charte">Charte Invest.</a>
+  <a href="#sec-ae">Auto-Entrepreneur</a>
 </nav>
 
 <!-- ══ PAGE ════════════════════════════════════════════════════════ -->
@@ -230,7 +228,6 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 ═════════════════════════════════════════════════════ -->
 <section id="sec-is">
   <div class="sec-head">
-    <div class="sec-icon gold">🏢</div>
     <div>
       <div class="sec-title">Impôt sur les Sociétés (IS)</div>
       <div class="sec-sub">CGI Art.19 · LF n°50-22/2023 — Taux 20% flat · Cotisation minimale 0,5%</div>
@@ -326,7 +323,6 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 ═════════════════════════════════════════════════════ -->
 <section id="sec-ir">
   <div class="sec-head">
-    <div class="sec-icon blue">👤</div>
     <div>
       <div class="sec-title">Impôt sur le Revenu (IR)</div>
       <div class="sec-sub">CGI Art.73 · LF n°60-24 2025 — Barème mis à jour · Seuil exo 40 000 MAD · Max 37%</div>
@@ -406,7 +402,6 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 ═════════════════════════════════════════════════════ -->
 <section id="sec-tva">
   <div class="sec-head">
-    <div class="sec-icon green">🧾</div>
     <div>
       <div class="sec-title">TVA — Calcul & Gestion du Crédit</div>
       <div class="sec-sub">CGI Art.88-125 · Taux 20%/14%/10%/7%/0% · Remboursement Art.103</div>
@@ -504,7 +499,6 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 ═════════════════════════════════════════════════════ -->
 <section id="sec-comp">
   <div class="sec-head">
-    <div class="sec-icon purple">⚖</div>
     <div>
       <div class="sec-title">Comparateur IS vs IR — Décision de structure</div>
       <div class="sec-sub">Outil de décision pour le choix du régime fiscal de l'entreprise · données partagées avec IS & IR</div>
@@ -556,7 +550,6 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 ═════════════════════════════════════════════════════ -->
 <section id="sec-consol">
   <div class="sec-head">
-    <div class="sec-icon gold">💼</div>
     <div>
       <div class="sec-title">Charge Fiscale Consolidée — Dirigeant</div>
       <div class="sec-sub">Vision globale : IS société + RAS dividendes + IR personnel = charge totale réelle</div>
@@ -615,7 +608,6 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 ═════════════════════════════════════════════════════ -->
 <section id="sec-charte">
   <div class="sec-head">
-    <div class="sec-icon green">🏗</div>
     <div>
       <div class="sec-title">Charte de l'Investissement 2023</div>
       <div class="sec-sub">Dahir n°1-22-74 · Prime de base + Territoriale + Sectorielle + PME · Cumul max 30%</div>
@@ -703,7 +695,6 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 ═════════════════════════════════════════════════════ -->
 <section id="sec-ae">
   <div class="sec-head">
-    <div class="sec-icon red">🛠</div>
     <div>
       <div class="sec-title">Régime Auto-Entrepreneur</div>
       <div class="sec-sub">CGI Art.42 bis · Plafonds CA · Cotisation libératoire · Comparateur vs régime normal</div>
