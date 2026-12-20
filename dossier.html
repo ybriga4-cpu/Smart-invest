@@ -474,7 +474,7 @@ a{text-decoration:none;color:inherit}
     <aside class="pole-list" aria-label="Outils du pôle"><div class="pl-head"><span>Outils du pôle</span><b id="plCount"></b></div><div id="plItems"></div></aside>
     <article class="pole-detail" id="poleDetail" aria-live="polite"></article>
   </div>
-  <div class="embed" id="dFrame" hidden><div class="embed-bar"><span id="dFramePath"></span></div><div id="dFrameBody"></div></div>
+  <div class="embed" id="dFrame" hidden><div id="dFrameBody"></div></div>
   <p class="pole-legend">Vert : gratuit · Ambre : plans Pro et Premium · Bleu : assistants IA. Les modules marqués « aussi utile à l’étape » servent à plusieurs moments du projet.</p>
 </section>
 
@@ -625,6 +625,25 @@ function renderDetail(){
   el('dNext').onclick = function(){ if (cur.i<n-1) select(cur.p, cur.i+1, true); else select(cur.p<3?cur.p+1:1, 0, true); };
 }
 var frameFile = '';
+function cleanFrame(ifr){
+  // Outil intégré : masque les doublons de l'en-tête du module (← Retour, logo, « Module 06 · … »).
+  // Les pages restent intactes quand on les ouvre seules dans un onglet.
+  try {
+    var d = ifr.contentDocument; if (!d || !d.body) return;
+    var hd = d.querySelector('header') || d.querySelector('nav');
+    if (!hd || hd.getBoundingClientRect().top > 60) return;
+    var norm = function(x){ return (x.innerText || '').replace(/\s+/g,'').toLowerCase(); };
+    var hide = function(x){ x.style.setProperty('display','none','important'); };
+    hd.querySelectorAll('a').forEach(function(a){ if (/^←/.test((a.innerText||'').trim())) hide(a); });
+    hd.querySelectorAll('*').forEach(function(x){
+      if (x.offsetParent === null) return;
+      var t = norm(x), raw = (x.innerText||'').trim();
+      if ((/^smart-?invest/.test(t) && raw.length < 80 && !x.querySelector('button,input,select')) || /^(module\b|v\d+(-[a-z])?\s*·)/i.test(raw) && raw.length < 60 && !x.querySelector('button,input,select,a')) hide(x);
+    });
+    hd.querySelectorAll('[class*="logo-mark"],[class*="logo-sep"]').forEach(hide);
+    if (!(hd.innerText||'').trim()) hide(hd);
+  } catch(e){}
+}
 function fitFrame(ifr){
   // Ajuste la hauteur du cadre au contenu de l'outil : pas de défilement interne.
   var n = 0;
@@ -646,11 +665,10 @@ function showFrame(t){
   fr.hidden = false;
   if (frameFile === t.f) return;
   frameFile = t.f;
-  el('dFramePath').textContent = t.n + ' · /' + t.f;
   body.innerHTML = '<div class="embed-msg" id="dMsg">Chargement de l’outil…</div>';
   var ifr = document.createElement('iframe');
   ifr.title = t.n; ifr.src = BASE + t.f;
-  ifr.onload = function(){ var m = el('dMsg'); if (m) m.remove(); fitFrame(ifr); };
+  ifr.onload = function(){ var m = el('dMsg'); if (m) m.remove(); cleanFrame(ifr); fitFrame(ifr); };
   body.appendChild(ifr);
 }
 function select(p, i, scroll){
