@@ -527,19 +527,35 @@ const AIDES = [
     }
   },
   {
+    id:'charte-tpme',
+    nom:"Charte de l'investissement — dispositif TPME",
+    org:"Centre Régional d'Investissement (CRI)",
+    desc:"Trois primes cumulables pour les projets de 1 à 50 millions de dirhams : création d'emplois stables, territoire et activités prioritaires.",
+    avantages:["Prime emploi 5 à 10%","Prime territoriale 10 ou 15%","Activités prioritaires 10%","Cumul plafonné à 30%"],
+    conditions:"Investissement de 1 à 50 M MAD, chiffre d'affaires de 1 à 200 M MAD (sauf entreprise récente), 10% de fonds propres, 1,5 emploi stable par million investi (1 dans le tourisme), activité éligible dans la région",
+    lien:'https://casainvest.ma/fr/charte-de-l%e2%80%99investissement',
+    criteres: p => p.investissement>=1000000 && p.investissement<=50000000 && p.ca!=='grande' && p.immo!=='oui'
+      && p.emplois >= (p.secteur==='tourisme'?1:1.5) * p.investissement/1000000,
+    score: p => {
+      let s=50;
+      if(p.besoin==='subvention') s+=30;
+      if(p.emplois >= 2*p.investissement/1000000) s+=15;
+      return s;
+    }
+  },
+  {
     id:'charte-invest-prime',
-    nom:'Prime Charte Investissement 2022',
+    nom:"Charte de l'investissement — dispositif principal",
     org:'Commission Nationale des Investissements',
-    desc:"Nouvelle prime d'investissement créée par la Charte 2022. Taux de prime variable selon la région, le secteur et le nombre d'emplois créés. Jusqu'à 30% de l'investissement éligible.",
-    avantages:['Jusqu\'à 30% de l\'investissement éligible','Bonus région prioritaire +5%','Bonus PME +5%'],
-    conditions:'Investissement ≥ 50M MAD ou 200 emplois stables (projets d\'envergure); ≥ 20M MAD ou 50 emplois (projets structurants)',
+    desc:"Primes communes, territoriale et sectorielle pour les grands projets, selon les emplois créés, le territoire et le secteur.",
+    avantages:['Jusqu\'à 30% de l\'investissement éligible','Prime territoriale 10 ou 15%','Prime sectorielle 5%'],
+    conditions:'Investissement ≥ 50 M MAD et au moins 50 emplois stables, ou au moins 150 emplois stables',
     lien:'https://www.investissement.gov.ma',
-    criteres: p => p.investissement>=20000000 || p.emplois>=50,
+    criteres: p => (p.investissement>=50000000 && p.emplois>=50) || p.emplois>=150,
     score: p => {
       let s=0;
       if(p.investissement>=50000000) s+=45;
-      else if(p.investissement>=20000000) s+=25;
-      if(p.emplois>=200) s+=35;
+      if(p.emplois>=150) s+=35;
       else if(p.emplois>=50) s+=20;
       if(p.zone==='zai') s+=15;
       if(p.profil==='etranger') s+=10;
