@@ -175,74 +175,6 @@ body{font-family:var(--ff-b);background:var(--bg-xbg);color:var(--ink-xfg);min-h
 .chk-box{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--border2-xbd);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;cursor:pointer;transition:all .2s}
 .chk-box.checked{background:var(--green-xbg);border-color:var(--green-xbd);color:#FFFFFF}
 
-/* ══ FORUM ══ */
-.forum-layout{display:grid;grid-template-columns:1fr 280px;gap:24px}
-.forum-posts{display:flex;flex-direction:column;gap:12px}
-.post-card{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:12px;padding:18px;transition:all .2s;cursor:pointer}
-.post-card:hover{border-color:var(--border2-xbd);box-shadow:var(--sh)}
-.post-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
-.post-avatar{width:36px;height:36px;border-radius:50%;background:var(--ink2-xbg);display:flex;align-items:center;justify-content:center;font-family:var(--ff-t);font-size:14px;color:var(--gold-l-xfg);flex-shrink:0}
-.post-author{font-size:13px;font-weight:500;color:var(--ink-xfg)}
-.post-time{font-size:11px;color:var(--mist-xfg)}
-.post-badge{font-family:var(--ff-m);font-size:9px;padding:2px 7px;border-radius:100px;background:var(--gold-dim-xbg);color:var(--gold-xfg)}
-.post-title{font-family:var(--ff-t);font-size:15px;margin-bottom:6px;color:var(--ink-xfg)}
-.post-excerpt{font-size:12.5px;color:var(--smoke-xfg);line-height:1.65}
-.post-footer{display:flex;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-xbd);font-size:11px;color:var(--mist-xfg)}
-.post-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
-.post-tag{font-family:var(--ff-m);font-size:9px;background:var(--bg2-xbg);color:var(--smoke-xfg);padding:2px 8px;border-radius:100px}
-.post-pin{background:var(--gold-pale-xbg);border-color:rgba(221,187,95,0.26)}
-.post-solved{border-left:3px solid var(--green-xbd)}
-.flbl{font-family:var(--ff-m);font-size:9px;letter-spacing:.06em;margin-bottom:7px}
-.forum-sidebar{display:flex;flex-direction:column;gap:14px}
-.sb-w{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:12px;padding:16px}
-.sb-title{font-family:var(--ff-t);font-size:14px;color:var(--ink-xfg);margin-bottom:12px}
-.mb-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--smoke-xfg);padding:5px 0;border-bottom:1px solid var(--border-xbd)}
-.mb-item:last-child{border-bottom:none}
-.mb-av{width:26px;height:26px;border-radius:50%;background:var(--ink2-xbg);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--gold-l-xfg);font-family:var(--ff-m);flex-shrink:0}
-.actu-flash{background:var(--ink2-xbg);border-radius:12px;padding:14px 18px;margin-bottom:18px;display:flex;gap:12px}
-.actu-pulse{width:7px;height:7px;border-radius:50%;background:var(--gold-xbg);flex-shrink:0;margin-top:5px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.actu-lbl{font-family:var(--ff-m);font-size:9px;color:rgba(221,187,95,0.7);letter-spacing:.09em;margin-bottom:4px}
-.actu-txt{font-size:12.5px;color:rgba(255,255,255,0.6);line-height:1.65}
-.res-item{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--border-xbd);font-size:11.5px;color:var(--smoke-xfg)}
-.res-item:last-child{border-bottom:none}
-.res-link{color:var(--blue-xfg);text-decoration:none;font-weight:500}
-.res-link:hover{text-decoration:underline}
-.write-btn{width:100%;padding:11px;border-radius:9px;background:var(--gold-xbg);border:none;cursor:pointer;font-family:var(--ff-t);font-size:14px;color:var(--ink-xfg);transition:all .2s;margin-bottom:14px}
-.write-btn:hover{background:var(--gold-l-xbg)}
-
-/* ══ NEWSLETTER ══ */
-.nl-hero{background:var(--ink2-xbg);border-radius:20px;padding:36px 40px;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;position:relative;overflow:hidden}
-.nl-hero::before{content:'';position:absolute;right:-40px;bottom:-40px;width:240px;height:240px;background:radial-gradient(circle,rgba(221,187,95,0.13) 0%,transparent 70%);pointer-events:none}
-.nl-title{font-family:var(--ff-t);font-size:26px;color:var(--white-xfg);margin-bottom:8px;line-height:1.15}
-.nl-sub{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.75}
-.nl-micro{margin-top:14px;display:flex;gap:18px;font-family:var(--ff-m);font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:.05em}
-.nl-form{display:flex;flex-direction:column;gap:10px}
-.nl-input{padding:11px 14px;border:1px solid rgba(255,255,255,0.1);border-radius:10px;background:rgba(255,255,255,0.05);color:var(--white-xfg);font-family:var(--ff-b);font-size:13px;outline:none;transition:border-color .2s}
-.nl-input:focus{border-color:rgba(215,174,66,0.4)}
-.nl-input::placeholder{color:rgba(255,255,255,0.2)}
-.nl-segs{display:flex;gap:5px;flex-wrap:wrap}
-.nl-seg{padding:5px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.12);background:none;color:rgba(255,255,255,0.4);font-size:11px;cursor:pointer;font-family:var(--ff-b);transition:all .2s}
-.nl-seg.active{background:rgba(221,187,95,0.23);border-color:rgba(221,187,95,0.45);color:var(--gold-l-xfg)}
-.nl-btn{padding:12px;border-radius:10px;background:var(--gold-xbg);border:none;cursor:pointer;font-family:var(--ff-t);font-size:14px;color:var(--ink-xfg);transition:all .2s}
-.nl-btn:hover{background:var(--gold-l-xbg)}
-.nl-fine{font-size:10px;color:rgba(255,255,255,0.2);text-align:center;font-family:var(--ff-m)}
-.editions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ed-card{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:12px;padding:18px;transition:all .2s;cursor:pointer}
-.ed-card:hover{border-color:var(--border2-xbd);box-shadow:var(--sh)}
-.ed-tag{font-family:var(--ff-m);font-size:9px;padding:3px 9px;border-radius:100px;display:inline-block;margin-bottom:8px}
-.ed-num{font-family:var(--ff-m);font-size:9px;color:var(--mist-xfg);margin-bottom:5px}
-.ed-title{font-family:var(--ff-t);font-size:14px;color:var(--ink-xfg);line-height:1.35;margin-bottom:6px}
-.ed-excerpt{font-size:11.5px;color:var(--smoke-xfg);line-height:1.6}
-.ed-stats{display:flex;gap:12px;margin-top:10px;font-family:var(--ff-m);font-size:9px;color:var(--mist-xfg)}
-.agenda-sec{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:14px;padding:22px;margin-bottom:26px}
-.agenda-title{font-family:var(--ff-t);font-size:16px;color:var(--ink-xfg);margin-bottom:16px}
-.agenda-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ag-item{border-left:2.5px solid var(--gold-xbd);padding:10px 14px;background:var(--bg-xbg);border-radius:0 8px 8px 0}
-.ag-date{font-family:var(--ff-m);font-size:9px;color:var(--gold-xfg);margin-bottom:3px;letter-spacing:.05em}
-.ag-ev{font-size:13px;font-weight:500;color:var(--ink-xfg);line-height:1.3;margin-bottom:3px}
-.ag-org{font-size:11px;color:var(--smoke-xfg)}
-
 /* ── RESPONSIVE ── */
 @media(max-width:900px){
   .secteur-grid{grid-template-columns:repeat(2,1fr)}
@@ -286,13 +218,6 @@ body{font-family:var(--ff-b);background:var(--bg-xbg);color:var(--ink-xfg);min-h
 
 <div class="page">
 
-  <!-- TABS COLORÉS -->
-  <div class="tabs-bar">
-    <button class="tab-btn active" data-tab="parcours" onclick="switchTab('parcours',this)">🗺️ Parcours Guidés</button>
-    <button class="tab-btn" data-tab="forum" onclick="switchTab('forum',this)">💬 Forum Communauté</button>
-    <button class="tab-btn" data-tab="newsletter" onclick="switchTab('newsletter',this)">📧 Newsletter IA</button>
-  </div>
-
   <!-- ═══════════ PARCOURS ═══════════ -->
   <div id="tab-parcours">
 
@@ -327,7 +252,7 @@ body{font-family:var(--ff-b);background:var(--bg-xbg);color:var(--ink-xfg);min-h
     <div class="macro-strip">
       <div class="mc"><div class="mc-val">3,5%</div><div class="mc-lbl">Croissance PIB 2024</div><div class="mc-src">HCP 2024</div><span class="mc-trend up">↑</span></div>
       <div class="mc"><div class="mc-val">IS 20%</div><div class="mc-lbl">Taux droit commun LF2023</div><div class="mc-src">Réforme en cours</div><span class="mc-trend nt">→</span></div>
-      <div class="mc"><div class="mc-val">IS 0%</div><div class="mc-lbl">ZAI — 5 premières années</div><div class="mc-src">Puis 15% (ans 6–10)</div><span class="mc-trend up">↑</span></div>
+      <div class="mc"><div class="mc-val">IS 0%</div><div class="mc-lbl">ZAI — 5 premières années</div><div class="mc-src">Puis 20% (dès l'an 6)</div><span class="mc-trend up">↑</span></div>
       <div class="mc"><div class="mc-val">500M</div><div class="mc-lbl">Enveloppe MDM Invest MAD</div><div class="mc-src">CCG fév. 2025</div><span class="mc-trend up">↑</span></div>
       <div class="mc"><div class="mc-val">4,97%</div><div class="mc-lbl">Taux directeur BAM</div><div class="mc-src">Déc. 2024</div><span class="mc-trend dn">↓</span></div>
     </div>
@@ -355,7 +280,7 @@ body{font-family:var(--ff-b);background:var(--bg-xbg);color:var(--ink-xfg);min-h
       <div class="sc" data-s="tic" onclick="loadParcours('tic',this)">
         <span class="sc-icon">💻</span>
         <div class="sc-name">Offshoring & TIC</div>
-        <div class="sc-sub">CFC · P2I · IS 15%</div>
+        <div class="sc-sub">CFC · P2I · IS 20%</div>
         <div class="sc-badge">Export 18 Md MAD</div>
         <div class="sc-kpi">120 000 emplois · 1 000+ centres</div>
       </div>
@@ -399,82 +324,6 @@ body{font-family:var(--ff-b);background:var(--bg-xbg);color:var(--ink-xfg);min-h
     <div id="parcoursContent"></div>
   </div>
 
-  <!-- ═══════════ FORUM ═══════════ -->
-  <div id="tab-forum" style="display:none">
-    <div style="font-family:var(--ff-t);font-size:26px;color:var(--ink-xfg);margin-bottom:6px">Forum Investisseurs</div>
-    <div style="font-size:13px;color:var(--smoke-xfg);margin-bottom:18px">Communauté vérifiée · Investisseurs, experts-comptables, juristes, MRE · Modéré par IA</div>
-    <div class="actu-flash">
-      <div class="actu-pulse"></div>
-      <div>
-        <div class="actu-lbl">🔴 ACTUALITÉ RÉGLEMENTAIRE — MAI 2025</div>
-        <div class="actu-txt"><strong style="color:var(--gold-l-xfg)">Charte Invest. Loi 03-22 :</strong> primes actives, projets ≥ 50M MAD : prime 10–30%. &nbsp;·&nbsp; <strong style="color:var(--gold-l-xfg)">IS LF2023 :</strong> passage 20% unique d'ici 2026, ZAI 0% maintenu 5 ans. &nbsp;·&nbsp; <strong style="color:var(--gold-l-xfg)">MDM Invest 2025 :</strong> 500M MAD, IA/Fintech éligibles.</div>
-      </div>
-    </div>
-    <button class="write-btn" onclick="alert('Disponible avec abonnement Pro')">✏ Poser une question à la communauté</button>
-    <div class="forum-layout">
-      <div class="forum-posts" id="forumPosts"></div>
-      <div class="forum-sidebar">
-        <div class="sb-w"><div class="sb-title">👥 Membres actifs</div><div id="forumMembers"></div></div>
-        <div class="sb-w"><div class="sb-title">🏷️ Sujets populaires</div><div style="display:flex;flex-wrap:wrap;gap:5px" id="forumTags"></div></div>
-        <div class="sb-w">
-          <div class="sb-title">📊 Stats communauté</div>
-          <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--smoke-xfg)">
-            <div>👤 <strong style="color:var(--ink-xfg)">1 243</strong> membres vérifiés</div>
-            <div>💬 <strong style="color:var(--ink-xfg)">3 891</strong> discussions</div>
-            <div>✅ <strong style="color:var(--ink-xfg)">2 714</strong> questions résolues</div>
-            <div>🌍 <strong style="color:var(--ink-xfg)">48 pays</strong> représentés</div>
-          </div>
-        </div>
-        <div class="sb-w">
-          <div class="sb-title">📎 Ressources officielles</div>
-          <div class="res-item">📄 Loi 03-22 — <a class="res-link" href="https://invest.gov.ma" target="_blank">invest.gov.ma</a></div>
-          <div class="res-item">🏛 CRI — <a class="res-link" href="https://cri.ma" target="_blank">cri.ma</a></div>
-          <div class="res-item">💶 CCG — <a class="res-link" href="https://ccg.ma" target="_blank">ccg.ma</a></div>
-          <div class="res-item">🗺 AMDIE — <a class="res-link" href="https://amdie.gov.ma" target="_blank">amdie.gov.ma</a></div>
-          <div class="res-item">💱 Office des Changes — <a class="res-link" href="https://oc.gov.ma" target="_blank">oc.gov.ma</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════ NEWSLETTER ═══════════ -->
-  <div id="tab-newsletter" style="display:none">
-    <div class="nl-hero">
-      <div>
-        <div class="nl-title">La newsletter<br><em style="font-style:italic;color:var(--gold-l-xfg)">investissement Maroc</em></div>
-        <div class="nl-sub">Chaque semaine : veille réglementaire IA, opportunités sectorielles, nouveaux programmes d'aides. Segmentée selon votre profil investisseur.</div>
-        <div class="nl-micro"><span>📬 7 400+ ABONNÉS</span><span>📊 41% OUVERTURES</span><span>🌍 56 PAYS</span></div>
-      </div>
-      <div class="nl-form">
-        <input type="email" class="nl-input" placeholder="votre@email.com">
-        <div class="nl-segs">
-          <button class="nl-seg active" onclick="toggleSeg(this)">IDE Étranger</button>
-          <button class="nl-seg" onclick="toggleSeg(this)">MRE</button>
-          <button class="nl-seg active" onclick="toggleSeg(this)">PME Marocaine</button>
-          <button class="nl-seg" onclick="toggleSeg(this)">Fiscal CGI</button>
-          <button class="nl-seg" onclick="toggleSeg(this)">Zones ZAI</button>
-          <button class="nl-seg" onclick="toggleSeg(this)">Aides CCG</button>
-          <button class="nl-seg" onclick="toggleSeg(this)">Charte Invest.</button>
-        </div>
-        <button class="nl-btn" onclick="subscribe()">S'abonner gratuitement →</button>
-        <div class="nl-fine">Désabonnement 1 clic · Aucun spam · RGPD compliant</div>
-      </div>
-    </div>
-    <div class="agenda-sec">
-      <div class="agenda-title">📅 Agenda investissement Maroc — 2025</div>
-      <div class="agenda-grid">
-        <div class="ag-item"><div class="ag-date">SEPT. 2025</div><div class="ag-ev">Forum AMDIE — Invest in Morocco</div><div class="ag-org">Casablanca · AMDIE / MAEC</div></div>
-        <div class="ag-item"><div class="ag-date">OCT. 2025</div><div class="ag-ev">Africa Investment Forum 2025</div><div class="ag-org">Marrakech · BAD / AMDIE</div></div>
-        <div class="ag-item"><div class="ag-date">NOV. 2025</div><div class="ag-ev">International Agribusiness Forum</div><div class="ag-org">Meknès · MAPMDREF</div></div>
-        <div class="ag-item"><div class="ag-date">NOV. 2025</div><div class="ag-ev">Conférence ZAI & Fiscalité 2025</div><div class="ag-org">Casablanca · CRI + APEBI</div></div>
-        <div class="ag-item"><div class="ag-date">DÉC. 2025</div><div class="ag-ev">CCG PME Financing Forum</div><div class="ag-org">Rabat · CCG / CGEM</div></div>
-        <div class="ag-item"><div class="ag-date">JANV. 2026</div><div class="ag-ev">Rencontres MRE-Invest</div><div class="ag-org">Paris / Casa · Fondation Hassan II</div></div>
-      </div>
-    </div>
-    <div style="font-family:var(--ff-t);font-size:18px;color:var(--ink-xfg);margin-bottom:14px">Éditions récentes</div>
-    <div class="editions-grid" id="editionsGrid"></div>
-  </div>
-
 </div>
 
 <script>
@@ -489,7 +338,7 @@ const P={
         desc:'Cartographie Tier 1/2 autour de Renault (Tanger), Stellantis (Kénitra). Besoins sourcing local (câblage, sièges, plastiques). Objectif 2030 : 60% intégration locale.',
         info:'Export 2024 : 25% des exportations industrielles. Programme AMICA "Automotive Morocco 2030".',src:'Source : AMICA, AMDIE 2024',bg:'#3A3118',bc:'rgba(221,187,95,0.26)',tc:'#4FB3A9'},
       {ph:'Fiscal',n:'Régime fiscal optimal : IS droit commun vs ZAI',d:'1 sem.',mods:['Simulateur IS','Zones ZAI'],done:false,curr:true,
-        desc:'IS droit commun : 20% (LF 2023, taux unique 2026). ZAI : IS 0% sur 5 ans, puis 15%. Simulation économie fiscale sur 10 ans.',
+        desc:'IS droit commun : 20% (LF 2023, taux unique 2026). ZAI : IS 0% sur 5 ans, puis 20%. Simulation économie fiscale sur 10 ans.',
         info:'ZAI actives : TFZ Tanger, Atlantic Free Zone Kénitra, MidParc Bouskoura, Oujda, Agadir. Franchise TVA sur intrants.',src:'Source : CGI 2024, Loi 03-22 Art. 17–24',bg:'#0E1815',bc:'rgba(118,169,229,0.2)',tc:'#76A9E5'},
       {ph:'Juridique',n:'Forme juridique et structure capitalistique',d:'3–5 j.',mods:['Forme Juridique'],done:false,
         desc:'SARL : capital minimum 1 MAD. SA : obligatoire pour appel public. Pour IDE : filiale à 100% capital étranger autorisé.',
@@ -558,13 +407,13 @@ const P={
         info:'INMAA AMDIE : aide formation 50%, plafond 2M MAD. Visa compétences étrangers : 30 jours via CRI.',src:'Source : GIMAS, OFPPT 2024',bg:'#0F1A16',bc:'rgba(128,219,169,0.2)',tc:'#80DBA9'},
     ]},
   tic:{nom:'Offshoring & TIC / CFC',icon:'💻',color:'#A77CDE',colorPale:'#0E1815',
-    kpis:[{v:'120k',l:'Emplois TIC'},{v:'IS 15%',l:'Statut CFC'},{v:'IS 0%',l:'Casanearshore ZAI'},{v:'18 Md',l:'Export MAD'}],
-    aides:[{n:'CFC Status',v:'IS 15%, exo. dividendes',c:'#A77CDE'},{n:'P2I Casanearshore',v:'Loyer subventionné ZAI',c:'#76A9E5'},{n:'INMAA IT',v:'Formation talents 50%',c:'#80DBA9'}],
+    kpis:[{v:'120k',l:'Emplois TIC'},{v:'IS 20%',l:'Statut CFC'},{v:'IS 0%',l:'Casanearshore ZAI'},{v:'18 Md',l:'Export MAD'}],
+    aides:[{n:'CFC Status',v:'IS 20%, exo. 5 ans export',c:'#A77CDE'},{n:'P2I Casanearshore',v:'Loyer subventionné ZAI',c:'#76A9E5'},{n:'INMAA IT',v:'Formation talents 50%',c:'#80DBA9'}],
     chk:['CFC ou droit commun ?','Choix plateforme (Casanearshore...)','Visa talents étrangers','Plan recrutement IT','ISO 27001 si Fintech'],
     ctx:'1ère destination offshoring francophone africaine. 1 000+ centres, 120 000 emplois. CFC pour sièges régionaux Afrique. Export TIC 2024 : 18 Md MAD.',
     etapes:[
       {ph:'Statut',n:'Statut CFC vs Droit commun — Analyse',d:'1 sem.',mods:['Forme Juridique'],done:true,
-        desc:'CFC Status : IS 15%, exonération dividendes, rapatriement libre, guichet unique CFCA. Idéal pour sièges régionaux Afrique, fonds, services financiers.',
+        desc:'CFC Status : IS 0% pendant 5 ans sur le CA export, puis 20%, rapatriement libre, guichet unique CFCA. Idéal pour sièges régionaux Afrique, fonds, services financiers.',
         info:'CFC : secteurs finance, conseil, services IT, medtech, ed-tech. 5 emplois min., bureau physique, CA > 2M MAD. Délai : 30–60 jours.',src:'Source : CasablancaFinanceCity.com 2024',bg:'#0E1815',bc:'rgba(167,124,222,0.2)',tc:'#A77CDE'},
       {ph:'Zone',n:'P2I Technopôles & Plateformes TIC',d:'1 sem.',mods:['Carte Zones'],done:false,curr:true,
         desc:'Technopôle Rabat-Sala (BPO, IT), Fès, Agadir, Tétouan Shore. Casanearshore : 53 000 m², 230 entreprises, IS 0% ZAI 5 ans.',
@@ -639,14 +488,6 @@ const P={
     ]}
 };
 
-/* ── TABS ── */
-function switchTab(tab,btn){
-  ['parcours','forum','newsletter'].forEach(t=>document.getElementById('tab-'+t).style.display=t===tab?'block':'none');
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  if(tab==='forum')renderForum();
-  if(tab==='newsletter')renderNewsletter();
-}
 function selectProfil(btn){document.querySelectorAll('.pchip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');}
 
 /* ── LOAD PARCOURS ── */
@@ -703,71 +544,6 @@ function loadParcours(id,el){
       </div>
     </div>`;
 }
-
-/* ── FORUM ── */
-const POSTS=[
-  {author:'Khalid B.',flag:'🇫🇷',badge:'MRE Vérifié',time:'Il y a 1h',title:'MDM Invest 2025 : nouveaux secteurs éligibles — retours ?',excerpt:'Dossier soumis via CIH Bank il y a 4 semaines (secteur Fintech). Quelqu\'un a fait la demande depuis la mise à jour fév. 2025 ? Délai de validation CCG ?',replies:18,likes:34,views:241,tags:['MDM Invest','MRE','CCG','Fintech'],pin:true,solved:false},
-  {author:'Yasmine H.',flag:'🇲🇦',badge:'Expert-comptable',time:'Il y a 3h',title:'[GUIDE] Charte 2022 — 5 erreurs à éviter dans le dossier prime',excerpt:'Après 12 dossiers déposés depuis les décrets (fin 2023), voici les 5 points bloquants que l\'on retrouve systématiquement : pièces manquantes, CAPEX mal calculé, délais...',replies:42,likes:97,views:843,tags:['Charte Invest','Prime','FDII','LF2023'],pin:true,solved:true},
-  {author:'Marco V.',flag:'🇮🇹',badge:'IDE Certifié',time:'Il y a 6h',title:'ZAI Kénitra vs ZAI Tanger — Câblage automobile 2025',excerpt:'Nous hésitons entre Atlantic Free Zone (accès Stellantis) et TFZ Tanger (Renault). Terrain, coûts RH, accès port — retours récents bienvenus.',replies:27,likes:51,views:398,tags:['ZAI','Automobile','Tanger','Kénitra'],pin:false,solved:false},
-  {author:'Amina R.',flag:'🇲🇦',badge:'Juriste d\'affaires',time:'Il y a 1j',title:'IS unique 20% LF2023 — Impact ZAI sortant d\'exonération',excerpt:'La réforme IS pose une vraie question pour les ZAI dont l\'exonération 5 ans se termine. IS 15% maintenu ou passage à 20% ? La loi n\'est pas claire...',replies:31,likes:68,views:512,tags:['IS','ZAI','LF2023','Fiscal'],pin:false,solved:true},
-  {author:'Saad M.',flag:'🇲🇦',badge:'PME Validée',time:'Il y a 2j',title:'Certification GlobalGAP tomates — Quel organisme au Maroc ?',excerpt:'Région Souss-Massa, voulons accéder aux GMS européens. Quel organisme GlobalGAP le plus rapide et abordable en 2025 ?',replies:14,likes:29,views:187,tags:['Agro','Export','GlobalGAP','Souss'],pin:false,solved:false},
-  {author:'Chen L.',flag:'🇨🇳',badge:'IDE Asie',time:'Il y a 3j',title:'Implantation électronique au Maroc — Procédure AMDIE simplifiée ?',excerpt:'Unité PCB et composants. La procédure via AMDIE est-elle vraiment simplifiée post-Charte 2022 ? Délai réel guichet unique ?',replies:19,likes:38,views:276,tags:['IDE','Électronique','AMDIE','CRI'],pin:false,solved:false},
-];
-const MEMBERS=[
-  {init:'Y',name:'Yasmine H.',role:'Expert-comptable · Casa',flag:'🇲🇦'},
-  {init:'K',name:'Khalid B.',role:'MRE · Fintech · France',flag:'🇫🇷'},
-  {init:'A',name:'Amina R.',role:'Juriste droit des affaires',flag:'🇲🇦'},
-  {init:'M',name:'Marco V.',role:'IDE · Automobile · Italie',flag:'🇮🇹'},
-  {init:'S',name:'Saad M.',role:'PME Agro · Agadir',flag:'🇲🇦'},
-  {init:'C',name:'Chen L.',role:'IDE · Électronique · Chine',flag:'🇨🇳'},
-];
-const FTAGS=['Charte 2022','ZAI','MDM Invest','CCG','IS LF2023','Automobile','Aéronautique','Agro','TIC/CFC','Énergie','Tanger','Casablanca','Fiscalité','IDE','MRE','Export EU','FDII'];
-function renderForum(){
-  document.getElementById('forumPosts').innerHTML=POSTS.map(p=>`
-    <div class="post-card ${p.pin?'post-pin':''} ${p.solved?'post-solved':''}">
-      ${p.pin?'<div class="flbl" style="color:var(--gold-xfg)">📌 ÉPINGLÉ</div>':''}
-      ${p.solved?'<div class="flbl" style="color:var(--green-xfg)">✅ RÉSOLU</div>':''}
-      <div class="post-header">
-        <div class="post-avatar">${p.author[0]}</div>
-        <div style="flex:1">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px"><span class="post-author">${p.flag} ${p.author}</span><span class="post-badge">${p.badge}</span></div>
-          <div class="post-time">${p.time}</div>
-        </div>
-      </div>
-      <div class="post-title">${p.title}</div>
-      <div class="post-excerpt">${p.excerpt}</div>
-      <div class="post-tags">${p.tags.map(t=>`<span class="post-tag">${t}</span>`).join('')}</div>
-      <div class="post-footer"><span>💬 ${p.replies}</span><span>❤ ${p.likes}</span><span>👁 ${p.views}</span></div>
-    </div>`).join('');
-  document.getElementById('forumMembers').innerHTML=MEMBERS.map(m=>`
-    <div class="mb-item">
-      <div class="mb-av">${m.init}</div>
-      <div><div style="font-weight:500;color:var(--ink-xfg)">${m.flag} ${m.name}</div><div style="font-size:10px">${m.role}</div></div>
-    </div>`).join('');
-  document.getElementById('forumTags').innerHTML=FTAGS.map(t=>`<span style="font-family:var(--ff-m);font-size:9px;background:var(--bg2-xbg);color:var(--smoke-xfg);padding:3px 9px;border-radius:100px;cursor:pointer">${t}</span>`).join('');
-}
-
-/* ── NEWSLETTER ── */
-const EDITIONS=[
-  {num:'#70ADEB',date:'Mai 2025',tag:'FISCAL',tc:'#4FB3A9',tbg:'#2A2615',title:'IS Unique 20% LF2023 : calendrier et impact sur vos ZAI',excerpt:'Passage progressif taux IS unique : qui est concerné 2025–2026 ? ZAI : le taux 15% reste-t-il garanti ? 3 scénarios simulés.',opens:3912,clicks:1487},
-  {num:'#70B6EB',date:'Avr. 2025',tag:'AIDE',tc:'#80DBA9',tbg:'#0F1A16',title:'Charte Invest. 2022 : premières primes versées — Retours terrain',excerpt:'18 mois de dépôts, premiers versements effectifs. Analyse des 3 types de primes, seuils MAD, délais réels. Impact planning Q3 2025.',opens:4201,clicks:1731},
-  {num:'#70C2EB',date:'Avr. 2025',tag:'MRE',tc:'#CEE674',tbg:'#101A17',title:'MDM Invest 2025 : Fintech et IA désormais éligibles',excerpt:'CCG fév. 2025 : enveloppe 500M MAD, 4 nouveaux secteurs. Procédure simplifiée pour MRE résidant en UE. Guide complet dossier.',opens:5104,clicks:2241},
-  {num:'#70D2EB',date:'Mars 2025',tag:'ÉNERGIE',tc:'#4FB3A9',tbg:'#2A2615',title:'H₂ Vert Maroc — Accord UE signé : ce que ça change',excerpt:'Protocole Maroc-UE mars 2025. Zones Dakhla-Guelmim : opportunités éoliens/solaires. Mécanismes financement BEI.',opens:2876,clicks:1102},
-  {num:'#70EBEB',date:'Fév. 2025',tag:'AUTO',tc:'#4FB3A9',tbg:'#3A3118',title:'Automobile Maroc 2030 : besoins en équipementiers Tier 2/3',excerpt:'47 familles de composants en déficit local (AMICA). Quels créneaux pour PME < 20M€ ? AFZ vs TFZ comparées.',opens:3341,clicks:1298},
-  {num:'#70EBCC',date:'Janv. 2025',tag:'ZONE',tc:'#76A9E5',tbg:'#0E1815',title:'ZAI Dakhla — IS 0% pérenne, vent 330 j/an : le guide complet',excerpt:'Provinces Sud : IS 0% permanent, procédures installation, port, foncier. Pourquoi les EnR s\'y ruent.',opens:2654,clicks:987},
-];
-function renderNewsletter(){
-  document.getElementById('editionsGrid').innerHTML=EDITIONS.map(e=>`
-    <div class="ed-card">
-      <div class="ed-tag" style="background:${e.tbg};color:${e.tc}">${e.tag}</div>
-      <div class="ed-num">Édition ${e.num} · ${e.date}</div>
-      <div class="ed-title">${e.title}</div>
-      <div class="ed-excerpt">${e.excerpt}</div>
-      <div class="ed-stats"><span>📧 ${e.opens.toLocaleString('fr-FR')}</span><span>🔗 ${e.clicks.toLocaleString('fr-FR')}</span></div>
-    </div>`).join('');
-}
-function toggleSeg(btn){btn.classList.toggle('active');}
-function subscribe(){alert('✅ Inscription confirmée !\n\n(Envoi réel via Brevo / SendGrid en production)');}
 
 /* ── MODAL CONTEXTUELLE ── */
 let curSectId='auto';

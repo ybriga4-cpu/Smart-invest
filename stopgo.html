@@ -63,6 +63,13 @@ select:focus,.num-input:focus{border-color:var(--gold-xbd)}
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
+<style>
+@media(max-width:640px){.data-tag{display:none}}
+/* Lisibilité : après les thèmes, pour que le résultat reste contrasté sur fond clair */
+.verdict.show{background:var(--white-xbg)}
+.verdict,.verdict h3,.verdict-list li,.card-title{color:#F2F6F4 !important}
+.page-sub,.disclaimer{color:#4A5A63 !important}
+</style>
 </head>
 <body>
 
@@ -70,16 +77,16 @@ select:focus,.num-input:focus{border-color:var(--gold-xbd)}
   <div class="header-left">
     <a href="charte_investissements.html" class="back-btn">← Retour</a>
     <div class="logo">Smart-<span>Invest</span>·agency</div>
-    <div class="module-badge">Stop/Go · Charte 2023</div>
+    <div class="module-badge">Stop/Go · Charte de l'investissement</div>
   </div>
-  <div class="data-tag">DAHIR N°1-22-74 · CHARTE INVESTISSEMENT 2023</div>
+  <div class="data-tag">LOI-CADRE 03-22 · DÉCRETS 2-23-1 ET 2-25-342</div>
 </header>
 
 <div class="page">
   <div class="page-hero">
     <div class="page-label">Diagnostic rapide · 30 secondes</div>
     <h1 class="page-title">Stop / Go — Éligibilité Charte des Investissements</h1>
-    <p class="page-sub">Vérifiez en un coup d'œil si votre projet est éligible aux primes de la Charte 2023 (Dahir n°1-22-74) avant de lancer une étude complète.</p>
+    <p class="page-sub">Dès 1 million de dirhams d'investissement, votre projet peut ouvrir droit à des primes de l'État. Vérifiez lesquelles avant de lancer une étude complète.</p>
   </div>
 
   <div class="card">
@@ -87,35 +94,57 @@ select:focus,.num-input:focus{border-color:var(--gold-xbd)}
 
     <div class="field-row">
       <div class="field">
-        <label>Montant d'investissement (MAD)</label>
-        <input type="number" class="num-input" id="montant" placeholder="Ex : 25 000 000" value="25000000">
+        <label for="montant">Montant d'investissement (MAD)</label>
+        <input type="number" class="num-input" id="montant" placeholder="Ex : 5 000 000" value="5000000" min="0">
       </div>
       <div class="field">
-        <label>Emplois stables créés</label>
-        <input type="number" class="num-input" id="emplois" placeholder="Ex : 60" value="60">
+        <label for="emplois">Emplois stables créés</label>
+        <input type="number" class="num-input" id="emplois" placeholder="Ex : 10" value="10" min="0">
       </div>
     </div>
 
     <div class="field-row">
       <div class="field">
-        <label>Secteur d'activité</label>
-        <select id="secteur">
-          <option value="industrie">Industrie manufacturière</option>
-          <option value="export">Activités exportatrices</option>
-          <option value="tourisme">Tourisme</option>
-          <option value="agriculture">Agro-industrie</option>
-          <option value="energie">Énergies renouvelables</option>
-          <option value="tech">Technologies / offshoring</option>
-          <option value="autre">Autre</option>
+        <label for="ca">Votre entreprise</label>
+        <select id="ca">
+          <option value="tpme">Chiffre d'affaires de 1 à 200 millions MAD</option>
+          <option value="nouvelle">Entreprise nouvelle (moins de 3 ans)</option>
+          <option value="micro">Chiffre d'affaires inférieur à 1 million MAD</option>
+          <option value="grande">Chiffre d'affaires supérieur à 200 millions MAD</option>
         </select>
       </div>
       <div class="field">
-        <label>Région d'implantation</label>
-        <select id="region">
-          <option value="prioritaire">Zone prioritaire (Charte territoriale)</option>
-          <option value="standard">Zone standard</option>
+        <label for="apport">Fonds propres (% du montant)</label>
+        <input type="number" class="num-input" id="apport" value="20" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="secteur">Secteur d'activité</label>
+        <select id="secteur">
+          <option value="autre">Industrie, services ou autre</option>
+          <option value="tourisme">Tourisme</option>
         </select>
       </div>
+      <div class="field">
+        <label for="prioritaire">Activité sur la liste des activités prioritaires ?</label>
+        <select id="prioritaire">
+          <option value="inconnu">Je ne sais pas</option>
+          <option value="oui">Oui</option>
+          <option value="non">Non</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="territoire">Province ou préfecture d'implantation</label>
+      <select id="territoire">
+        <option value="inconnu">Je ne sais pas</option>
+        <option value="A">Catégorie A (prime territoriale de 10%)</option>
+        <option value="B">Catégorie B (prime territoriale de 15%)</option>
+        <option value="aucune">Hors catégories A et B</option>
+      </select>
     </div>
 
     <button class="btn-eval" onclick="evaluer()">Évaluer mon éligibilité</button>
@@ -123,54 +152,48 @@ select:focus,.num-input:focus{border-color:var(--gold-xbd)}
 
   <div class="verdict" id="verdict"></div>
 
-  <p class="disclaimer">⚠️ Ce diagnostic est indicatif et basé sur les seuils publics de la Charte des Investissements 2023 (Dahir n°1-22-74). Il ne remplace pas une instruction officielle par la Commission Régionale Unifiée d'Investissement (CRUI) ou l'AMDIE. Pour un dossier réel, consultez le module <a href="charte_investissements.html" style="color:var(--gold-xfg)">Charte des Investissements</a>.</p>
+  <p class="disclaimer">⚠️ Résultat indicatif, règles relevées en décembre 2026. L'activité doit aussi figurer parmi les branches éligibles de votre région. Les primes se calculent sur le montant primable retenu par l'administration, qui peut être inférieur au montant total. Les autres primes communes du dispositif principal ne sont pas chiffrées ici. Seul le Centre Régional d'Investissement confirme l'éligibilité. Barèmes : <a href="https://casainvest.ma/fr/charte-de-l%e2%80%99investissement" target="_blank" rel="noopener" style="color:var(--gold-xfg)">CRI Casablanca-Settat</a>.</p>
 </div>
 
+<script src="lib/charte.js"></script>
 <script>
 function evaluer(){
-  const montant = parseFloat(document.getElementById('montant').value) || 0;
-  const emplois = parseInt(document.getElementById('emplois').value) || 0;
-  const secteur = document.getElementById('secteur').value;
-  const region = document.getElementById('region').value;
+  const val = id => document.getElementById(id).value;
+  const r = SICharte.evaluer({
+    montant: val('montant'), emplois: val('emplois'), apport: val('apport'), ca: val('ca'),
+    tourisme: val('secteur') === 'tourisme', territoire: val('territoire'), prioritaire: val('prioritaire')
+  });
 
-  const structurant = montant >= 20000000 || emplois >= 50;
+  const mad = n => Math.round(n).toLocaleString('fr-FR') + ' MAD';
+  const pct = ([a, b]) => a === b ? a + '%' : 'de ' + a + ' à ' + b + '%';
+  const vues = {
+    go:           ['verdict-go', 'tag-go', 'GO', 'Projet a priori éligible'],
+    conditionnel: ['verdict-conditional', 'tag-conditional', 'GO CONDITIONNEL', 'Éligible si vous ajustez le projet'],
+    stop:         ['verdict-stop', 'tag-stop', 'STOP', 'Critères non remplis à ce stade']
+  };
+  const [classe, tag, libelle, titre] = vues[r.verdict];
 
-  let primeBase = 10; // %
-  if (montant >= 100000000) primeBase = 15;
+  let html = `<span class="verdict-tag ${tag}">${libelle}</span><h3>${titre}</h3>`;
+  const points = r.regime ? r.manques : r.motifs;
+  if (points.length) html += points.map(p => `<p style="font-size:13.5px;line-height:1.6;margin-top:6px">• ${p}</p>`).join('');
 
-  let primeTerritoriale = region === 'prioritaire' ? 12 : 0;
-  let primeSectorielle = ['export','energie','tech'].includes(secteur) ? 5 : 0;
-
-  let cumulBrut = primeBase + primeTerritoriale + primeSectorielle;
-  let cumul = Math.min(cumulBrut, 30); // plafond Charte 2023
-
-  const verdictEl = document.getElementById('verdict');
-  verdictEl.classList.add('show');
-
-  let verdictClass, tagClass, tagLabel, titre;
-  if (!structurant) {
-    verdictClass = 'verdict-stop'; tagClass='tag-stop'; tagLabel='STOP';
-    titre = 'Seuils non atteints';
-  } else if (cumul >= 20) {
-    verdictClass = 'verdict-go'; tagClass='tag-go'; tagLabel='GO';
-    titre = 'Projet éligible — dossier recommandé';
-  } else {
-    verdictClass = 'verdict-conditional'; tagClass='tag-conditional'; tagLabel='GO CONDITIONNEL';
-    titre = 'Éligible sous conditions';
+  if (r.regime) {
+    const dispositif = r.regime === 'tpme' ? 'TPME (1 à 50 millions MAD)' : 'Principal (grands projets)';
+    html += `<ul class="verdict-list">
+      <li><span>Dispositif</span><strong>${dispositif}</strong></li>
+      <li><span>Emplois stables par million investi</span><strong>${r.ratio.toLocaleString('fr-FR', {maximumFractionDigits: 2})}</strong></li>
+      <li><span>Prime à l'emploi</span><strong>${pct(r.primes.emploi)}</strong></li>
+      <li><span>Prime territoriale</span><strong>${pct(r.primes.territoire)}</strong></li>
+      <li><span>${r.regime === 'tpme' ? 'Prime activités prioritaires' : 'Prime sectorielle'}</span><strong>${pct(r.primes.secteur)}</strong></li>
+      <li><span>Cumul estimé (plafond 30%)</span><strong>${pct([r.totalMin, r.totalMax])}</strong></li>
+      <li><span>Montant estimé</span><strong>${r.montantMin === r.montantMax ? mad(r.montantMin) : 'de ' + mad(r.montantMin) + ' à ' + mad(r.montantMax)}</strong></li>
+    </ul>`;
   }
+  html += `<p style="margin-top:16px;font-size:13.5px"><a href="contact.html" style="color:var(--gold-xfg);font-weight:600">Faire vérifier mon projet par l'équipe →</a></p>`;
 
-  verdictEl.className = 'verdict show ' + verdictClass;
-  verdictEl.innerHTML = `
-    <span class="verdict-tag ${tagClass}">${tagLabel}</span>
-    <h3>${titre}</h3>
-    <ul class="verdict-list">
-      <li><span>Statut "projet structurant" (≥20M MAD ou ≥50 emplois)</span><strong>${structurant ? 'Oui ✓' : 'Non ✗'}</strong></li>
-      <li><span>Prime de base</span><strong>${primeBase}%</strong></li>
-      <li><span>Prime territoriale</span><strong>${primeTerritoriale}%</strong></li>
-      <li><span>Prime sectorielle</span><strong>${primeSectorielle}%</strong></li>
-      <li><span>Cumul estimé (plafond 30%)</span><strong>${cumul}%</strong></li>
-    </ul>
-  `;
+  const el = document.getElementById('verdict');
+  el.className = 'verdict show ' + classe;
+  el.innerHTML = html;
 }
 </script>
 

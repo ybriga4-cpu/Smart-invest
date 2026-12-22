@@ -368,6 +368,12 @@ function selectPlan(planId) {
   document.getElementById('btn2txt').textContent = btnTxt;
 }
 
+// Plan choisi sur la page Tarifs : sign_in_register.html?plan=gratuit|pro|premium
+(function () {
+  const demande = new URLSearchParams(window.location.search).get('plan');
+  if (['gratuit', 'pro', 'premium'].includes(demande)) selectPlan(demande);
+})();
+
 // ── STEP 1 → 2 ───────────────────────────────────────────────────────────
 function goStep2() {
   const fname = document.getElementById('fname').value.trim();

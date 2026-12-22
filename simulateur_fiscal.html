@@ -233,7 +233,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     <div class="sec-icon gold">🏢</div>
     <div>
       <div class="sec-title">Impôt sur les Sociétés (IS)</div>
-      <div class="sec-sub">CGI Art.19 · LF n°50-22/2023 — Taux 20% flat · Cotisation minimale 0,5%</div>
+      <div class="sec-sub">CGI Art.19 · LF n°50-22/2023 — Taux 20% flat · Cotisation minimale 0,25%</div>
     </div>
   </div>
 
@@ -248,10 +248,10 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           <select id="is_regime" oninput="calcIS()">
             <option value="normal">Taux normal 20% (SARL/SA/SAS — bénéfice &lt; 100M MAD)</option>
             <option value="mega">Taux 35% — Grandes sociétés (bénéfice ≥ 100M MAD)</option>
-            <option value="banque">Banques, Assurances — 37%</option>
+            <option value="banque">Banques, Assurances — 40%</option>
             <option value="export_exo">Export/Hôtellerie/Mines — Exo 5 ans puis 20%</option>
             <option value="zai">ZAI / Zone Franche — Exo 5 ans puis 20%</option>
-            <option value="cfc">CFC — Casablanca Finance City (15%)</option>
+            <option value="cfc">CFC — Casablanca Finance City (20%)</option>
             <option value="agri">Agricole — 17,5% (CGI Art.46)</option>
           </select>
           <div class="fg-hint" id="is_regime_hint">→ CGI Art.19-I-A : taux unique 20% pour bénéfice net &lt; 100 000 000 MAD</div>
@@ -270,7 +270,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
         <div class="fg">
           <label>Chiffre d'affaires HT (base cotisation minimale)</label>
           <input type="number" id="is_ca" value="3000000" min="0" oninput="calcIS()">
-          <div class="fg-hint">Cotis. min. = 0,5% × CA HT — exigible même en cas de perte</div>
+          <div class="fg-hint">Cotis. min. = 0,25% × CA HT, minimum 3 000 MAD — exigible même en cas de perte, sauf pendant les 36 premiers mois</div>
         </div>
 
         <div class="fg">
@@ -618,7 +618,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     <div class="sec-icon green">🏗</div>
     <div>
       <div class="sec-title">Charte de l'Investissement 2023</div>
-      <div class="sec-sub">Dahir n°1-22-74 · Prime de base + Territoriale + Sectorielle + PME · Cumul max 30%</div>
+      <div class="sec-sub">Loi-cadre 03-22 · Emploi + Territoire + Secteur · Cumul max 30%</div>
     </div>
   </div>
 
@@ -629,51 +629,55 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
         <div class="fg">
           <label>Montant d'investissement (MAD)</label>
-          <input type="number" id="ch_invest" value="50000000" min="0" oninput="calcCharte()">
-          <div class="fg-hint">Seuil structurant : ≥ 20M MAD ou ≥ 50 emplois</div>
+          <input type="number" id="ch_invest" value="5000000" min="0" oninput="calcCharte()">
+          <div class="fg-hint">Dispositif TPME : 1 à 50 M MAD · Dispositif principal : ≥ 50 M MAD et 50 emplois, ou ≥ 150 emplois</div>
         </div>
 
         <div class="fg">
           <label>Secteur d'activité</label>
           <select id="ch_secteur" oninput="calcCharte()">
-            <option value="industrie">Industrie manufacturière</option>
-            <option value="agro">Agro-industrie / Agroalimentaire</option>
-            <option value="tourisme">Tourisme & Hospitality</option>
-            <option value="tech">Technologies & Numérique</option>
-            <option value="energie">Énergies renouvelables</option>
-            <option value="sante">Santé & Pharmaco</option>
-            <option value="logistique">Logistique & Transport</option>
-            <option value="immobilier">Immobilier industriel / Entrepôts</option>
-            <option value="autre">Autre secteur</option>
+            <option value="autre">Industrie, services ou autre</option>
+            <option value="tourisme">Tourisme</option>
           </select>
         </div>
 
         <div class="fg">
-          <label>Région d'implantation</label>
-          <select id="ch_region" oninput="calcCharte()">
-            <option value="casablanca">Casablanca-Settat (région centrale)</option>
-            <option value="rabat">Rabat-Salé-Kénitra</option>
-            <option value="tanger">Tanger-Tétouan-Al Hoceima</option>
-            <option value="marrakech">Marrakech-Safi</option>
-            <option value="fes">Fès-Meknès</option>
-            <option value="souss">Souss-Massa</option>
-            <option value="oriental">Oriental</option>
-            <option value="laayoune">Laâyoune-Sakia El Hamra (zones Sud)</option>
-            <option value="dakhla">Dakhla-Oued Eddahab</option>
+          <label>Activité sur la liste des activités prioritaires ?</label>
+          <select id="ch_prioritaire" oninput="calcCharte()">
+            <option value="inconnu">Je ne sais pas</option>
+            <option value="oui">Oui</option>
+            <option value="non">Non</option>
           </select>
         </div>
 
         <div class="fg">
-          <label>Taille de l'entreprise</label>
-          <select id="ch_taille" oninput="calcCharte()">
-            <option value="pme">PME (CA &lt; 200M MAD)</option>
-            <option value="eti">ETI / Grande entreprise</option>
+          <label>Province ou préfecture d'implantation</label>
+          <select id="ch_territoire" oninput="calcCharte()">
+            <option value="inconnu">Je ne sais pas</option>
+            <option value="A">Catégorie A (prime territoriale de 10%)</option>
+            <option value="B">Catégorie B (prime territoriale de 15%)</option>
+            <option value="aucune">Hors catégories A et B</option>
           </select>
         </div>
 
         <div class="fg">
-          <label>Emplois directs créés</label>
-          <input type="number" id="ch_emplois" value="60" min="0" oninput="calcCharte()">
+          <label>Votre entreprise</label>
+          <select id="ch_ca" oninput="calcCharte()">
+            <option value="tpme">CA de 1 à 200 M MAD</option>
+            <option value="nouvelle">Entreprise nouvelle (moins de 3 ans)</option>
+            <option value="micro">CA inférieur à 1 M MAD</option>
+            <option value="grande">CA supérieur à 200 M MAD</option>
+          </select>
+        </div>
+
+        <div class="fg">
+          <label>Fonds propres (% du montant)</label>
+          <input type="number" id="ch_apport" value="20" min="0" max="100" oninput="calcCharte()">
+        </div>
+
+        <div class="fg">
+          <label>Emplois stables créés</label>
+          <input type="number" id="ch_emplois" value="10" min="0" oninput="calcCharte()">
         </div>
 
         <div class="fg">
@@ -690,7 +694,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
       <div class="card">
         <div class="card-title">💰 Primes calculées — Charte 2023</div>
         <div id="charte_result"></div>
-        <div class="src">Base légale : Dahir n°1-22-74 du 24/01/2023 — Loi n°60-22</div>
+        <div class="src">Base légale : loi-cadre 03-22 · décret 2-23-1 (dispositif principal) · décret 2-25-342 (TPME)</div>
       </div>
     </div>
   </div>
@@ -749,7 +753,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <div style="margin-top:48px;padding:20px 0;border-top:1px solid var(--b3-xbd);text-align:center">
   <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);line-height:1.8">
     <strong style="color:var(--is-xfg)">Bases légales :</strong> CGI 2026 (LF n°50-25) · Art.19 IS · Art.73 IR · Art.88-125 TVA · Art.42bis AE · Charte Investissement Dahir n°1-22-74<br>
-    Barèmes IR mis à jour par LF n°60-24 pour 2025 · IS : taux 20% flat depuis LF n°50-22/2023 · Cotisation minimale : 0,5% CA (Art.144)<br>
+    Barèmes IR mis à jour par LF n°60-24 pour 2025 · IS : taux 20% flat depuis LF n°50-22/2023 · Cotisation minimale : 0,25% CA, minimum 3 000 MAD (Art.144)<br>
     <span style="color:var(--er-xfg)">⚠ Simulation indicative — Non opposable à l'Administration fiscale — Consultez un expert-comptable agréé</span>
   </div>
 </div>
@@ -759,6 +763,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <!-- ═══════════════════════════════════════════════════════════════
      CALCULS JAVASCRIPT PURS — CGI 2026
 ════════════════════════════════════════════════════════════════ -->
+<script src="lib/charte.js"></script>
 <script>
 /* ── Formatage ──────────────────────────────────────────────────── */
 const fmt  = n => n == null ? '—' : Number(n).toLocaleString('fr-MA',{minimumFractionDigits:0,maximumFractionDigits:0}) + ' MAD';
@@ -770,9 +775,12 @@ const set  = (id,v) => { const el=document.getElementById(id); if(el) el.textCon
    MODULE IS — CGI Art.19 (LF n°50-22/2023)
    Taux : 20% flat pour bénéfice < 100M MAD
           35% pour bénéfice ≥ 100M MAD
-          37% banques/assurances
-   Cotisation minimale : 0,5% × CA HT
+          40% banques/assurances
+   Cotisation minimale : 0,25% × CA HT, minimum 3 000 MAD
 ══════════════════════════════════════════════════════════════════ */
+// Art.144-I-D : 0,25% du CA HT, minimum 3 000 MAD (0 tant que le CA n'est pas saisi)
+function cotisationMinimaleIS(ca) { return ca > 0 ? Math.max(ca * 0.0025, 3000) : 0; }
+
 function calcIS() {
   const regime   = document.getElementById('is_regime').value;
   const benefice = parseFloat(document.getElementById('is_benefice').value) || 0;
@@ -788,10 +796,10 @@ function calcIS() {
   const hints = {
     normal:    '→ CGI Art.19-I-A : taux unique 20% · applicable si bénéfice net < 100 000 000 MAD',
     mega:      '→ CGI Art.19-I-B : taux 35% · sociétés dont bénéfice ≥ 100 000 000 MAD',
-    banque:    '→ CGI Art.19-II : taux 37% · établissements de crédit, banques, assurances',
+    banque:    '→ CGI Art.19-II : taux 40% · établissements de crédit, banques, assurances',
     export_exo:'→ CGI Art.6-II-B : exonération 5 ans, taux 20% années 6-10',
     zai:       '→ CGI Art.6-II-B-8° : ZAI — exonération 5 ans, taux 20% années 6-10',
-    cfc:       '→ CGI Art.6-I-D (CFC) : taux réduit 15%',
+    cfc:       '→ CGI Art.19-I-A (CFC) : taux 20%, même au-delà de 100 000 000 MAD · exonération 5 ans du CA export (Art.6)',
     agri:      '→ CGI Art.46 : taux IS agricole 17,5%',
   };
   document.getElementById('is_regime_hint').textContent = hints[regime] || '';
@@ -811,10 +819,10 @@ function calcIS() {
     isCalcule = beneficeImpo * 0.35;
     tranches = [{label:'Bénéfice net',taux:35,montant:beneficeImpo,is:isCalcule}];
   } else if(regime === 'banque') {
-    label = 'Banques / Assurances 37%';
-    tauxApplique = 37;
-    isCalcule = beneficeImpo * 0.37;
-    tranches = [{label:'Bénéfice net',taux:37,montant:beneficeImpo,is:isCalcule}];
+    label = 'Banques / Assurances 40%';
+    tauxApplique = 40;
+    isCalcule = beneficeImpo * 0.40;
+    tranches = [{label:'Bénéfice net',taux:40,montant:beneficeImpo,is:isCalcule}];
   } else if(regime === 'export_exo' || regime === 'zai') {
     if(annee <= 5) {
       label = `Exonération totale (année ${annee}/5)`;
@@ -828,17 +836,17 @@ function calcIS() {
     }
     tranches = [{label:'Bénéfice net',taux:tauxApplique,montant:beneficeImpo,is:isCalcule}];
   } else if(regime === 'cfc') {
-    label = 'CFC — Casablanca Finance City 15%';
-    tauxApplique = 15; isCalcule = beneficeImpo * 0.15;
-    tranches = [{label:'Bénéfice net',taux:15,montant:beneficeImpo,is:isCalcule}];
+    label = 'CFC — Casablanca Finance City 20%';
+    tauxApplique = 20; isCalcule = beneficeImpo * 0.20;
+    tranches = [{label:'Bénéfice net',taux:20,montant:beneficeImpo,is:isCalcule}];
   } else if(regime === 'agri') {
     label = 'IS Agricole 17,5%';
     tauxApplique = 17.5; isCalcule = beneficeImpo * 0.175;
     tranches = [{label:'Bénéfice net',taux:17.5,montant:beneficeImpo,is:isCalcule}];
   }
 
-  // Cotisation minimale : 0,5% × CA HT
-  const cotisMin = ca * 0.005;
+  // Cotisation minimale : 0,25% × CA HT, minimum 3 000 MAD (Art.144-I-D)
+  const cotisMin = cotisationMinimaleIS(ca);
   // IS dû = max(IS calculé, cotisation minimale) — sauf exonération
   const isDu = exonere ? 0 : Math.max(isCalcule, cotisMin);
   const cmAppliquee = isDu === cotisMin && !exonere && cotisMin > isCalcule;
@@ -854,7 +862,7 @@ function calcIS() {
     <div class="r-row"><span class="rl">Régime fiscal</span><span class="rv blue" style="font-size:11px">${label}</span></div>
     <div class="r-row"><span class="rl">Bénéfice fiscal</span><span class="rv">${fmt(beneficeImpo)}</span></div>
     <div class="r-row"><span class="rl">IS calculé (${tauxApplique}%)</span><span class="rv gold">${fmt(isCalcule)}</span></div>
-    <div class="r-row"><span class="rl">Cotisation minimale (0,5% × CA)</span><span class="rv ${cmAppliquee?'er':''}">${fmt(cotisMin)}</span></div>
+    <div class="r-row"><span class="rl">Cotisation minimale (0,25% × CA)</span><span class="rv ${cmAppliquee?'er':''}">${fmt(cotisMin)}</span></div>
     <div class="r-row tot"><span class="rl">IS effectivement dû</span><span class="rv gold">${fmt(isDu)}</span></div>
     <div class="r-row"><span class="rl">Taux effectif</span><span class="rv">${pct(tauxEff)}</span></div>
     <div class="r-row"><span class="rl">Résultat net après IS</span><span class="rv ok">${fmt(resultatNet)}</span></div>
@@ -890,9 +898,9 @@ function calcIS() {
   const regimes = [
     {nom:'Taux normal 20%',         taux:20,   is:beneficeImpo*0.20},
     {nom:'Grandes sociétés 35%',    taux:35,   is:beneficeImpo*0.35},
-    {nom:'Banques/Assurances 37%',  taux:37,   is:beneficeImpo*0.37},
+    {nom:'Banques/Assurances 40%',  taux:40,   is:beneficeImpo*0.40},
     {nom:'Export/ZAI — Exo 5 ans',  taux:0,    is:0},
-    {nom:'CFC 15%',                 taux:15,   is:beneficeImpo*0.15},
+    {nom:'CFC 20%',                 taux:20,   is:beneficeImpo*0.20},
     {nom:'Agricole 17,5%',          taux:17.5, is:beneficeImpo*0.175},
   ];
   const best = regimes.reduce((a,b)=>a.is<=b.is?a:b);
@@ -1000,8 +1008,8 @@ function calcIR() {
   const {total, detail: tranches} = calcIR_bareme(base);
   irDu = total;
 
-  // Cotisation minimale IR : 0,5% × revenu pour RNR/RNS professionnels (hors salariés)
-  const cotMinIR = cat === 'foncier_sup' ? revenu * 0.005 : 0;
+  // Cotisation minimale IR : 0,25% × revenu pour RNR/RNS professionnels (hors salariés)
+  const cotMinIR = cat === 'foncier_sup' ? revenu * 0.0025 : 0;
   irDu = Math.max(irDu, cotMinIR);
 
   const tauxMoyen = revenu > 0 ? (irDu / revenu) * 100 : 0;
@@ -1024,7 +1032,7 @@ function calcIR() {
     <div class="r-row"><span class="rl">Déduction personnes à charge (${personnes} × 360)</span><span class="rv">${fmt(dedPerso)}</span></div>
     <div class="r-row"><span class="rl">Base imposable nette</span><span class="rv">${fmt(base)}</span></div>
     <div class="r-row"><span class="rl">IR calculé (barème)</span><span class="rv gold">${fmt(total)}</span></div>
-    ${cotMinIR > total ? `<div class="r-row"><span class="rl">Cotisation minimale (0,5%)</span><span class="rv er">${fmt(cotMinIR)}</span></div>` : ''}
+    ${cotMinIR > total ? `<div class="r-row"><span class="rl">Cotisation minimale (0,25%)</span><span class="rv er">${fmt(cotMinIR)}</span></div>` : ''}
     <div class="r-row tot"><span class="rl">IR effectivement dû</span><span class="rv gold">${fmt(irDu)}</span></div>
     <div class="r-row"><span class="rl">Revenu net après IR</span><span class="rv ok">${fmt(revenu - irDu)}</span></div>
   `;
@@ -1142,7 +1150,7 @@ function calcComp() {
   // Bénéfice imposable IS = bénéfice total - rémunération dirigeant (déductible)
   const beneficeIS = Math.max(0, benefice - remun);
   const isCalc     = beneficeIS * 0.20;
-  const cotMinIS   = (benefice * 0.8) * 0.005; // approx CA = 80% du bénéfice
+  const cotMinIS   = cotisationMinimaleIS(benefice * 0.8); // approx CA = 80% du bénéfice
   const isDu       = Math.max(isCalc, cotMinIS);
   const resNetIS   = beneficeIS - isDu;
   // IR sur rémunération du dirigeant
@@ -1217,7 +1225,7 @@ function calcConsol() {
 
   // IS
   const beneficeIS = Math.max(0, benefice - remun);
-  const isDu       = Math.max(beneficeIS * 0.20, benefice * 0.005);
+  const isDu       = Math.max(beneficeIS * 0.20, cotisationMinimaleIS(benefice));
 
   // RAS dividendes
   const rasDivTot = dividendes * 0.10;
@@ -1267,80 +1275,41 @@ function calcConsol() {
    MODULE CHARTE INVESTISSEMENT 2023
 ══════════════════════════════════════════════════════════════════ */
 function calcCharte() {
-  const invest   = parseFloat(document.getElementById('ch_invest').value) || 0;
-  const secteur  = document.getElementById('ch_secteur').value;
-  const region   = document.getElementById('ch_region').value;
-  const taille   = document.getElementById('ch_taille').value;
-  const emplois  = parseInt(document.getElementById('ch_emplois').value) || 0;
-  const zai      = document.getElementById('ch_zai').value === 'oui';
+  const val = id => document.getElementById(id).value;
+  const zai = val('ch_zai') === 'oui';
+  const r = SICharte.evaluer({
+    montant: val('ch_invest'), emplois: val('ch_emplois'), apport: val('ch_apport'), ca: val('ch_ca'),
+    tourisme: val('ch_secteur') === 'tourisme', territoire: val('ch_territoire'), prioritaire: val('ch_prioritaire')
+  });
+  const out = document.getElementById('charte_result');
 
-  // Structurant ? ≥ 20M MAD OU ≥ 50 emplois
-  const structurant = invest >= 20000000 || emplois >= 50;
-
-  // Prime de base : 10-15% selon montant
-  let primeBase = 0;
-  if(structurant) {
-    if(invest >= 500000000) primeBase = 15;
-    else if(invest >= 100000000) primeBase = 12;
-    else primeBase = 10;
-  }
-
-  // Prime territoriale
-  const primesTerrit = {
-    casablanca:0, rabat:0, tanger:5,
-    marrakech:5, fes:5, souss:10,
-    oriental:10, laayoune:15, dakhla:15,
-  };
-  const primeTerrit = structurant ? (primesTerrit[region] || 5) : 0;
-
-  // Prime sectorielle
-  const primesSectoMap = {
-    industrie:5, agro:5, tourisme:5, tech:5,
-    energie:5, sante:5, logistique:0, immobilier:0, autre:0,
-  };
-  const primeSectorielle = structurant ? (primesSectoMap[secteur] || 0) : 0;
-
-  // Prime PME
-  const primePME = (taille === 'pme' && structurant) ? 5 : 0;
-
-  // Cumul (plafond 30%)
-  const totalPct  = Math.min(primeBase + primeTerrit + primeSectorielle + primePME, 30);
-  const montantPrime = invest * (totalPct / 100);
-
-  // IS en ZAI
-  const isZAIExo = zai ? `Exonération IS 5 ans + taux réduit 20% (années 6-10)` : null;
-
-  if(!structurant) {
-    document.getElementById('charte_result').innerHTML = `
-      <div class="alert warn">⚠ Projet non éligible : investissement < 20M MAD ET emplois < 50. Le seuil structurant (Charte 2023) n'est pas atteint. Les primes de base ne s'appliquent pas.</div>
-      <div style="margin-top:12px;font-size:12px;color:var(--is-xfg)">
-        Seuils d'éligibilité :<br>
-        — Montant : ≥ 20 000 000 MAD <em>(actuel : ${fmt(invest)})</em><br>
-        — Emplois : ≥ 50 directs <em>(actuel : ${emplois})</em>
-      </div>
-    `;
+  if(!r.regime) {
+    out.innerHTML = `<div class="alert warn">⚠ Critères non remplis à ce stade. ${r.motifs.join(' ')}</div>`;
     return;
   }
 
-  document.getElementById('charte_result').innerHTML = `
-    <div class="prime-row"><span class="prime-lbl">Prime de base</span><span class="prime-val">${primeBase}%</span></div>
-    <div class="prime-row"><span class="prime-lbl">Prime territoriale (${region})</span><span class="prime-val ${primeTerrit===0?'zero':''}">${primeTerrit}%</span></div>
-    <div class="prime-row"><span class="prime-lbl">Prime sectorielle (${secteur})</span><span class="prime-val ${primeSectorielle===0?'zero':''}">${primeSectorielle}%</span></div>
-    <div class="prime-row"><span class="prime-lbl">Prime PME</span><span class="prime-val ${primePME===0?'zero':''}">${primePME}%</span></div>
+  const taux = ([a, b]) => a === b ? a + '%' : a + ' à ' + b + '%';
+  const ligne = (lbl, v) => `<div class="prime-row"><span class="prime-lbl">${lbl}</span><span class="prime-val ${v[1]===0?'zero':''}">${taux(v)}</span></div>`;
+  out.innerHTML = `
+    ${r.manques.map(m => `<div class="alert warn">⚠ ${m}</div>`).join('')}
+    <div class="prime-row"><span class="prime-lbl">Dispositif</span><span class="prime-val">${r.regime === 'tpme' ? 'TPME' : 'Principal'}</span></div>
+    ${ligne("Prime à l'emploi", r.primes.emploi)}
+    ${ligne('Prime territoriale', r.primes.territoire)}
+    ${ligne(r.regime === 'tpme' ? 'Activités prioritaires' : 'Prime sectorielle', r.primes.secteur)}
     <div style="height:1px;background:var(--bd-xbg);margin:4px 0"></div>
     <div class="prime-row" style="font-weight:700">
       <span class="prime-lbl">Cumul des primes</span>
-      <span style="font-family:var(--ft);font-size:22px;font-weight:800;color:var(--gold-xfg)">${totalPct}% <span style="font-size:12px;color:var(--sm-xfg)">/ 30% max</span></span>
+      <span style="font-family:var(--ft);font-size:22px;font-weight:800;color:var(--gold-xfg)">${taux([r.totalMin, r.totalMax])} <span style="font-size:12px;color:var(--sm-xfg)">/ 30% max</span></span>
     </div>
 
     <div class="r-hero" style="margin-top:14px">
-      <div class="r-label">Prime d'investissement estimée</div>
-      <div class="r-amount">${fmt(montantPrime)}</div>
-      <div class="r-sub">Sur investissement de ${fmt(invest)}</div>
+      <div class="r-label">Primes estimées</div>
+      <div class="r-amount">${r.montantMin === r.montantMax ? fmt(r.montantMin) : fmt(r.montantMin) + ' à ' + fmt(r.montantMax)}</div>
+      <div class="r-sub">Sur investissement de ${fmt(r.montant)}</div>
     </div>
 
-    ${isZAIExo ? `<div class="alert ok">✅ ZAI activée : ${isZAIExo}</div>` : ''}
-    <div class="alert info">ℹ Les primes sont versées après validation par la Commission des Investissements. Un cahier des charges est signé avec l'État (engagement sur emplois et montant investi).</div>
+    ${zai ? `<div class="alert ok">✅ ZAI activée : exonération IS 5 ans, puis taux de 20%</div>` : ''}
+    <div class="alert info">ℹ Estimation indicative. Les primes se calculent sur le montant primable retenu par l'administration et font l'objet d'une convention avec l'État (emplois et montant investi).</div>
   `;
 }
 

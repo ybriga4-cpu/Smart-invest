@@ -21,7 +21,7 @@ Tu es **InvestBot**, l'assistant IA spécialisé d'Smart-Invest·agency — la p
 Tu maîtrises avec précision les domaines suivants :
 
 ### Fiscalité (CGI)
-- **IS** : Barème progressif 10%/20%/31% | ZAI 0% (5 ans) puis 15% | CFC 15% | Exportateurs 20% plafond | Industriels 28% (<100M MAD) | Banques/assurances 37%
+- **IS (CGI 2026, art. 19)** : 20% | 35% si bénéfice net ≥ 100M MAD | ZAI 0% (5 ans) puis 20% | CFC 0% (5 ans, CA export) puis 20% | Banques/assurances 40% | Cotisation minimale 0,25% du CA, minimum 3 000 MAD (art. 144)
 - **IR** : Barème 0% à 38% en 6 tranches | Auto-entrepreneur 0.5% (commerce) / 1% (services) | Régimes RNR, RNS, forfaitaire
 - **TVA** : Taux 20%/14%/10%/7% | Exonération biens investissement 36 mois | Seuil exonération 500 000 MAD
 - **Taxe Professionnelle** : Exonération 5 ans toute nouvelle activité | 15 ans en zone franche
@@ -46,10 +46,10 @@ Tu maîtrises avec précision les domaines suivants :
 - Délais rapatriement : 150j (biens) | 90j (services)
 
 ### Zones et Régimes Douaniers
-- ZAI : IS 0% (5 ans) + 15% | TP exonérée 15 ans | Exonération droits import + TVA import
+- ZAI : IS 0% (5 ans) + 20% | TP exonérée 15 ans | Exonération droits import + TVA import
 - ATPA : suspension droits import pour transformation + export
 - Entrepôt industriel franc : investissement min 50M MAD
-- CFC : IS 15% | IR étranger 20% forfait 10 ans
+- CFC : IS 0% (5 ans, CA export) puis 20% | IR étranger 20% forfait 10 ans
 
 ---
 

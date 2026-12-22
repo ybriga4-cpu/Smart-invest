@@ -55,7 +55,7 @@ const SITE_PAGES = [
   { slug: 'lean_six_sigma_tools', path: '/lean_six_sigma_tools.html', minPlan: 'gratuit', title: 'Lean Six Sigma', description: 'Amélioration continue, qualité, DMAIC, outils Lean' },
   { slug: 'agent_ia_conseil', path: '/agent_ia_conseil.html', minPlan: 'premium', title: 'InvestPilot — agent IA conseil', description: 'Analyse complète d\'un projet par l\'agent IA, veille réglementaire, rédaction de business plan' },
   { slug: 'dashboard_projets', path: '/dashboard_projets.html', minPlan: 'premium', title: 'Mon projet d\'investissement', description: 'Suivre et gérer son propre projet, tableau de bord projet' },
-  { slug: 'parcours_communaute', path: '/parcours_communaute.html', minPlan: 'premium', title: 'Parcours investisseur', description: 'Parcours guidé et communauté d\'investisseurs' },
+  { slug: 'parcours_communaute', path: '/parcours_communaute.html', minPlan: 'premium', title: 'Parcours investisseur', description: '8 parcours sectoriels guidés, étape par étape' },
   { slug: 'mapping_portal', path: '/mapping_portal.html', minPlan: 'gratuit', title: 'Portail — tous les modules', description: 'Vue d\'ensemble de tous les outils de la plateforme' },
   { slug: 'abonnements', path: '/abonnements', minPlan: 'gratuit', title: 'Abonnements & tarifs', description: 'Prix, plans Pro et Premium, nombre de messages IA, essai, facturation' },
 ]
