@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GIS Foncier ZAI — Smart-Invest·agency</title>
+<meta name="description" content="GIS Foncier ZAI. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <style>
 :root{
   --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
@@ -129,8 +130,8 @@ select:focus{border-color:var(--gold-xbd)}
 
   <div class="page-hero">
     <div class="page-label">Disponibilité Foncière · Zones Industrielles</div>
-    <h1 class="page-title">GIS Foncier ZAI<br>Terrains disponibles en temps réel</h1>
-    <p class="page-sub">Explorez les disponibilités foncières dans les 18 Zones d'Accélération Industrielle marocaines. Prix au m², superficies libres, contacts promoteurs — données AMDIE 2025.</p>
+    <h1 class="page-title">GIS Foncier ZAI<br>Repères de prix et de surfaces</h1>
+    <p class="page-sub">Comparez les disponibilités foncières dans les 18 Zones d'Accélération Industrielle marocaines. Prix au m², superficies libres, contacts des gestionnaires. Données indicatives de 2025 : faites confirmer le prix et la disponibilité par le gestionnaire de la zone.</p>
   </div>
 
   <!-- STATS -->
@@ -470,8 +471,7 @@ renderRegionGrid();
 applyFilters();
 </script>
 <script src='lib/auth.js'></script>
-<script src='lib/notifications.js'></script>
-<script src='lib/analytics.js'></script>
 
+<script src="lib/site-shell.js" data-mode="outil"></script>
 </body>
 </html>

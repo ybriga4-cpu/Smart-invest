@@ -6,10 +6,10 @@
 // ── VARIABLES D'ENVIRONNEMENT (Vercel → Settings → Environment Variables) ──
 //   SMTP_HOST     ex. smtp.gmail.com          (ou smtp-relay.brevo.com)
 //   SMTP_PORT     ex. 465 (SSL) ou 587 (STARTTLS)
-//   SMTP_USER     compte expéditeur (ex. managersdumonde@gmail.com)
+//   SMTP_USER     compte expéditeur (ex. rigorislex@gmail.com)
 //   SMTP_PASS     mot de passe d'application (Gmail : « Mots de passe des
 //                 applications », validation en 2 étapes requise)
-//   CONTACT_TO    destinataire (par défaut : managersdumonde@gmail.com)
+//   CONTACT_TO    destinataire (par défaut : rigorislex@gmail.com)
 //   CONTACT_FROM  expéditeur affiché (par défaut : SMTP_USER)
 //
 // Le visiteur est mis en « Répondre à » : un simple « Répondre » dans la
@@ -20,7 +20,7 @@ const nodemailer = require('nodemailer')
 
 // Repli sur les variables déjà utilisées par /api/send-fiche (GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO) :
 // un seul jeu d'identifiants à maintenir sur Vercel.
-const CONTACT_TO = process.env.CONTACT_TO || process.env.MAIL_TO || 'managersdumonde@gmail.com'
+const CONTACT_TO = process.env.CONTACT_TO || process.env.MAIL_TO || 'rigorislex@gmail.com'
 const mailUser = () => process.env.SMTP_USER || process.env.GMAIL_USER
 const mailPass = () => process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD
 const MAX = { nom: 120, email: 160, telephone: 40, societe: 160, profil: 80, objet: 120, message: 5000 }
@@ -75,7 +75,8 @@ module.exports = async function handler(req, res) {
     secteur: clean(b.secteur, 80),
     montant: clean(b.montant, 60),
     diagnostic: b.diagnostic && typeof b.diagnostic === 'object' ? b.diagnostic : null,
-    source: b.source === 'diagnostic' ? 'diagnostic' : 'prestations',
+    source: b.source === 'diagnostic' ? 'diagnostic' : (clean(b.pack, 20) ? 'prestations' : 'contact'),
+    projet: clean(b.objet, 120),
   }
 
   const errors = []
@@ -92,7 +93,7 @@ module.exports = async function handler(req, res) {
   // Suivi : une demande de prestation est enregistrée AVANT l'envoi de l'e-mail, pour ne jamais perdre un contact
   // (si DATABASE_URL est absente ou si la base est indisponible, on continue avec l'e-mail seul).
   let reference = ''
-  if (demande.pack && process.env.DATABASE_URL) {
+  if ((demande.pack || b.suivi === true) && process.env.DATABASE_URL) {
     try {
       const { getPool } = require('./_lib/memory')
       const { insertDemande } = require('./_lib/demandes')
@@ -138,7 +139,7 @@ module.exports = async function handler(req, res) {
       from: `"Smart-Invest·agency — Contact" <${process.env.CONTACT_FROM || mailUser()}>`,
       to: CONTACT_TO,
       replyTo: `"${f.nom.replace(/"/g, '')}" <${f.email}>`,
-      subject: `[${reference ? 'Prestation ' + reference : 'Contact Smart-Invest'}] ${f.objet} — ${f.nom}`,
+      subject: `[${reference || 'Contact Smart-Invest'}] ${f.objet} — ${f.nom}`,
       text, html,
     })
     return res.status(200).json(reference ? { ok: true, reference } : { ok: true })

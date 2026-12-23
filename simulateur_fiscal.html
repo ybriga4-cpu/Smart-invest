@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulateur Fiscal Maroc — CGI · Smart-Invest·agency</title>
+<meta name="description" content="Simulateur Fiscal Maroc — CGI. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <style>
 :root {
   --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309; --gl:#B97309;--gl-xbg:#1D6A64;--gl-xfg:#B97309;--gl-xbd:#B97309; --gp:#3A3118;--gp-xbg:#3A3118;--gp-xfg:#FBF0D0;--gp-xbd:#DDB33C;
@@ -200,6 +201,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
+<style id="si-mobile">@media(max-width:760px){.cmp-item{flex-wrap:wrap}.cmp-item>div{min-width:0}}</style>
 </head>
 <body>
 
@@ -229,7 +231,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     <div class="sec-icon gold">🏢</div>
     <div>
       <div class="sec-title">Impôt sur les Sociétés (IS)</div>
-      <div class="sec-sub">CGI Art.19 · LF n°50-22/2023 — Taux 20% flat · Cotisation minimale 0,25%</div>
+      <div class="sec-sub">CGI Art.19 — Taux 20% · Cotisation minimale 0,25%</div>
     </div>
   </div>
 
@@ -325,7 +327,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     <div class="sec-icon blue">👤</div>
     <div>
       <div class="sec-title">Impôt sur le Revenu (IR)</div>
-      <div class="sec-sub">CGI Art.73 · LF n°60-24 2025 — Barème mis à jour · Seuil exo 40 000 MAD · Max 37%</div>
+      <div class="sec-sub">CGI Art.73 — Barème · Seuil exo 40 000 MAD · Max 37%</div>
     </div>
   </div>
 
@@ -386,7 +388,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
         <!-- Barème visuel -->
         <div style="margin-top:14px">
-          <div style="font-size:10px;color:var(--sm-xfg);font-family:var(--fm);margin-bottom:5px">BARÈME CGI ART.73 — LF n°60-24 (2025)</div>
+          <div style="font-size:10px;color:var(--sm-xfg);font-family:var(--fm);margin-bottom:5px">BARÈME CGI ART.73</div>
           <div id="ir_barem_visual"></div>
         </div>
         <div class="src" id="ir_src"></div>
@@ -749,7 +751,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <div style="margin-top:48px;padding:20px 0;border-top:1px solid var(--b3-xbd);text-align:center">
   <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);line-height:1.8">
     <strong style="color:var(--is-xfg)">Bases légales :</strong> CGI (LF n°50-25) · Art.19 IS · Art.73 IR · Art.88-125 TVA · Art.42bis AE · Charte Investissement Dahir n°1-22-74<br>
-    Barèmes IR mis à jour par LF n°60-24 pour 2025 · IS : taux 20% flat depuis LF n°50-22/2023 · Cotisation minimale : 0,25% CA, minimum 3 000 MAD (Art.144)<br>
+    IR : barème de l’article 73 · IS : taux 20% · Cotisation minimale : 0,25% CA, minimum 3 000 MAD (Art.144)<br>
     <span style="color:var(--er-xfg)">⚠ Simulation indicative — Non opposable à l'Administration fiscale — Consultez un expert-comptable agréé</span>
   </div>
 </div>
@@ -888,7 +890,7 @@ function calcIS() {
   }
 
   // Source
-  set('is_src', 'Source : CGI Art.19 (LF n°50-22/2023) · Art.144 Cotisation minimale');
+  set('is_src', 'Source : CGI Art.19 · Art.144 Cotisation minimale');
 
   // Comparateur multi-régimes
   const regimes = [
@@ -1047,7 +1049,7 @@ function calcIR() {
     }).join('')}</tbody>
   `;
 
-  set('ir_src','Source : CGI Art.73-I · LF n°60-24 pour 2025 — Barème mis à jour (seuil exo 40 000 MAD, max 37%)');
+  set('ir_src','Source : CGI Art.73-I — Barème (seuil exo 40 000 MAD, max 37%)');
   renderIRBarem(revenu, tauxMoyen);
 }
 
@@ -1379,5 +1381,6 @@ window.addEventListener('DOMContentLoaded', () => {
   calcAE();
 });
 </script>
+<script src="lib/site-shell.js" data-mode="outil"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zones Économiques : Benchmark Afrique &amp; Monde</title>
+<meta name="description" content="Zones Économiques : Benchmark Afrique &amp; Monde. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script>if(window.Chart&&Chart.defaults){Chart.defaults.color="#9DB0A8";Chart.defaults.borderColor="rgba(255,255,255,.08)";}</script>
@@ -264,6 +265,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 @media (prefers-reduced-motion:reduce){.carte-nouveau{animation:none}}
 </style>
 <link rel="stylesheet" href="theme-cobalt.css">
+<style id="si-mobile">@media(max-width:760px){.info-table{display:block;overflow-x:auto;max-width:100%}}</style>
 </head>
 <body>
 
@@ -283,6 +285,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <button class="nav-btn nb-bench" onclick="showSection('benchmark',this)">&#9654; Benchmark</button>
       </div>
       <div class="hdr-nav-row2">
+        <button class="nav-btn nb-bench" onclick="location.href='gis_foncier.html'">Foncier industriel</button>
         <button class="nav-btn nb-lex" onclick="showSection('lexique',this)">&#128214; Lexique</button>
         <button class="nav-btn nb-poles" onclick="showSection('ports',this)">Pôles Régionaux</button>
         <button class="nav-btn nb-tanger" onclick="showSection('tanger',this)">&#9875; Tanger Med &amp; TFZ</button>
@@ -306,7 +309,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     <div class="hero-meta">
       <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Art. 6 CGI</span>
       <span class="htag" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">Charte Invest. Loi 03-22</span>
-      <span class="htag" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">LF 2024 — Non-cumulativité</span>
+      <span class="htag" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">Non-cumulativité</span>
       <span class="htag" style="background:var(--bg2-xbg);border-color:var(--border-mid-xbd);color:var(--muted-xfg)">AMDIE · SOURCES OFFICIELLES</span>
     </div>
   </div>
@@ -320,7 +323,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 
   <div class="alert a-warn">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
-    <span><strong>LF 2024 — Non-cumulativité :</strong> Les avantages ZAI sont exclusifs de tout autre avantage fiscal (Art. 6-III CGI). RAS 5% sur rémunérations PM en ZAI. Consulter un fiscaliste avant toute implantation.</span>
+    <span><strong>Non-cumulativité :</strong> Les avantages ZAI sont exclusifs de tout autre avantage fiscal (Art. 6-III CGI). RAS 5% sur rémunérations PM en ZAI. Consulter un fiscaliste avant toute implantation.</span>
   </div>
 
   <div style="margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -372,7 +375,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
 
   <div class="law-ref">
-    <strong>Base légale :</strong> Art. 6 CGI (ZAI · 0%→20%) · Loi n°19-94 (ZF) · Art. 6 CGI CFC (0%→20%) · Art. 247 CGI (Provinces du Sud · IS 0% permanent) · Loi-cadre 03-22 Charte Investissement · LF 2024 (non-cumulativité · RAS 5%)
+    <strong>Base légale :</strong> Art. 6 CGI (ZAI · 0%→20%) · Loi n°19-94 (ZF) · Art. 6 CGI CFC (0%→20%) · Art. 247 CGI (Provinces du Sud · IS 0% permanent) · Loi-cadre 03-22 Charte Investissement · Art. 6-III CGI (non-cumulativité · RAS 5%)
   </div>
 </div>
 
@@ -399,7 +402,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
           <div class="flow-dot" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">1</div>
           <div class="flow-body">
             <div class="flow-title">Sélection de la zone & due diligence fiscale</div>
-            <div class="flow-desc">Comparer les régimes fiscaux (ZAI 0%→20%, ZF 0%→20%, CFC 0%→20%, Dakhla 0% permanent). Vérifier la non-cumulativité LF 2024 avant tout engagement. Consulter le simulateur de primes Charte 03-22.</div>
+            <div class="flow-desc">Comparer les régimes fiscaux (ZAI 0%→20%, ZF 0%→20%, CFC 0%→20%, Dakhla 0% permanent). Vérifier la non-cumulativité avant tout engagement. Consulter le simulateur de primes Charte 03-22.</div>
             <div class="flow-meta">Durée estimée : 1–4 semaines</div>
             <div class="flow-docs"><span class="flow-doc-tag">Business plan</span><span class="flow-doc-tag">Étude faisabilité</span><span class="flow-doc-tag">Simulation IS/primes</span></div>
           </div>
@@ -485,12 +488,12 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       </div>
 
       <div class="card">
-        <div class="card-title">Régime de change — IGOC 2024</div>
+        <div class="card-title">Régime de change — IGOC</div>
         <table class="info-table">
           <thead><tr><th>Opération</th><th>Régime</th></tr></thead>
           <tbody>
             <tr><td>Rapatriement bénéfices ZAI</td><td>Libre — après acquittement IS</td></tr>
-            <tr><td>Transferts ZF (TFZ)</td><td>Convertibles — libre (IGOC 2024)</td></tr>
+            <tr><td>Transferts ZF (TFZ)</td><td>Convertibles — libre (IGOC)</td></tr>
             <tr><td>CFC — transactions</td><td>Aucune restriction changes</td></tr>
             <tr><td>Investissement étranger direct</td><td>Déclaration Office des Changes</td></tr>
             <tr><td>Compte devises entreprise</td><td>Autorisé — banques agréées BAM</td></tr>
@@ -506,7 +509,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
 
   <div class="law-ref" style="margin-top:14px">
-    <strong>Textes de référence :</strong> Loi-cadre 03-22 (Charte Investissement) · Loi 22-24 (CRUI) · Art. 6 CGI (ZAI) · Loi 19-94 (ZF) · IGOC 2024 (Office des Changes) · Décret CRUI 2024 · Note circulaire DGI 2024 non-cumulativité
+    <strong>Textes de référence :</strong> Loi-cadre 03-22 (Charte Investissement) · Loi 22-24 (CRUI) · Art. 6 CGI (ZAI) · Loi 19-94 (ZF) · IGOC (Office des Changes) · Décret CRUI · Note circulaire DGI sur la non-cumulativité
   </div>
 </div>
 
@@ -642,7 +645,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <span class="pill pill-green">IS 0%→20%</span>
         <span class="pill pill-green">TP réduite 50%</span>
         <span class="pill pill-green">TVA imports exonérée</span>
-        <span class="pill pill-gold">Change libre IGOC 2024</span>
+        <span class="pill pill-gold">Change libre IGOC</span>
       </div>
       <table class="info-table">
         <tbody>
@@ -684,7 +687,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       </table>
       <div class="alert a-warn" style="margin-top:10px">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
-        <span><strong>Hub majeur :</strong> Prime territoriale = 0% (ZAT est un hub — art. Charte). LF 2024 non-cumulativité applicable. RAS 5% PM.</span>
+        <span><strong>Hub majeur :</strong> Prime territoriale = 0% (ZAT est un hub — art. Charte). Non-cumulativité applicable. RAS 5% PM.</span>
       </div>
     </div>
   </div>
@@ -750,7 +753,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       </table>
       <div class="alert a-warn" style="margin-top:10px">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
-        <span><strong>Non-cumulativité LF 2024 :</strong> Les primes Charte ne sont PAS cumulables avec les exonérations ZAI (IS 0%→20%). L'entreprise doit choisir son régime. Seul le régime ZAI de droit commun (avant exonération) est compatible avec la Charte.</span>
+        <span><strong>Non-cumulativité :</strong> Les primes Charte ne sont PAS cumulables avec les exonérations ZAI (IS 0%→20%). L'entreprise doit choisir son régime. Seul le régime ZAI de droit commun (avant exonération) est compatible avec la Charte.</span>
       </div>
     </div>
 
@@ -807,7 +810,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
 
   <div class="law-ref">
-    <strong>Sources :</strong> Loi-cadre 03-22 (Charte Investissement) · Loi 22-24 (CRUI) · Art. 6 CGI · Art. 247 CGI (Prov. Sud) · Loi 19-94 (ZF) · AMDIE 2024 · DGI Circulaire non-cumulativité LF 2024
+    <strong>Sources :</strong> Loi-cadre 03-22 (Charte Investissement) · Loi 22-24 (CRUI) · Art. 6 CGI · Art. 247 CGI (Prov. Sud) · Loi 19-94 (ZF) · AMDIE · Circulaire DGI sur la non-cumulativité
   </div>
 </div>
 
@@ -820,7 +823,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     <div class="hero-meta">
       <span class="htag" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">CGI — IS 0%→20%</span>
       <span class="htag" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">Charte 03-22 — max 30%</span>
-      <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Non-cumulativité LF 2024</span>
+      <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Non-cumulativité</span>
     </div>
   </div>
 
@@ -913,7 +916,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       <p style="font-size:12px;color:var(--muted-xfg);margin-bottom:4px">IS ZAI : 0% pendant les 5 premiers exercices, puis <strong>20%</strong>, le taux de droit commun.</p>
       <div class="chart-box"><canvas id="is-chart"></canvas></div>
       <div class="grid2" style="margin-top:14px;gap:10px">
-        <div style="border-left:3px solid var(--blue-xbd);padding-left:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue-xfg);text-transform:uppercase;margin-bottom:3px">Droit commun (cible)</div><div style="font-size:12px;color:var(--mid-xfg)">Convergence vers 20% pour entreprises industrielles (LF 2023–2026). Écart résiduel de 5 pts avec le régime ZAI.</div></div>
+        <div style="border-left:3px solid var(--blue-xbd);padding-left:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue-xfg);text-transform:uppercase;margin-bottom:3px">Droit commun (cible)</div><div style="font-size:12px;color:var(--mid-xfg)">Convergence vers 20% pour entreprises industrielles. Écart résiduel de 5 pts avec le régime ZAI.</div></div>
         <div style="border-left:3px solid var(--green-xbd);padding-left:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--green-xfg);text-transform:uppercase;margin-bottom:3px">Provinces du Sud (Dakhla)</div><div style="font-size:12px;color:var(--mid-xfg)">IS 0% permanent (Art. 247 CGI). Régime le plus favorable du Maroc — applicable à toute activité implantée à Dakhla ou Laâyoune.</div></div>
       </div>
     </div>
@@ -1136,7 +1139,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
 </div>
 
-<footer>Smart-Invest·agency — Zones Économiques Maroc · Charte 03-22 · CGI · AMDIE · Edition 2025</footer>
+<footer>Smart-Invest·agency — Zones Économiques Maroc · Charte 03-22 · CGI · AMDIE</footer>
 
 <script>
 // NAVIGATION
@@ -1256,7 +1259,7 @@ const CHECKS = {
   diligence:[
     {lbl:'Sélection zone cible : ZAI / ZF / CFC / Dakhla', who:'Investisseur'},
     {lbl:'Simulation IS comparé (ZAI 0%→20% vs ZF 0%→20% vs Dakhla 0%)', who:'Fiscaliste'},
-    {lbl:'Vérification non-cumulativité LF 2024 (Art. 6-III CGI)', who:'Fiscaliste'},
+    {lbl:'Vérification non-cumulativité (Art. 6-III CGI)', who:'Fiscaliste'},
     {lbl:'Estimation prime Charte 03-22 (base + territoriale + sectorielle)', who:'Investisseur'},
     {lbl:'Business plan & plan de financement 5 ans', who:'Investisseur'},
     {lbl:'Vérification seuil Charte : ≥50M MAD + ≥50 emplois CDI', who:'Investisseur'},
@@ -1614,14 +1617,14 @@ const LEX_DATA = [
   {cat:'fiscal',fr:'Impôt sur les Sociétés (IS)',en:'Corporate Income Tax (CIT)',ar:'الضريبة على الشركات',def:'Impôt annuel sur les bénéfices des sociétés. Taux standard : 20% (droit commun). ZAI : 0%→20%. ZF : 0%→20%. Dakhla : 0% permanent.'},
   {cat:'fiscal',fr:'IS 0% Provinces du Sud',en:'Zero CIT — Southern Provinces',ar:'ضريبة الشركات صفر بالمائة للأقاليم الجنوبية',def:'Exonération permanente d\'IS pour toute activité implantée dans les provinces du Sud (Dakhla, Laâyoune, Boujdour). Art. 247 CGI. Aucune durée limite.'},
   {cat:'fiscal',fr:'Exercice bénéficiaire',en:'Profitable Fiscal Year',ar:'السنة المالية المربحة',def:'Exercice comptable au cours duquel la société dégage un résultat positif. Le compteur des 5 ans IS 0% ZAI ne démarre que sur les exercices bénéficiaires réels.'},
-  {cat:'fiscal',fr:'Non-cumulativité (LF 2024)',en:'Non-Stacking Rule — Finance Act 2024',ar:'عدم التراكم الضريبي',def:'Art. 6-III CGI : les avantages ZAI sont exclusifs de tout autre avantage fiscal. La Charte 03-22 et les régimes ZAI ne peuvent pas se cumuler avec d\'autres exonérations.'},
+  {cat:'fiscal',fr:'Non-cumulativité',en:'Non-Stacking Rule',ar:'عدم التراكم الضريبي',def:'Art. 6-III CGI : les avantages ZAI sont exclusifs de tout autre avantage fiscal. La Charte 03-22 et les régimes ZAI ne peuvent pas se cumuler avec d\'autres exonérations.'},
   {cat:'fiscal',fr:'Taxe Professionnelle (TP)',en:'Professional Tax / Business License Tax',ar:'الضريبة المهنية',def:'Taxe locale annuelle sur la valeur locative professionnelle. En ZAI : exonérée 15 ans. Hors zone : taux variable selon commune (10–12% VL).'},
   {cat:'fiscal',fr:'TVA suspendue (ZAI)',en:'Suspended VAT (ZAI)',ar:'توقيف الضريبة على القيمة المضافة',def:'En ZAI, la TVA sur les imports de matériels et équipements est totalement exonérée. Pour les opérations locales, le mécanisme de suspension s\'applique selon les secteurs.'},
-  {cat:'fiscal',fr:'Retenue à la source (RAS)',en:'Withholding Tax (WHT)',ar:'الاقتطاع في المنبع',def:'Prélèvement à la source sur certains paiements. LF 2024 : RAS 5% sur les rémunérations versées aux personnes morales en ZAI (nouveauté — à surveiller).'},
+  {cat:'fiscal',fr:'Retenue à la source (RAS)',en:'Withholding Tax (WHT)',ar:'الاقتطاع في المنبع',def:'Prélèvement à la source sur certains paiements. RAS 5% sur les rémunérations versées aux personnes morales en ZAI (nouveauté — à surveiller).'},
   {cat:'fiscal',fr:'Droits d\'enregistrement (DE)',en:'Registration Duties',ar:'رسوم التسجيل',def:'Droits perçus sur les actes notariés, cessions de parts, baux commerciaux. En ZAI : exonérés sur actes de constitution et premières acquisitions foncières.'},
-  {cat:'fiscal',fr:'Régime ZF — IS 0%→20%',en:'Free Zone Regime — 15% CIT',ar:'نظام المنطقة الحرة — 15%',def:'Zones Franches (TFZ, ZFAC) : IS 0%→20%, distinct du régime ZAI 0%→20%. TP réduite 50%. Régime loi n°19-94, non soumis à LF 2024 non-cumulativité.'},
+  {cat:'fiscal',fr:'Régime ZF — IS 0%→20%',en:'Free Zone Regime — 0% then 20% CIT',ar:'نظام المنطقة الحرة — 0% ثم 20%',def:'Zones Franches (TFZ, ZFAC) : IS 0%→20%, distinct du régime ZAI 0%→20%. TP réduite 50%. Régime loi n°19-94, non soumis à la non-cumulativité.'},
   {cat:'fiscal',fr:'Régime CFC — IS 0%→20%',en:'CFC Regime — 0% to 20% CIT',ar:'نظام مركز الدار البيضاء للمال — 0% ثم 20%',def:'Casablanca Finance City : IS 0% les 5 premières années bénéficiaires, puis 20% (non 15%). Distinct du régime ZAI. Statut CFC exclusif — vocation africaine obligatoire.'},
-  {cat:'fiscal',fr:'Convergence IS 20% (droit commun)',en:'CIT convergence to 20%',ar:'تقارب الضريبة نحو 20%',def:'Depuis LF 2023, l\'IS droit commun converge vers 20% pour les entreprises industrielles (LF 2023–2026). Préalablement à taux multiples (17.5%, 20%, 35%).'},
+  {cat:'fiscal',fr:'Convergence IS 20% (droit commun)',en:'CIT convergence to 20%',ar:'تقارب الضريبة نحو 20%',def:'L\'IS droit commun converge vers 20% pour les entreprises industrielles. Préalablement à taux multiples (17.5%, 20%, 35%).'},
   {cat:'fiscal',fr:'Base imposable IS',en:'CIT Tax Base',ar:'الوعاء الضريبي للضريبة على الشركات',def:'Résultat net comptable, corrigé par les réintégrations fiscales et déductions autorisées. Amortissements dégressifs autorisés pour équipements industriels.'},
   {cat:'fiscal',fr:'Report déficitaire',en:'Tax Loss Carryforward',ar:'ترحيل العجز الضريبي',def:'Les déficits fiscaux sont reportables sur les exercices suivants (4 ans en droit commun). En ZAI pendant la période 0% : les pertes s\'imputent sur exercices IS 15%.'},
   {cat:'fiscal',fr:'Acomptes provisionnels IS',en:'Advance CIT Installments',ar:'الأقساط الاحتياطية لضريبة الشركات',def:'4 versements trimestriels (31 mars, 30 juin, 30 sept., 31 déc.) chacun égal à 25% de l\'IS de l\'exercice précédent. Exonérés durant la période IS 0% ZAI.'},
@@ -1701,18 +1704,18 @@ const LEX_DATA = [
   {cat:'juridique',fr:'Code des Investissements',en:'Investment Code',ar:'قانون الاستثمار',def:'Textes régissant les droits et obligations des investisseurs. La Charte 03-22 est la principale loi-cadre actuelle, remplaçant progressivement les codes sectoriels antérieurs.'},
   {cat:'juridique',fr:'DGI (Direction Générale des Impôts)',en:'DGI — General Tax Directorate',ar:'المديرية العامة للضرائب',def:'Administration fiscale marocaine. Gestion IS, IR, TVA. Publie les circulaires d\'application du CGI. Interface principale pour les entreprises en ZAI sur questions d\'exonération.'},
   {cat:'juridique',fr:'ADII (Administration des Douanes)',en:'ADII — Customs Administration',ar:'إدارة الجمارك والضرائب غير المباشرة',def:'Administration douanière marocaine. Gère BADR, PortNet, OEA, les bureaux et postes de douane (Arrêté 459-24 — 27 bureaux, 72 postes).'},
-  {cat:'juridique',fr:'Office des Changes (OC)',en:'Foreign Exchange Office',ar:'مكتب الصرف',def:'Contrôle les flux de devises entrant/sortant du Maroc. IGOC 2024 : liberté totale pour ZAI et ZF. Résidents marocains : autorisation requise au-delà des seuils.'},
+  {cat:'juridique',fr:'Office des Changes (OC)',en:'Foreign Exchange Office',ar:'مكتب الصرف',def:'Contrôle les flux de devises entrant/sortant du Maroc. IGOC : liberté totale pour ZAI et ZF. Résidents marocains : autorisation requise au-delà des seuils.'},
   {cat:'juridique',fr:'IGOC (Instruction Générale des Opérations de Change)',en:'Foreign Exchange General Instruction',ar:'التعليمات العامة لعمليات الصرف',def:'Document de référence Office des Changes 2024. Libéralise les flux pour ZAI, ZF, CFC. Autorise comptes devises pour entreprises industrielles exportatrices.'},
   {cat:'juridique',fr:'CNSS (Cotisations sociales)',en:'CNSS — Social Security',ar:'الصندوق الوطني للضمان الاجتماعي',def:'Cotisations employeur (21.09%) + salarié (4.48%) basées sur salaire brut. Inscription obligatoire dès premier salarié. Prestations : maladie, maternité, retraite.'},
   {cat:'juridique',fr:'Arbitrage (CCJA / CIRDI)',en:'International Arbitration',ar:'التحكيم الدولي',def:'Mécanisme de règlement des litiges commerciaux internationaux. Le Maroc reconnaît les sentences CIRDI (ICSID). Les conventions d\'investissement incluent généralement clauses arbitrales.'},
   {cat:'juridique',fr:'OMPIC (Office PI)',en:'OMPIC — Intellectual Property',ar:'المكتب المغربي للملكية الصناعية',def:'Office Marocain de la Propriété Industrielle et Commerciale. Enregistrement marques, brevets, modèles. Accessible en ligne. Lié au CRI pour constitution de sociétés.'},
-  {cat:'juridique',fr:'Charte sociale (Moudawwana)',en:'Labor Code',ar:'مدونة الشغل',def:'Code du travail marocain (Loi n°65-99). Régule : contrats CDI/CDD, SMIG (3 111 MAD/mois 2025), congés, licenciement. Amendements en cours (réforme 2024–2025).'},
+  {cat:'juridique',fr:'Charte sociale (Moudawwana)',en:'Labor Code',ar:'مدونة الشغل',def:'Code du travail marocain (Loi n°65-99). Régule : contrats CDI/CDD, SMIG (3 423 MAD/mois), congés, licenciement. Amendements en cours (réforme 2024–2025).'},
   {cat:'juridique',fr:'Loi 22-24 (CRI réformés)',en:'Law 22-24 — Reformed CRI',ar:'قانون 22-24 — المراكز الجهوية المُصلحة',def:'Réforme complète des CRI adoptée en 2024. Introduit la CRUI (Commission Régionale Unifiée), délai cible 30 jours, et renforce le guichet unique avec pouvoirs renforcés.'},
   {cat:'juridique',fr:'ICE (Identifiant Commun de l\'Entreprise)',en:'ICE — Common Business Identifier',ar:'المعرف المشترك للمقاولة',def:'Numéro unique à 15 chiffres identifiant chaque entreprise marocaine. Obligatoire sur toutes les factures depuis 2021. Généré lors de l\'inscription au CRI.'},
   // FINANCE & CHANGE (10)
   {cat:'finance',fr:'Financement de projet (Project Finance)',en:'Project Finance',ar:'تمويل المشاريع',def:'Structure de financement basée sur les flux de trésorerie du projet (sans recours ou avec recours limité aux actionnaires). Utilisé pour grands projets énergétiques et ZAI.'},
   {cat:'finance',fr:'Garantie souveraine',en:'Sovereign Guarantee',ar:'الضمان السيادي',def:'Garantie accordée par l\'État marocain pour sécuriser les prêts internationaux ou les obligations émises pour financer des projets d\'infrastructure publique.'},
-  {cat:'finance',fr:'Compte en devises (ZAI)',en:'Foreign Currency Account (ZAI)',ar:'حساب بالعملة الأجنبية',def:'Autorisé pour entreprises ZAI et ZF selon IGOC 2024. Permet de recevoir, conserver et transférer des devises convertibles sans passer par le MAD.'},
+  {cat:'finance',fr:'Compte en devises (ZAI)',en:'Foreign Currency Account (ZAI)',ar:'حساب بالعملة الأجنبية',def:'Autorisé pour entreprises ZAI et ZF selon IGOC. Permet de recevoir, conserver et transférer des devises convertibles sans passer par le MAD.'},
   {cat:'finance',fr:'Rapatriement des bénéfices',en:'Profit Repatriation',ar:'تحويل الأرباح',def:'ZAI/ZF/CFC : libre transfert des bénéfices après acquittement des obligations fiscales. Droit commun : déclaration Office des Changes requise, mais libre en pratique.'},
   {cat:'finance',fr:'Banque Al-Maghrib (BAM)',en:'Bank Al-Maghrib (Central Bank)',ar:'بنك المغرب',def:'Banque centrale du Royaume. Régulateur bancaire, politique monétaire. Taux directeur : actualisé trimestriellement. Autorise les banques agréées à opérer en devises.'},
   {cat:'finance',fr:'Dirham marocain (MAD)',en:'Moroccan Dirham (MAD)',ar:'الدرهم المغربي',def:'Monnaie nationale, non librement convertible pour résidents. Convertible pour non-résidents et opérations commerciales. Ancré à un panier EUR/USD (60%/40%).'},
@@ -1788,5 +1791,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderLex();
 });
 </script>
+<script src="lib/site-shell.js" data-mode="outil"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulateur des Coûts d'Installation — Smart-Invest·agency</title>
+<meta name="description" content="Simulateur des Coûts d'Installation. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <style>
 :root{
   --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
@@ -137,16 +138,17 @@ table.bench .b-maroc .b-country{color:var(--gold-xfg)}
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
+<style id="si-mobile">@media(max-width:760px){.header,.hdr{flex-wrap:wrap}.data-tag{display:none}}</style>
 </head>
 <body>
 
 <header class="header">
   <div class="header-left">
-    <a href="landing.html" class="back-btn">← Retour</a>
+    <a href="outils.html" class="back-btn">← Retour</a>
     <div class="logo">Smart-<span>Invest</span>·agency</div>
     <div class="module-badge">Module 06 · Simulateur Coûts</div>
   </div>
-  <div class="data-tag">SMIG 2026 · CNSS 2024 · Lydec/Redal/TFZ · ILO/WB 2025</div>
+  <div class="data-tag">SMIG · CNSS · Lydec/Redal/TFZ · ILO/WB 2025</div>
 </header>
 
 <div class="page">
@@ -198,7 +200,7 @@ table.bench .b-maroc .b-country{color:var(--gold-xfg)}
               <input type="range" id="nb-emp" min="1" max="500" value="20" oninput="syncSlider('nb-emp','nb-emp-v',v=>v+' employés');calc()">
               <span class="sv" id="nb-emp-v">20 employés</span>
             </div>
-            <div class="source-note">SMIG industrie/commerce : <strong>17,92 MAD/h</strong> (191,33h/mois = 3 429 MAD/mois) · Décret n°2.25.983 · janv. 2026</div>
+            <div class="source-note">SMIG industrie/commerce : <strong>17,92 MAD/h</strong> (191 h/mois = 3 423 MAD/mois) · Décret n°2.25.983</div>
           </div>
           <div class="field">
             <label>Salaire brut mensuel moyen par employé (MAD)</label>
@@ -268,8 +270,8 @@ table.bench .b-maroc .b-country{color:var(--gold-xfg)}
           <div class="pie-label-row" id="pie-legend"></div>
         </div>
         <div style="margin-top:16px">
-          <span class="src">SMIG Décret 2.25.983 · 2026</span>
-          <span class="src">CNSS 2024</span>
+          <span class="src">SMIG Décret 2.25.983</span>
+          <span class="src">CNSS</span>
           <span class="src">Lydec/Redal/TFZ</span>
           <span class="src">ANRT 2024</span>
         </div>
@@ -299,7 +301,7 @@ table.bench .b-maroc .b-country{color:var(--gold-xfg)}
     <div class="stats-bar" id="stats-bar"></div>
 
     <div class="card">
-      <div class="card-title">Maroc vs 19 destinations mondiales <span class="badge">Données 2024–2026</span></div>
+      <div class="card-title">Maroc vs 19 destinations mondiales <span class="badge">Indicatif</span></div>
 
       <!-- Contrôles -->
       <div class="bench-controls">
@@ -354,7 +356,7 @@ table.bench .b-maroc .b-country{color:var(--gold-xfg)}
 
       <div class="note-data">
         <strong>Sources :</strong> ILO (OIT) · World Bank B-READY / Doing Business 2020 · KPMG Tax Summaries 2024 · GlobalPetrolPrices.com (jan. 2025) · ISSA Contribution Rates 2024 · SMIG Maroc : Décret n°2.25.983 (janv. 2026) · Upsilon Consulting · Tax Foundation 2024<br>
-        <strong>Maroc :</strong> SMIG 17,92 MAD/h · 3 429 MAD/mois brut · IS progressif 10% / 20% / 35% (CGI) · ZAI : IS 0% sur 5 ans · CFC : taux réduit permanent · CNSS patronal 21,09% + AMO 2,26% + Formation 1,6% + autres = 27,83% total<br>
+        <strong>Maroc :</strong> SMIG 17,92 MAD/h · 3 423 MAD/mois brut · IS 20% (35% à partir de 100 M MAD de bénéfice) · ZAI et CFC : IS 0% pendant 5 ans, puis 20% · CNSS patronal 21,09% + AMO 2,26% + Formation 1,6% + autres = 27,83% total<br>
         ⚠ Données indicatives à des fins de comparaison. Les taux effectifs peuvent varier selon secteur, statut, accords bilatéraux et conventions collectives. Actualisation annuelle recommandée.
       </div>
     </div>
@@ -416,7 +418,7 @@ function calc() {
   const t = TARIFS[ville];
 
   // SMIG 2026 — Décret n°2.25.983
-  const smig = secteur === 'agri' ? 97.44*26 : 17.92*191.33;
+  const smig = secteur === 'agri' ? 97.44*26 : 17.92*191;
   const salaire_effectif = Math.max(salaire, smig);
 
   const masse_sal      = nbEmp * salaire_effectif;
@@ -441,7 +443,7 @@ function calc() {
 
   document.getElementById('result-rows').innerHTML = `
     <div class="result-row hl"><span class="rl">Masse salariale brute</span><span class="rv">${fmt(masse_sal)}</span></div>
-    <div class="result-row"><span class="rl">→ dont SMIG plancher/employé (2026)</span><span class="rv">${fmt(smig)}</span></div>
+    <div class="result-row"><span class="rl">→ dont SMIG plancher/employé</span><span class="rv">${fmt(smig)}</span></div>
     <div class="result-row"><span class="rl">Charges patronales totales (27,83%)</span><span class="rv">${fmt(charges_tot)}</span></div>
     <div class="result-row hl"><span class="rl">Coût total employeur</span><span class="rv">${fmt(cout_employeur)}</span></div>
     <div style="height:1px;background:rgba(255,255,255,0.06);margin:8px 0"></div>
@@ -733,7 +735,7 @@ function renderBenchStats() {
 
   document.getElementById('stats-bar').innerHTML = `
     <div class="stat-card">
-      <div class="stat-label">SMIG Maroc 2026</div>
+      <div class="stat-label">SMIG Maroc</div>
       <div class="stat-val">$350</div>
       <div class="stat-sub">${cheaperSMIG}/19 pays moins chers</div>
     </div>
@@ -820,7 +822,7 @@ function renderBench() {
           <div class="bar-bg"><div class="bar-fill" style="width:${smigBar}%;background:${smigColor}"></div></div>
           <span class="bar-val">${r.smig} $</span>
         </div>
-        ${isMaroc?'<div style="font-size:10px;color:var(--smoke-xfg);margin-top:2px">≈ 3 429 MAD/mois</div>':deltaTag(r.smig, marocData.smig, '', true)}
+        ${isMaroc?'<div style="font-size:10px;color:var(--smoke-xfg);margin-top:2px">≈ 3 423 MAD/mois</div>':deltaTag(r.smig, marocData.smig, '', true)}
       </td>
       <td>
         <div class="bar-mini">
@@ -859,5 +861,6 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 </script>
-</body>
+<<script src="lib/site-shell.js" data-mode="outil"></script>
+/body>
 </html>

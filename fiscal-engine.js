@@ -177,7 +177,7 @@
       cat: 'IS', freq: 'Annuel', impact: 3,
       profiles: ['pme','transit','invest'],
       due: { month: 2, day: 31 },
-      desc: 'Déclaration du résultat fiscal et paiement du solde IS dans les 3 mois suivant la clôture. Exercice civil → 31 mars. Téléprocédure SIMPL-IS obligatoire. Taux 2026 : 20% (≤100M MAD) ou 35% (≥100M MAD).',
+      desc: 'Déclaration du résultat fiscal et paiement du solde IS dans les 3 mois suivant la clôture. Exercice civil → 31 mars. Téléprocédure SIMPL-IS obligatoire. Taux : 20%, ou 35% à partir de 100 M MAD de bénéfice.',
       ref: 'Art. 20 CGI',
       penCode: 'retardPaiement + defautDeclaration',
     },
@@ -197,7 +197,7 @@
       cat: 'IR', freq: 'Annuel', impact: 2,
       profiles: ['pme','ae'],
       due: { month: 3, day: 1 },
-      desc: 'Déclaration annuelle IR (revenus professionnels, fonciers, capitaux mobiliers). SIMPL-IR. Seuil exonération 2026 : 40 000 MAD (relevé LF 2025). Taux max : 37%.',
+      desc: 'Déclaration annuelle IR (revenus professionnels, fonciers, capitaux mobiliers). SIMPL-IR. Seuil d\'exonération : 40 000 MAD. Taux max : 37%.',
       ref: 'Art. 82 CGI',
       penCode: 'retardPaiement + defautDeclaration',
     },
@@ -217,7 +217,7 @@
       cat: 'TVA', freq: 'Mensuel', impact: 3,
       profiles: ['pme','transit','invest'],
       due: { month: 4, day: 31 },
-      desc: 'Télédéclaration + télépaiement TVA du mois d\'avril avant le 31 mai. Régime mensuel — SIMPL-TVA. Taux 2026 : 20% (normal) et 10% (réduit). Taux 14% et 7% ABROGÉS.',
+      desc: 'Déclaration et paiement de la TVA du mois précédent, sur SIMPL-TVA. Taux : 20% (normal) et 10% (réduit).',
       ref: 'Art. 110 CGI',
       penCode: 'retardPaiement',
     },
@@ -227,7 +227,7 @@
       cat: 'IR', freq: 'Mensuel', impact: 2,
       profiles: ['pme','transit','invest'],
       due: { month: 4, day: 31 },
-      desc: 'Versement RAS IR sur salaires, rentes viagères, honoraires et dividendes versés en avril. SIMPL-IR.',
+      desc: 'Versement RAS IR sur salaires, rentes viagères, honoraires et dividendes versés le mois précédent. SIMPL-IR.',
       ref: 'Art. 174 CGI',
       penCode: 'retardPaiement',
     },
@@ -237,7 +237,7 @@
       cat: 'TVA', freq: 'Mensuel', impact: 1,
       profiles: ['pme','invest'],
       due: { month: 4, day: 31 },
-      desc: 'Déclaration TVA autoliquidée sur achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction. Régime optionnel LF 2024.',
+      desc: 'Déclaration TVA autoliquidée sur achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction.',
       ref: 'Art. 125 quinquies CGI',  // [C6] corrigé (était Art. 88 CGI — territorialité)
       penCode: 'retardPaiement',
     },
@@ -262,12 +262,22 @@
       penCode: 'retardPaiement',
     },
     {
+      id: 20, code: 'IS-AP1',
+      name: 'Acompte IS — 1er versement',
+      cat: 'IS', freq: 'Trimestriel', impact: 3,
+      profiles: ['pme','transit','invest'],
+      due: { month: 2, day: 31 },
+      desc: '1er acompte IS (25% IS exercice de référence). Calculé au taux de 20% ou 35%. Télépaiement SIMPL-IS.',
+      ref: 'Art. 170-I CGI',
+      penCode: 'acomptes',
+    },
+    {
       id: 10, code: 'IS-AP2',
       name: 'Acompte IS — 2ème versement',
       cat: 'IS', freq: 'Trimestriel', impact: 3,
       profiles: ['pme','transit','invest'],
       due: { month: 5, day: 30 },
-      desc: '2ème acompte IS (25% IS exercice de référence). Calculé sur taux 2026 définitifs (20% ou 35%). Télépaiement SIMPL-IS.',
+      desc: '2ème acompte IS (25% IS exercice de référence). Calculé au taux de 20% ou 35%. Télépaiement SIMPL-IS.',
       ref: 'Art. 170-I CGI',
       penCode: 'acomptes',
     },
@@ -287,7 +297,7 @@
       cat: 'TVA', freq: 'Trimestriel', impact: 3,
       profiles: ['pme','ae'],
       due: { month: 6, day: 31 },
-      desc: 'Déclaration et paiement TVA du 2ème trimestre avant fin juillet. Régime trimestriel.',
+      desc: 'Déclaration et paiement de la TVA du trimestre écoulé. Régime trimestriel.',
       ref: 'Art. 110 CGI',
       penCode: 'retardPaiement',
     },
@@ -303,7 +313,7 @@
     },
     {
       id: 14, code: 'TP',
-      name: 'Taxe professionnelle 2026',
+      name: 'Taxe professionnelle',
       cat: 'TP', freq: 'Annuel', impact: 1,
       profiles: ['pme','transit','ae'],
       due: { month: 9, day: 31 },
@@ -337,7 +347,7 @@
       cat: 'CSS', freq: 'Annuel', impact: 2,
       profiles: ['pme','invest'],
       due: { month: 2, day: 31 },
-      desc: 'Contribution Sociale de Solidarité. Seuil d\'entrée : 1M MAD (Art. 267). Taux max 5% (≥40M MAD). Prorogée jusqu\'en 2028 (LF 2026). Non déductible de l\'IS.',
+      desc: 'Contribution Sociale de Solidarité. Seuil d\'entrée : 1M MAD (Art. 267). Taux max 5% (≥40M MAD). Prorogée jusqu\'en 2028. Non déductible de l\'IS.',
       ref: 'Art. 267-273 CGI',
       penCode: 'retardPaiement',
     },
@@ -357,7 +367,7 @@
       cat: 'IR', freq: 'Ponctuel', impact: 2,
       profiles: ['pme','invest'],
       due: null,
-      desc: 'RAS sur dividendes : 10% en 2026 (taux cible définitif — 4ème et dernier palier 2023-2026). Applicable dès le paiement des dividendes.',  // [C8] corrigé
+      desc: 'RAS sur dividendes : 10%. Applicable dès le paiement des dividendes.',  // [C8] corrigé
       ref: 'Art. 158 CGI · Art. 19 LF 2026',
       penCode: 'retardPaiement',
     },
@@ -1018,12 +1028,29 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
     return MAP[penCode] || 'Voir Art. 208 CGI';
   }
 
+  const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+
+  /** Prochaine date de chaque obligation à partir de « today » : fin du mois pour
+   *  les obligations mensuelles, année suivante quand la date annuelle est passée. */
   function hydaterEcheances(annee, today) {
-    return ECHEANCES_DATA.map(function(e) {
-      const due    = resoudreDateEcheance(e.due, annee);
-      const j      = joursRestants(due, today);
-      const urgence = niveauUrgence(j);
-      return Object.assign({}, e, { dueDate: due, joursRestants: j, urgence, penaliteLabel: labelPenalite(e.penCode), annee });
+    const jour = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const moisPrec = MOIS[(jour.getMonth() + 11) % 12];
+    return ECHEANCES_DATA.filter(function(e) { return e.code !== 'TVA-M05'; }).map(function(e) {
+      let due = null, nom = e.name;
+      if (e.due && e.freq === 'Mensuel') {
+        due = new Date(jour.getFullYear(), jour.getMonth() + 1, 0);
+        nom = nom.replace(/avril/, moisPrec);
+      } else if (e.code === 'TVA-T2') {
+        // Déclaration trimestrielle : fin du mois qui suit le trimestre (janvier, avril, juillet, octobre)
+        const q = Math.ceil(jour.getMonth() / 3) * 3;
+        due = new Date(jour.getFullYear(), q + 1, 0);
+        nom = 'TVA trimestrielle — ' + ['4e', '1er', '2e', '3e'][(q / 3) % 4] + ' trimestre';
+      } else if (e.due) {
+        due = resoudreDateEcheance(e.due, jour.getFullYear());
+        if (due < jour) due = resoudreDateEcheance(e.due, jour.getFullYear() + 1);
+      }
+      const j = joursRestants(due, jour);
+      return Object.assign({}, e, { name: nom, dueDate: due, joursRestants: j, urgence: niveauUrgence(j), penaliteLabel: labelPenalite(e.penCode), annee: jour.getFullYear() });
     });
   }
 

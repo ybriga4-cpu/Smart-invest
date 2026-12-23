@@ -21,7 +21,7 @@ const base = { nom: 'Test Recette', email: 'a@b.co', objet: 'Demande de prestati
   r = rs(); await handler(mk(base, '3.3.3.3'), r);
   assert.strictEqual(r.code, 200); assert.strictEqual(r.out.reference, 'SI-' + new Date().getUTCFullYear() + '-00012');
   assert.strictEqual(sent.length, 1); assert.strictEqual(sent[0].o.auth.user, 'equipe@gmail.com'); assert.strictEqual(sent[0].m.to, 'dest@x.ma');
-  assert.ok(/Prestation SI-/.test(sent[0].m.subject)); assert.ok(/42\/100/.test(sent[0].m.text)); assert.ok(/Pack : faisabilite/.test(sent[0].m.text));
+  assert.ok(/\[SI-/.test(sent[0].m.subject)); assert.ok(/42\/100/.test(sent[0].m.text)); assert.ok(/Pack : faisabilite/.test(sent[0].m.text));
   const ins = inserts.find(i => /insert into/.test(i.sql)); assert.strictEqual(ins.p[1], 'diagnostic'); assert.strictEqual(ins.p[2], 'faisabilite');
   // 3) contact simple (sans pack) : pas d'enregistrement, réponse inchangée {ok:true}
   inserts.length = 0; r = rs(); await handler(mk({ ...base, pack: '', diagnostic: null }, '4.4.4.4'), r);
