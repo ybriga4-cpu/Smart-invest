@@ -23,7 +23,7 @@ const SITE_PAGES = [
   { slug: 'eligibilite', path: '/eligibilite.html', minPlan: 'gratuit', title: 'Test d\'éligibilité', description: 'Primes de l\'État, aides, subventions, Charte de l\'investissement, éligibilité d\'un projet, Damane Intelak, MDM Invest' },
   { slug: 'primes-tpme', path: '/primes-tpme.html', minPlan: 'gratuit', title: 'Primes du projet', description: 'Conditions, taux, provinces, dossier et versement des primes TPME, décret 2-25-342' },
   { slug: 'prestations', path: '/prestations.html', minPlan: 'gratuit', title: 'Prestations et packs', description: 'Packs Décider, Déposer et Tenir, devis, étude de faisabilité, business plan, dossier bancaire, dossier CRI, accompagnement' },
-  { slug: 'suivi_engagements', path: '/suivi_engagements.html', minPlan: 'gratuit', title: 'Suivi des engagements', description: 'Suivre les emplois et dépenses promis dans une convention d\'investissement' },
+  { slug: 'suivi_engagements', path: '/suivi_engagements.html', minPlan: 'gratuit', title: 'Suivi des engagements du projet', description: 'Suivre les emplois et dépenses promis dans une convention d\'investissement' },
   { slug: 'secteur-agroalimentaire', path: '/secteur-agroalimentaire.html', minPlan: 'gratuit', title: 'Dossier agroalimentaire', description: 'Investir dans l\'agroalimentaire, transformation, conditionnement, ONSSA' },
   { slug: 'secteur-tourisme', path: '/secteur-tourisme.html', minPlan: 'gratuit', title: 'Dossier tourisme', description: 'Investir dans un hôtel, une maison d\'hôtes, un restaurant' },
   { slug: 'secteur-industrie', path: '/secteur-industrie.html', minPlan: 'gratuit', title: 'Dossier industrie', description: 'Investir dans une usine, un atelier, une ligne de production' },
