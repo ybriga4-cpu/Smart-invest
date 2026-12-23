@@ -27,7 +27,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
 #hero,#features,#profils,#zones,#etudes-marche,#investScanner{scroll-margin-top:110px}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:96px;line-height:1.55}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:0;line-height:1.55}
 a{text-decoration:none;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--accent);color:var(--on-accent)}
@@ -44,7 +44,7 @@ a{text-decoration:none;color:inherit}
 .ticker-item .tag{border:1px solid var(--tick-text);color:var(--tick-strong);padding:0 6px;border-radius:4px;font-size:10px;letter-spacing:.08em;opacity:.85}
 
 /* HEADER */
-.header{position:fixed;top:32px;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 40px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.header{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 40px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
 .logo{font:700 20px var(--font-title);letter-spacing:-.03em;display:flex;align-items:center;color:var(--text);white-space:nowrap}
 .logo-ia{color:var(--accent)}
 .logo-dot{color:var(--muted);font-size:20px;margin:0 2px}
@@ -111,9 +111,9 @@ a{text-decoration:none;color:inherit}
   --ink-m:var(--text);--ink-s:var(--muted);--white:var(--surface);
   --suc:var(--c-free);--acc:var(--accent);--bdr:var(--line);--danger:var(--c-alerte);
   --ft:var(--font-title);--fb:var(--font-body);--fm:var(--font-mono);
-  --studio-top:96px;--studio-h:56px;
+  --studio-top:64px;--studio-h:56px;
 }
-body{padding-top:96px}
+body{padding-top:0}
 
 
 /* CARDS / SECTIONS */
@@ -413,37 +413,14 @@ body{padding-top:96px}
 <input type="file" id="load-input" accept=".json" style="display:none" onchange="doLoad(event)">
 <input type="file" id="doc-input" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt" multiple style="display:none" onchange="addFiles(event)">
 
-<div class="ticker-bar" id="tickerBar"><div class="ticker-track" id="tickerTrack"></div></div>
 
-<header class="header" id="mainHeader">
-  <a class="logo" href="landing.html" aria-label="Smart-Invest·agency — accueil">Smart-<span class="logo-ia">Invest</span><span class="logo-dot">·</span><span class="logo-ia">agency</span></a>
-  <nav class="nav">
-    <a href="landing.html#hero" class="nav-item">Diagnostic</a>
-    <a href="landing.html#features" class="nav-item">Assistant de recherche</a>
-    <a href="business_analyse_projet.html" class="nav-item is-active" aria-current="page">Business analyse</a>
-    <a href="dossier.html" class="nav-item">Initier votre dossier</a>
-    <a href="landing.html#profils" class="nav-item">Profils</a>
-    <a href="landing.html#zones" class="nav-item">Zones</a>
-  </nav>
-  <div class="header-right">
-    <a href="mondoscope.html" target="_blank" rel="noopener" class="hr-link" aria-label="Global MondoScope"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h16M10 2a12 12 0 010 16A12 12 0 0110 2z" stroke="currentColor" stroke-width="1.5"/></svg><span>Global MondoScope</span></a>
-    <a href="abonnements.html" target="_blank" rel="noopener" class="hr-link" aria-label="Mon compte"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h16" stroke="currentColor" stroke-width="1.5"/></svg><span>Mon compte</span></a>
-    <span id="nav-anon" class="nav-state">
-      <a href="login.html" class="btn-ghost">Connexion</a>
-      <a href="sign_in_register.html" class="btn-cta-header">Essai gratuit →</a>
-    </span>
-    <span id="nav-user" class="nav-state" style="display:none">
-      <span id="nav-user-name" class="user-chip"></span>
-      <button id="nav-logout-btn" class="btn-ghost" type="button">Déconnexion</button>
-    </span>
-  </div>
-</header>
+
 
 <div class="studio-bar">
   <div class="studio-id">
     <span class="studio-title">Business analyse de votre projet</span>
     <span class="studio-eyebrow">Fiche projet</span>
-    <span class="studio-sub">Analyst One · v2</span>
+    <span class="studio-sub">Fiche complète</span>
   </div>
   <div class="studio-r">
     <span class="studio-prog" id="prog" title="Sections renseignées">0/8 sections</span>
@@ -543,7 +520,7 @@ body{padding-top:96px}
 
 <!-- PAGE 3 — CAPEX -->
 <div class="page" id="p3">
-  <div class="page-hdr"><h1>Détail du CAPEX</h1><p>Renseignez chaque poste. Analyst One croisera avec vos devis uploadés.</p></div>
+  <div class="page-hdr"><h1>Détail du CAPEX</h1><p>Renseignez chaque poste. Nous les comparerons à vos devis.</p></div>
   <div class="note">Les montants sont croisés automatiquement avec les devis et études joints (PDF/Excel). Les écarts &gt;10% sont signalés dans le rapport.</div>
   <div class="card">
     <div class="card-hdr"><div class="card-num">€</div><div class="card-title">Postes d'investissement</div></div>
@@ -573,7 +550,7 @@ body{padding-top:96px}
             <input type="text" id="fx" readonly placeholder="Chargement..." style="flex:1;background:var(--bg2);color:var(--ink-m);font-family:var(--fm);font-size:13px;border-color:var(--bdr);">
             <button onclick="fetchRates()" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--bg);cursor:pointer;font-size:12px;white-space:nowrap;" title="Actualiser le cours">↻ Actualiser</button>
           </div>
-          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-source">Source : Bank Al-Maghrib — cours du jour</div>
+          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-source">Taux indicatif</div>
         </div>
       </div>
     </div>
@@ -612,7 +589,7 @@ body{padding-top:96px}
             <input type="text" id="fx-inv" readonly placeholder="Chargement..." style="flex:1;background:var(--bg2);color:var(--ink-m);font-family:var(--fm);font-size:13px;border-color:var(--bdr);">
             <button onclick="fetchRates()" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--bg);cursor:pointer;font-size:12px;white-space:nowrap;" title="Actualiser">↻</button>
           </div>
-          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-inv-source">Source : Bank Al-Maghrib — cours officiel</div>
+          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-inv-source">Taux indicatif</div>
         </div>
       </div>
     </div>
@@ -771,8 +748,8 @@ body{padding-top:96px}
 
 <!-- PAGE 8 — DOCUMENTS -->
 <div class="page" id="p8">
-  <div class="page-hdr"><h1>Documents d'accompagnement</h1><p>À uploader dans la mémoire du projet Claude avec ce fichier JSON</p></div>
-  <div class="note">Ces fichiers seront lus et analysés par Analyst One. Il croisera automatiquement les montants des devis avec vos postes CAPEX, et extraira les données de marché des études jointes.</div>
+  <div class="page-hdr"><h1>Documents d'accompagnement</h1><p>Indiquez les documents dont vous disposez ; un conseiller vous dira comment les transmettre</p></div>
+  <div class="note">Seuls les noms de vos fichiers sont ajoutés à la fiche. Un conseiller vous demandera les documents utiles : devis, études, plans.</div>
   <div class="card">
     <div class="card-hdr"><div class="card-num">📎</div><div class="card-title">Fichiers à joindre au projet</div></div>
     <div class="card-body">
@@ -854,7 +831,7 @@ body{padding-top:96px}
 
 <!-- PAGE 10 — GÉNÉRER & TÉLÉCHARGER -->
 <div class="page" id="p10">
-  <div class="page-hdr"><h1>Lancer la génération</h1><p>Sélectionnez les documents à générer · Exportez la fiche · Activez Analyst One</p></div>
+  <div class="page-hdr"><h1>Vérifier et envoyer</h1><p>Choisissez les documents qui vous intéressent, puis envoyez votre fiche</p></div>
 
   <!-- RÉCAP -->
   <div class="card">
@@ -866,7 +843,7 @@ body{padding-top:96px}
   <div class="card">
     <div class="card-hdr">
       <div class="card-num">📄</div>
-      <div class="card-title">Documents à générer</div>
+      <div class="card-title">Documents souhaités</div>
       <span style="font-family:var(--fm);font-size:10px;color:var(--smoke);margin-left:auto;">Sélection individuelle ou collective</span>
     </div>
     <div class="card-body">
@@ -878,7 +855,6 @@ body{padding-top:96px}
           <div class="dt-body">
             <div class="dt-title">Rapport d'investissement</div>
             <div class="dt-sub">Analyse complète · TRI/VAN/ROI · Recommandations</div>
-            <div class="dt-cmd">initiate report</div>
           </div>
           <div class="dt-check">✓</div>
         </div>
@@ -889,7 +865,6 @@ body{padding-top:96px}
           <div class="dt-body">
             <div class="dt-title">Executive Summary</div>
             <div class="dt-sub">Synthèse Go/No-Go · 1 page · Décision rapide</div>
-            <div class="dt-cmd">generate executive summary</div>
           </div>
           <div class="dt-check">✓</div>
         </div>
@@ -900,7 +875,6 @@ body{padding-top:96px}
           <div class="dt-body">
             <div class="dt-title">Business Plan</div>
             <div class="dt-sub">Projections · Scénarios · Plan de financement</div>
-            <div class="dt-cmd">generate business plan</div>
           </div>
           <div class="dt-check">✓</div>
         </div>
@@ -911,7 +885,6 @@ body{padding-top:96px}
           <div class="dt-body">
             <div class="dt-title">Dossier Bancaire</div>
             <div class="dt-sub">DSCR · Solvabilité · Ratios banques marocaines</div>
-            <div class="dt-cmd">generate dossier bancaire</div>
           </div>
           <div class="dt-check">✓</div>
         </div>
@@ -922,7 +895,6 @@ body{padding-top:96px}
           <div class="dt-body">
             <div class="dt-title">Red Flag Audit</div>
             <div class="dt-sub">Zones de risque critique · Points de vigilance</div>
-            <div class="dt-cmd">red flag audit</div>
           </div>
           <div class="dt-check">✓</div>
         </div>
@@ -933,7 +905,6 @@ body{padding-top:96px}
           <div class="dt-body">
             <div class="dt-title">Analyse Douanière</div>
             <div class="dt-sub">Codes SH · Droits de douane · ALE applicables</div>
-            <div class="dt-cmd">analyse douanière complète</div>
           </div>
           <div class="dt-check">✓</div>
         </div>
@@ -973,47 +944,7 @@ body{padding-top:96px}
 <div class="toast" id="toast"></div>
 
 
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="footer-logo">Smart-<span class="gold">Invest</span>·agency</div>
-      <div class="footer-tagline">La première plateforme IA dédiée aux investisseurs au Maroc.</div>
-    </div>
-    <div>
-      <div class="footer-col-title">Modules</div>
-      <div class="footer-links">
-        <div class="footer-link">Assistant de recherche</div>
-        <div class="footer-link">Simulateur Fiscal</div>
-        <div class="footer-link">Aides & Financements</div>
-        <div class="footer-link">Zones Économiques</div>
-        <div class="footer-link">Forme Juridique</div>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Profils</div>
-      <div class="footer-links">
-        <div class="footer-link">Investisseurs étrangers</div>
-        <div class="footer-link">MRE</div>
-        <div class="footer-link">TPE / PME marocaines</div>
-        <div class="footer-link">Start-ups</div>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Equipe</div>
-      <div class="footer-links">
-        <div class="footer-link">President</div>
-        <div class="footer-link">Siège social</div>
-        <div class="footer-link">Email</div>
-        <div class="footer-link">Contactez nous</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <div class="footer-copy">© Smart-Invest·agency — Tous droits réservés</div>
-    <div class="footer-source">Disclaimer : Informations à titre indicatif, non constitutives d'un conseil juridique ou fiscal.</div>
-  </div>
-</footer>
+<footer class="footer"><div class="footer-bottom"><div class="footer-copy">© Smart-Invest·agency</div><div class="footer-source">Informations indicatives. <a href="conditions-generales.html">Conditions générales et confidentialité</a></div></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>if(window.Chart){Chart.defaults.font.family="'Geist',system-ui,sans-serif";Chart.defaults.color='#566075';}</script>
@@ -1159,7 +1090,7 @@ async function fetchRates() {
       const rateStr = rate.toFixed(4) + ' MAD';
       if (fxEl) { fxEl.value = rateStr; fxEl.style.color = 'var(--suc)'; }
       if (fxInvEl) { fxInvEl.value = rateStr; }
-      if (srcEl) srcEl.textContent = `Source : cours du marché en temps réel · Mis à jour : ${today}`;
+      if (srcEl) srcEl.textContent = `Taux indicatif du ${today}`;
       if (srcInvEl) srcInvEl.textContent = `Cours du marché · ${today}`;
     } else {
       throw new Error('no rate');
@@ -1169,7 +1100,7 @@ async function fetchRates() {
     const rateStr = fallback.toFixed(4) + ' MAD';
     if (fxEl) { fxEl.value = rateStr; fxEl.style.color = 'var(--gold)'; }
     if (fxInvEl) { fxInvEl.value = rateStr; }
-    if (srcEl) srcEl.textContent = `Source : cours indicatif BAM (connexion indisponible) · Vérifiez sur bkam.ma`;
+    if (srcEl) srcEl.textContent = `Taux indicatif, connexion indisponible. Vérifiez-le sur bkam.ma`;
     if (srcInvEl) srcInvEl.textContent = `Cours indicatif · bkam.ma pour le cours officiel`;
   }
   markMod();
@@ -1378,7 +1309,7 @@ function updCmd(){
   const el = document.getElementById('activation-cmd');
   if (el) el.textContent = cmd;
 }
-function copyCmd(el){navigator.clipboard.writeText(el.textContent).then(()=>toast('Commande copiée — collez dans votre projet Claude ✓'));}
+function copyCmd(el){navigator.clipboard.writeText(el.textContent).then(()=>toast('Commande copiée — ✓'));}
 
 // ── RECAP ──────────────────────────────────────────────────────────
 function buildRecap(){
@@ -1415,12 +1346,12 @@ function buildFilesList(nom, ready) {
   };
   S.langues.forEach(lc => {
     const l = LANGS.find(x => x.c === lc);
-    addFi(l?.f || '📄', `rapport_IR_${safe}_${lc}.docx`, 'généré par Claude');
+    addFi(l?.f || '📄', `rapport_IR_${safe}_${lc}.docx`, 'préparé par notre équipe');
   });
   const execEl = document.getElementById('opt-exec');
-  if (!execEl || execEl.checked) addFi('📋', `executive_summary_${safe}.docx`, 'généré par Claude');
-  addFi('📊', `business_plan_ROI_${S.bpPages}p.docx`, 'généré par Claude');
-  if (S.dbInclude) addFi('🏦', `dossier_bancaire_${safe}.docx`, 'généré par Claude');
+  if (!execEl || execEl.checked) addFi('📋', `executive_summary_${safe}.docx`, 'préparé par notre équipe');
+  addFi('📊', `business_plan_ROI_${S.bpPages}p.docx`, 'préparé par notre équipe');
+  if (S.dbInclude) addFi('🏦', `dossier_bancaire_${safe}.docx`, 'préparé par notre équipe');
 }
 
 // ── BP GENERATE ────────────────────────────────────────────────────
@@ -1441,7 +1372,7 @@ function genBP(){
   },750);
 }
 function dlBP(fmt){
-  toast('Business Plan généré par Claude — exportez la fiche et tapez "generate business plan"');
+  toast('Demande de business plan ajoutée à votre fiche');
   copyText('generate business plan');
 }
 
@@ -1571,7 +1502,7 @@ function exportForClaude(opts) {
 
 // Copie un texte dans le clipboard
 function copyText(text) {
-  navigator.clipboard.writeText(text).then(() => toast(`"${text}" copié — collez dans Claude ✓`));
+  navigator.clipboard.writeText(text).then(() => toast(`"${text}" copié ✓`));
 }
 
 // Copie le contenu d'un élément
@@ -1750,33 +1681,10 @@ setTimeout(fetchRates, 500);
 })();
 </script>
 
-<script>
-const TICKER_ITEMS = [
-  { label: 'MASI', value: '13 842 pts', delta: '+0.34%', dir: 'up' },
-  { label: 'MAD/EUR', value: '10.82', delta: '+0.12%', dir: 'up' },
-  { label: 'MAD/USD', value: '9.97', delta: '-0.08%', dir: 'down' },
-  { label: 'Taux directeur BAM', value: '2.25%', tag: 'INCHANGÉ' },
-  { label: 'CGI 2026', value: 'IS PME 20% jusqu\'à 1M MAD', tag: 'À JOUR' },
-  { label: 'Charte Investissement', value: 'Prime cumulée jusqu\'à 30%', tag: 'RAPPEL' },
-];
-(function(){var t=document.getElementById('tickerTrack');if(!t)return;
-var h=TICKER_ITEMS.map(function(i){return '<span class="ticker-item">'+(i.tag?'<span class="tag">'+i.tag+'</span>':'')+i.label+' <strong>'+i.value+'</strong>'+(i.delta?'<span class="'+i.dir+'">'+i.delta+'</span>':'')+'</span>';}).join('');
-t.innerHTML=h+h;})();
-</script>
+
 <script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
-<script src='lib/notifications.js'></script>
-<script src='lib/analytics.js'></script>
-<script>
-(function () {
-  var navAnon=document.getElementById('nav-anon'),navUser=document.getElementById('nav-user'),navUserName=document.getElementById('nav-user-name'),logoutBtn=document.getElementById('nav-logout-btn');
-  if (!window.AuthService) return;
-  AuthService.getCurrentUser().then(function (user) {
-    if (user) {navAnon.style.display='none';navUser.style.display='inline-flex';navUserName.textContent='👤 '+(user.name||user.email);}
-    else {navAnon.style.display='inline-flex';navUser.style.display='none';}
-  }).catch(function () {navAnon.style.display='inline-flex';navUser.style.display='none';});
-  logoutBtn.addEventListener('click', function () { AuthService.logout(); });
-})();
-</script>
+
+<script src="lib/site-shell.js" data-mode="simple"></script>
 </body>
 </html>

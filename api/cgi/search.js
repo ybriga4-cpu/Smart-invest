@@ -43,6 +43,7 @@
 const { Pool } = require('pg')
 const { requireAuth } = require('../_lib/requireAuth')
 const { searchLeRefArticles } = require('../_lib/leref')
+const { SOURCES_ECARTEES } = require('../_lib/sourcesEcartees')
 
 // ── LEREF (novembre 2026) — page « Recherche juridique et fiscale » ────────
 // En plus de chunks_juridiques, la recherche interroge la base partagée
@@ -158,6 +159,7 @@ module.exports = async function handler(req, res) {
       FROM chunks_juridiques c
       JOIN sources_juridiques s ON s.id = c.source_id
       WHERE ($3::text IS NULL OR $3 = ANY(c.tags))
+        AND s.titre <> ALL($5::text[])
       ORDER BY
         (0.65 * (1 - (c.embedding <=> $1::vector))
          + 0.35 * COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0)) DESC
@@ -165,7 +167,7 @@ module.exports = async function handler(req, res) {
     `
     const [localRows, lerefArticles] = await Promise.all([
       getPool()
-        .query(sql, [vectorLiteral, query.trim(), tagFilter, safeLimit])
+        .query(sql, [vectorLiteral, query.trim(), tagFilter, safeLimit, SOURCES_ECARTEES])
         .then((r) => r.rows)
         .catch((err) => {
           console.error('Recherche chunks_juridiques échouée (non bloquante):', err.message)

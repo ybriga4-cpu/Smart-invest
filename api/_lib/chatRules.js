@@ -3,7 +3,7 @@
 // Règles du MODE CHAT de l'assistant Smart-Invest·agency (api/assistant.js).
 //
 // Le mode chat s'applique aux widgets de conversation (landing.html,
-// assistant-ia.js, InvestBot de van_et_tri.html). Il NE s'applique PAS aux
+// assistant-ia.js, ). Il NE s'applique PAS aux
 // analyses longues (code_des_impots.html, agent_ia_conseil.html,
 // api/agent-proxy.js : veille, business plan), qui gardent leur format.
 //
@@ -15,7 +15,7 @@
 //       « contact » → invitation à contacter l'équipe ;
 //   - sortie structurée (outil `repondre` forcé), contrôlée côté serveur.
 //
-// Ces règles sont ajoutées APRÈS le prompt InvestBot
+// Ces règles sont ajoutées APRÈS le prompt principal
 // (docs/investmaroc_system_prompt.md) et le remplacent sur les points où ils
 // divergent : longueur, questions de suivi, sections/titres, formules
 // d'orientation avec coordonnées externes.
@@ -63,7 +63,7 @@ En cas de contradiction avec les sections précédentes (format, longueur, quest
 
 1. LONGUEUR — ${target} MOTS MAXIMUM : réponds d'abord directement à la question posée, sans introduction ni reformulation. Vise ${target} mots au plus, moins si la question est simple. Termine toujours par une phrase complète. Les détails relèvent de la page vers laquelle tu rediriges.
 
-2. PAS DE QUESTIONS DE SUIVI, PAS DE TITRES NI DE SECTIONS : ne propose pas les « 3 questions de suivi », n'utilise ni titres, ni sections, ni Markdown. Texte brut ; pour une courte liste, des tirets simples en début de ligne.
+2. PAS DE QUESTIONS DE SUIVI, PAS DE TITRES NI DE SECTIONS : n'utilise ni titres, ni sections, ni Markdown. Texte brut ; pour une courte liste, des tirets simples en début de ligne.
 
 3. SOURCES ET CHIFFRES : la RÈGLE D'ANCRAGE DOCUMENTAIRE ci-dessus s'applique intégralement en mode chat. Délais, taux, montants, seuils et numéros d'article viennent uniquement des extraits du CONTEXTE DOCUMENTAIRE, avec l'article tel qu'il figure dans l'extrait. Si un point n'y est pas, dis-le en une phrase plutôt que d'avancer un chiffre ; avec la limite de longueur, privilégie les points couverts par les extraits.
 

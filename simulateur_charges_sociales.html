@@ -3,26 +3,27 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulateur CNSS & Paie — Smart-Invest·agency</title>
+<meta name="description" content="Simulateur CNSS & Paie. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <style>
 :root{
-  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gl:#B97309;--gl-xbg:#1D6A64;--gl-xfg:#B97309;--gl-xbd:#B97309;--gp:#1D332E;--gp-xbg:#1D332E;--gp-xfg:#B97309;--gp-xbd:#2F4A43;
-  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--im:#EAF0EC;--im-xbg:#101E1A;--im-xfg:#EAF0EC;--im-xbd:#3E544D;--is:#D3DDD8;--is-xbg:#24332F;--is-xfg:#D3DDD8;--is-xbd:#3E544D;--sm:#9DB0A8;--sm-xbg:#24332F;--sm-xfg:#9DB0A8;--sm-xbd:#2A3B36;
-  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--b2:#101B18;--b2-xbg:#101B18;--b2-xfg:#EFEDE6;--b2-xbd:#2A3B36;--wh:#16231F;--wh-xbg:#16231F;--wh-xfg:#FFFFFF;--wh-xbd:#2A3B36;
-  --ac:#4FB3A9;--ac-xbg:#2455F4;--ac-xfg:#4FB3A9;--ac-xbd:#4FB3A9;--ok:#5CCB92;--ok-xbg:#0E8F63;--ok-xfg:#5CCB92;--ok-xbd:#5CCB92;--er:#EA7171;--er-xbg:#8B1818;--er-xfg:#EA7171;--er-xbd:#DD3C3C;--wn:#E89C73;--wn-xbg:#8B4018;--wn-xfg:#E89C73;--wn-xbd:#DD743C;
-  --bd:rgba(255,255,255,0.08);--bd-xbg:rgba(255,255,255,0.08);--bd-xfg:rgba(234,240,236,0.55);--bd-xbd:rgba(255,255,255,0.08);
-  --ft:'Bricolage Grotesque',sans-serif;--fb:'IBM Plex Sans',sans-serif;--fm:'JetBrains Mono',monospace
+  --gold:#2455F4;--gold-xbg:#D5F7F2;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.60);--gl:#2455F4;--gl-xbg:#D5F7F2;--gl-xfg:#1E3FBF;--gl-xbd:rgba(36,85,244,0.60);--gp:#F1F3F8;--gp-xbg:#F1F3F8;--gp-xfg:#1E3FBF;--gp-xbd:#D9DEE8;
+  --ink:#0B1020;--ink-xbg:#F1F3F8;--ink-xfg:#0B1020;--ink-xbd:#D9DEE8;--im:#0B1020;--im-xbg:#FFFFFF;--im-xfg:#0B1020;--im-xbd:#D9DEE8;--is:#0B1020;--is-xbg:#F1F3F8;--is-xfg:#0B1020;--is-xbd:#D9DEE8;--sm:#566075;--sm-xbg:#F1F3F8;--sm-xfg:#566075;--sm-xbd:#D9DEE8;
+  --bg:#FFFFFF;--bg-xbg:#FFFFFF;--bg-xfg:#0B1020;--bg-xbd:#D9DEE8;--b2:#FFFFFF;--b2-xbg:#FFFFFF;--b2-xfg:#0B1020;--b2-xbd:#D9DEE8;--wh:#FFFFFF;--wh-xbg:#FFFFFF;--wh-xfg:#0B1020;--wh-xbd:#D9DEE8;
+  --ac:#00665F;--ac-xbg:#2455F4;--ac-xfg:#00665F;--ac-xbd:#4FB3A9;--ok:#016941;--ok-xbg:#0E8F63;--ok-xfg:#016941;--ok-xbd:#5CCB92;--er:#9A2830;--er-xbg:#FFE9E6;--er-xfg:#9A2830;--er-xbd:#DD3C3C;--wn:#2455F4;--wn-xbg:#E3EAFF;--wn-xfg:#1E3FBF;--wn-xbd:rgba(36,85,244,0.60);
+  --bd:rgba(11,16,32,0.68);--bd-xbg:rgba(11,16,32,0.06);--bd-xfg:rgba(11,16,32,0.8);--bd-xbd:rgba(11,16,32,0.12);
+  --ft:Geist,Inter,system-ui,sans-serif;--fb:Geist,Inter,system-ui,sans-serif;--fm:Geist Mono,ui-monospace,monospace
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
-.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);
   display:flex;align-items:center;justify-content:space-between;padding:0 32px;
-  border-bottom:1px solid rgba(226,169,59,0.26)}
+  border-bottom:1px solid rgba(36,85,244,0.30)}
 .hl{display:flex;align-items:center;gap:14px}
-.back{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none}.back:hover{color:var(--gl-xfg)}
-.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#FFFFFF}.logo span{color:var(--gl-xfg)}
-.badge{font-family:var(--fm);font-size:10px;color:var(--gl-xfg);background:rgba(226,169,59,0.16);
-  border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
-.disc{font-size:11px;color:rgba(255,255,255,0.25);font-family:var(--fm)}
+.back{font-size:12px;color:rgba(11,16,32,0.68);text-decoration:none}.back:hover{color:var(--gl-xfg)}
+.logo{font-family:var(--ft);font-size:16px;font-weight:800;color:#0B1020}.logo span{color:var(--gl-xfg)}
+.badge{font-family:var(--fm);font-size:10px;color:var(--gl-xfg);background:rgba(36,85,244,0.12);
+  border:1px solid rgba(36,85,244,0.33);padding:4px 10px;border-radius:100px}
+.disc{font-size:11px;color:rgba(11,16,32,0.68);font-family:var(--fm)}
 
 .page{max-width:1200px;margin:0 auto;padding:32px 32px 80px}
 .page-title{font-family:var(--ft);font-size:26px;font-weight:800;margin-bottom:6px}
@@ -32,7 +33,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 .tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--b2-xbg);border-radius:12px;padding:4px;width:fit-content}
 .tab{padding:9px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;
   border:none;background:none;color:var(--sm-xfg);transition:all .2s;font-family:var(--fb)}
-.tab.active{background:var(--wh-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.tab.active{background:var(--wh-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(16,24,40,0.08)}
 .tab-panel{display:none}.tab-panel.show{display:block}
 
 .sim-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
@@ -42,7 +43,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 .card-title{font-family:var(--ft);font-size:14px;font-weight:800;margin-bottom:16px;
   display:flex;align-items:center;gap:8px}
 .ct-badge{font-family:var(--fm);font-size:9px;padding:2px 8px;border-radius:100px;
-  background:var(--gp-xbg);color:var(--gold-xfg);border:1px solid rgba(226,169,59,0.26)}
+  background:var(--gp-xbg);color:var(--gold-xfg);border:1px solid rgba(36,85,244,0.30)}
 
 .fg{margin-bottom:14px}
 .fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--is-xfg);
@@ -56,17 +57,17 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
 /* BULLETIN DE PAIE */
 .bulletin{background:var(--wh-xbg);border:1px solid var(--bd-xbd);border-radius:14px;overflow:hidden;margin-bottom:16px}
-.bul-header{background:var(--ink-xbg);padding:18px 20px;color:#FFFFFF}
+.bul-header{background:var(--ink-xbg);padding:18px 20px;color:#0B1020}
 .bul-company{font-family:var(--ft);font-size:16px;font-weight:800;margin-bottom:4px}
 .bul-info{display:flex;gap:24px;flex-wrap:wrap;margin-top:8px}
-.bul-info-item{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,0.5)}
-.bul-info-item strong{color:rgba(255,255,255,0.85);display:block;font-size:11px}
+.bul-info-item{font-family:var(--fm);font-size:10px;color:rgba(11,16,32,0.75)}
+.bul-info-item strong{color:rgba(11,16,32,0.95);display:block;font-size:11px}
 .bul-body{padding:0}
 .bul-section{padding:12px 20px;border-bottom:1px solid var(--bd-xbd)}
 .bul-section-title{font-family:var(--fm);font-size:9px;color:var(--gold-xfg);text-transform:uppercase;
   letter-spacing:.1em;margin-bottom:8px}
 .bul-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
-  padding:6px 0;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,0.04)}
+  padding:6px 0;font-size:12.5px;border-bottom:1px solid rgba(11,16,32,0.12)}
 .bul-row:last-child{border:none}
 .bul-row .br-label{color:var(--is-xfg)}
 .bul-row .br-base{font-family:var(--fm);font-size:11px;color:var(--sm-xfg);text-align:right;min-width:100px}
@@ -85,7 +86,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   font-size:9px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--bd-xbd);text-align:left}
 .cotis-table td{padding:9px 12px;border-bottom:1px solid var(--bd-xbd);vertical-align:middle}
 .cotis-table tr:last-child td{border:none}
-.cotis-table .tfoot td{background:rgba(226,169,59,0.07);font-weight:700;border-top:2px solid var(--gold-xbd)}
+.cotis-table .tfoot td{background:rgba(36,85,244,0.07);font-weight:700;border-top:2px solid var(--gold-xbd)}
 
 /* MASSE SALARIALE */
 .ms-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;
@@ -93,24 +94,21 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 .ms-row:last-child{border:none}
 .ms-total{font-family:var(--ft);font-size:20px;font-weight:800;color:var(--gold-xfg);margin-top:12px}
 
-.btn-calc{width:100%;padding:13px;background:var(--gold-xbg);color:var(--ink-xfg);border:none;
+.btn-calc{width:100%;padding:13px;background:#2455F4;color:#FFFFFF;border:none;
   border-radius:10px;font-family:var(--fb);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:4px}
-.btn-calc:hover{background:var(--gl-xbg);transform:translateY(-1px)}
+.btn-calc:hover{background:#2455F4;transform:translateY(-1px);color:#FFFFFF}
 .btn-export{padding:9px 18px;background:transparent;border:1.5px solid var(--bd-xbd);
   border-radius:8px;font-family:var(--fb);font-size:12px;color:var(--is-xfg);cursor:pointer;transition:all .2s}
 .btn-export:hover{border-color:var(--gold-xbd);color:var(--gold-xfg)}
 
 .alert{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:9px;
   font-size:13px;margin-bottom:14px;line-height:1.55}
-.alert-info{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.26);border-left:3px solid var(--ac-xbd);color:var(--ac-xfg)}
-.alert-ok{background:rgba(92,203,146,0.08);border:1px solid rgba(92,203,146,0.26);border-left:3px solid var(--ok-xbd);color:var(--ok-xfg)}
-.alert-warn{background:rgba(232,156,115,0.09);border:1px solid rgba(232,156,115,0.26);border-left:3px solid var(--wn-xbd);color:var(--wn-xfg)}
+.alert-info{background:rgba(79,179,169,0.08);border:1px solid rgba(79,179,169,0.35);border-left:3px solid var(--ac-xbd);color:var(--ac-xfg)}
+.alert-ok{background:rgba(92,203,146,0.08);border:1px solid rgba(92,203,146,0.35);border-left:3px solid var(--ok-xbd);color:var(--ok-xfg)}
+.alert-warn{background:rgba(36,85,244,0.09);border:1px solid rgba(36,85,244,0.30);border-left:3px solid var(--wn-xbd);color:var(--wn-xfg)}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
+<style id="si-mobile">@media(max-width:760px){.tabs{overflow-x:auto;max-width:100%}.tabs .tab{flex:none}}</style>
 </head>
 <body>
 
@@ -118,9 +116,8 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <div class="hl">
     <a href="landing.html" class="back">← Accueil</a>
     <div class="logo">Smart-<span>Invest</span>·agency</div>
-    <span class="badge">CNSS & Paie · Barèmes 2024-2025</span>
+    <span class="badge">CNSS & Paie · Barèmes</span>
   </div>
-  <div class="disc">⚖️ Barèmes CNSS 2024 · IR salarial CGI 2024 · SMIG 2025</div>
 </header>
 
 <div class="page">
@@ -130,7 +127,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <div class="tabs">
     <button class="tab active" onclick="showTab('bulletin',this)">Bulletin de paie</button>
     <button class="tab" onclick="showTab('masse',this)">Masse salariale</button>
-    <button class="tab" onclick="showTab('baremes',this)">Barèmes CNSS 2024</button>
+    <button class="tab" onclick="showTab('baremes',this)">Barèmes CNSS</button>
     <button class="tab" onclick="showTab('smig',this)">SMIG & Plafonds</button>
   </div>
 
@@ -170,7 +167,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           <div class="fg">
             <label>Salaire de base brut (MAD)</label>
             <input type="number" id="sal_base" value="8000" min="0" oninput="genBulletin()">
-            <div class="hint">SMIG 2025 : 3 111,39 MAD/mois · SMAG : 102,48 MAD/jour</div>
+            <div class="hint">SMIG : 3 422,72 MAD/mois (191 h) · SMAG : 97,44 MAD/jour</div>
           </div>
           <div class="fg-row">
             <div class="fg"><label>Indemnité de transport (MAD)</label>
@@ -220,7 +217,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
         <div class="bulletin" id="bulletinBox">
           <div class="bul-header">
             <div class="bul-company" id="b_company">Votre Entreprise SARL</div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.4);font-family:var(--fm);margin-top:2px">BULLETIN DE PAIE</div>
+            <div style="font-size:11px;color:rgba(11,16,32,0.68);font-family:var(--fm);margin-top:2px">BULLETIN DE PAIE</div>
             <div class="bul-info" id="b_infos"></div>
           </div>
           <div class="bul-body" id="b_body"></div>
@@ -270,7 +267,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <!-- ══ ONGLET 3 : BARÈMES CNSS ══ -->
   <div class="tab-panel" id="tp-baremes">
     <div class="card">
-      <div class="card-title">🏥 Cotisations CNSS — Barèmes 2024</div>
+      <div class="card-title">🏥 Cotisations CNSS — Barèmes</div>
       <table class="cotis-table">
         <thead><tr><th>Branche</th><th>Part salarié</th><th>Part patronal</th><th>Assiette</th><th>Plafond</th></tr></thead>
         <tbody>
@@ -320,7 +317,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     </div>
 
     <div class="card">
-      <div class="card-title">💰 Barème IR Salarial — CGI 2024</div>
+      <div class="card-title">💰 Barème IR Salarial — CGI</div>
       <table class="cotis-table">
         <thead><tr><th>Revenu net imposable annuel</th><th>Taux marginal</th><th>Application</th></tr></thead>
         <tbody>
@@ -343,23 +340,23 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <!-- ══ ONGLET 4 : SMIG & PLAFONDS ══ -->
   <div class="tab-panel" id="tp-smig">
     <div class="card">
-      <div class="card-title">💵 SMIG & SMAG — Valeurs 2025</div>
+      <div class="card-title">💵 SMIG et SMAG (décret 2.25.983)</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
         <div style="padding:20px;background:var(--b2-xbg);border-radius:12px;text-align:center">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMIG MENSUEL 2025</div>
-          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--gold-xfg)">3 111,39</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMIG MENSUEL</div>
+          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--gold-xfg)">3 422,72</div>
           <div style="font-size:12px;color:var(--sm-xfg)">MAD / mois · 191 h</div>
-          <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Horaire : 16,29 MAD</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Horaire : 17,92 MAD</div>
         </div>
         <div style="padding:20px;background:var(--b2-xbg);border-radius:12px;text-align:center">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMAG JOURNALIER 2025</div>
-          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--ac-xfg)">102,48</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMAG JOURNALIER</div>
+          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--ac-xfg)">97,44</div>
           <div style="font-size:12px;color:var(--sm-xfg)">MAD / jour (secteur agricole)</div>
           <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Annuel : ~26 645 MAD</div>
         </div>
       </div>
 
-      <div class="card-title" style="font-size:13px;margin-top:8px">Plafonds CNSS 2024</div>
+      <div class="card-title" style="font-size:13px;margin-top:8px">Plafonds CNSS</div>
       <table class="cotis-table">
         <thead><tr><th>Plafond</th><th>Valeur mensuelle</th><th>Valeur annuelle</th><th>Application</th></tr></thead>
         <tbody>
@@ -373,7 +370,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
       </table>
     </div>
     <div class="card">
-      <div class="card-title">📅 Délais de versement CNSS 2025</div>
+      <div class="card-title">📅 Délais de versement CNSS</div>
       <div style="font-size:13.5px;color:var(--is-xfg);line-height:2">
         <div style="padding:6px 0;border-bottom:1px solid var(--bd-xbd)">🗓 <strong>Déclaration mensuelle CNSS :</strong> avant le 30 du mois suivant (en ligne via DAMANCOM)</div>
         <div style="padding:6px 0;border-bottom:1px solid var(--bd-xbd)">🗓 <strong>Déclaration trimestrielle :</strong> option pour entreprises &lt; 3 salariés — avant le 30 du mois suivant le trimestre</div>
@@ -522,7 +519,7 @@ function genBulletin() {
     </div>
 
     <!-- COÛT EMPLOYEUR INFO -->
-    <div class="bul-section" style="background:rgba(226,169,59,0.04)">
+    <div class="bul-section" style="background:rgba(36,85,244,0.04)">
       <div class="bul-section-title">Charges patronales (info employeur)</div>
       <div class="bul-row"><span class="br-label">CNSS patronal total</span><span class="br-base">PSC + PSL + AMO + AT</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(cnss_pat_psc + cnss_pat_psl + amo_pat + at_pat)} MAD</span></div>
       <div class="bul-row"><span class="br-label">TFP (1,6%)</span><span class="br-base">Formation professionnelle</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(tfp_pat)} MAD</span></div>
@@ -549,7 +546,7 @@ function renderMasseSalaries() {
       <div class="fg" style="margin:0"><label>Poste</label><input type="text" value="${s.poste}" oninput="salaries[${i}].poste=this.value"></div>
       <div class="fg" style="margin:0"><label>Nb</label><input type="number" value="${s.nb}" min="1" style="width:60px" oninput="salaries[${i}].nb=parseInt(this.value)||1"></div>
       <div class="fg" style="margin:0"><label>Brut/mois</label><input type="number" value="${s.brut}" min="0" style="width:110px" oninput="salaries[${i}].brut=parseFloat(this.value)||0"></div>
-      <button onclick="removeSalarie(${i})" style="padding:8px 10px;background:rgba(234,113,113,0.13);color:var(--er-xfg);border:1px solid rgba(234,113,113,0.26);border-radius:7px;cursor:pointer;font-size:12px">✕</button>
+      <button onclick="removeSalarie(${i})" style="padding:8px 10px;background:rgba(234,113,113,0.13);color:var(--er-xfg);border:1px solid rgba(234,113,113,0.35);border-radius:7px;cursor:pointer;font-size:12px">✕</button>
     </div>`).join('');
 }
 
@@ -613,8 +610,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderMasseSalaries();
 });
 </script>
-<script src='lib/upgrade-modal.js'></script>
-<script src='lib/notifications.js'></script>
-<script src='lib/analytics.js'></script>
+<script src="lib/site-shell.js" data-mode="outil"></script>
 </body>
 </html>

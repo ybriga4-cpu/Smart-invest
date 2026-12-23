@@ -1,6 +1,6 @@
 /**
  * ════════════════════════════════════════════════════════════════════
- *  FISCAL ENGINE v2 — Douane.ia · CGI 2026
+ *  FISCAL ENGINE v2 — Douane.ia · CGI
  *  Single Source of Truth : taux, échéances, circulaires, calculs
  *
  *  Architecture "Engine-First" :
@@ -10,7 +10,7 @@
  *
  *  ── CORRECTIONS v2 ────────────────────────────────────────────────
  *  [C1] IS ≤300K → 20% en 2026 (fin convergence Art. 247-XXXVII-A)
- *  [C2] TVA 7% retiré : Art. 100 ABROGÉ dans CGI 2026
+ *  [C2] TVA 7% retiré : Art. 100 ABROGÉ dans CGI
  *  [C3] IR tranche finale : 37% ✓ (Art. 73-I)
  *  [C4] dividendes2026 : 10% (taux cible atteint — 4ème palier)
  *  [C5] RAS loyers : 5% (Art. 73-II-A) — VEILLE_DATA v1 corrigé
@@ -25,7 +25,7 @@
   'use strict';
 
   /* ─────────────────────────────────────────────────────────────────
-   *  1. RÉFÉRENTIEL DES TAUX — CGI 2026 (UNIQUE SOURCE)
+   *  1. RÉFÉRENTIEL DES TAUX — CGI (UNIQUE SOURCE)
    * ───────────────────────────────────────────────────────────────── */
 
   const TAUX = {
@@ -64,17 +64,17 @@
         ],
         echeance2028: true,            // Prorogée LF 2026 jusqu'en 2028
       },
-      ref: 'Art. 19-I, 144, 170, 247-XXXVII-A, 267-273 CGI 2026',
+      ref: 'Art. 19-I, 144, 170, 247-XXXVII-A, 267-273 CGI',
     },
 
-    /* ── TVA — Art. 99 CGI 2026 — Architecture 2 taux finalisée ── */
+    /* ── TVA — Art. 99 CGI — Architecture 2 taux finalisée ── */
     TVA: {
       normal:   0.20,   // Art. 99-A : taux normal (large spectre)
       reduit:   0.10,   // Art. 99-B : hôtellerie, restauration, huiles alimentaires,
                         //             banques, photovoltaïque, chauffe-eau solaires,
                         //             gaz butane, opérations Mourabaha/Ijara, valeurs mob.
-      // [C2] Taux 7% ABROGÉ (Art. 100 abrogé CGI 2026)
-      // [C2] Taux 14% ABROGÉ (Art. 100 abrogé CGI 2026)
+      // [C2] Taux 7% ABROGÉ (Art. 100 abrogé CGI)
+      // [C2] Taux 14% ABROGÉ (Art. 100 abrogé CGI)
       peche:    0.07,   // Taux RAS spécifique pêche maritime (armateur/adjudicataire)
       exoneres: 0.00,   // Art. 91-92 : farine, sucre, eau, électricité, médicaments (exon. totale)
       tauxDisplayUI: [
@@ -82,7 +82,7 @@
         { taux: '10%', label: 'Taux réduit — Art. 99-B' },
         { taux: '0%',  label: 'Exonérations — Art. 91-92' },
       ],
-      ref: 'Art. 99, 91, 92 CGI 2026 — Art. 100 ABROGÉ',
+      ref: 'Art. 99, 91, 92 CGI — Art. 100 ABROGÉ',
     },
 
     /* ── IR — Barème progressif 2026 — Art. 73-I ── */
@@ -105,7 +105,7 @@
       tauxDividendes: 0.10,             // Art. 73-II-B-7°
       tauxProduitsBrutsNonResidents: 0.10,
       tauxLocationPP: 0.05,             // [C5] Art. 73-II-A (5%, non 15%)
-      ref: 'Art. 73 CGI 2026 — modifié LF n°60-24 (2025) et LF n°50-25 (2026)',
+      ref: 'Art. 73 CGI — modifié LF n°60-24 (2025) et LF n°50-25 (2026)',
     },
 
     /* ── Retenues à la source ── */
@@ -120,7 +120,7 @@
       ref: 'Art. 152–160 CGI · LF 2025–2026',
     },
 
-    /* ── Pénalités — Art. 208 CGI 2026 ── */
+    /* ── Pénalités — Art. 208 CGI ── */
     PENALITES: {
       retardPaiement: {
         penaliteBase:        0.10,    // IS/IR/Enreg : 10%
@@ -141,10 +141,10 @@
         toleranceSansPenalite: 0.10,  // 10% tolérance
         penaliteInsuffisance:  0.10,
       },
-      ref: 'Art. 184–210 CGI 2026',
+      ref: 'Art. 184–210 CGI',
     },
 
-    /* ── Droits d'enregistrement ── Art. 133 CGI 2026 ── */
+    /* ── Droits d'enregistrement ── Art. 133 CGI ── */
     DE: {
       taux: [
         { taux: '6%',   label: 'Fonds de commerce, clientèle' },
@@ -153,7 +153,7 @@
         { taux: '1.5%', label: 'Adjudications, partage indivision' },
         { taux: '1%',   label: 'Cessions fonds commerce' },
       ],
-      ref: 'Art. 133 CGI 2026',
+      ref: 'Art. 133 CGI',
     },
 
     /* ── Cotisations sociales CNSS ── indicatif ── */
@@ -177,7 +177,7 @@
       cat: 'IS', freq: 'Annuel', impact: 3,
       profiles: ['pme','transit','invest'],
       due: { month: 2, day: 31 },
-      desc: 'Déclaration du résultat fiscal et paiement du solde IS dans les 3 mois suivant la clôture. Exercice civil → 31 mars. Téléprocédure SIMPL-IS obligatoire. Taux 2026 : 20% (≤100M MAD) ou 35% (≥100M MAD).',
+      desc: 'Déclaration du résultat fiscal et paiement du solde IS dans les 3 mois suivant la clôture. Exercice civil → 31 mars. Téléprocédure SIMPL-IS obligatoire. Taux : 20%, ou 35% à partir de 100 M MAD de bénéfice.',
       ref: 'Art. 20 CGI',
       penCode: 'retardPaiement + defautDeclaration',
     },
@@ -197,7 +197,7 @@
       cat: 'IR', freq: 'Annuel', impact: 2,
       profiles: ['pme','ae'],
       due: { month: 3, day: 1 },
-      desc: 'Déclaration annuelle IR (revenus professionnels, fonciers, capitaux mobiliers). SIMPL-IR. Seuil exonération 2026 : 40 000 MAD (relevé LF 2025). Taux max : 37%.',
+      desc: 'Déclaration annuelle IR (revenus professionnels, fonciers, capitaux mobiliers). SIMPL-IR. Seuil d\'exonération : 40 000 MAD. Taux max : 37%.',
       ref: 'Art. 82 CGI',
       penCode: 'retardPaiement + defautDeclaration',
     },
@@ -217,7 +217,7 @@
       cat: 'TVA', freq: 'Mensuel', impact: 3,
       profiles: ['pme','transit','invest'],
       due: { month: 4, day: 31 },
-      desc: 'Télédéclaration + télépaiement TVA du mois d\'avril avant le 31 mai. Régime mensuel — SIMPL-TVA. Taux 2026 : 20% (normal) et 10% (réduit). Taux 14% et 7% ABROGÉS.',
+      desc: 'Déclaration et paiement de la TVA du mois précédent, sur SIMPL-TVA. Taux : 20% (normal) et 10% (réduit).',
       ref: 'Art. 110 CGI',
       penCode: 'retardPaiement',
     },
@@ -227,7 +227,7 @@
       cat: 'IR', freq: 'Mensuel', impact: 2,
       profiles: ['pme','transit','invest'],
       due: { month: 4, day: 31 },
-      desc: 'Versement RAS IR sur salaires, rentes viagères, honoraires et dividendes versés en avril. SIMPL-IR.',
+      desc: 'Versement RAS IR sur salaires, rentes viagères, honoraires et dividendes versés le mois précédent. SIMPL-IR.',
       ref: 'Art. 174 CGI',
       penCode: 'retardPaiement',
     },
@@ -237,7 +237,7 @@
       cat: 'TVA', freq: 'Mensuel', impact: 1,
       profiles: ['pme','invest'],
       due: { month: 4, day: 31 },
-      desc: 'Déclaration TVA autoliquidée sur achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction. Régime optionnel LF 2024.',
+      desc: 'Déclaration TVA autoliquidée sur achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction.',
       ref: 'Art. 125 quinquies CGI',  // [C6] corrigé (était Art. 88 CGI — territorialité)
       penCode: 'retardPaiement',
     },
@@ -262,12 +262,22 @@
       penCode: 'retardPaiement',
     },
     {
+      id: 20, code: 'IS-AP1',
+      name: 'Acompte IS — 1er versement',
+      cat: 'IS', freq: 'Trimestriel', impact: 3,
+      profiles: ['pme','transit','invest'],
+      due: { month: 2, day: 31 },
+      desc: '1er acompte IS (25% IS exercice de référence). Calculé au taux de 20% ou 35%. Télépaiement SIMPL-IS.',
+      ref: 'Art. 170-I CGI',
+      penCode: 'acomptes',
+    },
+    {
       id: 10, code: 'IS-AP2',
       name: 'Acompte IS — 2ème versement',
       cat: 'IS', freq: 'Trimestriel', impact: 3,
       profiles: ['pme','transit','invest'],
       due: { month: 5, day: 30 },
-      desc: '2ème acompte IS (25% IS exercice de référence). Calculé sur taux 2026 définitifs (20% ou 35%). Télépaiement SIMPL-IS.',
+      desc: '2ème acompte IS (25% IS exercice de référence). Calculé au taux de 20% ou 35%. Télépaiement SIMPL-IS.',
       ref: 'Art. 170-I CGI',
       penCode: 'acomptes',
     },
@@ -287,7 +297,7 @@
       cat: 'TVA', freq: 'Trimestriel', impact: 3,
       profiles: ['pme','ae'],
       due: { month: 6, day: 31 },
-      desc: 'Déclaration et paiement TVA du 2ème trimestre avant fin juillet. Régime trimestriel.',
+      desc: 'Déclaration et paiement de la TVA du trimestre écoulé. Régime trimestriel.',
       ref: 'Art. 110 CGI',
       penCode: 'retardPaiement',
     },
@@ -303,7 +313,7 @@
     },
     {
       id: 14, code: 'TP',
-      name: 'Taxe professionnelle 2026',
+      name: 'Taxe professionnelle',
       cat: 'TP', freq: 'Annuel', impact: 1,
       profiles: ['pme','transit','ae'],
       due: { month: 9, day: 31 },
@@ -337,7 +347,7 @@
       cat: 'CSS', freq: 'Annuel', impact: 2,
       profiles: ['pme','invest'],
       due: { month: 2, day: 31 },
-      desc: 'Contribution Sociale de Solidarité. Seuil d\'entrée : 1M MAD (Art. 267). Taux max 5% (≥40M MAD). Prorogée jusqu\'en 2028 (LF 2026). Non déductible de l\'IS.',
+      desc: 'Contribution Sociale de Solidarité. Seuil d\'entrée : 1M MAD (Art. 267). Taux max 5% (≥40M MAD). Prorogée jusqu\'en 2028. Non déductible de l\'IS.',
       ref: 'Art. 267-273 CGI',
       penCode: 'retardPaiement',
     },
@@ -357,7 +367,7 @@
       cat: 'IR', freq: 'Ponctuel', impact: 2,
       profiles: ['pme','invest'],
       due: null,
-      desc: 'RAS sur dividendes : 10% en 2026 (taux cible définitif — 4ème et dernier palier 2023-2026). Applicable dès le paiement des dividendes.',  // [C8] corrigé
+      desc: 'RAS sur dividendes : 10%. Applicable dès le paiement des dividendes.',  // [C8] corrigé
       ref: 'Art. 158 CGI · Art. 19 LF 2026',
       penCode: 'retardPaiement',
     },
@@ -371,45 +381,45 @@
   const VEILLE_DATA = [
     {
       id: 'v1', statut: 'nouveau',
-      titre: 'LF 2026 · Finalisation IS/TVA/IR — taux définitifs',
-      texte: 'IS : taux 20% (≤100M MAD) et 35% (≥100M MAD) désormais permanents. TVA : architecture 20%/10% finalisée — taux 7% et 14% abrogés. RAS loyers professionnels : 5% (Art. 73-II-A), par entités ≥200M MAD CA, État et organismes publics.',  // [C5] corrigé
-      source: 'NC n°737 · LF n°50-25', date: 'Fév. 2026',
+      titre: 'IS, TVA et IR : taux en vigueur',
+      texte: 'IS : taux 20% (≤100M MAD) et 35% (≥100M MAD). TVA : architecture 20%/10% finalisée — taux 7% et 14% abrogés. RAS loyers professionnels : 5% (Art. 73-II-A), par entités ≥200M MAD CA, État et organismes publics.',  // [C5] corrigé
+      source: 'NC n°737', date: 'En vigueur',
     },
     {
       id: 'v2', statut: 'nouveau',
       titre: 'CSS reconduite jusqu\'en 2028 · Seuil entrée 1M MAD',
-      texte: 'La contribution sociale de solidarité (Art. 267-273) est prolongée jusqu\'en 2028 (LF 2026). Rappel : seuil d\'assujettissement = 1M MAD de bénéfice net. Taux maximal 5% à partir de 40M MAD. Non déductible de l\'IS.',
-      source: 'Art. 267-273 CGI · NC n°737', date: 'En vigueur 2026',
+      texte: 'La contribution sociale de solidarité (Art. 267-273) est prolongée jusqu\'en 2028. Rappel : seuil d\'assujettissement = 1M MAD de bénéfice net. Taux maximal 5% à partir de 40M MAD. Non déductible de l\'IS.',
+      source: 'Art. 267-273 CGI · NC n°737', date: 'En vigueur',
     },
     {
       id: 'v3', statut: 'actif',
-      titre: 'RAS dividendes 2026 : 10% — taux cible atteint',
-      texte: 'La retenue à la source sur dividendes atteint son taux cible de 10% en 2026, après 4 paliers progressifs : 13,75% (2023) → 12,50% (2024) → 11,25% (2025) → 10% (2026). Taux définitif à compter de 2026.',  // [C4]
-      source: 'Art. 158 CGI · LF n°50-25', date: 'En vigueur 2026',
+      titre: 'Retenue à la source de 10% sur les dividendes',
+      texte: 'La société qui distribue des dividendes retient 10% et les verse à la DGI.',  // [C4]
+      source: 'Art. 158 CGI', date: 'En vigueur',
     },
     {
       id: 'v4', statut: 'actif',
       titre: 'Auto-liquidation TVA hors champ — Art. 125 quinquies',
-      texte: 'Régime d\'auto-liquidation TVA pour achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction. En vigueur depuis juillet 2024. Précisions LF 2026 sur le périmètre (Art. 125 quinquies CGI).',
-      source: 'Art. 125 quinquies CGI · LF 2024–2026', date: 'Juil. 2024',  // [C6]
+      texte: 'Régime d\'auto-liquidation TVA pour achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction.',
+      source: 'Art. 125 quinquies CGI', date: 'En vigueur',  // [C6]
     },
     {
       id: 'v5', statut: 'info',
       titre: 'Loi 69-21 · Délais de paiement B2B',
       texte: 'Obligation de déclarer les factures impayées au-delà des délais légaux. Applicable aux entreprises CA ≥ 2M MAD. Plateforme SIMPL-Délais (tax.gov.ma).',
-      source: 'Loi 69-21', date: '2025–2026',
+      source: 'Loi 69-21', date: 'En vigueur',
     },
     {
       id: 'v6', statut: 'nouveau',
-      titre: 'Exonération retraites CIMR secteur privé (LF 2026)',
-      texte: 'Les pensions versées par la CIMR aux retraités du secteur privé dans le cadre de contrats d\'assurance retraite complémentaire de groupe sont désormais exonérées de l\'IR (Art. 57-27° CGI modifié LF 2026).',
-      source: 'Art. 57-27° CGI · NC n°737', date: 'En vigueur 2026',
+      titre: 'Exonération retraites CIMR secteur privé',
+      texte: 'Les pensions versées par la CIMR aux retraités du secteur privé dans le cadre de contrats d\'assurance retraite complémentaire de groupe sont désormais exonérées de l\'IR (Art. 57-27° CGI).',
+      source: 'Art. 57-27° CGI · NC n°737', date: 'En vigueur',
     },
     {
       id: 'v7', statut: 'info',
       titre: 'Dématérialisation totale — SIMPL obligatoire (adresse email libre)',
-      texte: 'LF 2026 supprime l\'obligation d\'une adresse électronique chez un prestataire certifié. Tous les contribuables fournissent leur email de choix à la DGI via SIMPL (formulaire ADC450). Toutes les notifications DGI sont désormais électroniques.',
-      source: 'Art. 145, 155 CGI · NC n°737', date: 'En vigueur 2026',
+      texte: 'L\'adresse électronique chez un prestataire certifié n\'est plus obligatoire. Tous les contribuables fournissent leur email de choix à la DGI via SIMPL (formulaire ADC450). Toutes les notifications DGI sont désormais électroniques.',
+      source: 'Art. 145, 155 CGI · NC n°737', date: 'En vigueur',
     },
   ];
 
@@ -1018,12 +1028,29 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
     return MAP[penCode] || 'Voir Art. 208 CGI';
   }
 
+  const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+
+  /** Prochaine date de chaque obligation à partir de « today » : fin du mois pour
+   *  les obligations mensuelles, année suivante quand la date annuelle est passée. */
   function hydaterEcheances(annee, today) {
-    return ECHEANCES_DATA.map(function(e) {
-      const due    = resoudreDateEcheance(e.due, annee);
-      const j      = joursRestants(due, today);
-      const urgence = niveauUrgence(j);
-      return Object.assign({}, e, { dueDate: due, joursRestants: j, urgence, penaliteLabel: labelPenalite(e.penCode), annee });
+    const jour = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const moisPrec = MOIS[(jour.getMonth() + 11) % 12];
+    return ECHEANCES_DATA.filter(function(e) { return e.code !== 'TVA-M05'; }).map(function(e) {
+      let due = null, nom = e.name;
+      if (e.due && e.freq === 'Mensuel') {
+        due = new Date(jour.getFullYear(), jour.getMonth() + 1, 0);
+        nom = nom.replace(/avril/, moisPrec);
+      } else if (e.code === 'TVA-T2') {
+        // Déclaration trimestrielle : fin du mois qui suit le trimestre (janvier, avril, juillet, octobre)
+        const q = Math.ceil(jour.getMonth() / 3) * 3;
+        due = new Date(jour.getFullYear(), q + 1, 0);
+        nom = 'TVA trimestrielle — ' + ['4e', '1er', '2e', '3e'][(q / 3) % 4] + ' trimestre';
+      } else if (e.due) {
+        due = resoudreDateEcheance(e.due, jour.getFullYear());
+        if (due < jour) due = resoudreDateEcheance(e.due, jour.getFullYear() + 1);
+      }
+      const j = joursRestants(due, jour);
+      return Object.assign({}, e, { name: nom, dueDate: due, joursRestants: j, urgence: niveauUrgence(j), penaliteLabel: labelPenalite(e.penCode), annee: jour.getFullYear() });
     });
   }
 
@@ -1092,7 +1119,7 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
 
   global.FiscalEngine = {
     version: '2.0.0',
-    cgi:     'CGI 2026 — LF n°50-25',
+    cgi:     'CGI — LF n°50-25',
 
     /* Données */
     TAUX,

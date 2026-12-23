@@ -4,64 +4,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zones Économiques : Benchmark Afrique &amp; Monde</title>
+<meta name="description" content="Zones Économiques : Benchmark Afrique &amp; Monde. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script>if(window.Chart&&Chart.defaults){Chart.defaults.color="#9DB0A8";Chart.defaults.borderColor="rgba(255,255,255,.08)";}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script>if(window.Chart&&Chart.defaults){Chart.defaults.color="#566075";Chart.defaults.borderColor="rgba(11,16,32,0.12)";}</script>
 <style>
 :root{
-  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-h:#DBB861;--gold-h-xbg:#775E22;--gold-h-xfg:#DBB861;--gold-h-xbd:#D5AB44;--gold-pale:#0F1916;--gold-pale-xbg:#0F1916;--gold-pale-xfg:#FBF5E6;--gold-pale-xbd:#2A3B36;--gold-bd:rgba(226,169,59,0.33);--gold-bd-xbg:rgba(226,169,59,0.33);--gold-bd-xfg:rgba(226,169,59,0.33);--gold-bd-xbd:rgba(226,169,59,0.33);--gold-dim:rgba(226,169,59,0.13);--gold-dim-xbg:rgba(226,169,59,0.13);--gold-dim-xfg:rgba(226,169,59,0.13);--gold-dim-xbd:rgba(226,169,59,0.13);
-  --ink:#EAF0EC;--ink-xbg:#0D1915;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--mid:#B7C6BF;--mid-xbg:#24332F;--mid-xfg:#B7C6BF;--mid-xbd:#2A3B36;--muted:#9DB0A8;--muted-xbg:#24332F;--muted-xfg:#9DB0A8;--muted-xbd:#2A3B36;
-  --bg:#0D1613;--bg-xbg:#0D1613;--bg-xfg:#F9F8F4;--bg-xbd:#2A3B36;--bg2:#0F1A17;--bg2-xbg:#0F1A17;--bg2-xfg:#F2F0EA;--bg2-xbd:#2A3B36;--surface:#16231F;--surface-xbg:#16231F;--surface-xfg:#FFFFFF;--surface-xbd:#2A3B36;
-  --border:#13201C;--border-xbg:#13201C;--border-xfg:#E4E2DA;--border-xbd:#2A3B36;--border-mid:#D0CEC4;--border-mid-xbg:#555244;--border-mid-xfg:#D0CEC4;--border-mid-xbd:#BAAB5E;
-  --green:#7CDFAB;--green-xbg:#1E7A4A;--green-xfg:#7CDFAB;--green-xbd:#47D289;--green-bg:#0F1816;--green-bg-xbg:#0F1816;--green-bg-xfg:#EBF7EE;--green-bg-xbd:#2A3B36;--green-bd:#B0DDB8;--green-bd-xbg:#2E6B39;--green-bd-xfg:#B0DDB8;--green-bd-xbd:#5EBA6F;
-  --red:#E18079;--red-xbg:#86241E;--red-xfg:#E18079;--red-xbd:#D54D43;--red-bg:#0D1614;--red-bg-xbg:#0D1614;--red-bg-xfg:#FEF0EE;--red-bg-xbd:#2A3B36;--red-bd:#F0B0A8;--red-bd-xbg:#3A1B18;--red-bd-xfg:#F0B0A8;--red-bd-xbd:#DD4E3C;
-  --amber:#E7AE55;--amber-xbg:#8A5A10;--amber-xfg:#E7AE55;--amber-xbd:#DD9D3C;--amber-bg:#3A2E18;--amber-bg-xbg:#3A2E18;--amber-bg-xfg:#FEF5E4;--amber-bg-xbd:#DDA53C;--amber-bd:#F0D080;--amber-bd-xbg:#775F22;--amber-bd-xfg:#F0D080;--amber-bd-xbd:#DDAF3C;
-  --blue:#7390E7;--blue-xbg:#18358B;--blue-xfg:#7390E7;--blue-xbd:#3C64DD;--blue-bg:#0D1614;--blue-bg-xbg:#0D1614;--blue-bg-xfg:#EEF4FE;--blue-bg-xbd:#2A3B36;--blue-bd:#18233A;--blue-bd-xbg:#18233A;--blue-bd-xfg:#B0C8F8;--blue-bd-xbd:#3C71DD;
-  --purple:#A57EDD;--purple-xbg:#492281;--purple-xfg:#A57EDD;--purple-xbd:#8049CF;--purple-bg:#0D1614;--purple-bg-xbg:#0D1614;--purple-bg-xfg:#F3EEFE;--purple-bg-xbd:#2A3B36;--purple-bd:#C8A8F8;--purple-bd-xbg:#25183A;--purple-bd-xfg:#C8A8F8;--purple-bd-xbd:#7C3CDD;
-  --sh:0 1px 4px rgba(255,255,255,0.08);--sh-md:0 4px 20px rgba(255,255,255,0.13);
+  --gold:#2455F4;--gold-xbg:#D5F7F2;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.60);--gold-h:#2455F4;--gold-h-xbg:#E3EAFF;--gold-h-xfg:#1E3FBF;--gold-h-xbd:rgba(36,85,244,0.60);--gold-pale:#FFFFFF;--gold-pale-xbg:#FFFFFF;--gold-pale-xfg:#0B1020;--gold-pale-xbd:#D9DEE8;--gold-bd:#2455F4;--gold-bd-xbg:rgba(36,85,244,0.12);--gold-bd-xfg:#1E3FBF;--gold-bd-xbd:rgba(36,85,244,0.33);--gold-dim:#2455F4;--gold-dim-xbg:rgba(36,85,244,0.12);--gold-dim-xfg:#1E3FBF;--gold-dim-xbd:rgba(36,85,244,0.30);
+  --ink:#0B1020;--ink-xbg:#FFFFFF;--ink-xfg:#0B1020;--ink-xbd:#D9DEE8;--mid:#2B3448;--mid-xbg:#F1F3F8;--mid-xfg:#2B3448;--mid-xbd:#D9DEE8;--muted:#566075;--muted-xbg:#F1F3F8;--muted-xfg:#566075;--muted-xbd:#D9DEE8;
+  --bg:#FFFFFF;--bg-xbg:#FFFFFF;--bg-xfg:#0B1020;--bg-xbd:#D9DEE8;--bg2:#FFFFFF;--bg2-xbg:#FFFFFF;--bg2-xfg:#0B1020;--bg2-xbd:#D9DEE8;--surface:#FFFFFF;--surface-xbg:#FFFFFF;--surface-xfg:#0B1020;--surface-xbd:#D9DEE8;
+  --border:#FFFFFF;--border-xbg:#FFFFFF;--border-xfg:#0B1020;--border-xbd:#D9DEE8;--border-mid:#2B3448;--border-mid-xbg:#F1F3F8;--border-mid-xfg:#2B3448;--border-mid-xbd:rgba(36,85,244,0.60);
+  --green:#046942;--green-xbg:#1E7A4A;--green-xfg:#046942;--green-xbd:#47D289;--green-bg:#FFFFFF;--green-bg-xbg:#FFFFFF;--green-bg-xfg:#0B1020;--green-bg-xbd:#D9DEE8;--green-bd:#2B3448;--green-bd-xbg:#E0F5E1;--green-bd-xfg:#2B3448;--green-bd-xbd:#5EBA6F;
+  --red:#8F3734;--red-xbg:#FFE9E5;--red-xfg:#8F3734;--red-xbd:#D54D43;--red-bg:#FFFFFF;--red-bg-xbg:#FFFFFF;--red-bg-xfg:#0B1020;--red-bg-xbd:#D9DEE8;--red-bd:#2B3448;--red-bd-xbg:#FFE9E6;--red-bd-xfg:#2B3448;--red-bd-xbd:#DD4E3C;
+  --amber:#2455F4;--amber-xbg:#2455F4;--amber-xfg:#1E3FBF;--amber-xbd:rgba(36,85,244,0.60);--amber-bg:#F1F3F8;--amber-bg-xbg:#F1F3F8;--amber-bg-xfg:#0B1020;--amber-bg-xbd:rgba(36,85,244,0.60);--amber-bd:#2455F4;--amber-bd-xbg:#E3EAFF;--amber-bd-xfg:#1E3FBF;--amber-bd-xbd:rgba(36,85,244,0.60);
+  --blue:#3A51A2;--blue-xbg:#E7EFFE;--blue-xfg:#3A51A2;--blue-xbd:#3C64DD;--blue-bg:#FFFFFF;--blue-bg-xbg:#FFFFFF;--blue-bg-xfg:#0B1020;--blue-bg-xbd:#D9DEE8;--blue-bd:#E7EFFE;--blue-bd-xbg:#E7EFFE;--blue-bd-xfg:#2B3448;--blue-bd-xbd:#3C71DD;
+  --purple:#673F99;--purple-xbg:#F0EBFE;--purple-xfg:#673F99;--purple-xbd:#8049CF;--purple-bg:#FFFFFF;--purple-bg-xbg:#FFFFFF;--purple-bg-xfg:#0B1020;--purple-bg-xbd:#D9DEE8;--purple-bd:#65468D;--purple-bd-xbg:#F1EBFE;--purple-bd-xfg:#65468D;--purple-bd-xbd:#7C3CDD;
+  --sh:0 1px 4px rgba(11,16,32,0.68);--sh-md:0 4px 20px rgba(11,16,32,0.68);
   --r:8px;--r-lg:12px;--r-xl:16px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.hdr{background:rgba(22,35,31,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-xbd);padding:10px 2rem;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
+body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'Geist',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.hdr{background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-xbd);padding:10px 2rem;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
 #section-carte.active{top:112px!important}
 .hdr-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:16px;height:auto;min-height:56px;flex-wrap:wrap}
 .logo-area{display:flex;align-items:center;gap:12px;padding:2px 20px 2px 0;border-right:1px solid var(--border-xbd);margin-right:2px;flex-shrink:0}
 .logo-mark{width:30px;height:30px;background:var(--gold-xbg);border-radius:6px;display:flex;align-items:center;justify-content:center}
-.logo-mark svg{fill:#16231F}
-.logo-txt{font-family:'Bricolage Grotesque',serif;font-size:15px;color:var(--ink-xfg);line-height:1.1}
-.logo-txt span{display:block;font-size:9px;font-family:"JetBrains Mono",monospace;color:var(--muted-xfg);letter-spacing:.1em;text-transform:uppercase}
+.logo-mark svg{fill:#FFFFFF}
+.logo-txt{font-family:'Geist',sans-serif;font-size:15px;color:var(--ink-xfg);line-height:1.1}
+.logo-txt span{display:block;font-size:9px;font-family:"Geist Mono",monospace;color:var(--muted-xfg);letter-spacing:.1em;text-transform:uppercase}
 .hdr-nav{display:flex;flex-direction:column;flex:1;gap:8px;min-height:56px}
 .hdr-nav-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px}
 .hdr-nav-row2{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px;border-top:none;background:transparent;padding-top:0}
-.nav-btn{padding:0 15px;height:38px;border:none;cursor:pointer;border-bottom:none;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:9px}
-.nav-btn:hover{filter:brightness(.88);color:#FFFFFF!important;transform:translateY(-1px)}
-.nav-btn.active{filter:brightness(.8);color:#FFFFFF!important;border-bottom:none;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
-.nb-ref{background:#27557C;color:#cde2f5}
-.nb-carte{background:#1A6B4A;color:#c2edda}
-.nb-sim{background:#583073;color:#e5d5f8}
-.nb-incit{background:#8A5A10;color:#f8e8c8}
-.nb-check{background:#1A4A7A;color:#c8dcf5}
-.nb-bench{background:#6A2A20;color:#f5cec8}
-.nb-lex{background:#2A6A5A;color:#c5eae0}
-.nb-poles{background:#43356F;color:#ddd2f5}
-.nb-tanger{background:#2A4A6A;color:#ccddf5}
-.nb-proc{background:#5A4A10;color:#f2e8c5}
+.nav-btn{padding:0 15px;height:38px;border:none;cursor:pointer;border-bottom:none;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:'Geist',sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:9px}
+.nav-btn:hover{filter:brightness(.88);color:#0B1020!important;transform:translateY(-1px)}
+.nav-btn.active{filter:brightness(.8);color:#0B1020!important;border-bottom:none;box-shadow:0 2px 8px rgba(16,24,40,0.16)}
+.nb-ref{background:#E2F1FE;color:#0B1020}
+.nb-carte{background:#1A6B4A;color:#FFFFFF}
+.nb-sim{background:#F5E9FE;color:#0B1020}
+.nb-incit{background:#8A5A10;color:#FFFFFF}
+.nb-check{background:#E3F0FF;color:#0B1020}
+.nb-bench{background:#FFE9E5;color:#0B1020}
+.nb-lex{background:#D8F7ED;color:#0B1020}
+.nb-poles{background:#EEECFF;color:#0B1020}
+.nb-tanger{background:#E3F0FF;color:#0B1020}
+.nb-proc{background:#E3EAFF;color:#0B1020}
 .hdr-badges{display:flex;align-items:center;gap:6px;margin-left:auto;padding-left:14px;flex-shrink:0}
-.hb{font-family:"JetBrains Mono",monospace;font-size:9px;padding:3px 10px;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;border:1px solid}
+.hb{font-family:"Geist Mono",monospace;font-size:9px;padding:3px 10px;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;border:1px solid}
 .hb-gold{background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)}
 .hb-blue{background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)}
 .wrap{max-width:1300px;margin:0 auto;padding:0 2rem 5rem}
 .section{display:none}.section.active{display:block}
 .hero{padding:30px 0 22px;border-bottom:1px solid var(--border-xbd);margin-bottom:26px}
-.hero h1{font-family:'Bricolage Grotesque',serif;font-size:clamp(22px,3.5vw,40px);color:var(--ink-xfg);line-height:1.05}
+.hero h1{font-family:'Geist',sans-serif;font-size:clamp(22px,3.5vw,40px);color:var(--ink-xfg);line-height:1.05}
 .hero h1 em{font-style:italic;color:var(--gold-xfg)}
 .hero p{color:var(--mid-xfg);font-size:13px;margin-top:8px;max-width:640px;line-height:1.75}
 .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.htag{font-family:"JetBrains Mono",monospace;font-size:9.5px;padding:3px 10px;border-radius:100px;border:1px solid}
+.htag{font-family:"Geist Mono",monospace;font-size:9.5px;padding:3px 10px;border-radius:100px;border:1px solid}
 .card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh);margin-bottom:14px}
-.card-title{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-xbd);display:flex;align-items:center;gap:7px}
+.card-title{font-family:"Geist Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-xbd);display:flex;align-items:center;gap:7px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 @media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
@@ -69,20 +70,20 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .flow-step{display:flex;gap:14px;position:relative;padding-bottom:0}
 .flow-step:not(:last-child){padding-bottom:20px}
 .flow-step:not(:last-child)::before{content:"";position:absolute;left:17px;top:34px;bottom:0;width:1px;background:var(--border-mid-xbg)}
-.flow-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;flex-shrink:0;position:relative;z-index:1;border:2px solid}
+.flow-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Geist Mono",monospace;font-size:11px;font-weight:700;flex-shrink:0;position:relative;z-index:1;border:2px solid}
 .flow-body{flex:1;padding-top:4px}
 .flow-title{font-size:13px;font-weight:700;color:var(--ink-xfg);margin-bottom:3px}
 .flow-desc{font-size:12.5px;color:var(--mid-xfg);line-height:1.6}
-.flow-meta{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted-xfg);margin-top:4px}
+.flow-meta{font-family:"Geist Mono",monospace;font-size:10px;color:var(--muted-xfg);margin-top:4px}
 .flow-docs{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.flow-doc-tag{font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 8px;border-radius:100px;border:1px solid var(--border-xbd);background:var(--bg2-xbg);color:var(--mid-xfg)}
+.flow-doc-tag{font-family:"Geist Mono",monospace;font-size:9px;padding:2px 8px;border-radius:100px;border:1px solid var(--border-xbd);background:var(--bg2-xbg);color:var(--mid-xfg)}
 .info-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.info-table th{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-xfg);text-align:left;padding:7px 10px;border-bottom:1px solid var(--border-xbd);background:var(--bg2-xbg)}
+.info-table th{font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-xfg);text-align:left;padding:7px 10px;border-bottom:1px solid var(--border-xbd);background:var(--bg2-xbg)}
 .info-table td{padding:8px 10px;border-bottom:1px solid var(--bg2-xbd);vertical-align:middle;color:var(--mid-xfg)}
 .info-table td:first-child{font-weight:600;color:var(--ink-xfg)}
 .info-table tr:last-child td{border-bottom:none}
 .info-table tr:hover td{background:var(--gold-pale-xbg)}
-.td-badge{font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 8px;border-radius:100px;border:1px solid;display:inline-block}
+.td-badge{font-family:"Geist Mono",monospace;font-size:9px;padding:2px 8px;border-radius:100px;border:1px solid;display:inline-block}
 .alert{border-radius:var(--r);padding:10px 14px;font-size:12.5px;display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
 .alert svg{flex-shrink:0;margin-top:1px}
 .a-info{background:var(--blue-bg-xbg);border:1px solid var(--blue-bd-xbd);color:var(--blue-xfg)}
@@ -92,11 +93,11 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 @media(max-width:700px){.kpi-row{grid-template-columns:1fr 1fr}}
 .kpi{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:14px;text-align:center;box-shadow:var(--sh)}
-.kpi-val{font-family:'IBM Plex Sans',sans-serif;font-size:22px;font-weight:700;color:var(--gold-xfg);line-height:1}
-.kpi-lbl{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-xfg);margin-top:4px}
-.law-ref{font-family:"JetBrains Mono",monospace;font-size:10px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);border-radius:var(--r);padding:8px 12px;color:var(--mid-xfg);line-height:1.6}
+.kpi-val{font-family:'Geist',sans-serif;font-size:22px;font-weight:700;color:var(--gold-xfg);line-height:1}
+.kpi-lbl{font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-xfg);margin-top:4px}
+.law-ref{font-family:"Geist Mono",monospace;font-size:10px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);border-radius:var(--r);padding:8px 12px;color:var(--mid-xfg);line-height:1.6}
 .law-ref strong{color:var(--ink-xfg)}
-.pill{font-family:"JetBrains Mono",monospace;font-size:10px;padding:4px 12px;border-radius:100px;border:1px solid;display:inline-flex;align-items:center;gap:5px}
+.pill{font-family:"Geist Mono",monospace;font-size:10px;padding:4px 12px;border-radius:100px;border:1px solid;display:inline-flex;align-items:center;gap:5px}
 .pill-blue{background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)}
 .pill-gold{background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)}
 .pill-green{background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)}
@@ -109,19 +110,19 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .chk-item:hover{border-color:var(--gold-bd-xbd);background:var(--gold-pale-xbg)}
 .chk-item.done{background:var(--green-bg-xbg);border-color:var(--green-bd-xbd)}
 .chk-box{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border-mid-xbd);background:var(--surface-xbg);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s}
-.chk-item.done .chk-box{background:var(--green-xbg);border-color:var(--green-xbd);color:#FFFFFF}
+.chk-item.done .chk-box{background:#1E7A4A;border-color:var(--green-xbd);color:#FFFFFF}
 .chk-lbl{flex:1;color:var(--ink-xfg)}
-.chk-who{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted-xfg)}
+.chk-who{font-family:"Geist Mono",monospace;font-size:9.5px;color:var(--muted-xfg)}
 /* ZONE CARDS */
 .zone-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh);cursor:default;transition:all .18s;border-top:3px solid transparent;margin-bottom:10px}
 .zone-card:hover{box-shadow:var(--sh-md)}
-.zc-type{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.zc-name{font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--ink-xfg);margin-bottom:3px;line-height:1.2}
+.zc-type{font-family:"Geist Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.zc-name{font-family:'Geist',sans-serif;font-size:17px;color:var(--ink-xfg);margin-bottom:3px;line-height:1.2}
 .zc-reg{font-size:11px;color:var(--muted-xfg);margin-bottom:10px}
-.zc-is{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;display:inline-block;margin-bottom:8px}
+.zc-is{font-family:"Geist Mono",monospace;font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;display:inline-block;margin-bottom:8px}
 .zc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
 .zc-stat{font-size:11px;color:var(--muted-xfg)}.zc-stat strong{display:block;font-size:13px;font-weight:700;color:var(--ink-xfg)}
-.filt-btn{padding:7px 14px;border-radius:var(--r);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.filt-btn{padding:7px 14px;border-radius:var(--r);font-family:'Geist',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
 .filt-btn.filt-active{border:1px solid var(--gold-bd-xbd);background:var(--gold-dim-xbg);color:var(--gold-xfg)}
 .filt-btn.filt-off{border:1px solid var(--border-xbd);background:var(--surface-xbg);color:var(--mid-xfg)}
 /* POLES */
@@ -129,16 +130,16 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .port-card:hover{box-shadow:var(--sh-md);border-top-color:var(--gold-xbd)}
 .port-card.active{border-top-color:var(--gold-xbd);background:var(--gold-pale-xbg);border-color:var(--gold-bd-xbd)}
 .ports-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:20px}
-.port-name{font-family:'Bricolage Grotesque',serif;font-size:16px;color:var(--ink-xfg);margin-bottom:4px}
-.port-code{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--gold-xfg);letter-spacing:.1em;margin-bottom:8px}
+.port-name{font-family:'Geist',sans-serif;font-size:16px;color:var(--ink-xfg);margin-bottom:4px}
+.port-code{font-family:"Geist Mono",monospace;font-size:10px;color:var(--gold-xfg);letter-spacing:.1em;margin-bottom:8px}
 .port-stats{display:flex;gap:12px;flex-wrap:wrap}
 .port-stat{font-size:11px;color:var(--muted-xfg)}
 .port-stat strong{color:var(--ink-xfg);font-size:13px;font-weight:700;display:block}
 .port-detail{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-xl);padding:24px;box-shadow:var(--sh-md);margin-bottom:16px}
 .port-detail-hdr{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-xbd)}
 .port-flag{width:56px;height:56px;border-radius:var(--r-lg);background:var(--blue-bg-xbg);border:1px solid var(--blue-bd-xbd);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
-.port-detail-name{font-family:'Bricolage Grotesque',serif;font-size:24px;color:var(--ink-xfg);margin-bottom:4px}
-.b-tag{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;border:1px solid;cursor:default}
+.port-detail-name{font-family:'Geist',sans-serif;font-size:24px;color:var(--ink-xfg);margin-bottom:4px}
+.b-tag{font-family:'Geist',sans-serif;font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;border:1px solid;cursor:default}
 .b-tag-blue{background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)}
 .b-tag-green{background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)}
 .b-tag-gold{background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)}
@@ -148,11 +149,11 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 /* ── SIMULATEUR ── */
 .sim-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:20px 24px;margin-bottom:14px;box-shadow:var(--sh)}
 .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.sim-field label{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
-.sim-field input,.sim-field select{width:100%;padding:9px 12px;border-radius:var(--r);border:1.5px solid var(--border-xbd);font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--ink-xfg);background:var(--bg-xbg);transition:border-color .2s;outline:none}
+.sim-field label{display:block;font-family:"Geist Mono",monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
+.sim-field input,.sim-field select{width:100%;padding:9px 12px;border-radius:var(--r);border:1.5px solid var(--border-xbd);font-family:'Geist',sans-serif;font-size:13px;color:var(--ink-xfg);background:var(--bg-xbg);transition:border-color .2s;outline:none}
 .sim-field input:focus,.sim-field select:focus{border-color:var(--gold-xbd)}
-.sim-btn{background:var(--gold-xbg);color:var(--ink-xfg);border:none;padding:11px 28px;border-radius:var(--r-lg);font-size:14px;font-weight:700;font-family:'IBM Plex Sans',sans-serif;cursor:pointer;transition:all .18s}
-.sim-btn:hover{background:var(--gold-h-xbg);transform:translateY(-1px)}
+.sim-btn{background:#2455F4;color:#FFFFFF;border:none;padding:11px 28px;border-radius:var(--r-lg);font-size:14px;font-weight:700;font-family:'Geist',sans-serif;cursor:pointer;transition:all .18s}
+.sim-btn:hover{background:#2455F4;transform:translateY(-1px);color:#FFFFFF}
 .trans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
 .trans-chk{display:flex;align-items:flex-start;gap:8px;background:var(--bg2-xbg);border:1.5px solid var(--border-xbd);border-radius:var(--r);padding:9px 11px;cursor:pointer;transition:all .18s}
 .trans-chk:hover{border-color:var(--gold-xbd)}
@@ -160,62 +161,62 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .trans-chk input{margin-top:3px;accent-color:var(--gold-xfg);cursor:pointer}
 .trans-lbl strong{display:block;font-size:12px;color:var(--ink-xfg)}
 .trans-lbl span{font-size:11px;color:var(--mid-xfg)}
-.hub-alert-sim{display:none;background:var(--blue-bg-xbg);border:1px solid var(--blue-bd-xbd);color:var(--blue-xfg);border-radius:var(--r);padding:9px 13px;font-size:12px;font-family:"JetBrains Mono",monospace;margin-top:10px}
+.hub-alert-sim{display:none;background:var(--blue-bg-xbg);border:1px solid var(--blue-bd-xbd);color:var(--blue-xfg);border-radius:var(--r);padding:9px 13px;font-size:12px;font-family:"Geist Mono",monospace;margin-top:10px}
 .hub-alert-sim.visible{display:block}
 .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
 .res-card{background:var(--bg2-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:14px 16px}
-.res-card.hl{background:linear-gradient(135deg,rgba(226,169,59,0.16),rgba(226,169,59,0.07));border-color:var(--gold-bd-xbd)}
-.res-val{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;color:var(--gold-xfg)}
+.res-card.hl{background:linear-gradient(135deg,rgba(36,85,244,0.12),rgba(36,85,244,0.07));border-color:var(--gold-bd-xbd)}
+.res-val{font-family:"Geist Mono",monospace;font-size:20px;font-weight:700;color:var(--gold-xfg)}
 .res-lbl{font-size:11.5px;color:var(--mid-xfg);margin-top:3px}
 .rank-item{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:var(--r);margin-bottom:7px;border:1px solid var(--border-xbd);background:var(--bg-xbg);cursor:pointer;transition:all .18s}
 .rank-item:hover{border-color:var(--gold-xbd);background:var(--gold-pale-xbg)}
-.rank-num{font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:800;color:var(--muted-xfg);width:26px}
+.rank-num{font-family:"Geist Mono",monospace;font-size:16px;font-weight:800;color:var(--muted-xfg);width:26px}
 .rank-num.gold{color:var(--gold-xfg)}
 .rank-name{flex:1;font-weight:600;font-size:13px}
-.rank-score{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--green-xfg);font-weight:700}
+.rank-score{font-family:"Geist Mono",monospace;font-size:12px;color:var(--green-xfg);font-weight:700}
 .score-bar-wrap{height:5px;background:var(--border-xbg);border-radius:3px;margin-top:5px}
-.score-bar{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold-xbg),var(--gold-h-xbg));transition:width .6s ease}
+.score-bar{height:5px;border-radius:3px;background:#D5F7F2;transition:width .6s ease}
 .chart-box{position:relative;height:260px;margin-top:14px}
 /* ── BENCHMARK ── */
 .bm-table-wrap{overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border-xbd);margin-bottom:20px}
 table.bm-table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--surface-xbg)}
-table.bm-table th{background:var(--ink-xbg);color:var(--gold-pale-xfg);font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.06em;padding:10px 14px;text-align:left;white-space:nowrap}
+table.bm-table th{background:var(--ink-xbg);color:var(--gold-pale-xfg);font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.06em;padding:10px 14px;text-align:left;white-space:nowrap}
 table.bm-table td{padding:10px 14px;border-bottom:1px solid var(--border-xbd);color:var(--mid-xfg);vertical-align:top}
 table.bm-table tr.maroc td{background:var(--gold-pale-xbg);font-weight:600;color:var(--ink-xfg)}
 table.bm-table tr:hover td{background:var(--bg2-xbg)}
 .stars{color:var(--gold-xfg);letter-spacing:-2px;font-size:12px}
-.badge-1st{background:var(--gold-xbg);color:var(--ink-xfg);font-size:8.5px;font-family:"JetBrains Mono",monospace;padding:2px 6px;border-radius:3px;font-weight:700;vertical-align:middle;margin-left:4px}
+.badge-1st{background:var(--gold-xbg);color:var(--ink-xfg);font-size:8.5px;font-family:"Geist Mono",monospace;padding:2px 6px;border-radius:3px;font-weight:700;vertical-align:middle;margin-left:4px}
 .bm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
 .bm-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:15px 18px}
 .bm-card.maroc{border-color:var(--gold-bd-xbd);background:var(--gold-pale-xbg)}
-.bm-card-title{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:9px}
+.bm-card-title{font-family:"Geist Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:9px}
 .bm-card.maroc .bm-card-title{color:var(--gold-xfg)}
 .bm-stat{font-size:12px;color:var(--mid-xfg);padding:3.5px 0;border-bottom:1px solid var(--border-xbd);display:flex;justify-content:space-between;align-items:center}
 .bm-stat:last-child{border-bottom:none}
-.bm-stat strong{font-family:"JetBrains Mono",monospace;color:var(--ink-xfg);font-size:12px}
+.bm-stat strong{font-family:"Geist Mono",monospace;color:var(--ink-xfg);font-size:12px}
 .mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .mat-card{border-radius:var(--r-lg);padding:13px 15px;border:1.5px solid var(--border-xbd)}
-.mat-card.green{background:rgba(124,223,171,0.07);border-color:rgba(124,223,171,0.33)}
-.mat-card.blue{background:rgba(115,144,231,0.07);border-color:rgba(115,144,231,0.33)}
+.mat-card.green{background:rgba(124,223,171,0.07);border-color:rgba(124,223,171,0.35)}
+.mat-card.blue{background:rgba(115,144,231,0.07);border-color:rgba(115,144,231,0.35)}
 .mat-card.gold{background:var(--gold-pale-xbg);border-color:var(--gold-bd-xbd)}
-.mat-card.purple{background:rgba(165,126,221,0.07);border-color:rgba(165,126,221,0.33)}
-.mat-card h4{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
+.mat-card.purple{background:rgba(165,126,221,0.07);border-color:rgba(165,126,221,0.35)}
+.mat-card h4{font-family:"Geist Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
 .mat-item{font-size:12px;color:var(--mid-xfg);padding:2.5px 0;display:flex;gap:5px}
 .mat-item::before{content:'→';opacity:.5;flex-shrink:0}
 /* ── LEXIQUE ── */
 .lex-search-wrap{position:relative;margin-bottom:14px}
 .lex-search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
-.lex-search{width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--surface-xbg);font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--ink-xfg);outline:none;box-shadow:var(--sh)}
+.lex-search{width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--surface-xbg);font-family:'Geist',sans-serif;font-size:13px;color:var(--ink-xfg);outline:none;box-shadow:var(--sh)}
 .lex-search:focus{border-color:var(--gold-xbd)}
 .lex-cat-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
 .lex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-bottom:20px}
 .lex-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:16px 18px;transition:box-shadow .15s}
 .lex-card:hover{box-shadow:var(--sh-md)}
-.lex-cat-tag{font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:5px}
-.lex-term{font-family:'Bricolage Grotesque',serif;font-size:15px;color:var(--ink-xfg);margin-bottom:4px;line-height:1.2}
+.lex-cat-tag{font-family:"Geist Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:5px}
+.lex-term{font-family:'Geist',sans-serif;font-size:15px;color:var(--ink-xfg);margin-bottom:4px;line-height:1.2}
 .lex-def{font-size:12px;color:var(--mid-xfg);line-height:1.6;margin-bottom:9px}
 .lex-langs{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:11.5px}
-.lex-lc{font-family:"JetBrains Mono",monospace;font-size:9px;background:var(--bg2-xbg);padding:1px 6px;border-radius:3px;color:var(--muted-xfg);align-self:center}
+.lex-lc{font-family:"Geist Mono",monospace;font-size:9px;background:var(--bg2-xbg);padding:1px 6px;border-radius:3px;color:var(--muted-xfg);align-self:center}
 .lex-lv{color:var(--mid-xfg);align-self:center}
 .lex-lv.ar{direction:rtl;text-align:right;font-size:12.5px}
 .lex-card.hidden{display:none}
@@ -227,9 +228,9 @@ table.bm-table tr:hover td{background:var(--bg2-xbg)}
 .lex-tile-header{display:flex;align-items:center;gap:10px;padding:11px 18px;cursor:pointer;user-select:none;transition:background .15s}
 .lex-tile-header:hover{background:var(--gold-pale-xbg)}
 .lex-tile.open .lex-tile-header{background:var(--gold-pale-xbg);border-bottom:1px solid var(--gold-bd-xbd)}
-.lex-tile-num{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;color:var(--muted-xfg);min-width:28px}
-.lex-tile-term{flex:1;font-family:'Bricolage Grotesque',serif;font-size:14px;color:var(--ink-xfg);line-height:1.2}
-.lex-tile-cat{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:100px;border:1px solid;flex-shrink:0}
+.lex-tile-num{font-family:"Geist Mono",monospace;font-size:9px;font-weight:700;color:var(--muted-xfg);min-width:28px}
+.lex-tile-term{flex:1;font-family:'Geist',sans-serif;font-size:14px;color:var(--ink-xfg);line-height:1.2}
+.lex-tile-cat{font-family:"Geist Mono",monospace;font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:100px;border:1px solid;flex-shrink:0}
 .lex-tile-en{font-size:11px;color:var(--muted-xfg);flex-shrink:0;max-width:220px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .lex-tile-chevron{font-size:11px;color:var(--muted-xfg);transition:transform .2s;flex-shrink:0}
 .lex-tile.open .lex-tile-chevron{transform:rotate(180deg)}
@@ -238,32 +239,30 @@ table.bm-table tr:hover td{background:var(--bg2-xbg)}
 .lex-tile-def{font-size:13px;color:var(--mid-xfg);line-height:1.7;margin-bottom:10px}
 .lex-tile-langs{display:inline-flex;gap:14px;flex-wrap:wrap}
 .lex-tile-lrow{display:flex;align-items:center;gap:6px}
-.lex-tile-lc{font-family:"JetBrains Mono",monospace;font-size:9px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);padding:1px 7px;border-radius:3px;color:var(--muted-xfg);flex-shrink:0}
+.lex-tile-lc{font-family:"Geist Mono",monospace;font-size:9px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);padding:1px 7px;border-radius:3px;color:var(--muted-xfg);flex-shrink:0}
 .lex-tile-lv{font-size:12px;color:var(--mid-xfg)}
 .lex-tile-lv.ar{direction:rtl;font-size:13px}
 
 .lex-matrix{overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border-xbd);margin-top:14px}
 table.lex-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--surface-xbg)}
-table.lex-table th{background:var(--ink-xbg);color:var(--gold-pale-xfg);font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.06em;padding:9px 13px;text-align:left}
+table.lex-table th{background:var(--ink-xbg);color:var(--gold-pale-xfg);font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.06em;padding:9px 13px;text-align:left}
 table.lex-table td{padding:8px 13px;border-bottom:1px solid var(--border-xbd);color:var(--mid-xfg)}
 table.lex-table td:last-child{direction:rtl;text-align:right;font-size:12.5px}
 table.lex-table tr:hover td{background:var(--bg2-xbg)}
 
-footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted-xfg);letter-spacing:.07em;background:var(--surface-xbg);margin-top:2rem}
+footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:center;font-family:"Geist Mono",monospace;font-size:10px;color:var(--muted-xfg);letter-spacing:.07em;background:var(--surface-xbg);margin-top:2rem}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
-<style data-si-map>#carte-map-el{height:100%;width:100%;background:radial-gradient(ellipse at 30% 40%,#0F2428 0%,#0A171A 70%)!important}.carte-ville span{position:absolute;left:6px;top:-8px;white-space:nowrap;font:500 11px/1 "IBM Plex Sans",sans-serif;color:#D3DDD8;text-shadow:0 0 3px #0E1716,0 0 3px #0E1716}.carte-z-petit .carte-ville span{display:none}.carte-lbl-mer span,.carte-lbl-pays span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase}.carte-lbl-mer span{color:rgba(79,179,169,.45);font-style:italic;letter-spacing:.12em;text-transform:none;font-size:12px}.carte-lbl-pays span{color:rgba(157,176,168,.4)}.leaflet-container .leaflet-control-attribution{background:rgba(14,23,22,.8);color:#9DB0A8}.leaflet-container .leaflet-control-attribution a{color:#4FB3A9}</style>
+<style data-si-map>#carte-map-el{height:100%;width:100%;background:#FFFFFF}.carte-ville span{position:absolute;left:6px;top:-8px;white-space:nowrap;font:500 11px/1 Geist,Inter,system-ui,sans-serif;color:#0B1020;text-shadow:0 0 3px rgba(16,24,40,0.16),0 0 3px rgba(16,24,40,0.16)}.carte-z-petit .carte-ville span{display:none}.carte-lbl-mer span,.carte-lbl-pays span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 10px/1 Geist Mono,ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}.carte-lbl-mer span{color:rgba(10,99,92,0.85);font-style:italic;letter-spacing:.12em;text-transform:none;font-size:12px}.carte-lbl-pays span{color:rgba(11,16,32,0.68)}.leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,0.8);color:#566075}.leaflet-container .leaflet-control-attribution a{color:#00665F}</style>
 <style data-si-nwm>
 .carte-nouveau{animation:nwmPulse 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes nwmPulse{0%,100%{stroke-opacity:.9}50%{stroke-opacity:.25}}
-.carte-tag-nouveau span{position:absolute;left:18px;top:-30px;white-space:nowrap;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#0E1716;background:#B97309;padding:4px 7px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.port-card .nwm-badge{display:inline-block;margin-left:6px;font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#0E1716;background:#B97309;padding:3px 6px;border-radius:4px;vertical-align:middle}
+.carte-tag-nouveau span{position:absolute;left:18px;top:-30px;white-space:nowrap;font:600 10px/1 Geist Mono,ui-monospace,monospace;letter-spacing:.06em;color:#FFFFFF;background:#B97309;padding:4px 7px;border-radius:5px;box-shadow:0 2px 8px rgba(16,24,40,0.16)}
+.port-card .nwm-badge{display:inline-block;margin-left:6px;font:600 9px/1 Geist Mono,ui-monospace,monospace;letter-spacing:.08em;color:#FFFFFF;background:#B97309;padding:3px 6px;border-radius:4px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.carte-nouveau{animation:none}}
 </style>
 <link rel="stylesheet" href="theme-cobalt.css">
+<style id="si-mobile">@media(max-width:760px){.info-table{display:block;overflow-x:auto;max-width:100%}}</style>
+<style>.hdr{background:#fff!important}.hdr .nav-btn{background:#F1F3F8!important;color:#2B3448!important;border-color:transparent!important;box-shadow:none!important}.hdr .nav-btn.active{background:#2455F4!important;color:#fff!important}</style>
 </head>
 <body>
 
@@ -271,7 +270,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   <div class="hdr-inner">
     <div class="logo-area">
       <div class="logo-mark"><svg width="15" height="15" viewBox="0 0 12 12"><path d="M6 0L11 3V9L6 12L1 9V3Z"/></svg></div>
-      <div class="logo-txt">Smart-Invest·agency <span>Intelligence Fiscale & Zones Eco.</span></div>
+      <div class="logo-txt"><span>Intelligence Fiscale & Zones Eco.</span></div>
     </div>
     <nav class="hdr-nav">
       <div class="hdr-nav-row">
@@ -283,6 +282,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <button class="nav-btn nb-bench" onclick="showSection('benchmark',this)">&#9654; Benchmark</button>
       </div>
       <div class="hdr-nav-row2">
+        <button class="nav-btn nb-bench" onclick="location.href='gis_foncier.html'">Foncier industriel</button>
         <button class="nav-btn nb-lex" onclick="showSection('lexique',this)">&#128214; Lexique</button>
         <button class="nav-btn nb-poles" onclick="showSection('ports',this)">Pôles Régionaux</button>
         <button class="nav-btn nb-tanger" onclick="showSection('tanger',this)">&#9875; Tanger Med &amp; TFZ</button>
@@ -290,8 +290,8 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       </div>
     </nav>
     <div class="hdr-badges">
-      <span class="hb hb-gold">Charte 03-22 · CGI 2024</span>
-      <span class="hb hb-blue">AMDIE · 12 ZAI · 2 ZF · CFC</span>
+      <span class="hb hb-gold">Charte 03-22 · CGI</span>
+      <span class="hb hb-blue">12 ZAI · 2 ZF · CFC</span>
     </div>
   </div>
 </div>
@@ -301,13 +301,12 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 <!-- ══════════════════ BUREAUX = RÉFÉRENTIEL ZONES ══════════════════ -->
 <div id="section-bureaux" class="section active">
   <div class="hero">
-    <h1>Zones Économiques — <em>Référentiel 2025</em></h1>
+    <h1>Zones Économiques</h1>
     <p>Cartographie complète des zones d'investissement au Maroc : ZAI, Zones Franches, CFC et Pôles régionaux. Régimes fiscaux, primes Charte 03-22, foncier et connectivité logistique.</p>
     <div class="hero-meta">
-      <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Art. 6 CGI 2024</span>
+      <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Art. 6 CGI</span>
       <span class="htag" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">Charte Invest. Loi 03-22</span>
-      <span class="htag" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">LF 2024 — Non-cumulativité</span>
-      <span class="htag" style="background:var(--bg2-xbg);border-color:var(--border-mid-xbd);color:var(--muted-xfg)">AMDIE · SOURCES OFFICIELLES</span>
+      <span class="htag" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">Non-cumulativité</span>
     </div>
   </div>
 
@@ -320,14 +319,14 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 
   <div class="alert a-warn">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
-    <span><strong>LF 2024 — Non-cumulativité :</strong> Les avantages ZAI sont exclusifs de tout autre avantage fiscal (Art. 6-III CGI 2024). RAS 5% sur rémunérations PM en ZAI. Consulter un fiscaliste avant toute implantation.</span>
+    <span><strong>Non-cumulativité :</strong> Les avantages ZAI sont exclusifs de tout autre avantage fiscal (Art. 6-III CGI). RAS 5% sur rémunérations PM en ZAI. Consulter un fiscaliste avant toute implantation.</span>
   </div>
 
   <div style="margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
     <div style="flex:1;position:relative;min-width:220px">
       <svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="zone-search" type="text" placeholder="Rechercher une zone..." oninput="filterZoneTable()"
-        style="width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--surface-xbg);font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--ink-xfg);outline:none;box-shadow:var(--sh)">
+        style="width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--surface-xbg);font-family:'Geist',sans-serif;font-size:13px;color:var(--ink-xfg);outline:none;box-shadow:var(--sh)">
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button onclick="filterZoneType('tous',this)" class="filt-btn filt-active" id="fzt-tous">Toutes</button>
@@ -350,29 +349,25 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         </tr>
       </thead>
       <tbody>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Tanger — Meloussa</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~50 000</td><td>400–600</td><td>Tanger Med 5 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Tanger Tech</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>Obj. 100 000</td><td>300–450</td><td>Tanger Med 10 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Kénitra — AFZ</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~12 000</td><td>350–500</td><td>Port Kénitra 15 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Bouknadel (RSK)</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--green-xfg)">+10%</td><td>Obj. 5 000</td><td>280–380</td><td>Port Kénitra 25 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Fès — Aïn Chkef</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--green-xfg)">+15% (Cat.B)</td><td>~8 000</td><td>200–320</td><td>Tanger Med 220 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Oujda — Selouane</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--green-xfg)">+15% (Cat.B)</td><td>~3 000</td><td>150–250</td><td>Nador W.Med 150 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Casablanca — Bouskoura</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--amber-xfg)">+5%</td><td>~15 000</td><td>500–750</td><td>Casa Port 30 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Nouaceur / Midparc</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~18 000</td><td>480–680</td><td>Casa Port 35 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Settat</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--green-xfg)">+10%</td><td>~5 000</td><td>300–420</td><td>Casa Port 80 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Agadir — Aït Melloul</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--green-xfg)">+15% (Cat.B)</td><td>~9 000</td><td>280–400</td><td>Port Agadir 5 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Souss-Massa Étendue</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 15%</td><td style="color:var(--green-xfg)">+15% (Cat.B)</td><td>Obj. 3 000</td><td>250–360</td><td>Port Agadir 8 km</td></tr>
-        <tr class="zone-row" data-type="ZF"><td>TFZ — Tanger Free Zone</td><td><span class="td-badge" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">ZF</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--blue-xfg)">15% PERMANENT</td><td style="color:var(--muted-xfg)">N/A (ZF)</td><td>~30 000</td><td>380–550</td><td>Tanger Med 0 km</td></tr>
-        <tr class="zone-row" data-type="ZF"><td>ZFAC — Aéroport Casablanca</td><td><span class="td-badge" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">ZF</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--blue-xfg)">15% PERMANENT</td><td style="color:var(--muted-xfg)">N/A (ZF)</td><td>~2 500</td><td>600–900</td><td>Casa Port 35 km</td></tr>
-        <tr class="zone-row" data-type="CFC"><td>Casablanca Finance City</td><td><span class="td-badge" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">CFC</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--gold-xfg)">0% → 20% (5 ex.)</td><td style="color:var(--muted-xfg)">N/A</td><td>~8 000</td><td>Loyer 150–280/m²/mois</td><td>Non pertinent</td></tr>
-        <tr class="zone-row" data-type="POLE"><td>Tanger Med — Pôle Portuaire</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--mid-xfg)">Selon implantation</td><td style="color:var(--green-xfg)">30% (adj.)</td><td>80 000 directs</td><td>Tarif TMPA</td><td>0 km — 11,1M EVP</td></tr>
-        <tr class="zone-row" data-type="POLE"><td>Agadir — Pôle Agro-Maritime</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--mid-xfg)">DC / ZAI si éligible</td><td style="color:var(--green-xfg)">+15%</td><td>~25 000</td><td>250–380</td><td>0 km — 1er pêche Afr.</td></tr>
-        <tr class="zone-row" data-type="POLE"><td>Zone Atlantic Dakhla</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">IS 0% PERMANENT</td><td style="color:var(--green-xfg)">+15%</td><td>~5 000 terme</td><td>100–200</td><td>Dakhla Atl. 2027</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Tanger — Meloussa</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~50 000</td><td>400–600</td><td>Tanger Med 5 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Tanger Tech</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>Obj. 100 000</td><td>300–450</td><td>Tanger Med 10 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Kénitra — AFZ</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~12 000</td><td>350–500</td><td>Port Kénitra 15 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Bouknadel (RSK)</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10%</td><td>Obj. 5 000</td><td>280–380</td><td>Port Kénitra 25 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Fès — Aïn Chkef</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>~8 000</td><td>200–320</td><td>Tanger Med 220 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Oujda — Selouane</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+15% (Cat.B)</td><td>~3 000</td><td>150–250</td><td>Nador W.Med 150 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Casablanca — Bouskoura</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0%</td><td>~15 000</td><td>500–750</td><td>Casa Port 30 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Nouaceur / Midparc</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~18 000</td><td>480–680</td><td>Casa Port 35 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Settat</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">0%</td><td>~5 000</td><td>300–420</td><td>Casa Port 80 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Agadir — Aït Melloul</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>~9 000</td><td>280–400</td><td>Port Agadir 5 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Souss-Massa Étendue</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>Obj. 3 000</td><td>250–360</td><td>Port Agadir 8 km</td></tr>
+        <tr class="zone-row" data-type="ZF"><td>TFZ — Tanger Free Zone</td><td><span class="td-badge" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">ZF</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--blue-xfg)">0% → 20%</td><td style="color:var(--muted-xfg)">N/A (ZF)</td><td>~30 000</td><td>380–550</td><td>Tanger Med 0 km</td></tr>
+        <tr class="zone-row" data-type="ZF"><td>ZFAC — Aéroport Casablanca</td><td><span class="td-badge" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">ZF</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--blue-xfg)">0% → 20%</td><td style="color:var(--muted-xfg)">N/A (ZF)</td><td>~2 500</td><td>600–900</td><td>Casa Port 35 km</td></tr>
+        <tr class="zone-row" data-type="CFC"><td>Casablanca Finance City</td><td><span class="td-badge" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">CFC</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--gold-xfg)">0% → 20% (5 ex.)</td><td style="color:var(--muted-xfg)">N/A</td><td>~8 000</td><td>Loyer 150–280/m²/mois</td><td>Non pertinent</td></tr>
+        <tr class="zone-row" data-type="POLE"><td>Tanger Med — Pôle Portuaire</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--mid-xfg)">Selon implantation</td><td style="color:var(--green-xfg)">30% (adj.)</td><td>80 000 directs</td><td>Tarif TMPA</td><td>0 km — 11,1M EVP</td></tr>
+        <tr class="zone-row" data-type="POLE"><td>Agadir — Pôle Agro-Maritime</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--mid-xfg)">DC / ZAI si éligible</td><td style="color:var(--green-xfg)">0%</td><td>~25 000</td><td>250–380</td><td>0 km — 1er pêche Afr.</td></tr>
+        <tr class="zone-row" data-type="POLE"><td>Zone Atlantic Dakhla</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">IS 0% PERMANENT</td><td style="color:var(--green-xfg)">+10%</td><td>~5 000 terme</td><td>100–200</td><td>Dakhla Atl. 2027</td></tr>
       </tbody>
     </table>
-  </div>
-
-  <div class="law-ref">
-    <strong>Base légale :</strong> Art. 6 CGI 2024 (ZAI · 0%→15%) · Loi n°19-94 (ZF · IS 15%) · Art. 6 CGI CFC (0%→20%) · Art. 247 CGI (Provinces du Sud · IS 0% permanent) · Loi-cadre 03-22 Charte Investissement · LF 2024 (non-cumulativité · RAS 5%)
   </div>
 </div>
 
@@ -399,7 +394,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
           <div class="flow-dot" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">1</div>
           <div class="flow-body">
             <div class="flow-title">Sélection de la zone & due diligence fiscale</div>
-            <div class="flow-desc">Comparer les régimes fiscaux (ZAI 0%→15%, ZF 15%, CFC 0%→20%, Dakhla 0% permanent). Vérifier la non-cumulativité LF 2024 avant tout engagement. Consulter le simulateur de primes Charte 03-22.</div>
+            <div class="flow-desc">Comparer les régimes fiscaux (ZAI 0%→20%, ZF 0%→20%, CFC 0%→20%, Dakhla 0% permanent). Vérifier la non-cumulativité avant tout engagement. Consulter le simulateur de primes Charte 03-22.</div>
             <div class="flow-meta">Durée estimée : 1–4 semaines</div>
             <div class="flow-docs"><span class="flow-doc-tag">Business plan</span><span class="flow-doc-tag">Étude faisabilité</span><span class="flow-doc-tag">Simulation IS/primes</span></div>
           </div>
@@ -444,8 +439,8 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
           <div class="flow-dot" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">6</div>
           <div class="flow-body">
             <div class="flow-title">Mise en production & suivi fiscal ZAI</div>
-            <div class="flow-desc">Début d'exploitation. IS 0% pendant les 5 premiers exercices bénéficiaires, puis 15% (CGI 2024, corrigé — non 20%). Déclaration annuelle DGI en régime ZAI. Suivi ADII pour l'exonération TVA sur matériels importés.</div>
-            <div class="flow-meta">IS 0% → 15% | TP exonérée 15 ans | TVA imports exonérée</div>
+            <div class="flow-desc">Début d'exploitation. IS 0% pendant les 5 premiers exercices bénéficiaires, puis 20%. Déclaration annuelle DGI en régime ZAI. Suivi ADII pour l'exonération TVA sur matériels importés.</div>
+            <div class="flow-meta">IS 0% → 20% | TP exonérée 15 ans | TVA imports exonérée</div>
           </div>
         </div>
       </div>
@@ -485,12 +480,12 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       </div>
 
       <div class="card">
-        <div class="card-title">Régime de change — IGOC 2024</div>
+        <div class="card-title">Régime de change — IGOC</div>
         <table class="info-table">
           <thead><tr><th>Opération</th><th>Régime</th></tr></thead>
           <tbody>
             <tr><td>Rapatriement bénéfices ZAI</td><td>Libre — après acquittement IS</td></tr>
-            <tr><td>Transferts ZF (TFZ)</td><td>Convertibles — libre (IGOC 2024)</td></tr>
+            <tr><td>Transferts ZF (TFZ)</td><td>Convertibles — libre (IGOC)</td></tr>
             <tr><td>CFC — transactions</td><td>Aucune restriction changes</td></tr>
             <tr><td>Investissement étranger direct</td><td>Déclaration Office des Changes</td></tr>
             <tr><td>Compte devises entreprise</td><td>Autorisé — banques agréées BAM</td></tr>
@@ -503,10 +498,6 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   <div class="alert a-info" style="margin-top:4px">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
     <span><strong>Dispositif PME Charte (déc. 2025) :</strong> Projets de 1M à 50M MAD éligibles via mécanisme simplifié CRI. Les PME n'atteignant pas le seuil structurant (50M MAD / 50 emplois) peuvent bénéficier d'un régime dérogatoire en cours de déploiement.</span>
-  </div>
-
-  <div class="law-ref" style="margin-top:14px">
-    <strong>Textes de référence :</strong> Loi-cadre 03-22 (Charte Investissement) · Loi 22-24 (CRUI) · Art. 6 CGI 2024 (ZAI) · Loi 19-94 (ZF) · IGOC 2024 (Office des Changes) · Décret CRUI 2024 · Note circulaire DGI 2024 non-cumulativité
   </div>
 </div>
 
@@ -549,14 +540,14 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
 
   <div style="background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:16px 20px;box-shadow:var(--sh);margin-top:4px">
-    <div style="font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:10px">Progression globale</div>
+    <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:10px">Progression globale</div>
     <div style="display:flex;align-items:center;gap:12px">
       <div style="flex:1;height:8px;background:var(--border-xbg);border-radius:4px;overflow:hidden"><div id="global-progress-bar" style="height:100%;background:var(--gold-xbg);border-radius:4px;transition:width .3s;width:0%"></div></div>
-      <div id="global-progress-txt" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;color:var(--gold-xfg);min-width:60px;text-align:right">0 / 0</div>
+      <div id="global-progress-txt" style="font-family:Geist Mono,ui-monospace,monospace;font-size:12px;font-weight:700;color:var(--gold-xfg);min-width:60px;text-align:right">0 / 0</div>
     </div>
     <div style="margin-top:10px;display:flex;gap:8px">
-      <button onclick="checkAll()" style="padding:6px 16px;background:var(--gold-xbg);color:#FFFFFF;border:none;border-radius:var(--r);font-family:'IBM Plex Sans',sans-serif;font-size:12px;cursor:pointer">Tout cocher</button>
-      <button onclick="uncheckAll()" style="padding:6px 16px;background:none;border:1px solid var(--border-xbd);border-radius:var(--r);color:var(--mid-xfg);font-family:'IBM Plex Sans',sans-serif;font-size:12px;cursor:pointer">Réinitialiser</button>
+      <button onclick="checkAll()" style="padding:6px 16px;background:#2455F4;color:#FFFFFF;border:none;border-radius:var(--r);font-family:'Geist',sans-serif;font-size:12px;cursor:pointer">Tout cocher</button>
+      <button onclick="uncheckAll()" style="padding:6px 16px;background:none;border:1px solid var(--border-xbd);border-radius:var(--r);color:var(--mid-xfg);font-family:'Geist',sans-serif;font-size:12px;cursor:pointer">Réinitialiser</button>
     </div>
   </div>
 </div>
@@ -623,8 +614,8 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     <div class="hero-meta">
       <span class="htag" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">11,1M EVP — 2025</span>
       <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">72 lignes · 180 armateurs</span>
-      <span class="htag" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">TFZ — IS 15% permanent</span>
-      <span class="htag" style="background:var(--bg2-xbg);border-color:var(--border-mid-xbd);color:var(--muted-xfg)">ZAI — IS 0%→15%</span>
+      <span class="htag" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">TFZ — IS 0%→20%</span>
+      <span class="htag" style="background:var(--bg2-xbg);border-color:var(--border-mid-xbd);color:var(--muted-xfg)">ZAI — IS 0%→20%</span>
     </div>
   </div>
 
@@ -639,10 +630,10 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     <div class="card">
       <div class="card-title">TFZ — Tanger Free Zone (Loi 19-94)</div>
       <div class="info-pills">
-        <span class="pill pill-green">IS 15% permanent</span>
+        <span class="pill pill-green">IS 0%→20%</span>
         <span class="pill pill-green">TP réduite 50%</span>
         <span class="pill pill-green">TVA imports exonérée</span>
-        <span class="pill pill-gold">Change libre IGOC 2024</span>
+        <span class="pill pill-gold">Change libre IGOC</span>
       </div>
       <table class="info-table">
         <tbody>
@@ -652,7 +643,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
           <tr><td>Taux occupation</td><td>92%</td></tr>
           <tr><td>Distance Tanger Med</td><td>0 km (adjacent)</td></tr>
           <tr><td>Foncier</td><td>380–550 MAD/m²</td></tr>
-          <tr><td>IS</td><td>15% permanent (vs 20% droit commun)</td></tr>
+          <tr><td>IS</td><td>0% (5 ex.) puis 20%</td></tr>
           <tr><td>Charte Investissement</td><td>N/A — régime ZF exclusif</td></tr>
         </tbody>
       </table>
@@ -663,9 +654,9 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     </div>
 
     <div class="card">
-      <div class="card-title">ZAI Tanger — Meloussa (Art. 6 CGI 2024)</div>
+      <div class="card-title">ZAI Tanger — Meloussa (Art. 6 CGI)</div>
       <div class="info-pills">
-        <span class="pill pill-blue">IS 0%→15%</span>
+        <span class="pill pill-blue">IS 0%→20%</span>
         <span class="pill pill-green">TP exonérée 15 ans</span>
         <span class="pill pill-green">TVA matériels exonérée</span>
         <span class="pill pill-gold">Prime 25% CAPEX</span>
@@ -678,13 +669,13 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
           <tr><td>Taux occupation</td><td>88%</td></tr>
           <tr><td>Distance Tanger Med</td><td>5 km / 8 min</td></tr>
           <tr><td>Foncier</td><td>400–600 MAD/m²</td></tr>
-          <tr><td>IS</td><td>0% (5 ex. bénéf.) puis 15% (CGI 2024)</td></tr>
+          <tr><td>IS</td><td>0% (5 ex. bénéf.) puis 20% (CGI)</td></tr>
           <tr><td>Prime hub (0% territorial)</td><td>Max 25% CAPEX emplois+sectorielle</td></tr>
         </tbody>
       </table>
       <div class="alert a-warn" style="margin-top:10px">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
-        <span><strong>Hub majeur :</strong> Prime territoriale = 0% (ZAT est un hub — art. Charte). LF 2024 non-cumulativité applicable. RAS 5% PM.</span>
+        <span><strong>Hub majeur :</strong> Prime territoriale = 0% (ZAT est un hub — art. Charte). Non-cumulativité applicable. RAS 5% PM.</span>
       </div>
     </div>
   </div>
@@ -738,19 +729,19 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <thead><tr><th>Prime</th><th>Taux</th><th>Conditions</th></tr></thead>
         <tbody>
           <tr><td>Prime de base (emplois)</td><td style="color:var(--green-xfg);font-weight:700">5–15%</td><td>Ratio emplois/investissement ≥2</td></tr>
-          <tr><td>Prime territoriale Cat. B</td><td style="color:var(--green-xfg);font-weight:700">+15%</td><td>Régions défavorisées (Fès, Oujda, Agadir...)</td></tr>
-          <tr><td>Prime territoriale Cat. A</td><td style="color:var(--amber-xfg);font-weight:700">+10%</td><td>Régions intermédiaires (Settat, Bouknadel...)</td></tr>
+          <tr><td>Prime territoriale Cat. B</td><td style="color:var(--green-xfg);font-weight:700">+15%</td><td>24 provinces (Oujda-Angad, Al Hoceima, Errachidia, Guelmim...)</td></tr>
+          <tr><td>Prime territoriale Cat. A</td><td style="color:var(--amber-xfg);font-weight:700">+10%</td><td>36 provinces (Fès, Meknès, Salé, Safi, Inezgane-Aït Melloul...)</td></tr>
           <tr><td>Hub majeur — territorial</td><td style="color:var(--red-xfg);font-weight:700">0%</td><td>Tanger ZAT, Kénitra AFZ, Nouaceur Midparc</td></tr>
           <tr><td>Prime sectorielle</td><td style="color:var(--green-xfg);font-weight:700">+5%</td><td>Aéro, auto, digital, santé, énergie, défense</td></tr>
           <tr><td>Prime emploi féminin</td><td style="color:var(--blue-xfg);font-weight:700">+3%</td><td>≥30% femmes dans les emplois créés</td></tr>
           <tr><td>Prime transition verte</td><td style="color:var(--blue-xfg);font-weight:700">+3%</td><td>Certification ISO 14001 ou équivalent</td></tr>
           <tr><td>Prime R&D</td><td style="color:var(--blue-xfg);font-weight:700">+3%</td><td>Budget R&D ≥2% CA prévisionnel</td></tr>
-          <tr><td><strong>PLAFOND TOTAL</strong></td><td style="color:var(--gold-xfg);font-weight:700;font-family:JetBrains Mono,monospace">30%</td><td>du CAPEX (toutes primes cumulées)</td></tr>
+          <tr><td><strong>PLAFOND TOTAL</strong></td><td style="color:var(--gold-xfg);font-weight:700;font-family:Geist Mono,ui-monospace,monospace">30%</td><td>du CAPEX (toutes primes cumulées)</td></tr>
         </tbody>
       </table>
       <div class="alert a-warn" style="margin-top:10px">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
-        <span><strong>Non-cumulativité LF 2024 :</strong> Les primes Charte ne sont PAS cumulables avec les exonérations ZAI (IS 0%→15%). L'entreprise doit choisir son régime. Seul le régime ZAI de droit commun (avant exonération) est compatible avec la Charte.</span>
+        <span><strong>Non-cumulativité :</strong> Les primes Charte ne sont PAS cumulables avec les exonérations ZAI (IS 0%→20%). L'entreprise doit choisir son régime. Seul le régime ZAI de droit commun (avant exonération) est compatible avec la Charte.</span>
       </div>
     </div>
 
@@ -778,13 +769,13 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
           <thead><tr><th>Régime</th><th>An 1–5</th><th>An 6–10</th><th>Permanent</th></tr></thead>
           <tbody>
             <tr><td>Droit commun</td><td style="color:var(--red-xfg)">20%</td><td style="color:var(--red-xfg)">20%</td><td style="color:var(--red-xfg)">20%</td></tr>
-            <tr><td>ZAI (Art.6 CGI 2024)</td><td style="color:var(--green-xfg);font-weight:700">0%</td><td style="color:var(--amber-xfg);font-weight:700">15%</td><td style="color:var(--amber-xfg)">15%</td></tr>
-            <tr><td>Zone Franche (ZF)</td><td style="color:var(--blue-xfg);font-weight:700">15%</td><td style="color:var(--blue-xfg);font-weight:700">15%</td><td style="color:var(--blue-xfg)">15%</td></tr>
+            <tr><td>ZAI (Art.6 CGI)</td><td style="color:var(--green-xfg);font-weight:700">0%</td><td style="color:var(--amber-xfg);font-weight:700">20%</td><td style="color:var(--amber-xfg)">20%</td></tr>
+            <tr><td>Zone Franche (ZF)</td><td style="color:var(--blue-xfg);font-weight:700">0%</td><td style="color:var(--blue-xfg);font-weight:700">20%</td><td style="color:var(--blue-xfg)">20%</td></tr>
             <tr><td>CFC</td><td style="color:var(--green-xfg);font-weight:700">0%</td><td style="color:var(--amber-xfg);font-weight:700">20%</td><td style="color:var(--amber-xfg)">20%</td></tr>
             <tr><td>Provinces du Sud</td><td style="color:var(--green-xfg);font-weight:700">0%</td><td style="color:var(--green-xfg);font-weight:700">0%</td><td style="color:var(--green-xfg);font-weight:700">0% PERM.</td></tr>
           </tbody>
         </table>
-        <div style="font-family:JetBrains Mono,monospace;font-size:9px;color:var(--muted-xfg);margin-top:8px">NB : IS ZAI = 15% (non 20%) à partir du 6ème exercice bénéficiaire — correction CGI 2024. CFC = 20% (non 15%) distinctement.</div>
+        <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9px;color:var(--muted-xfg);margin-top:8px">NB : après les 5 premiers exercices, ZAI et CFC sont imposées à 20%.</div>
       </div>
 
       <div class="card">
@@ -805,10 +796,6 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       </div>
     </div>
   </div>
-
-  <div class="law-ref">
-    <strong>Sources :</strong> Loi-cadre 03-22 (Charte Investissement) · Loi 22-24 (CRUI) · Art. 6 CGI 2024 · Art. 247 CGI (Prov. Sud) · Loi 19-94 (ZF) · AMDIE 2024 · DGI Circulaire non-cumulativité LF 2024
-  </div>
 </div>
 
 
@@ -818,15 +805,15 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     <h1>Simulateur <em>Fiscal & Primes</em></h1>
     <p>Estimez vos économies IS sur 10 ans selon le régime choisi, calculez vos primes Charte 03-22 et obtenez un classement des zones les plus adaptées à votre projet.</p>
     <div class="hero-meta">
-      <span class="htag" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">CGI 2024 — IS 0%→15%</span>
+      <span class="htag" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">CGI — IS 0%→20%</span>
       <span class="htag" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">Charte 03-22 — max 30%</span>
-      <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Non-cumulativité LF 2024</span>
+      <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Non-cumulativité</span>
     </div>
   </div>
 
   <div class="alert a-warn">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
-    <span><strong>Avertissement :</strong> Les résultats sont des estimations à titre indicatif. IS ZAI corrigé à 15% (non 20%) après 5 exercices bénéficiaires — CGI 2024. Consulter un expert fiscal avant décision.</span>
+    <span><strong>Avertissement :</strong> Les résultats sont des estimations à titre indicatif. IS ZAI : 20% après les 5 premiers exercices. Consulter un expert fiscal avant décision.</span>
   </div>
 
   <div class="sim-card">
@@ -877,7 +864,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         </select>
       </div>
     </div>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin:16px 0 9px">Primes transverses Charte 03-22 — cocher si applicable</div>
+    <div style="font-family:'Geist Mono',monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin:16px 0 9px">Primes transverses Charte 03-22 — cocher si applicable</div>
     <div class="trans-grid">
       <label class="trans-chk" onclick="this.classList.toggle('checked')"><input type="checkbox" id="sc-genre"><div class="trans-lbl"><strong>Emploi féminin &gt;30% → +3%</strong><span>Taux féminin &gt; 30% des effectifs</span></div></label>
       <label class="trans-chk" onclick="this.classList.toggle('checked')"><input type="checkbox" id="sc-green"><div class="trans-lbl"><strong>Décarbonation / Vert → +3%</strong><span>Énergies renouvelables utilisées</span></div></label>
@@ -903,18 +890,18 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <div style="font-size:11.5px;color:var(--muted-xfg);margin-bottom:12px">Basé sur secteur, CAPEX, export et éligibilité primes</div>
         <div id="s-ranking"></div>
       </div>
-      <div class="sim-card" style="background:linear-gradient(135deg,rgba(226,169,59,0.09),rgba(226,169,59,0.03));border-color:var(--gold-bd-xbd)">
+      <div class="sim-card" style="background:linear-gradient(135deg,rgba(36,85,244,0.09),rgba(36,85,244,0.03));border-color:var(--gold-bd-xbd)">
         <div class="card-title" style="color:var(--gold-xfg)">Charte 03-22 — Primes directes estimées</div>
         <div id="s-charte-results"></div>
       </div>
     </div>
     <div class="sim-card">
       <div class="card-title">Convergence IS — ZAI vs Droit Commun (10 ans)</div>
-      <p style="font-size:12px;color:var(--muted-xfg);margin-bottom:4px">IS ZAI corrigé CGI 2024 : 0% pendant 5 exercices bénéficiaires, puis <strong>15%</strong> (non 20%). Économie permanente de 5 pts vs droit commun 20%.</p>
+      <p style="font-size:12px;color:var(--muted-xfg);margin-bottom:4px">IS ZAI : 0% pendant les 5 premiers exercices, puis <strong>20%</strong>, le taux de droit commun.</p>
       <div class="chart-box"><canvas id="is-chart"></canvas></div>
       <div class="grid2" style="margin-top:14px;gap:10px">
-        <div style="border-left:3px solid var(--blue-xbd);padding-left:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue-xfg);text-transform:uppercase;margin-bottom:3px">Droit commun (cible)</div><div style="font-size:12px;color:var(--mid-xfg)">Convergence vers 20% pour entreprises industrielles (LF 2023–2026). Écart résiduel de 5 pts avec le régime ZAI.</div></div>
-        <div style="border-left:3px solid var(--green-xbd);padding-left:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--green-xfg);text-transform:uppercase;margin-bottom:3px">Provinces du Sud (Dakhla)</div><div style="font-size:12px;color:var(--mid-xfg)">IS 0% permanent (Art. 247 CGI). Régime le plus favorable du Maroc — applicable à toute activité implantée à Dakhla ou Laâyoune.</div></div>
+        <div style="border-left:3px solid var(--blue-xbd);padding-left:10px"><div style="font-family:'Geist Mono',monospace;font-size:9px;color:var(--blue-xfg);text-transform:uppercase;margin-bottom:3px">Droit commun (cible)</div><div style="font-size:12px;color:var(--mid-xfg)">Convergence vers 20% pour entreprises industrielles. Écart résiduel de 5 pts avec le régime ZAI.</div></div>
+        <div style="border-left:3px solid var(--green-xbd);padding-left:10px"><div style="font-family:'Geist Mono',monospace;font-size:9px;color:var(--green-xfg);text-transform:uppercase;margin-bottom:3px">Provinces du Sud (Dakhla)</div><div style="font-size:12px;color:var(--mid-xfg)">IS 0% permanent (Art. 247 CGI). Régime le plus favorable du Maroc — applicable à toute activité implantée à Dakhla ou Laâyoune.</div></div>
       </div>
     </div>
   </div>
@@ -924,7 +911,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 <div id="section-benchmark" class="section">
   <div class="hero">
     <h1>Benchmark <em>Afrique &amp; Monde</em></h1>
-    <p>Positionnement compétitif du Maroc face aux principales destinations d'investissement africaines — CNUCED WIR 2025, GFCI sept. 2025, CFCA Indice Attractivité 2024, AMDIE.</p>
+    <p>Positionnement compétitif du Maroc face aux principales destinations d'investissement africaines.</p>
     <div class="hero-meta">
       <span class="htag" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">1er Afrique — CFCA 2024</span>
       <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">IDE +56% en 2024</span>
@@ -945,7 +932,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <tr><th>Pays / Pôle</th><th>IDE 2024 (Mrd$)</th><th>IS zone spéciale</th><th>Durée exo.</th><th>Connectivité</th><th>Délai création</th><th>Risque Coface</th><th>Atout différentiel</th></tr>
       </thead>
       <tbody>
-        <tr class="maroc"><td><strong>&#127474;&#127462; Maroc</strong><span class="badge-1st">1er Afrique CFCA</span></td><td><strong>1,64</strong> <span style="color:var(--green-xfg);font-size:11px">+56%</span></td><td><strong>0% → 15%</strong></td><td><strong>5 ans</strong></td><td><span class="stars">★★★★★</span></td><td><strong>~30 jours</strong></td><td style="color:var(--green-xfg);font-weight:700">A4</td><td>Tanger Med 1er port Afrique, ALE UE+USA+Turquie, Charte 30%, ZLECAf</td></tr>
+        <tr class="maroc"><td><strong>&#127474;&#127462; Maroc</strong><span class="badge-1st">1er Afrique CFCA</span></td><td><strong>1,64</strong> <span style="color:var(--green-xfg);font-size:11px">+56%</span></td><td><strong>0% → 20%</strong></td><td><strong>5 ans</strong></td><td><span class="stars">★★★★★</span></td><td><strong>~30 jours</strong></td><td style="color:var(--green-xfg);font-weight:700">A4</td><td>Tanger Med 1er port Afrique, ALE UE+USA+Turquie, Charte 30%, ZLECAf</td></tr>
         <tr><td>&#127466;&#127468; Égypte — ZES Suez</td><td>46,6</td><td>0–10% variable</td><td>7–25 ans</td><td><span class="stars">★★★★</span></td><td>~7 jours</td><td style="color:var(--amber-xfg)">B</td><td>ZES Canal de Suez, marché 110M hab., hub aérien Caire</td></tr>
         <tr><td>&#127466;&#127481; Éthiopie — Parcs industriels</td><td>3,98</td><td>0%</td><td>10 ans</td><td><span class="stars">★★</span></td><td>~3 jours</td><td style="color:var(--red-xfg)">D</td><td>Coût MO très bas, Hawassa Park 60k emplois, textile</td></tr>
         <tr><td>&#127479;&#127484; Rwanda — SEZ Kigali</td><td>~1,1</td><td>0%</td><td>7 ans</td><td><span class="stars">★★</span></td><td><strong style="color:var(--green-xfg)">6 heures</strong></td><td style="color:var(--amber-xfg)">B</td><td>Meilleur Doing Business Afrique, hub digital, sécurité</td></tr>
@@ -987,7 +974,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       <div class="bm-card-title" style="color:var(--blue-xfg)">Charte 03-22 — unicité Maroc</div>
       <div class="bm-stat"><span>Prime max cumulée</span><strong style="color:var(--blue-xfg)">30% du CAPEX</strong></div>
       <div class="bm-stat"><span>Prime hub (0%)</span><strong style="color:var(--red-xfg)">TFZ/AFZ/Midparc</strong></div>
-      <div class="bm-stat"><span>Prime cat. B (15%)</span><strong style="color:var(--green-xfg)">Agadir/Oujda/Dakhla</strong></div>
+      <div class="bm-stat"><span>Prime cat. B (15%)</span><strong style="color:var(--green-xfg)">Oujda/Al Hoceima/Guelmim</strong></div>
       <div class="bm-stat"><span>IS Dakhla</span><strong style="color:var(--green-xfg)">0% PERMANENT</strong></div>
       <div class="bm-stat"><span>PME (déc. 2025)</span><strong>1–50M MAD éligibles</strong></div>
     </div>
@@ -1013,8 +1000,8 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       </div>
       <div class="mat-card gold">
         <h4 style="color:var(--gold-xfg)">★ Zones cat. B — primes max</h4>
-        <div class="mat-item">Agadir, Oujda, Fès : +15% territorial</div>
-        <div class="mat-item">Dakhla : IS 0% permanent + +15%</div>
+        <div class="mat-item">Oujda : +15% territorial · Fès, Aït Melloul : +10%</div>
+        <div class="mat-item">Dakhla : prime territoriale +10%</div>
         <div class="mat-item">Primes genre/vert/R&D cumulables (+9%)</div>
         <div class="mat-item">Cumul possible jusqu'à 30% CAPEX</div>
       </div>
@@ -1027,7 +1014,6 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       </div>
     </div>
   </div>
-  <div class="law-ref"><strong>Sources :</strong> CNUCED WIR 2025 · Tanger Med Port Authority Jan. 2025 · GFCI Sept. 2025 · CFCA Indice Attractivité 2024 · Coface Country Risk 2025 · Loi-cadre 03-22 · AMDIE</div>
 </div>
 
 <!-- ══════════════════ LEXIQUE TRILINGUE ══════════════════ -->
@@ -1048,12 +1034,12 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
   <div class="lex-cat-btns" id="lex-cat-btns">
     <button onclick="filterLexCat('all',this)" class="filt-btn filt-active">Tous (100)</button>
-    <button onclick="filterLexCat('fiscal',this)" class="filt-btn filt-off" style="border-color:#3C64DD;color:#7390E7">Fiscal &amp; Régimes</button>
-    <button onclick="filterLexCat('investissement',this)" class="filt-btn filt-off" style="border-color:#B97309;color:#B97309">Investissement &amp; Charte</button>
-    <button onclick="filterLexCat('douane',this)" class="filt-btn filt-off" style="border-color:#47D289;color:#7CDFAB">Douane &amp; Commerce</button>
-    <button onclick="filterLexCat('logistique',this)" class="filt-btn filt-off" style="border-color:#8049CF;color:#A57EDD">Logistique &amp; Infra</button>
-    <button onclick="filterLexCat('juridique',this)" class="filt-btn filt-off" style="border-color:#DD9D3C;color:#E7AE55">Juridique &amp; Instit.</button>
-    <button onclick="filterLexCat('finance',this)" class="filt-btn filt-off" style="border-color:#D54D43;color:#E18079">Finance &amp; Change</button>
+    <button onclick="filterLexCat('fiscal',this)" class="filt-btn filt-off" style="border-color:#3C64DD;color:#3A51A2">Fiscal &amp; Régimes</button>
+    <button onclick="filterLexCat('investissement',this)" class="filt-btn filt-off" style="border-color:rgba(36,85,244,0.60);color:#1E3FBF">Investissement &amp; Charte</button>
+    <button onclick="filterLexCat('douane',this)" class="filt-btn filt-off" style="border-color:#47D289;color:#046942">Douane &amp; Commerce</button>
+    <button onclick="filterLexCat('logistique',this)" class="filt-btn filt-off" style="border-color:#8049CF;color:#673F99">Logistique &amp; Infra</button>
+    <button onclick="filterLexCat('juridique',this)" class="filt-btn filt-off" style="border-color:rgba(36,85,244,0.60);color:#1E3FBF">Juridique &amp; Instit.</button>
+    <button onclick="filterLexCat('finance',this)" class="filt-btn filt-off" style="border-color:#D54D43;color:#8F3734">Finance &amp; Change</button>
   </div>
 
   <div style="display:flex;gap:8px;margin-bottom:12px">
@@ -1062,7 +1048,6 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
 
   <div id="lex-tiles-container" class="lex-tiles-wrap"></div>
-  <div style="margin-top:10px;font-size:10.5px;color:var(--muted-xfg);font-family:'JetBrains Mono',monospace">Sources : OMD/WCO · AMDIE · Loi-cadre 03-22 · CGI 2024 · OCDE Guide des ZES · Banque Mondiale · CNUCED · Office des Changes</div>
 </div>
 
 </div><!-- /wrap -->
@@ -1074,34 +1059,34 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     .carte-layout{display:flex;flex:1;min-height:0;overflow:hidden}
     .carte-sidebar{width:270px;flex-shrink:0;background:var(--surface-xbg);border-right:1px solid var(--border-xbd);display:flex;flex-direction:column;overflow:hidden}
     .carte-sb-head{padding:12px 14px;border-bottom:1px solid var(--border-xbd);flex-shrink:0}
-    .carte-sb-head h2{font-family:'Bricolage Grotesque',serif;font-size:14px;color:var(--ink-xfg);margin-bottom:6px}
-    .carte-search{width:100%;padding:7px 10px 7px 30px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--bg-xbg);font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:var(--ink-xfg);outline:none}
+    .carte-sb-head h2{font-family:'Geist',sans-serif;font-size:14px;color:var(--ink-xfg);margin-bottom:6px}
+    .carte-search{width:100%;padding:7px 10px 7px 30px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--bg-xbg);font-family:'Geist',sans-serif;font-size:12px;color:var(--ink-xfg);outline:none}
     .carte-search-wrap{position:relative;margin-bottom:8px}
     .carte-search-wrap svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);pointer-events:none}
     .carte-layer-btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-    .carte-lyr{font-family:"JetBrains Mono",monospace;font-size:9px;padding:3px 7px;border-radius:100px;border:1.5px solid;cursor:pointer;transition:opacity .15s;font-weight:700;letter-spacing:.04em}
+    .carte-lyr{font-family:"Geist Mono",monospace;font-size:9px;padding:3px 7px;border-radius:100px;border:1.5px solid;cursor:pointer;transition:opacity .15s;font-weight:700;letter-spacing:.04em}
     .carte-lyr.off{opacity:.32}
     .carte-sb-list{flex:1;overflow-y:auto;padding:6px 0}
-    .carte-grp-hdr{padding:5px 14px 4px;font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);border-bottom:1px solid var(--border-xbd)}
-    .carte-item{padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .12s;border-bottom:1px solid #2A3B36}
+    .carte-grp-hdr{padding:5px 14px 4px;font-family:"Geist Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);border-bottom:1px solid var(--border-xbd)}
+    .carte-item{padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .12s;border-bottom:1px solid #D9DEE8}
     .carte-item:hover{background:var(--gold-pale-xbg)}
     .carte-item.hl{background:var(--gold-pale-xbg);border-left:3px solid var(--gold-xbd)}
     .carte-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;border:2px solid}
     .carte-nm{font-size:12px;color:var(--ink-xfg);font-weight:500;flex:1}
-    .carte-lbl{font-family:"JetBrains Mono",monospace;font-size:8px;padding:1px 5px;border-radius:100px;border:1px solid;flex-shrink:0}
+    .carte-lbl{font-family:"Geist Mono",monospace;font-size:8px;padding:1px 5px;border-radius:100px;border:1px solid;flex-shrink:0}
     #carte-map-el{flex:1;min-height:0;height:100%}
     #carte-map-el .leaflet-tile-pane{filter:grayscale(.55) brightness(1.06) contrast(.92)}
     .carte-legend{position:absolute;bottom:20px;right:14px;z-index:400;background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--sh-md);font-size:11px}
-    .carte-legend h4{font-family:'Bricolage Grotesque',serif;font-size:12px;color:var(--ink-xfg);margin-bottom:7px}
+    .carte-legend h4{font-family:'Geist',sans-serif;font-size:12px;color:var(--ink-xfg);margin-bottom:7px}
     .lg-row{display:flex;align-items:center;gap:7px;margin-bottom:4px}
     .lg-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:2px solid}
     .lg-txt{font-size:10.5px;color:var(--mid-xfg)}
     .leaflet-popup-content-wrapper{border-radius:var(--r-lg);box-shadow:var(--sh-md);border:1px solid var(--border-xbd)}
-    .leaflet-popup-content{margin:12px 14px;min-width:200px;font-family:'IBM Plex Sans',sans-serif}
-    .lf-pname{font-family:'Bricolage Grotesque',serif;font-size:14px;color:var(--ink-xfg);margin-bottom:3px}
-    .lf-pbadge{font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:7px;font-weight:700}
+    .leaflet-popup-content{margin:12px 14px;min-width:200px;font-family:'Geist',sans-serif}
+    .lf-pname{font-family:'Geist',sans-serif;font-size:14px;color:var(--ink-xfg);margin-bottom:3px}
+    .lf-pbadge{font-family:"Geist Mono",monospace;font-size:9px;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:7px;font-weight:700}
     .lf-pitems{font-size:11.5px;color:var(--mid-xfg);line-height:1.7}
-    .lf-pitems li{list-style:none;padding:2px 0;border-bottom:1px solid #2A3B36}
+    .lf-pitems li{list-style:none;padding:2px 0;border-bottom:1px solid #D9DEE8}
   </style>
   <div class="carte-layout">
     <aside class="carte-sidebar">
@@ -1125,18 +1110,18 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       <div id="carte-map-el"></div>
       <div class="carte-legend">
         <h4>Légende</h4>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(79,179,169,0.26);border-color:#4FB3A9"></div><span class="lg-txt">ZAI — IS 0%→15%</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(92,203,146,0.26);border-color:#5CCB92"></div><span class="lg-txt">Zone Franche — IS 15% perm.</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(226,169,59,0.33);border-color:#B97309"></div><span class="lg-txt">CFC — IS 0%→20%</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(165,126,221,0.2);border-color:#8049CF"></div><span class="lg-txt">Pôle régional prioritaire</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(79,179,169,0.14);border-color:#4FB3A9"></div><span class="lg-txt">ZAI — IS 0%→20%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(92,203,146,0.14);border-color:#5CCB92"></div><span class="lg-txt">Zone Franche — IS 0%→20%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(36,85,244,0.12);border-color:rgba(36,85,244,0.60)"></div><span class="lg-txt">CFC — IS 0%→20%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(165,126,221,0.14);border-color:#8049CF"></div><span class="lg-txt">Pôle régional prioritaire</span></div>
         <div class="lg-row"><div class="lg-dot" style="background:var(--bg2-xbg);border-color:var(--border-mid-xbd);border-style:dashed"></div><span class="lg-txt">CRI — Guichet unique</span></div>
-        <div style="margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--muted-xfg)">Charte 03-22 · CGI 2024 · AMDIE</div>
+        <div style="margin-top:6px;font-family:'Geist Mono',monospace;font-size:8.5px;color:var(--muted-xfg)">Charte 03-22 · CGI · AMDIE</div>
       </div>
     </div>
   </div>
 </div>
 
-<footer>Smart-Invest·agency — Zones Économiques Maroc · Charte 03-22 · CGI 2024 · AMDIE · Edition 2025</footer>
+<footer>Smart-Invest·agency — Zones Économiques Maroc</footer>
 
 <script>
 // NAVIGATION
@@ -1191,15 +1176,15 @@ const POLES = {
     stats:[['Trafic conteneurs','11,1M EVP / an (2025)'],['Trafic total','161M tonnes (+13,3%)'],['Emplois directs','80 000+'],['Superficie ZAI','2 300 ha (+ 5 000 Tanger Tech)'],['Entreprises','700+ ZAI · 600+ TFZ'],['Distance Madrid','Ferry Algésiras 35 min']],
     pills:['Automobile','Aéronautique','TFZ Zone Franche','Logistique','Textile'],
     note:'2ème port mondial transbordement (2025) après Singapour. LGV Tanger-Casa 2h10. ZAT hub automobile : PSA, Renault, Lear, Leoni.',
-    regime:'ZAI : IS 0%→15% | ZF TFZ : IS 15% perm. | Charte : 25% CAPEX (0% territorial hub)'
+    regime:'ZAI : IS 0%→20% | ZF TFZ : IS 0%→20% | Charte : 25% CAPEX (0% territorial hub)'
   },
   agadir: {
     flag:'🐟', name:'Agadir — Pôle Agro-Maritime', code:'PÔLE SOUSS-MASSA',
     desc:'1er port de pêche d\'Afrique (1,2M tonnes/an). Hub d\'exportation agrumes, primeurs et cosmétiques arganiers. Haliopôle intégré et ZAI Aït Melloul (200 ha).',
     stats:[['Pêche','1,2M tonnes/an — 1er Afrique'],['Agrumes export','Hub EU direct — Al Massira'],['Emplois','~25 000 directs'],['Superficie ZAI','200 ha + extension SM'],['Foncier','250–380 MAD/m²'],['Distance aéroport','8 km — liaisons EU directes']],
     pills:['Pêche & Conserverie','Agrumes & Primeurs','Arganier','Tourisme'],
-    note:'Prime territoriale Cat. B +15%. Exonérations sectorielles agro. Aéroport Al Massira à 8 km avec vols directs EU. Haliopôle : transformation, conditionnement, export froid.',
-    regime:'ZAI : IS 0%→15% | Charte : 30% CAPEX (+15% territorial Cat.B) | Seuil ≥50M MAD + ≥50 emplois'
+    note:'Prime territoriale : +10% à Inezgane-Aït Melloul, aucune à Agadir Ida-Ou-Tanane. Exonérations sectorielles agro. Aéroport Al Massira à 8 km avec vols directs EU. Haliopôle : transformation, conditionnement, export froid.',
+    regime:'ZAI : IS 0%→20% | Charte : jusqu\'à 30% (territorial +10% à Aït Melloul) | Seuil ≥50M MAD + ≥50 emplois'
   },
   nador: {
     flag:'⚓', name:'Nador West Med — Nouveau port & complexe industriel', code:'PÔLE ORIENTAL · BAIE DE BETOYA · MIS EN SERVICE OCT. 2026',
@@ -1215,7 +1200,7 @@ const POLES = {
     stats:[['IS','0% PERMANENT — Provinces du Sud'],['Vent','330j/an à 8 m/s — éolien exceptionnel'],['Port','Dakhla Atlantique (construction 2027)'],['Foncier','100–200 MAD/m² — très compétitif'],['Aéroport','Dakhla International — 5 km'],['Potentiel','ZLECAf — Afrique de l\'Ouest gateway']],
     pills:['Énergies renouvelables','Pêche hauturière','Aquaculture','Tourisme premium'],
     note:'IS 0% permanent : le régime le plus avantageux du Maroc, cumulable avec la Charte 03-22 selon interprétation DGI. Port Dakhla Atlantique en construction, livraison horizon 2027.',
-    regime:'IS 0% PERMANENT (Art. 247 CGI) | TP exonérée | TVA exonérée | Charte : +15% territorial'
+    regime:'IS 0% PERMANENT (Art. 247 CGI) | TP exonérée | TVA exonérée | Charte : +10% territorial'
   }
 };
 
@@ -1228,7 +1213,7 @@ function showPole(key, btn) {
       <div class="port-detail-hdr">
         <div class="port-flag">${p.flag}</div>
         <div>
-          <div style="font-family:JetBrains Mono,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:3px">${p.code}</div>
+          <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:3px">${p.code}</div>
           <div class="port-detail-name">${p.name}</div>
           <div style="font-size:13px;color:var(--mid-xfg);margin-top:4px;max-width:560px;line-height:1.65">${p.desc}</div>
         </div>
@@ -1236,14 +1221,14 @@ function showPole(key, btn) {
       <div class="info-pills">${p.pills.map(pill => '<span class="pill pill-gold">'+pill+'</span>').join('')}</div>
       <div class="grid2">
         <div>
-          <div style="font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:8px">Caractéristiques</div>
+          <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:8px">Caractéristiques</div>
           <table class="info-table" style="margin-bottom:12px">
             <tbody>${p.stats.map(([k,v]) => '<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')}</tbody>
           </table>
         </div>
         <div>
-          <div style="font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:8px">Régimes fiscaux</div>
-          <div style="background:var(--gold-pale-xbg);border:1px solid var(--gold-bd-xbd);border-radius:var(--r);padding:10px 14px;font-family:JetBrains Mono,monospace;font-size:11px;color:var(--gold-xfg);margin-bottom:12px">${p.regime}</div>
+          <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:8px">Régimes fiscaux</div>
+          <div style="background:var(--gold-pale-xbg);border:1px solid var(--gold-bd-xbd);border-radius:var(--r);padding:10px 14px;font-family:Geist Mono,ui-monospace,monospace;font-size:11px;color:var(--gold-xfg);margin-bottom:12px">${p.regime}</div>
           <div class="alert a-info"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/></svg><span>${p.note}</span></div>
         </div>
       </div>
@@ -1255,8 +1240,8 @@ function initPoleDetail() { showPole('tanger', document.querySelector('.port-car
 const CHECKS = {
   diligence:[
     {lbl:'Sélection zone cible : ZAI / ZF / CFC / Dakhla', who:'Investisseur'},
-    {lbl:'Simulation IS comparé (ZAI 0%→15% vs ZF 15% vs Dakhla 0%)', who:'Fiscaliste'},
-    {lbl:'Vérification non-cumulativité LF 2024 (Art. 6-III CGI)', who:'Fiscaliste'},
+    {lbl:'Simulation IS comparé (ZAI 0%→20% vs ZF 0%→20% vs Dakhla 0%)', who:'Fiscaliste'},
+    {lbl:'Vérification non-cumulativité (Art. 6-III CGI)', who:'Fiscaliste'},
     {lbl:'Estimation prime Charte 03-22 (base + territoriale + sectorielle)', who:'Investisseur'},
     {lbl:'Business plan & plan de financement 5 ans', who:'Investisseur'},
     {lbl:'Vérification seuil Charte : ≥50M MAD + ≥50 emplois CDI', who:'Investisseur'},
@@ -1317,26 +1302,26 @@ function uncheckAll() { Object.keys(checkState).forEach(id => { checkState[id]=f
 // ── CARTE — ZONES ÉCONOMIQUES ────────────────────────────────────
 const CARTE_LOCS = [
   // ZAI
-  {id:'zai-tanger',      name:'ZAI Tanger — Meloussa',          lat:35.72, lng:-5.88, type:'ZAI', items:['IS 0%→15% · 2 300 ha · Hub','~50 000 emplois · 700+ entreprises','Tanger Med 5 km · Auto/Aéro']},
-  {id:'zai-tanger-tech', name:'ZAI Tanger Tech City',           lat:35.67, lng:-5.80, type:'ZAI', items:['IS 0%→15% · 5 000 ha prévus','Obj. 100 000 emplois (2030)','Batteries EV · Digital · Green']},
-  {id:'zai-kenitra',     name:'ZAI Kénitra — Atlantic Free Zone',lat:34.26, lng:-6.62, type:'ZAI', items:['IS 0%→15% · 345 ha · Hub','~12 000 emplois · PSA Stellantis','Port Kénitra 15 km · Automobile']},
-  {id:'zai-bouknadel',   name:'ZAI Bouknadel (Ext. RSK)',        lat:34.12, lng:-6.72, type:'ZAI', items:['IS 0%→15% · +200 ha','Charte +10% territorial','Extension AFZ · sous-traitance auto']},
-  {id:'zai-fes',         name:'ZAI Fès — Aïn Chkef',            lat:33.86, lng:-4.98, type:'ZAI', items:['IS 0%→15% · 350 ha','Charte +15% territorial Cat.B','Cuir · Textile · Agroalimentaire']},
-  {id:'zai-oujda',       name:'ZAI Oujda — Selouane',           lat:34.67, lng:-1.89, type:'ZAI', items:['IS 0%→15% · 115 ha','Charte +15% territorial Cat.B','Frontière Algérie 20 km · Mines']},
-  {id:'zai-casa',        name:'ZAI Casablanca — Bouskoura',     lat:33.37, lng:-7.66, type:'ZAI', items:['IS 0%→15% · 280 ha','~15 000 emplois · Charte +5%','Casa Port 30 km · Industrie/Logist.']},
-  {id:'zai-nouaceur',    name:'ZAI Nouaceur / Midparc',         lat:33.36, lng:-7.58, type:'ZAI', items:['IS 0%→15% · 180 ha · Hub Aéro','~18 000 emplois · Boeing, Safran','Mohammed V 2 km · Aéronautique']},
-  {id:'zai-settat',      name:'ZAI Settat',                     lat:33.00, lng:-7.62, type:'ZAI', items:['IS 0%→15% · 200 ha','Charte +10% · Rail raccordé','A7 directe · Agroalimentaire']},
-  {id:'zai-agadir',      name:'ZAI Agadir — Aït Melloul',       lat:30.40, lng:-9.56, type:'ZAI', items:['IS 0%→15% · 200 ha','Charte +15% territorial Cat.B','Port Agadir 5 km · Pêche/Agro']},
-  {id:'zai-souss-ext',   name:'ZAI Souss-Massa Étendue',        lat:30.33, lng:-9.50, type:'ZAI', items:['IS 0%→15% · Extension + port sec','Charte +15% Cat.B','Agro export · Logistique frigorifique']},
+  {id:'zai-tanger',      name:'ZAI Tanger — Meloussa',          lat:35.72, lng:-5.88, type:'ZAI', items:['IS 0%→20% · 2 300 ha · Hub','~50 000 emplois · 700+ entreprises','Tanger Med 5 km · Auto/Aéro']},
+  {id:'zai-tanger-tech', name:'ZAI Tanger Tech City',           lat:35.67, lng:-5.80, type:'ZAI', items:['IS 0%→20% · 5 000 ha prévus','Obj. 100 000 emplois (2030)','Batteries EV · Digital · Green']},
+  {id:'zai-kenitra',     name:'ZAI Kénitra — Atlantic Free Zone',lat:34.26, lng:-6.62, type:'ZAI', items:['IS 0%→20% · 345 ha · Hub','~12 000 emplois · PSA Stellantis','Port Kénitra 15 km · Automobile']},
+  {id:'zai-bouknadel',   name:'ZAI Bouknadel (Ext. RSK)',        lat:34.12, lng:-6.72, type:'ZAI', items:['IS 0%→20% · +200 ha','Charte +10% territorial','Extension AFZ · sous-traitance auto']},
+  {id:'zai-fes',         name:'ZAI Fès — Aïn Chkef',            lat:33.86, lng:-4.98, type:'ZAI', items:['IS 0%→20% · 350 ha','Charte +10% territorial Cat.A','Cuir · Textile · Agroalimentaire']},
+  {id:'zai-oujda',       name:'ZAI Oujda — Selouane',           lat:34.67, lng:-1.89, type:'ZAI', items:['IS 0%→20% · 115 ha','Charte +15% territorial Cat.B','Frontière Algérie 20 km · Mines']},
+  {id:'zai-casa',        name:'ZAI Casablanca — Bouskoura',     lat:33.37, lng:-7.66, type:'ZAI', items:['IS 0%→20% · 280 ha','~15 000 emplois · sans prime territoriale','Casa Port 30 km · Industrie/Logist.']},
+  {id:'zai-nouaceur',    name:'ZAI Nouaceur / Midparc',         lat:33.36, lng:-7.58, type:'ZAI', items:['IS 0%→20% · 180 ha · Hub Aéro','~18 000 emplois · Boeing, Safran','Mohammed V 2 km · Aéronautique']},
+  {id:'zai-settat',      name:'ZAI Settat',                     lat:33.00, lng:-7.62, type:'ZAI', items:['IS 0%→20% · 200 ha','Sans prime territoriale · Rail raccordé','A7 directe · Agroalimentaire']},
+  {id:'zai-agadir',      name:'ZAI Agadir — Aït Melloul',       lat:30.40, lng:-9.56, type:'ZAI', items:['IS 0%→20% · 200 ha','Charte +10% territorial Cat.A','Port Agadir 5 km · Pêche/Agro']},
+  {id:'zai-souss-ext',   name:'ZAI Souss-Massa Étendue',        lat:30.33, lng:-9.50, type:'ZAI', items:['IS 0%→20% · Extension + port sec','Charte +10% Cat.A','Agro export · Logistique frigorifique']},
   // ZF
-  {id:'zf-tanger',       name:'TFZ — Tanger Free Zone',         lat:35.88, lng:-5.50, type:'ZF',  items:['IS 15% PERMANENT · 345 ha','~30 000 emplois · 600 entreprises','Tanger Med 0 km · Change libre']},
-  {id:'zf-casa',         name:'ZFAC — Zone Franche Aéroport',  lat:33.37, lng:-7.57, type:'ZF',  items:['IS 15% PERMANENT · 20 ha','~2 500 emplois · DHL, FedEx','Mohammed V 0 km · Négoce intl']},
+  {id:'zf-tanger',       name:'TFZ — Tanger Free Zone',         lat:35.88, lng:-5.50, type:'ZF',  items:['IS 0% → 20% · 345 ha','~30 000 emplois · 600 entreprises','Tanger Med 0 km · Change libre']},
+  {id:'zf-casa',         name:'ZFAC — Zone Franche Aéroport',  lat:33.37, lng:-7.57, type:'ZF',  items:['IS 0% → 20% · 20 ha','~2 500 emplois · DHL, FedEx','Mohammed V 0 km · Négoce intl']},
   // CFC
   {id:'cfc',             name:'Casablanca Finance City (CFC)',  lat:33.58, lng:-7.64, type:'CFC', items:['IS 0%→20% (5 ex. bénéf.)','~8 000 emplois · 240 entreprises','2ème centre financier africain 2025']},
   // POLE
   {id:'pole-tanger',     name:'Tanger Med — Pôle Portuaire',   lat:35.90, lng:-5.49, type:'POLE', items:['11,1M EVP/an · 1er port Afrique','80 000 emplois directs','2ème mondial transbordement 2025']},
   {id:'pole-nador-wm',   name:'Nador West Med — Nouveau port (oct. 2026)', lat:35.272, lng:-3.103, type:'POLE', nouveau:true, items:['Mis en service fin oct. 2026 · Terminal Est','3,5M EVP/an (Marsa Maroc–MSC) · quai 1 520 m','+1,8M EVP Terminal Ouest (CMA CGM) · T2 2027','54 Md MAD investis · bassin 260 ha · 30 km ouest de Nador']},
-  {id:'pole-agadir',     name:'Agadir — Pôle Agro-Maritime',   lat:30.43, lng:-9.64, type:'POLE', items:['1er port pêche Afrique · 1,2M t/an','~25 000 emplois directs','Charte +15% territorial']},
+  {id:'pole-agadir',     name:'Agadir — Pôle Agro-Maritime',   lat:30.43, lng:-9.64, type:'POLE', items:['1er port pêche Afrique · 1,2M t/an','~25 000 emplois directs','Sans prime territoriale']},
   {id:'pole-dakhla',     name:'Zone Atlantic Dakhla',           lat:23.69, lng:-15.94,type:'POLE', items:['IS 0% PERMANENT — Provinces Sud','Vent 330j/an à 8 m/s','ZLECAf · Port Dakhla 2027']},
   // CRI
   {id:'cri-rabat',       name:'CRI Rabat-Salé-Kénitra',        lat:34.01, lng:-6.83, type:'CRI',  items:['Guichet unique 24–72h','CRUI Loi 22-24 — 30j cible','Couvre ZAI Kénitra, Bouknadel']},
@@ -1344,25 +1329,25 @@ const CARTE_LOCS = [
 ];
 
 const CARTE_STYLES = {
-  ZAI:  {fill:'rgba(79,179,169,0.75)',   stroke:'#4FB3A9', r:10, dash:null},
-  ZF:   {fill:'rgba(92,203,146,0.75)',   stroke:'#5CCB92', r:10, dash:null},
-  CFC:  {fill:'rgba(226,169,59,0.8)', stroke:'#B97309', r:13, dash:null},
-  POLE: {fill:'rgba(165,126,221,0.7)',  stroke:'#A57EDD', r:12, dash:null},
-  CRI:  {fill:'rgba(183,198,191,0.55)',    stroke:'#B7C6BF', r:7,  dash:'3 2'},
+  ZAI:  {fill:'rgba(10,99,92,0.85)',   stroke:'#00665F', r:10, dash:null},
+  ZF:   {fill:'rgba(0,102,62,0.85)',   stroke:'#016941', r:10, dash:null},
+  CFC:  {fill:'#2455F4', stroke:'#2455F4', r:13, dash:null},
+  POLE: {fill:'rgba(100,61,149,0.85)',  stroke:'#673F99', r:12, dash:null},
+  CRI:  {fill:'rgba(11,16,32,0.8)',    stroke:'#2B3448', r:7,  dash:'3 2'},
 };
 const CARTE_BADGE = {
-  ZAI:  {bg:'rgba(79,179,169,0.13)',  bd:'rgba(79,179,169,0.4)',  col:'#4FB3A9', txt:'ZAI'},
-  ZF:   {bg:'rgba(92,203,146,0.13)',  bd:'rgba(92,203,146,0.4)',  col:'#5CCB92', txt:'Zone Franche'},
-  CFC:  {bg:'rgba(226,169,59,0.13)',bd:'rgba(226,169,59,0.4)', col:'#B97309', txt:'CFC'},
-  POLE: {bg:'rgba(165,126,221,0.13)', bd:'rgba(165,126,221,0.4)',  col:'#A57EDD', txt:'Pôle Régional'},
-  CRI:  {bg:'rgba(255,255,255,0.1)', bd:'rgba(255,255,255,0.39)',   col:'#B7C6BF', txt:'CRI'},
+  ZAI:  {bg:'rgba(79,179,169,0.13)',  bd:'rgba(79,179,169,0.4)',  col:'#00665F', txt:'ZAI'},
+  ZF:   {bg:'rgba(92,203,146,0.13)',  bd:'rgba(92,203,146,0.4)',  col:'#016941', txt:'Zone Franche'},
+  CFC:  {bg:'rgba(36,85,244,0.12)',bd:'rgba(36,85,244,0.40)', col:'#1E3FBF', txt:'CFC'},
+  POLE: {bg:'rgba(165,126,221,0.13)', bd:'rgba(165,126,221,0.4)',  col:'#673F99', txt:'Pôle Régional'},
+  CRI:  {bg:'rgba(11,16,32,0.06)', bd:'rgba(11,16,32,0.35)',   col:'#2B3448', txt:'CRI'},
 };
 const CARTE_SB_GROUPS = [
-  {key:'ZAI',  label:"Zones d'Accélération Industrielle", dot:'#4FB3A9', bg:'rgba(79,179,169,0.09)'},
-  {key:'ZF',   label:'Zones Franches',                    dot:'#5CCB92', bg:'rgba(92,203,146,0.09)'},
-  {key:'CFC',  label:'Casablanca Finance City',           dot:'#B97309', bg:'rgba(226,169,59,0.09)'},
-  {key:'POLE', label:'Pôles Régionaux Prioritaires',      dot:'#A57EDD', bg:'rgba(165,126,221,0.09)'},
-  {key:'CRI',  label:"Centres Régionaux d'Investissement",dot:'#B7C6BF', bg:'rgba(255,255,255,0.07)'},
+  {key:'ZAI',  label:"Zones d'Accélération Industrielle", dot:'#00665F', bg:'rgba(79,179,169,0.09)'},
+  {key:'ZF',   label:'Zones Franches',                    dot:'#016941', bg:'rgba(92,203,146,0.09)'},
+  {key:'CFC',  label:'Casablanca Finance City',           dot:'#2455F4', bg:'rgba(36,85,244,0.09)'},
+  {key:'POLE', label:'Pôles Régionaux Prioritaires',      dot:'#673F99', bg:'rgba(165,126,221,0.09)'},
+  {key:'CRI',  label:"Centres Régionaux d'Investissement",dot:'#2B3448', bg:'rgba(11,16,32,0.06)'},
 ];
 
 let carteMap = null;
@@ -1399,14 +1384,14 @@ function carteFondVectoriel(map) {
   map.attributionControl.setPrefix('');
   map.attributionControl.addAttribution('Fond de carte : Natural Earth (domaine public)');
   // Pays voisins (atténués)
-  L.geoJSON(CARTE_GEO.voisins, { interactive:false, style:{ color:'#2A3B36', weight:0.8, fillColor:'#15211E', fillOpacity:1 } }).addTo(map);
+  L.geoJSON(CARTE_GEO.voisins, { interactive:false, style:{ color:'#2A3B36', weight:0.8, fillColor:'#FFFFFF', fillOpacity:1 } }).addTo(map);
   // Maroc : halo + contour
-  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#4FB3A9', weight:6, opacity:0.10, fill:false } }).addTo(map);
-  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#4FB3A9', weight:1.4, opacity:0.9, fillColor:'#1E312C', fillOpacity:1 } }).addTo(map);
+  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#00665F', weight:6, opacity:0.10, fill:false } }).addTo(map);
+  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#00665F', weight:1.4, opacity:0.9, fillColor:'#F1F3F8', fillOpacity:1 } }).addTo(map);
   // Villes
   var villes = L.layerGroup().addTo(map);
   CARTE_VILLES.forEach(function (v) {
-    L.circleMarker(v.c, { radius: v.cap ? 3.5 : 2.5, color:'#EAF0EC', weight:1, fillColor: v.cap ? '#B97309' : '#B7C6BF', fillOpacity:1, interactive:false }).addTo(villes);
+    L.circleMarker(v.c, { radius: v.cap ? 3.5 : 2.5, color:'#0B1020', weight:1, fillColor: v.cap ? '#2455F4' : '#2B3448', fillOpacity:1, interactive:false }).addTo(villes);
     L.marker(v.c, { interactive:false, keyboard:false, icon: L.divIcon({ className:'carte-ville', html:'<span>'+v.n+'</span>', iconSize:[0,0] }) }).addTo(villes);
   });
   // Étiquettes de mer et de pays voisins
@@ -1438,7 +1423,7 @@ function initCarte() {
     m.bindPopup('<div class="lf-pname">'+loc.name+'</div><span class="lf-pbadge" style="background:'+b.bg+';border-color:'+b.bd+';color:'+b.col+'">'+b.txt+'</span><ul class="lf-pitems">'+loc.items.map(i=>'<li>→ '+i+'</li>').join('')+'</ul>', {maxWidth:300});
     m.on('click', () => carteHl(loc.id));
     if (loc.nouveau) {
-      const halo = L.circleMarker([loc.lat, loc.lng], { radius:s.r + 9, color:'#B97309', weight:2, opacity:.9, fill:false, className:'carte-nouveau', interactive:false });
+      const halo = L.circleMarker([loc.lat, loc.lng], { radius:s.r + 9, color:'#1E3FBF', weight:2, opacity:.9, fill:false, className:'carte-nouveau', interactive:false });
       carteLayers[loc.type].push(halo);
       const tag = L.marker([loc.lat, loc.lng], { interactive:false, keyboard:false, icon:L.divIcon({ className:'carte-tag-nouveau', html:'<span>NOUVEAU · Nador West Med</span>', iconSize:[0,0] }) });
       carteLayers[loc.type].push(tag);
@@ -1495,18 +1480,18 @@ function carteToggle(key, btn) {
 
 // ── ZONES SIMULATEUR ──────────────────────────────────────────────
 const ZONES_SIM = {
-  'zai-tanger':     {nom:'ZAI Tanger — Meloussa',    type:'ZAI', secteurs:['auto','aero','textile','logistique'], charte:{eligible:true,primeTerritoriale:0,primeMax:'25%'},  fiscal:{is:'0%→15%'},isHub:true,  portDist:5},
-  'zai-tanger-tech':{nom:'ZAI Tanger Tech City',      type:'ZAI', secteurs:['auto','aero','digital','energie'],   charte:{eligible:true,primeTerritoriale:0,primeMax:'25%'},  fiscal:{is:'0%→15%'},isHub:true,  portDist:10},
-  'zai-kenitra':    {nom:'ZAI Kénitra — AFZ',          type:'ZAI', secteurs:['auto','digital'],                   charte:{eligible:true,primeTerritoriale:0,primeMax:'20%'},  fiscal:{is:'0%→15%'},isHub:true,  portDist:15},
-  'zai-bouknadel':  {nom:'ZAI Bouknadel',              type:'ZAI', secteurs:['auto','industrie'],                 charte:{eligible:true,primeTerritoriale:10,primeMax:'30%'}, fiscal:{is:'0%→15%'},isHub:false, portDist:25},
-  'zai-fes':        {nom:'ZAI Fès — Aïn Chkef',        type:'ZAI', secteurs:['textile','agro','industrie'],       charte:{eligible:true,primeTerritoriale:15,primeMax:'30%'}, fiscal:{is:'0%→15%'},isHub:false, portDist:220},
-  'zai-oujda':      {nom:'ZAI Oujda — Selouane',       type:'ZAI', secteurs:['agro','industrie'],                 charte:{eligible:true,primeTerritoriale:15,primeMax:'30%'}, fiscal:{is:'0%→15%'},isHub:false, portDist:150},
-  'zai-casa':       {nom:'ZAI Casablanca — Bouskoura', type:'ZAI', secteurs:['industrie','logistique','digital'], charte:{eligible:true,primeTerritoriale:5,primeMax:'25%'},  fiscal:{is:'0%→15%'},isHub:false, portDist:30},
-  'zai-nouaceur':   {nom:'ZAI Nouaceur / Midparc',     type:'ZAI', secteurs:['aero','logistique','industrie'],    charte:{eligible:true,primeTerritoriale:0,primeMax:'20%'},  fiscal:{is:'0%→15%'},isHub:true,  portDist:35},
-  'zai-settat':     {nom:'ZAI Settat',                 type:'ZAI', secteurs:['agro','industrie'],                 charte:{eligible:true,primeTerritoriale:10,primeMax:'25%'}, fiscal:{is:'0%→15%'},isHub:false, portDist:80},
-  'zai-agadir':     {nom:'ZAI Agadir — Aït Melloul',   type:'ZAI', secteurs:['agro','tourisme'],                  charte:{eligible:true,primeTerritoriale:15,primeMax:'30%'}, fiscal:{is:'0%→15%'},isHub:false, portDist:5},
-  'zf-tanger':      {nom:'TFZ — Tanger Free Zone',     type:'ZF',  secteurs:['auto','aero','textile','logistique'],charte:{eligible:false,primeTerritoriale:0,primeMax:'N/A'},fiscal:{is:'15%'},    isHub:true,  portDist:0},
-  'zf-casa':        {nom:'ZFAC — Aéroport Casa',       type:'ZF',  secteurs:['logistique','digital'],             charte:{eligible:false,primeTerritoriale:0,primeMax:'N/A'},fiscal:{is:'15%'},    isHub:false, portDist:35},
+  'zai-tanger':     {nom:'ZAI Tanger — Meloussa',    type:'ZAI', secteurs:['auto','aero','textile','logistique'], charte:{eligible:true,primeTerritoriale:0,primeMax:'25%'},  fiscal:{is:'0%→20%'},isHub:true,  portDist:5},
+  'zai-tanger-tech':{nom:'ZAI Tanger Tech City',      type:'ZAI', secteurs:['auto','aero','digital','energie'],   charte:{eligible:true,primeTerritoriale:0,primeMax:'25%'},  fiscal:{is:'0%→20%'},isHub:true,  portDist:10},
+  'zai-kenitra':    {nom:'ZAI Kénitra — AFZ',          type:'ZAI', secteurs:['auto','digital'],                   charte:{eligible:true,primeTerritoriale:0,primeMax:'20%'},  fiscal:{is:'0%→20%'},isHub:true,  portDist:15},
+  'zai-bouknadel':  {nom:'ZAI Bouknadel',              type:'ZAI', secteurs:['auto','industrie'],                 charte:{eligible:true,primeTerritoriale:10,primeMax:'30%'}, fiscal:{is:'0%→20%'},isHub:false, portDist:25},
+  'zai-fes':        {nom:'ZAI Fès — Aïn Chkef',        type:'ZAI', secteurs:['textile','agro','industrie'],       charte:{eligible:true,primeTerritoriale:10,primeMax:'30%'}, fiscal:{is:'0%→20%'},isHub:false, portDist:220},
+  'zai-oujda':      {nom:'ZAI Oujda — Selouane',       type:'ZAI', secteurs:['agro','industrie'],                 charte:{eligible:true,primeTerritoriale:15,primeMax:'30%'}, fiscal:{is:'0%→20%'},isHub:false, portDist:150},
+  'zai-casa':       {nom:'ZAI Casablanca — Bouskoura', type:'ZAI', secteurs:['industrie','logistique','digital'], charte:{eligible:true,primeTerritoriale:0,primeMax:'25%'},  fiscal:{is:'0%→20%'},isHub:false, portDist:30},
+  'zai-nouaceur':   {nom:'ZAI Nouaceur / Midparc',     type:'ZAI', secteurs:['aero','logistique','industrie'],    charte:{eligible:true,primeTerritoriale:0,primeMax:'20%'},  fiscal:{is:'0%→20%'},isHub:true,  portDist:35},
+  'zai-settat':     {nom:'ZAI Settat',                 type:'ZAI', secteurs:['agro','industrie'],                 charte:{eligible:true,primeTerritoriale:0,primeMax:'25%'}, fiscal:{is:'0%→20%'},isHub:false, portDist:80},
+  'zai-agadir':     {nom:'ZAI Agadir — Aït Melloul',   type:'ZAI', secteurs:['agro','tourisme'],                  charte:{eligible:true,primeTerritoriale:10,primeMax:'30%'}, fiscal:{is:'0%→20%'},isHub:false, portDist:5},
+  'zf-tanger':      {nom:'TFZ — Tanger Free Zone',     type:'ZF',  secteurs:['auto','aero','textile','logistique'],charte:{eligible:false,primeTerritoriale:0,primeMax:'N/A'},fiscal:{is:'0%→20%'},    isHub:true,  portDist:0},
+  'zf-casa':        {nom:'ZFAC — Aéroport Casa',       type:'ZF',  secteurs:['logistique','digital'],             charte:{eligible:false,primeTerritoriale:0,primeMax:'N/A'},fiscal:{is:'0%→20%'},    isHub:false, portDist:35},
   'cfc':            {nom:'Casablanca Finance City',     type:'CFC', secteurs:['finance','digital'],                charte:{eligible:false,primeTerritoriale:0,primeMax:'N/A'},fiscal:{is:'0%→20%'}, isHub:false, portDist:30},
   'pole-dakhla':    {nom:'Zone Atlantic Dakhla',        type:'POLE',secteurs:['energie','tourisme','agro'],        charte:{eligible:true,primeTerritoriale:15,primeMax:'30%'}, fiscal:{is:'0%'},    isHub:false, portDist:5},
 };
@@ -1536,8 +1521,8 @@ function runSimulation(){
 
   document.getElementById('sim-status').textContent = 'Calcul en cours…';
   const isDC = result * 0.20 * 10;
-  const isZAI = result * 0.15 * 5;
-  const isZF = result * 0.15 * 10;
+  const isZAI = result * 0.20 * 5;
+  const isZF = result * 0.20 * 5;
   const econZAI = isDC - isZAI;
   const econZF = isDC - isZF;
   const econDakhla = isDC;
@@ -1555,8 +1540,8 @@ function runSimulation(){
   }
 
   document.getElementById('s-res-grid').innerHTML =
-    '<div class="res-card hl"><div class="res-val">'+Math.round(econZAI).toLocaleString('fr-FR')+' MAD</div><div class="res-lbl">Économie IS 10 ans — Régime ZAI (0%→15%) ✓</div></div>' +
-    '<div class="res-card"><div class="res-val">'+Math.round(econZF).toLocaleString('fr-FR')+' MAD</div><div class="res-lbl">Économie IS 10 ans — Régime ZF (15% permanent)</div></div>' +
+    '<div class="res-card hl"><div class="res-val">'+Math.round(econZAI).toLocaleString('fr-FR')+' MAD</div><div class="res-lbl">Économie IS 10 ans — Régime ZAI (0%→20%) ✓</div></div>' +
+    '<div class="res-card"><div class="res-val">'+Math.round(econZF).toLocaleString('fr-FR')+' MAD</div><div class="res-lbl">Économie IS 10 ans — Régime ZF (0%→20%)</div></div>' +
     '<div class="res-card hl"><div class="res-val">'+Math.round(econDakhla).toLocaleString('fr-FR')+' MAD</div><div class="res-lbl">Économie IS 10 ans — Dakhla (0% permanent)</div></div>' +
     '<div class="res-card"><div class="res-val">'+Math.round(isDC).toLocaleString('fr-FR')+' MAD</div><div class="res-lbl">IS droit commun (base comparaison 20%)</div></div>';
 
@@ -1598,11 +1583,11 @@ function runSimulation(){
         labels:['An 1','An 2','An 3','An 4','An 5','An 6','An 7','An 8','An 9','An 10'],
         datasets:[
           {label:'Droit Commun (20%)',data:[20,20,20,20,20,20,20,20,20,20],borderColor:'#3C64DD',backgroundColor:'transparent',borderDash:[6,3],borderWidth:2,tension:.1,pointRadius:3},
-          {label:'ZAI (0%→15%) — CGI 2024',data:[0,0,0,0,0,15,15,15,15,15],borderColor:'#47D289',backgroundColor:'rgba(124,223,171,0.13)',fill:true,stepped:true,borderWidth:2.5,tension:0,pointRadius:4,pointBackgroundColor:'#1E7A4A'},
-          {label:'Provinces du Sud — Dakhla (0% perm.)',data:[0,0,0,0,0,0,0,0,0,0],borderColor:'#B97309',backgroundColor:'rgba(226,169,59,0.09)',fill:true,borderDash:[3,2],borderWidth:2,tension:0,pointRadius:2}
+          {label:'ZAI (0%→20%) — CGI',data:[0,0,0,0,0,20,20,20,20,20],borderColor:'#47D289',backgroundColor:'rgba(124,223,171,0.13)',fill:true,stepped:true,borderWidth:2.5,tension:0,pointRadius:4,pointBackgroundColor:'#1E7A4A'},
+          {label:'Provinces du Sud — Dakhla (0% perm.)',data:[0,0,0,0,0,0,0,0,0,0],borderColor:'rgba(36,85,244,0.60)',backgroundColor:'rgba(36,85,244,0.09)',fill:true,borderDash:[3,2],borderWidth:2,tension:0,pointRadius:2}
         ]
       },
-      options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:25,ticks:{callback:v=>v+'%'},grid:{color:'rgba(234,240,236,0.55)'}},x:{grid:{color:'rgba(234,240,236,0.55)'}}},plugins:{legend:{position:'top',labels:{font:{family:'IBM Plex Sans',size:11},padding:14,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
+      options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:25,ticks:{callback:v=>v+'%'},grid:{color:'rgba(11,16,32,0.35)'}},x:{grid:{color:'rgba(11,16,32,0.35)'}}},plugins:{legend:{position:'top',labels:{font:{family:'Geist',size:11},padding:14,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
     });
   }
 }
@@ -1610,18 +1595,18 @@ function runSimulation(){
 // ── LEXIQUE 100 TERMES ────────────────────────────────────────────
 const LEX_DATA = [
   // FISCAL (25)
-  {cat:'fiscal',fr:'Zone d\'Accélération Industrielle (ZAI)',en:'Industrial Acceleration Zone (IAZ)',ar:'منطقة التسريع الصناعي',def:'Espace économique à statut extraterritorial douanier. IS 0% pendant 5 exercices bénéficiaires, puis 15% (CGI 2024). TVA et droits exonérés sur imports matériels.'},
-  {cat:'fiscal',fr:'Impôt sur les Sociétés (IS)',en:'Corporate Income Tax (CIT)',ar:'الضريبة على الشركات',def:'Impôt annuel sur les bénéfices des sociétés. Taux standard : 20% (droit commun). ZAI : 0%→15%. ZF : 15%. Dakhla : 0% permanent.'},
+  {cat:'fiscal',fr:'Zone d\'Accélération Industrielle (ZAI)',en:'Industrial Acceleration Zone (IAZ)',ar:'منطقة التسريع الصناعي',def:'Espace économique à statut extraterritorial douanier. IS 0% pendant 5 exercices bénéficiaires, puis 20% (CGI). TVA et droits exonérés sur imports matériels.'},
+  {cat:'fiscal',fr:'Impôt sur les Sociétés (IS)',en:'Corporate Income Tax (CIT)',ar:'الضريبة على الشركات',def:'Impôt annuel sur les bénéfices des sociétés. Taux standard : 20% (droit commun). ZAI : 0%→20%. ZF : 0%→20%. Dakhla : 0% permanent.'},
   {cat:'fiscal',fr:'IS 0% Provinces du Sud',en:'Zero CIT — Southern Provinces',ar:'ضريبة الشركات صفر بالمائة للأقاليم الجنوبية',def:'Exonération permanente d\'IS pour toute activité implantée dans les provinces du Sud (Dakhla, Laâyoune, Boujdour). Art. 247 CGI. Aucune durée limite.'},
   {cat:'fiscal',fr:'Exercice bénéficiaire',en:'Profitable Fiscal Year',ar:'السنة المالية المربحة',def:'Exercice comptable au cours duquel la société dégage un résultat positif. Le compteur des 5 ans IS 0% ZAI ne démarre que sur les exercices bénéficiaires réels.'},
-  {cat:'fiscal',fr:'Non-cumulativité (LF 2024)',en:'Non-Stacking Rule — Finance Act 2024',ar:'عدم التراكم الضريبي',def:'Art. 6-III CGI 2024 : les avantages ZAI sont exclusifs de tout autre avantage fiscal. La Charte 03-22 et les régimes ZAI ne peuvent pas se cumuler avec d\'autres exonérations.'},
+  {cat:'fiscal',fr:'Non-cumulativité',en:'Non-Stacking Rule',ar:'عدم التراكم الضريبي',def:'Art. 6-III CGI : les avantages ZAI sont exclusifs de tout autre avantage fiscal. La Charte 03-22 et les régimes ZAI ne peuvent pas se cumuler avec d\'autres exonérations.'},
   {cat:'fiscal',fr:'Taxe Professionnelle (TP)',en:'Professional Tax / Business License Tax',ar:'الضريبة المهنية',def:'Taxe locale annuelle sur la valeur locative professionnelle. En ZAI : exonérée 15 ans. Hors zone : taux variable selon commune (10–12% VL).'},
   {cat:'fiscal',fr:'TVA suspendue (ZAI)',en:'Suspended VAT (ZAI)',ar:'توقيف الضريبة على القيمة المضافة',def:'En ZAI, la TVA sur les imports de matériels et équipements est totalement exonérée. Pour les opérations locales, le mécanisme de suspension s\'applique selon les secteurs.'},
-  {cat:'fiscal',fr:'Retenue à la source (RAS)',en:'Withholding Tax (WHT)',ar:'الاقتطاع في المنبع',def:'Prélèvement à la source sur certains paiements. LF 2024 : RAS 5% sur les rémunérations versées aux personnes morales en ZAI (nouveauté — à surveiller).'},
+  {cat:'fiscal',fr:'Retenue à la source (RAS)',en:'Withholding Tax (WHT)',ar:'الاقتطاع في المنبع',def:'Prélèvement à la source sur certains paiements. RAS 5% sur les rémunérations versées aux personnes morales en ZAI (nouveauté — à surveiller).'},
   {cat:'fiscal',fr:'Droits d\'enregistrement (DE)',en:'Registration Duties',ar:'رسوم التسجيل',def:'Droits perçus sur les actes notariés, cessions de parts, baux commerciaux. En ZAI : exonérés sur actes de constitution et premières acquisitions foncières.'},
-  {cat:'fiscal',fr:'Régime ZF — IS 15% permanent',en:'Free Zone Regime — 15% CIT',ar:'نظام المنطقة الحرة — 15%',def:'Zones Franches (TFZ, ZFAC) : IS 15% permanent, distinct du régime ZAI 0%→15%. TP réduite 50%. Régime loi n°19-94, non soumis à LF 2024 non-cumulativité.'},
+  {cat:'fiscal',fr:'Régime ZF — IS 0%→20%',en:'Free Zone Regime — 0% then 20% CIT',ar:'نظام المنطقة الحرة — 0% ثم 20%',def:'Zones Franches (TFZ, ZFAC) : IS 0%→20%, distinct du régime ZAI 0%→20%. TP réduite 50%. Régime loi n°19-94, non soumis à la non-cumulativité.'},
   {cat:'fiscal',fr:'Régime CFC — IS 0%→20%',en:'CFC Regime — 0% to 20% CIT',ar:'نظام مركز الدار البيضاء للمال — 0% ثم 20%',def:'Casablanca Finance City : IS 0% les 5 premières années bénéficiaires, puis 20% (non 15%). Distinct du régime ZAI. Statut CFC exclusif — vocation africaine obligatoire.'},
-  {cat:'fiscal',fr:'Convergence IS 20% (droit commun)',en:'CIT convergence to 20%',ar:'تقارب الضريبة نحو 20%',def:'Depuis LF 2023, l\'IS droit commun converge vers 20% pour les entreprises industrielles (LF 2023–2026). Préalablement à taux multiples (17.5%, 20%, 35%).'},
+  {cat:'fiscal',fr:'Convergence IS 20% (droit commun)',en:'CIT convergence to 20%',ar:'تقارب الضريبة نحو 20%',def:'L\'IS droit commun converge vers 20% pour les entreprises industrielles. Préalablement à taux multiples (17.5%, 20%, 35%).'},
   {cat:'fiscal',fr:'Base imposable IS',en:'CIT Tax Base',ar:'الوعاء الضريبي للضريبة على الشركات',def:'Résultat net comptable, corrigé par les réintégrations fiscales et déductions autorisées. Amortissements dégressifs autorisés pour équipements industriels.'},
   {cat:'fiscal',fr:'Report déficitaire',en:'Tax Loss Carryforward',ar:'ترحيل العجز الضريبي',def:'Les déficits fiscaux sont reportables sur les exercices suivants (4 ans en droit commun). En ZAI pendant la période 0% : les pertes s\'imputent sur exercices IS 15%.'},
   {cat:'fiscal',fr:'Acomptes provisionnels IS',en:'Advance CIT Installments',ar:'الأقساط الاحتياطية لضريبة الشركات',def:'4 versements trimestriels (31 mars, 30 juin, 30 sept., 31 déc.) chacun égal à 25% de l\'IS de l\'exercice précédent. Exonérés durant la période IS 0% ZAI.'},
@@ -1630,7 +1615,7 @@ const LEX_DATA = [
   {cat:'fiscal',fr:'Taxe de services communaux',en:'Municipal Services Tax',ar:'رسم الخدمات الجماعية',def:'10,5% de la valeur locative pour les immeubles situés dans les zones urbaines. Réduction ou exonération possible selon convention ZAI.'},
   {cat:'fiscal',fr:'Crédit d\'impôt',en:'Tax Credit',ar:'الائتمان الضريبي',def:'Mécanisme de déduction de l\'IS dû. Applicable pour investissements R&D, formation professionnelle, emploi jeunes diplômés. Différent des exonérations ZAI.'},
   {cat:'fiscal',fr:'Convention fiscale internationale',en:'Double Tax Treaty (DTT)',ar:'اتفاقية الازدواج الضريبي',def:'Le Maroc a signé plus de 50 conventions pour éviter la double imposition. Réduisent les RAS sur dividendes, intérêts, redevances pour les résidents des pays signataires.'},
-  {cat:'fiscal',fr:'Impôt sur le Revenu (IR)',en:'Personal Income Tax (PIT)',ar:'الضريبة على الدخل',def:'IS des personnes physiques. Taux progressif 0%–37% (CGI 2024 — corrigé de 38%). Expatriés CFC : plafonné à 20%. Seuil exonération : 40 000 MAD/an.'},
+  {cat:'fiscal',fr:'Impôt sur le Revenu (IR)',en:'Personal Income Tax (PIT)',ar:'الضريبة على الدخل',def:'IS des personnes physiques. Taux progressif 0%–37% (CGI — corrigé de 38%). Expatriés CFC : plafonné à 20%. Seuil exonération : 40 000 MAD/an.'},
   {cat:'fiscal',fr:'Taxe sur la Valeur Ajoutée (TVA)',en:'Value Added Tax (VAT)',ar:'الضريبة على القيمة المضافة',def:'Taux standard 20%, taux réduits 7% et 14%. ZAI : TVA suspendue sur imports équipements. ZF : exonération totale. Déclaration mensuelle ou trimestrielle.'},
   {cat:'fiscal',fr:'Droits de douane (DD)',en:'Customs Duties',ar:'الرسوم الجمركية',def:'Taxes à l\'importation selon les tarifs du TDC (Tarif des Droits de Douane). ZAI : DD exonérés. ZF : exonération totale. ALE : taux réduits ou nuls selon l\'origine.'},
   {cat:'fiscal',fr:'Taxe Intérieure de Consommation (TIC)',en:'Domestic Consumption Tax',ar:'الرسم الداخلي على الاستهلاك',def:'Taxe spécifique sur produits pétroliers, tabac, alcool, voitures. Applicable même en zone franche pour consommation locale. Bureaux douane compétence I incluent TIC.'},
@@ -1638,7 +1623,7 @@ const LEX_DATA = [
   // INVESTISSEMENT & CHARTE (20)
   {cat:'investissement',fr:'Charte de l\'Investissement (Loi 03-22)',en:'Investment Charter (Law 03-22)',ar:'ميثاق الاستثمار',def:'Loi-cadre promulguée en 2022, en vigueur depuis 2023. Remplace les anciens codes sectoriels. Prime directe au CAPEX, seuil ≥50M MAD + ≥50 emplois CDI. Plafond 30%.'},
   {cat:'investissement',fr:'Prime à l\'investissement directe',en:'Direct Investment Grant',ar:'منحة الاستثمار المباشرة',def:'Subvention directe versée par l\'État via AMDIE ou CRI. Cumul de primes : base (5–15%) + territoriale (0–15%) + sectorielle (+5%) + transverses (+9% max). Cap 30% CAPEX.'},
-  {cat:'investissement',fr:'Prime territoriale',en:'Territorial Investment Incentive',ar:'تحفيز ترابي',def:'Prime additionnelle 10–15% pour zones défavorisées. Cat. A : +10%. Cat. B : +15% (Fès, Oujda, Agadir, Dakhla). Hubs (TFZ, AFZ, Midparc) : 0% explicitement.'},
+  {cat:'investissement',fr:'Prime territoriale',en:'Territorial Investment Incentive',ar:'تحفيز ترابي',def:'Prime additionnelle 10–15% pour zones défavorisées. Cat. A : +10%. Cat. B : +15% (Oujda-Angad, Al Hoceima, Guelmim…). Hubs (TFZ, AFZ, Midparc) : 0% explicitement.'},
   {cat:'investissement',fr:'Prime sectorielle (+5%)',en:'Sectoral Premium (+5%)',ar:'تحفيز قطاعي (+5%)',def:'Supplément de 5% pour secteurs stratégiques : automobile, aéronautique, digital, santé, pharma, énergies renouvelables, défense/souveraineté.'},
   {cat:'investissement',fr:'Prime emploi féminin (+3%)',en:'Female Employment Premium (+3%)',ar:'تحفيز التشغيل النسوي (+3%)',def:'Bonus Charte si le projet atteint ≥30% d\'emplois féminins dans les effectifs créés. Cumulable avec autres primes transverses.'},
   {cat:'investissement',fr:'Prime décarbonation (+3%)',en:'Decarbonization Premium (+3%)',ar:'تحفيز إزالة الكربون (+3%)',def:'Bonus pour projets utilisant des énergies renouvelables ou respectant des critères de réduction des émissions CO2. Certification ISO 14001 ou équivalent.'},
@@ -1701,18 +1686,18 @@ const LEX_DATA = [
   {cat:'juridique',fr:'Code des Investissements',en:'Investment Code',ar:'قانون الاستثمار',def:'Textes régissant les droits et obligations des investisseurs. La Charte 03-22 est la principale loi-cadre actuelle, remplaçant progressivement les codes sectoriels antérieurs.'},
   {cat:'juridique',fr:'DGI (Direction Générale des Impôts)',en:'DGI — General Tax Directorate',ar:'المديرية العامة للضرائب',def:'Administration fiscale marocaine. Gestion IS, IR, TVA. Publie les circulaires d\'application du CGI. Interface principale pour les entreprises en ZAI sur questions d\'exonération.'},
   {cat:'juridique',fr:'ADII (Administration des Douanes)',en:'ADII — Customs Administration',ar:'إدارة الجمارك والضرائب غير المباشرة',def:'Administration douanière marocaine. Gère BADR, PortNet, OEA, les bureaux et postes de douane (Arrêté 459-24 — 27 bureaux, 72 postes).'},
-  {cat:'juridique',fr:'Office des Changes (OC)',en:'Foreign Exchange Office',ar:'مكتب الصرف',def:'Contrôle les flux de devises entrant/sortant du Maroc. IGOC 2024 : liberté totale pour ZAI et ZF. Résidents marocains : autorisation requise au-delà des seuils.'},
+  {cat:'juridique',fr:'Office des Changes (OC)',en:'Foreign Exchange Office',ar:'مكتب الصرف',def:'Contrôle les flux de devises entrant/sortant du Maroc. IGOC : liberté totale pour ZAI et ZF. Résidents marocains : autorisation requise au-delà des seuils.'},
   {cat:'juridique',fr:'IGOC (Instruction Générale des Opérations de Change)',en:'Foreign Exchange General Instruction',ar:'التعليمات العامة لعمليات الصرف',def:'Document de référence Office des Changes 2024. Libéralise les flux pour ZAI, ZF, CFC. Autorise comptes devises pour entreprises industrielles exportatrices.'},
   {cat:'juridique',fr:'CNSS (Cotisations sociales)',en:'CNSS — Social Security',ar:'الصندوق الوطني للضمان الاجتماعي',def:'Cotisations employeur (21.09%) + salarié (4.48%) basées sur salaire brut. Inscription obligatoire dès premier salarié. Prestations : maladie, maternité, retraite.'},
   {cat:'juridique',fr:'Arbitrage (CCJA / CIRDI)',en:'International Arbitration',ar:'التحكيم الدولي',def:'Mécanisme de règlement des litiges commerciaux internationaux. Le Maroc reconnaît les sentences CIRDI (ICSID). Les conventions d\'investissement incluent généralement clauses arbitrales.'},
   {cat:'juridique',fr:'OMPIC (Office PI)',en:'OMPIC — Intellectual Property',ar:'المكتب المغربي للملكية الصناعية',def:'Office Marocain de la Propriété Industrielle et Commerciale. Enregistrement marques, brevets, modèles. Accessible en ligne. Lié au CRI pour constitution de sociétés.'},
-  {cat:'juridique',fr:'Charte sociale (Moudawwana)',en:'Labor Code',ar:'مدونة الشغل',def:'Code du travail marocain (Loi n°65-99). Régule : contrats CDI/CDD, SMIG (3 111 MAD/mois 2025), congés, licenciement. Amendements en cours (réforme 2024–2025).'},
+  {cat:'juridique',fr:'Charte sociale (Moudawwana)',en:'Labor Code',ar:'مدونة الشغل',def:'Code du travail marocain (Loi n°65-99). Régule : contrats CDI/CDD, SMIG (3 423 MAD/mois), congés, licenciement. Amendements en cours (réforme 2024–2025).'},
   {cat:'juridique',fr:'Loi 22-24 (CRI réformés)',en:'Law 22-24 — Reformed CRI',ar:'قانون 22-24 — المراكز الجهوية المُصلحة',def:'Réforme complète des CRI adoptée en 2024. Introduit la CRUI (Commission Régionale Unifiée), délai cible 30 jours, et renforce le guichet unique avec pouvoirs renforcés.'},
   {cat:'juridique',fr:'ICE (Identifiant Commun de l\'Entreprise)',en:'ICE — Common Business Identifier',ar:'المعرف المشترك للمقاولة',def:'Numéro unique à 15 chiffres identifiant chaque entreprise marocaine. Obligatoire sur toutes les factures depuis 2021. Généré lors de l\'inscription au CRI.'},
   // FINANCE & CHANGE (10)
   {cat:'finance',fr:'Financement de projet (Project Finance)',en:'Project Finance',ar:'تمويل المشاريع',def:'Structure de financement basée sur les flux de trésorerie du projet (sans recours ou avec recours limité aux actionnaires). Utilisé pour grands projets énergétiques et ZAI.'},
   {cat:'finance',fr:'Garantie souveraine',en:'Sovereign Guarantee',ar:'الضمان السيادي',def:'Garantie accordée par l\'État marocain pour sécuriser les prêts internationaux ou les obligations émises pour financer des projets d\'infrastructure publique.'},
-  {cat:'finance',fr:'Compte en devises (ZAI)',en:'Foreign Currency Account (ZAI)',ar:'حساب بالعملة الأجنبية',def:'Autorisé pour entreprises ZAI et ZF selon IGOC 2024. Permet de recevoir, conserver et transférer des devises convertibles sans passer par le MAD.'},
+  {cat:'finance',fr:'Compte en devises (ZAI)',en:'Foreign Currency Account (ZAI)',ar:'حساب بالعملة الأجنبية',def:'Autorisé pour entreprises ZAI et ZF selon IGOC. Permet de recevoir, conserver et transférer des devises convertibles sans passer par le MAD.'},
   {cat:'finance',fr:'Rapatriement des bénéfices',en:'Profit Repatriation',ar:'تحويل الأرباح',def:'ZAI/ZF/CFC : libre transfert des bénéfices après acquittement des obligations fiscales. Droit commun : déclaration Office des Changes requise, mais libre en pratique.'},
   {cat:'finance',fr:'Banque Al-Maghrib (BAM)',en:'Bank Al-Maghrib (Central Bank)',ar:'بنك المغرب',def:'Banque centrale du Royaume. Régulateur bancaire, politique monétaire. Taux directeur : actualisé trimestriellement. Autorise les banques agréées à opérer en devises.'},
   {cat:'finance',fr:'Dirham marocain (MAD)',en:'Moroccan Dirham (MAD)',ar:'الدرهم المغربي',def:'Monnaie nationale, non librement convertible pour résidents. Convertible pour non-résidents et opérations commerciales. Ancré à un panier EUR/USD (60%/40%).'},
@@ -1723,7 +1708,7 @@ const LEX_DATA = [
 ];
 
 let lexCatActive = 'all';
-const CAT_COLORS = {fiscal:'#7390E7',investissement:'#B97309',douane:'#7CDFAB',logistique:'#A57EDD',juridique:'#E7AE55',finance:'#E18079'};
+const CAT_COLORS = {fiscal:'#3A51A2',investissement:'#2455F4',douane:'#046942',logistique:'#673F99',juridique:'#2455F4',finance:'#8F3734'};
 const CAT_BG    = {fiscal:'var(--blue-bg)',investissement:'var(--gold-dim)',douane:'var(--green-bg)',logistique:'var(--purple-bg)',juridique:'var(--amber-bg)',finance:'var(--red-bg)'};
 const CAT_LABEL = {fiscal:'Fiscal',investissement:'Investissement',douane:'Douane',logistique:'Logistique',juridique:'Juridique',finance:'Finance'};
 
@@ -1758,7 +1743,7 @@ function renderLex(){
         '<div class="lex-tile-header">' +
           '<span class="lex-tile-num">'+n+'</span>' +
           '<span class="lex-tile-term">'+t.fr+'</span>' +
-          '<span class="lex-tile-cat" style="background:'+bg+';border-color:'+col+';color:'+col+'">'+lbl+'</span>' +
+          '<span class="lex-tile-cat" style="background:#fff;border-color:#CBD2DF;color:#2B3448">'+lbl+'</span>' +
           '<span class="lex-tile-en">'+t.en+'</span>' +
           '<span class="lex-tile-chevron">▼</span>' +
         '</div>' +
@@ -1788,5 +1773,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderLex();
 });
 </script>
+<script src="lib/site-shell.js" data-mode="outil"></script>
 </body>
 </html>

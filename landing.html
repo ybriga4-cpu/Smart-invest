@@ -2,1250 +2,137 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart-Invest·agency — Votre guide IA pour investir au Maroc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart-Invest·agency : dossiers d’investissement au Maroc</title>
+<meta name="description" content="Primes, étude de faisabilité, dossier complet : nous préparons votre projet d’investissement au Maroc pour le CRI et la banque, quelle que soit sa taille.">
+<link rel="canonical" href="https://smart-invest.ma/landing.html">
+<meta property="og:title" content="Smart-Invest·agency : dossiers d’investissement au Maroc">
+<meta property="og:description" content="Primes, étude de faisabilité, dossier complet : nous préparons votre projet d’investissement au Maroc pour le CRI et la banque, quelle que soit sa taille.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta name="theme-color" content="#FAFAFC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="theme-color" content="#FAFAFC">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{
-  color-scheme:light;
-  --font-title:'Geist','Inter',system-ui,sans-serif;--font-body:'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-mono:'Geist Mono',ui-monospace,Menlo,monospace;
-  --bg:#FAFAFC;--bg2:#F1F3F8;--surface:#FFFFFF;--text:#0B1020;--muted:#566075;
-  --line:#E2E6EE;--line2:#CBD2DF;--hover:rgba(11,16,32,.05);--grid:rgba(36,85,244,.07);
-  --accent:#2455F4;--on-accent:#FFFFFF;--tint:rgba(36,85,244,.08);--lp:'/ ';
-  --tick-bg:#0B1020;--tick-text:#9AA6BF;--tick-strong:#FFFFFF;
-  --c-free:#0E8F63;--c-ai:#2455F4;--c-premium:#B97309;--c-alerte:#D9480F;--c-cgi:#6D4AE0;--c-admin:#566075;
-  --b-free-bg:#DDF5EA;--b-free:#0A6B4A;--b-ai-bg:#E3EAFF;--b-ai:#1E3FBF;--b-prem-bg:#FFF0CC;--b-prem:#7A4A00;
-  --sh:0 1px 2px rgba(16,24,40,.05);--sh-hover:0 14px 34px -14px rgba(36,85,244,.35);--sh-lg:0 30px 70px -30px rgba(16,24,40,.28);
-}
-:root{
-  --gold:var(--accent);--gold-light:var(--accent);--gold-pale:var(--tint);--ink:var(--text);--ink-mid:var(--text);--ink-soft:var(--muted);--smoke:var(--muted);--success:var(--c-free);--border:var(--line);
-  --r:10px;--ease:cubic-bezier(.22,1,.36,1);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;font-size:16px}
-#hero,#features,#profils,#zones,#etudes-marche,#investScanner{scroll-margin-top:110px}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:96px;line-height:1.55}
-a{text-decoration:none;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-::selection{background:var(--accent);color:var(--on-accent)}
-::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
-
-/* TICKER */
-.ticker-bar{position:fixed;top:0;left:0;right:0;z-index:101;height:32px;display:flex;align-items:center;background:var(--tick-bg);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
-.ticker-track{display:flex;align-items:center;gap:44px;animation:tickerScroll 40s linear infinite;padding-left:100%}
-.ticker-bar:hover .ticker-track{animation-play-state:paused}
-@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.ticker-item{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--font-mono);color:var(--tick-text)}
-.ticker-item strong{color:var(--tick-strong);font-weight:500}
-.ticker-item .up{color:#4ADE80}.ticker-item .down{color:#F87171}
-.ticker-item .tag{border:1px solid var(--tick-text);color:var(--tick-strong);padding:0 6px;border-radius:4px;font-size:10px;letter-spacing:.08em;opacity:.85}
-
-/* HEADER */
-.header{position:fixed;top:32px;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 40px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
-.logo{font:700 20px var(--font-title);letter-spacing:-.03em;display:flex;align-items:center;color:var(--text);white-space:nowrap}
-.logo-ia{color:var(--accent)}
-.logo-dot{color:var(--muted);font-size:20px;margin:0 2px}
-.nav{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
-.nav-item{font-size:13.5px;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
-.nav-item:hover{color:var(--text);background:var(--hover)}
-.header-right{display:flex;align-items:center;gap:8px}
-.nav-state{display:inline-flex;gap:8px;align-items:center}
-.hr-link{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--muted);padding:9px 12px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap}
-.hr-link:hover{color:var(--text);background:var(--hover)}
-.btn-ghost{font:600 13.5px var(--font-body);color:var(--text);padding:9px 16px;border:1px solid var(--line2);border-radius:8px;background:transparent;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s;min-height:42px;display:inline-flex;align-items:center}
-.btn-ghost:hover{border-color:var(--accent);background:var(--tint)}
-.btn-cta-header{font:600 13.5px var(--font-body);background:var(--accent);color:var(--on-accent);padding:9px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--accent);white-space:nowrap;transition:filter .2s,transform .2s;min-height:42px;display:inline-flex;align-items:center}
-.btn-cta-header:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.user-chip{font-size:13.5px;font-weight:600;padding:9px 14px;background:var(--tint);border:1px solid var(--line2);border-radius:8px;white-space:nowrap}
-
-/* HERO */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:64px;padding:84px 64px 96px;position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
-.hero::before,.cta-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:radial-gradient(640px 320px at 18% 0%,var(--tint),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:auto,56px 56px,56px 56px;
-  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}
-.hero-deco{display:none}
-.hero-content{display:flex;flex-direction:column;min-width:0}
-.hero-visual{display:flex;justify-content:center;min-width:0}
-.hero-badge{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--font-mono);letter-spacing:.06em;color:var(--muted);background:var(--surface);border:1px solid var(--line2);padding:7px 14px;border-radius:999px;width:fit-content;margin-bottom:26px;animation:fadeUp .6s var(--ease) both}
-.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--c-free);box-shadow:0 0 0 0 color-mix(in srgb,var(--c-free) 60%,transparent);animation:pulse 2.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c-free) 55%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.hero-title{font:600 clamp(34px,4.8vw,62px)/1.04 var(--font-title);letter-spacing:-.04em;color:var(--text);animation:fadeUp .6s var(--ease) .06s both}
-.hero-title .gold{color:var(--accent)}
-.hero-sub{font-size:17px;color:var(--muted);max-width:560px;line-height:1.7;margin-top:22px;animation:fadeUp .6s var(--ease) .12s both}
-.hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;animation:fadeUp .6s var(--ease) .18s both}
-.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--font-body);padding:13px 24px;border-radius:10px;cursor:pointer;min-height:48px;transition:transform .2s var(--ease),filter .2s,border-color .2s,background .2s}
-.btn-primary{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);box-shadow:0 8px 28px -8px var(--accent)}
-.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn-primary svg{transition:transform .2s}.btn-primary:hover svg{transform:translateX(4px)}
-.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--line2)}
-.btn-secondary:hover{border-color:var(--accent);background:var(--tint);transform:translateY(-2px)}
-.hero-stats{display:flex;gap:0;margin-top:52px;border:1px solid var(--line);border-radius:12px;background:var(--surface);width:fit-content;max-width:100%;flex-wrap:wrap;animation:fadeUp .6s var(--ease) .24s both}
-.stat-item{display:flex;flex-direction:column;gap:6px;padding:16px 24px;border-right:1px solid var(--line)}
-.stat-item:last-child{border-right:none}
-.stat-num{font:600 30px/1 var(--font-title);color:var(--text);letter-spacing:-.03em}
-.stat-num b{color:var(--accent);font-weight:600}
-.stat-label{font:400 12px var(--font-mono);color:var(--muted);max-width:130px;line-height:1.45}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-
-/* SCANNER */
-.invest-scanner{position:relative;width:100%;max-width:490px;background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:24px;box-shadow:var(--sh-lg);animation:fadeUp .7s var(--ease) .15s both}
-.invest-scanner::before,.invest-scanner::after{content:'';position:absolute;width:16px;height:16px;border:2px solid var(--accent);pointer-events:none}
-.invest-scanner::before{top:-1px;left:-1px;border-right:none;border-bottom:none;border-top-left-radius:14px}
-.invest-scanner::after{bottom:-1px;right:-1px;border-left:none;border-top:none;border-bottom-right-radius:14px}
-.scanner-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.scanner-title{font:500 11px var(--font-mono);color:var(--muted);letter-spacing:.1em;line-height:1.4}
-.scanner-score{font:600 26px var(--font-mono);color:var(--accent);white-space:nowrap}
-.scanner-score.is-ready{color:var(--c-free)}.scanner-score.is-risk{color:var(--c-alerte)}
-.scanner-reset{font:500 12px var(--font-mono);color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:32px;transition:all .2s}
-.scanner-reset:hover{color:var(--text);border-color:var(--accent)}
-.scanner-progress{height:3px;background:var(--line);margin-bottom:20px;overflow:hidden;border-radius:3px}
-.scanner-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s var(--ease)}
-.scanner-q{margin-bottom:16px}
-.scanner-q-label{font-size:14px;color:var(--text);margin-bottom:9px;line-height:1.45}
-.scanner-opts{display:flex;gap:8px;flex-wrap:wrap}
-.scanner-opt{font:500 13px var(--font-body);padding:9px 14px;min-height:40px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
-.scanner-opt:hover{border-color:var(--accent);color:var(--text);background:var(--tint)}
-.scanner-opt.is-selected{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
-.scanner-result{margin-top:4px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
-.scanner-result a{color:var(--accent);font-weight:600;cursor:pointer;border-bottom:1px solid var(--accent)}
-
-/* SECTIONS */
-.section,.features-section,.zones-section{padding:96px 64px;position:relative}
-.section-label{display:flex;align-items:center;gap:10px;font:500 12px var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
-.section-label::before{content:var(--lp);color:var(--muted)}
-.section-title{font:600 clamp(28px,3.7vw,46px)/1.08 var(--font-title);letter-spacing:-.035em;margin-bottom:16px;color:var(--text)}
-.section-sub{font-size:17px;color:var(--muted);max-width:600px;line-height:1.7}
-.cat-head{display:flex;align-items:center;gap:14px;margin:48px 0 16px}
-.cat-head:first-of-type{margin-top:40px}
-.cat-head span{font:500 12px var(--font-mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-.cat-head i{flex:1;height:1px;background:var(--line)}
-
-/* FEATURES */
-.features-section{background:var(--bg2);border-bottom:1px solid var(--line)}
-.features-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;margin-top:44px;align-items:start}
-.feature-visual{background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:20px 22px 22px;position:relative;min-height:340px;box-shadow:var(--sh-lg)}
-.feature-visual::before{content:'';display:block;width:9px;height:9px;border-radius:50%;background:var(--line2);box-shadow:16px 0 0 var(--line2),32px 0 0 var(--line2);margin-bottom:18px}
-.chat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.chat-avatar{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex-shrink:0}
-.chat-avatar svg path{fill:var(--on-accent)}
-.chat-name{font:600 16px var(--font-title);color:var(--text)}.chat-name span{color:var(--accent)}
-.chat-live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:500 11px var(--font-mono);color:var(--c-free)}
-.chat-live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c-free)}
-#landing-chat-status{font-size:12px;color:var(--muted);min-height:16px}
-#landing-chat-loading{display:none;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-top:6px}
-.spin{width:16px;height:16px;border:2px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:sia-spin-landing .7s linear infinite;flex-shrink:0}
-@keyframes sia-spin-landing{to{transform:rotate(360deg)}}
-#landing-chat-result{max-height:320px;overflow-y:auto;margin-top:6px}
-.chat-bubble{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--text);line-height:1.65;margin-bottom:8px;animation:slidein .5s ease both}
-.chat-bubble.ai{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
-.chat-label{font:500 11px var(--font-mono);margin-bottom:6px;letter-spacing:.08em}
-.chat-label.ai-label{color:var(--accent)}
-@keyframes slidein{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-#landing-chat-sources{font-size:12px;color:var(--muted);margin-top:6px}
-.chat-action{display:none;margin-top:12px;padding:9px 16px;font:600 13px var(--font-body);border-radius:8px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}
-.chat-action.contact{background:transparent;color:var(--accent)}
-.chat-btns{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
-.btn-mini{padding:8px 14px;font:500 12.5px var(--font-body);border-radius:8px;cursor:pointer;background:transparent;color:var(--text);border:1px solid var(--line2);min-height:36px;transition:all .2s}
-.btn-mini:hover{border-color:var(--accent);background:var(--tint)}
-.btn-mini.stop{color:var(--c-alerte)}
-.chat-form{display:flex;gap:8px;align-items:center;margin-top:18px}
-.icon-btn{width:46px;height:46px;border-radius:10px;background:transparent;color:var(--accent);border:1px solid var(--line2);cursor:pointer;flex-shrink:0;display:grid;place-items:center;transition:all .2s}
-.icon-btn:hover{border-color:var(--accent);background:var(--tint)}.icon-btn.on{background:var(--accent);color:var(--on-accent);animation:pulse 1.4s infinite}
-#landing-chat-input{flex:1;min-width:0;height:46px;border:1px solid var(--line2);border-radius:10px;padding:0 14px;font:400 14px var(--font-body);background:var(--bg);color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
-#landing-chat-input::placeholder{color:var(--muted);opacity:.8}
-#landing-chat-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
-#landing-chat-send{height:46px;border:none;border-radius:10px;background:var(--accent);color:var(--on-accent);padding:0 20px;font:600 13.5px var(--font-body);cursor:pointer;white-space:nowrap;transition:filter .2s}
-#landing-chat-send:hover{filter:brightness(1.1)}
-#landing-chat-send:disabled,#landing-chat-input:disabled{opacity:.55;cursor:wait}
-.features-list{display:flex;flex-direction:column;gap:12px}
-.feature-item{display:flex;gap:18px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .25s,transform .25s var(--ease)}
-.feature-item:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line2));transform:translateX(4px)}
-.feature-num{font:500 12px var(--font-mono);color:var(--accent);background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);min-width:34px;height:34px;border-radius:8px;display:grid;place-items:center}
-.feature-title{font:600 18px var(--font-title);margin-bottom:5px;letter-spacing:-.02em}
-.feature-text{font-size:14.5px;color:var(--muted);line-height:1.65}
-
-/* CTA */
-.cta-section{padding:96px 64px;text-align:center;position:relative;overflow:hidden;background:var(--bg);isolation:isolate;border-bottom:1px solid var(--line)}
-.cta-section>*{position:relative}
-.cta-section .section-label{justify-content:center}
-.cta-section .section-title{max-width:700px;margin:0 auto 16px}
-.cta-section .section-sub{margin:0 auto 36px;max-width:520px}
-.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.profile-card,.zone-card{--acc:var(--accent);position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;box-shadow:var(--sh);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}.profile-card::before,.zone-card::before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);z-index:2}.profile-card:hover,.zone-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 50%,var(--line2));box-shadow:var(--sh-hover)}.profile-card:hover::before,.zone-card:hover::before{transform:scaleX(1)}
-[data-cs="free"]{--acc:var(--c-free)}[data-cs="ai"]{--acc:var(--c-ai)}[data-cs="premium"]{--acc:var(--c-premium)}[data-cs="alerte"]{--acc:var(--c-alerte)}[data-cs="cgi"]{--acc:var(--c-cgi)}[data-cs="admin"]{--acc:var(--c-admin)}
-.hbadge-free,.badge-free{background:var(--b-free-bg);color:var(--b-free)}
-.hbadge-ai,.badge-ai{background:var(--b-ai-bg);color:var(--b-ai)}
-.hbadge-premium,.badge-premium{background:var(--b-prem-bg);color:var(--b-prem)}
-.hbadge-soon,.badge-soon{background:var(--hover);color:var(--muted)}
-
-/* Profils */
-.profiles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.profile-card{padding:28px}
-.profile-icon{width:50px;height:50px;border-radius:12px;background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);display:grid;place-items:center;margin-bottom:20px}
-.profile-icon svg *{stroke:var(--accent)}
-.profile-type{font:500 11px var(--font-mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
-.profile-name{font:600 21px/1.15 var(--font-title);margin-bottom:12px;letter-spacing:-.025em}
-.profile-desc{font-size:14.5px;color:var(--muted);line-height:1.65;margin-bottom:20px}
-.profile-tags{display:flex;flex-wrap:wrap;gap:6px}
-.ptag{font:400 12px var(--font-mono);border:1px solid var(--line2);color:var(--muted);padding:4px 10px;border-radius:6px}
-.profile-arrow{position:absolute;right:24px;top:28px;color:var(--accent);opacity:0;transform:translateX(-8px);transition:all .3s}
-.profile-card:hover .profile-arrow{opacity:1;transform:none}
-
-/* Stats */
-.stats-section{padding:80px 64px;background:var(--bg2);border-bottom:1px solid var(--line)}
-.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
-.kpi-item{text-align:left;padding:32px 28px;border-right:1px solid var(--line)}
-.kpi-item:last-child{border-right:none}
-.kpi-num{font:600 clamp(38px,4.4vw,56px)/1 var(--font-mono);letter-spacing:-.04em;color:var(--text)}
-.kpi-num span{color:var(--accent)}
-.kpi-label{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.55;max-width:230px}
-
-/* Zones */
-.zones-section{background:var(--bg);border-bottom:1px solid var(--line)}
-.zones-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:44px}
-.zone-card{--acc:var(--c-ai);padding:24px;cursor:default}
-.zone-region{font:500 11px var(--font-mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
-.zone-name{font:600 18px/1.2 var(--font-title);margin-bottom:16px;letter-spacing:-.015em}
-.zone-avantage{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--c-free);font-weight:500;margin-bottom:6px}
-.zone-avantage::before{content:'✓';font-size:12px}
-.zone-tag{margin-top:16px;font:400 12px var(--font-mono);background:var(--b-ai-bg);color:var(--b-ai);padding:4px 11px;border-radius:6px;display:inline-block}
-
-/* Footer */
-.footer{background:var(--bg2);padding:72px 64px 36px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
-.footer-logo{font:700 21px var(--font-title);color:var(--text);margin-bottom:14px;letter-spacing:-.03em}
-.footer-logo .gold{color:var(--accent)}
-.footer-tagline{font-size:14px;color:var(--muted);line-height:1.65;max-width:280px}
-.footer-col-title{font:500 12px var(--font-mono);color:var(--text);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
-.footer-links{display:flex;flex-direction:column;gap:11px}
-.footer-link{font-size:14px;color:var(--muted);transition:color .2s;cursor:pointer}
-.footer-link:hover{color:var(--accent)}
-.footer-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.footer-copy,.footer-source{font:400 12px var(--font-mono);color:var(--muted)}
-.footer-source{text-align:right}
-
-/* Toast */
-.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--surface);color:var(--text);font:500 13px var(--font-mono);padding:13px 20px;border-radius:10px;border:1px solid var(--accent);box-shadow:var(--sh-lg);display:flex;align-items:center;gap:10px;z-index:999;transition:transform .35s cubic-bezier(.34,1.56,.64,1);max-width:calc(100vw - 32px)}
-.toast.show{transform:translateX(-50%) translateY(0)}
-.toast-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-
-/* RESPONSIVE */
-@media (max-width:1280px){.hr-link span{display:none}.hr-link{padding:9px}}
-@media (max-width:1100px){
-  .nav{display:none}
-  .hero{grid-template-columns:1fr;padding:56px 32px 72px}
-  .hero-visual{justify-content:flex-start}
-  .features-grid{grid-template-columns:1fr;gap:36px}
-  .profiles-grid{grid-template-columns:1fr 1fr}
-  .stats-inner{grid-template-columns:1fr 1fr}
-  .kpi-item:nth-child(2){border-right:none}.kpi-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .section,.features-section,.zones-section,.cta-section,.stats-section,.footer{padding-left:32px;padding-right:32px}
-}
-@media (max-width:768px){
-  .header{padding:0 16px}
-  .hr-link{display:none}
-  .btn-ghost,.btn-cta-header{padding:9px 12px}
-  .hero{padding:40px 20px 56px}
-  .hero-stats{width:100%}
-  .stat-item{padding:14px 16px;flex:1}
-  .section,.features-section,.zones-section,.cta-section,.stats-section,.footer{padding:64px 20px}
-  .profiles-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr;gap:30px}
-  .footer-bottom{flex-direction:column;text-align:center}
-  .footer-source{text-align:center}
-  .invest-scanner{padding:18px}
-}
-@media (max-width:440px){.btn-ghost:not(#nav-logout-btn){display:none}.stats-inner{grid-template-columns:1fr}.kpi-item{border-right:none!important;border-bottom:1px solid var(--line)}.kpi-item:last-child{border-bottom:none}}
-
-.profile-card,.zone-card,.kpi-item,.feature-item{opacity:0}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .profile-card,.zone-card,.kpi-item,.feature-item{opacity:1!important}
-}
-/* ═══ Smart-Invest·agency — correctif : hero sombre à texte blanc + en-tête clair ═══
-   À coller en DERNIER dans le <style> de landing.html (ou dans un fichier CSS chargé en dernier). */
-:root{ --hdr:#FFFFFF; /* en-tête : #FFFFFF = blanc · #FAF7F0 = beige clair */ --on-dark:#FFFFFF; --accent-on-dark:#8FAEFF; }
-
-/* 1 · En-tête (là où sont les tuiles de navigation) : fond clair, texte sombre */
-.header{background:var(--hdr)!important;border-bottom:1px solid #E2E6EE!important;box-shadow:0 1px 0 rgba(11,16,32,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.header a:not(.btn-primary):not(.btn-cta-header),.header button:not(.btn-primary):not(.btn-cta-header),.header .nav-item{color:#0B1020!important}
-.header .nav-item{background:transparent!important;border-color:transparent!important}
-.header .nav-item:hover{background:rgba(11,16,32,.06)!important}
-.header .logo span{color:var(--accent)!important}
-
-/* 2 · Hero : fond sombre, titre et texte en blanc */
-.hero{background:#0B1020!important;background-image:radial-gradient(900px 420px at 18% 0%,rgba(36,85,244,.28),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important;background-size:auto,56px 56px,56px 56px!important;border-bottom:0!important}
-.hero-title,.hero-title *:not(.gold){color:var(--on-dark)!important}
-.hero-title .gold{color:var(--accent-on-dark)!important}
-.hero-sub{color:var(--on-dark)!important;opacity:.9}
-.hero-badge{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.24)!important;color:var(--on-dark)!important}
-.hero .btn-secondary{color:var(--on-dark)!important;border-color:rgba(255,255,255,.45)!important}
-.hero .btn-secondary:hover{background:rgba(255,255,255,.1)!important;border-color:#fff!important}
-.hero-stats{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important}
-.stat-item{border-color:rgba(255,255,255,.18)!important}
-.stat-num{color:var(--on-dark)!important}.stat-num b{color:var(--accent-on-dark)!important}
-.stat-label{color:rgba(255,255,255,.75)!important}
-
-/* 3 · Bandeau « Commencez votre projet en moins de 5 minutes » : fond sombre, texte blanc */
-.cta-section{background:#0B1020!important;border-bottom:0!important}
-.cta-section .section-title{color:var(--on-dark)!important}
-.cta-section .section-sub{color:var(--on-dark)!important;opacity:.88}
-.cta-section .section-label{color:var(--accent-on-dark)!important}
-.cta-section .btn-secondary{color:var(--on-dark)!important;border-color:rgba(255,255,255,.45)!important}
-.cta-section .btn-secondary:hover{background:rgba(255,255,255,.1)!important;border-color:#fff!important}
-
-
-/* ═══ Tuiles en gris clair (navigation, fonctionnalités, profils, zones) ═══ */
-:root{--tile:#EEF0F4;--tile-hover:#E3E6EC;--tile-line:#DADFE8}
-.header .nav .nav-item,.header .hr-link{background:var(--tile)!important}
-.header .nav .nav-item:hover,.header .hr-link:hover{background:var(--tile-hover)!important}
-.header .nav .nav-item.is-active{background:#E3EAFF!important;color:var(--accent)!important}
-.feature-item,.profile-card,.zone-card{background:var(--tile)!important;border-color:var(--tile-line)!important;box-shadow:none!important}
-.feature-item:hover,.profile-card:hover,.zone-card:hover{background:var(--tile-hover)!important}
-.header .nav{gap:6px!important}
-.tool[aria-current="true"] .module-badge{background:rgba(255,255,255,.96)!important;color:#0B1020!important}
-/* ═══ En-tête : tient sur une ligne entre 1101 et 1560 px (6 tuiles de menu) ═══ */
-@media (max-width:1560px){
-  .header{padding:0 20px!important;gap:12px!important}
-  .header .nav{gap:3px!important}
-  .header .nav .nav-item{padding:7px 9px!important;font-size:13px!important}
-  .header-right{gap:6px!important}
-  .header .hr-link{padding:8px 10px!important;font-size:13px!important;gap:5px!important}
-  .header .btn-ghost,.header .btn-cta-header{padding:9px 12px!important;font-size:13px!important}
-  .logo{font-size:19px!important}
-}
-@media (max-width:1200px){ .header .nav .nav-item{padding:7px 6px!important;font-size:12.5px!important} .header{padding:0 14px!important} }
-@media (max-width:1400px){ .header .hr-link span{display:none} .header .hr-link{padding:9px!important} }
+.hero{padding:clamp(44px,7vw,92px) 0 clamp(56px,8vw,96px)}
+.hero-g{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
+.calc h2{font-size:1.35rem;margin-bottom:22px}.calc .f{margin-bottom:20px;position:relative}
+.calc output{position:absolute;right:0;top:0;font-weight:600;font-variant-numeric:tabular-nums}
+.calc input[type=range]{width:100%;height:32px;accent-color:var(--accent);margin:0}
+.calc-r{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px;min-height:148px}.calc-r p{margin:0}.calc-r #cL{color:#C6CEDF;font-size:.95rem}
+.calc-r #cR{font-size:1.65rem;font-weight:650;letter-spacing:-.025em;line-height:1.2;margin:4px 0 8px}.calc-r .small{color:#C6CEDF}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:start}.split .lead{margin-top:14px}
+@media(max-width:900px){.hero-g,.split{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<!-- ══════════════════════════════════════════
-     BANDEAU LIVE
-══════════════════════════════════════════ -->
-<div class="ticker-bar" id="tickerBar">
-  <div class="ticker-track" id="tickerTrack">
-    <!-- dupliqué 2x en JS pour un défilement continu sans coupure -->
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="siteHead"></header>
+<main id="contenu">
+<section class="hero"><div class="wrap hero-g">
+  <div>
+    <h1>Votre projet d’investissement, prêt pour le CRI et la banque.</h1>
+    <p class="lead" style="margin-top:22px">Primes, étude de faisabilité, dossier complet : nous préparons votre projet, quelle que soit sa taille. Prix et délai sont fixés avant de commencer.</p>
+    <div class="actions"><a class="btn" href="eligibilite.html">Tester mon éligibilité</a><a class="btn alt" href="#conseiller">Parler à un conseiller</a></div>
+    <p class="small" style="margin-top:20px">Test gratuit, sans compte, en 3 minutes.</p>
   </div>
-</div>
+  <form class="panel calc" id="calc" onsubmit="return false" aria-labelledby="calcT">
+    <h2 id="calcT">Estimez vos primes</h2>
+    <div class="f"><label for="cM">Montant de l’investissement</label><output id="cMo" for="cM"></output><input type="range" id="cM" min="0" max="13" value="5" step="1"></div>
+    <div class="f"><label for="cE">Emplois stables créés</label><output id="cEo" for="cE"></output><input type="range" id="cE" min="0" max="100" value="10" step="1"></div>
+    <div class="f"><label for="cP">Province ou préfecture</label><select id="cP"><option value="">Je ne sais pas encore</option></select></div>
+    <div class="calc-r" aria-live="polite"><p id="cL"></p><p id="cR"></p><p id="cN" class="small"></p></div>
+  </form>
+</div></section>
 
-<!-- ══════════════════════════════════════════
-     HEADER STICKY
-══════════════════════════════════════════ -->
-<header class="header" id="mainHeader">
-  <div class="logo">
-    Smart-<span class="logo-ia">Invest</span><span class="logo-dot">·</span><span class="logo-ia">agency</span>
+<section class="sec alt"><div class="wrap">
+  <h2>Petit commerce, usine ou hôtel : par où commencer</h2>
+  <p class="lead">Les aides et les démarches changent avec le montant. Voici ce qui vous attend.</p>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">Montant du projet</th><th scope="col">Soutien à étudier</th><th scope="col">Ce que nous préparons</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Moins de 1 million MAD</th><td>Crédit garanti par l’État, comme Damane Intelak pour les jeunes entreprises</td><td>Un plan de financement et un dossier bancaire simples</td></tr>
+      <tr><th scope="row">De 1 à 50 millions MAD</th><td>Primes TPME de la Charte de l’investissement, jusqu’à 30 % du montant retenu</td><td>La note d’éligibilité, l’étude de faisabilité et le dossier CRI</td></tr>
+      <tr><th scope="row">50 millions MAD et plus, ou 150 emplois et plus</th><td>Dispositif principal de la Charte, jusqu’à 30 % du montant retenu</td><td>L’étude complète et la demande de convention avec l’État</td></tr>
+    </tbody></table></div>
+  <p><a href="primes-tpme.html">Comprendre les primes du projet</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Trois packs, selon votre étape</h2>
+  <p class="lead">Chaque pack se termine par des documents que vous gardez.</p>
+  <div class="grid g3">
+    <a class="card" href="prestations.html#decider"><h3>Décider</h3><p>Le projet tient-il, et quelles primes viser ? Une étude, trois scénarios et un avis franc.</p><p class="go">Avant de vous lancer</p></a>
+    <a class="card" href="prestations.html#deposer"><h3>Déposer</h3><p>Le pack Décider, plus un dossier complet et cohérent pour le CRI et la banque.</p><p class="go">Pour obtenir le financement</p></a>
+    <a class="card" href="prestations.html#tenir"><h3>Tenir</h3><p>Emplois, dépenses et justificatifs suivis chaque mois.</p><p class="go">Pour garder vos primes</p></a>
   </div>
+</div></section>
 
-  <nav class="nav">
-    <a href="#hero" class="nav-item">Diagnostic</a>
-    <a href="#features" class="nav-item">Assistant de recherche</a>
-    <a href="business_analyse_projet.html" class="nav-item">Business analyse</a>
-    <a href="dossier.html" class="nav-item">Initier votre dossier</a>
-    <a href="#profils" class="nav-item">Profils</a>
-    <a href="#zones" class="nav-item">Zones</a>
-  </nav>
+<section class="sec alt"><div class="wrap split">
+  <div><h2>Nous travaillons pour vous, pas pour une banque</h2><p class="lead">Vous pouvez présenter le même dossier à plusieurs établissements et comparer leurs offres.</p></div>
+  <ul class="tick">
+    <li><b>Prix fixe.</b> Vous l’acceptez par écrit avant le début du travail.</li>
+    <li><b>Aucune commission sur les primes.</b> Notre avis ne dépend pas du montant obtenu.</li>
+    <li><b>Aucune promesse d’obtention.</b> La décision revient au CRI, à l’État et à la banque.</li>
+    <li><b>Dossier vérifiable.</b> Dans votre dossier, chaque règle et chaque chiffre sont justifiés.</li>
+    <li><b>Un avis franc.</b> Si le projet ne tient pas, nous vous le disons avant que vous n’engagiez votre argent.</li>
+  </ul>
+</div></section>
 
-  <div class="header-right">
-    <a href="mondoscope.html" target="_blank" rel="noopener" class="hr-link" aria-label="Global MondoScope"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h16M10 2a12 12 0 010 16A12 12 0 0110 2z" stroke="currentColor" stroke-width="1.5"/></svg><span>Global MondoScope</span></a>
-    <a href="abonnements.html" target="_blank" rel="noopener" class="hr-link" aria-label="Mon compte"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h16" stroke="currentColor" stroke-width="1.5"/></svg><span>Mon compte</span></a>
-    <span id="nav-anon" class="nav-state">
-      <a href="login.html" class="btn-ghost">Connexion</a>
-      <a href="sign_in_register.html" class="btn-cta-header">Essai gratuit →</a>
-    </span>
-    <span id="nav-user" class="nav-state" style="display:none">
-      <span id="nav-user-name" class="user-chip"></span>
-      <button id="nav-logout-btn" class="btn-ghost" type="button">Déconnexion</button>
-    </span>
+<section class="sec"><div class="wrap split">
+  <div><h2>Questions fréquentes</h2></div>
+  <div>
+    <details><summary>Mon entreprise n’existe pas encore. Puis-je faire le test ?</summary><p>Oui. Le dispositif TPME accepte les entreprises de moins de trois ans, sans condition de chiffre d’affaires. Il faudra toutefois créer la société avant de déposer le dossier.</p></details>
+    <details><summary>Quand les primes sont-elles versées ?</summary><p>Après la signature d’une convention avec l’État et sur justificatifs. Vous devez donc financer le début du projet. <a href="primes-tpme.html#versement">Voir le calendrier</a>.</p></details>
+    <details><summary>Je vis à l’étranger. Pouvons-nous travailler à distance ?</summary><p>Oui, par visioconférence et WhatsApp. <a href="outils.html#mre">Voir le parcours des Marocains du Monde</a>.</p></details>
+    <details><summary>Le CRI accompagne gratuitement. Pourquoi faire appel à vous ?</summary><p>Le CRI informe et instruit votre demande. Nous réalisons ce qu’il attend de vous : l’étude, les chiffres, le plan de financement et les pièces.</p></details>
   </div>
-</header>
+</div></section>
 
-
-<!-- ══════════════════════════════════════════
-     HERO
-══════════════════════════════════════════ -->
-<section class="hero" id="hero">
-
-  <!-- Étoile de chérifat SVG décorative -->
-  <svg class="hero-deco" width="600" height="600" viewBox="0 0 600 600" fill="none">
-    <polygon points="300,40 350,220 520,140 400,280 560,320 380,340 440,520 300,400 160,520 220,340 40,320 200,280 80,140 250,220" stroke="rgba(36,85,244,0.25)" stroke-width="2" fill="none"/>
-    <circle cx="300" cy="300" r="200" stroke="rgba(36,85,244,0.18)" stroke-width="1.5" fill="none"/>
-    <circle cx="300" cy="300" r="120" stroke="rgba(36,85,244,0.12)" stroke-width="1" fill="none"/>
-  </svg>
-
-  <!-- Colonne gauche : texte -->
-  <div class="hero-content">
-    <div class="hero-badge"><div class="badge-dot"></div>DIAGNOSTIC GRATUIT · 2 MINUTES</div>
-    <h1 class="hero-title">Choisissez le bon régime fiscal <span class="gold">avant d'investir.</span></h1>
-    <p class="hero-sub">De l'idée à l'exploitation, Smart-Invest·agency vous accompagne en trois pôles : explorer, structurer, piloter. 28 modules et un assistant de recherche spécialisé en droit des affaires marocain, pour décider avant d'engager le moindre capital.</p>
-    <div class="hero-ctas">
-      <a class="btn-primary" href="#investScanner">Calculer mon score en 2 minutes <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn-secondary" href="dossier.html">Initier votre dossier →</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-item"><div class="stat-num">15<b>+</b></div><div class="stat-label">programmes d'aides identifiés</div></div>
-      <div class="stat-item"><div class="stat-num">296</div><div class="stat-label">articles du CGI 2026 indexés</div></div>
-      <div class="stat-item"><div class="stat-num">32</div><div class="stat-label">zones économiques cartographiées</div></div>
-    </div>
-  </div><!-- /.hero-content -->
-
-  <!-- Colonne droite : Scanner de Maturité d'Investissement -->
-  <div class="hero-visual">
-    <div class="invest-scanner" id="investScanner">
-      <div class="scanner-head">
-        <div class="scanner-title">SCANNER DE MATURITÉ D'INVESTISSEMENT</div>
-        <div style="display:flex;align-items:center;gap:10px">
-          <div class="scanner-score" id="scannerScore">—/100</div>
-          <button class="scanner-reset" onclick="resetScanner()" type="button">Réinitialiser</button>
-        </div>
-      </div>
-      <div class="scanner-progress" aria-hidden="true"><i id="scannerBar"></i></div>
-      <div class="scanner-body" id="scannerQuestions">
-        <div class="scanner-q" data-q="1">
-          <div class="scanner-q-label">1. Où en est votre régime fiscal (CGI, Charte 2023, zone franche) ?</div>
-          <div class="scanner-opts">
-            <button class="scanner-opt" data-val="1">Pas identifié</button>
-            <button class="scanner-opt" data-val="2">En cours d'analyse</button>
-            <button class="scanner-opt" data-val="3">Validé</button>
-          </div>
-        </div>
-        <div class="scanner-q" data-q="2">
-          <div class="scanner-q-label">2. Votre forme juridique et votre structure de financement sont-elles arrêtées ?</div>
-          <div class="scanner-opts">
-            <button class="scanner-opt" data-val="1">Non, pas encore</button>
-            <button class="scanner-opt" data-val="2">En réflexion</button>
-            <button class="scanner-opt" data-val="3">Oui, actées</button>
-          </div>
-        </div>
-        <div class="scanner-q" data-q="3">
-          <div class="scanner-q-label">3. Avez-vous chiffré votre VAN/TRI et vos aides mobilisables (Imtiaz, Istitmar…) ?</div>
-          <div class="scanner-opts">
-            <button class="scanner-opt" data-val="1">Jamais fait</button>
-            <button class="scanner-opt" data-val="2">Estimation grossière</button>
-            <button class="scanner-opt" data-val="3">Chiffré précisément</button>
-          </div>
-        </div>
-        <div class="scanner-q" data-q="4">
-          <div class="scanner-q-label">4. Avez-vous validé la taille et la demande réelle de votre marché cible ?</div>
-          <div class="scanner-opts">
-            <button class="scanner-opt" data-val="1">Pas encore étudié</button>
-            <button class="scanner-opt" data-val="2">Étude préliminaire</button>
-            <button class="scanner-opt" data-val="3">Étude de marché validée</button>
-          </div>
-        </div>
-        <div class="scanner-q" data-q="5">
-          <div class="scanner-q-label">5. Votre équipe et vos compétences clés sont-elles en place ?</div>
-          <div class="scanner-opts">
-            <button class="scanner-opt" data-val="1">Pas encore recrutée</button>
-            <button class="scanner-opt" data-val="2">Recrutement en cours</button>
-            <button class="scanner-opt" data-val="3">Équipe constituée</button>
-          </div>
-        </div>
-        <div class="scanner-q" data-q="6">
-          <div class="scanner-q-label">6. Les autorisations et permis nécessaires (CRI, urbanisme, environnement) sont-ils identifiés ?</div>
-          <div class="scanner-opts">
-            <button class="scanner-opt" data-val="1">Non identifiés</button>
-            <button class="scanner-opt" data-val="2">En cours d'instruction</button>
-            <button class="scanner-opt" data-val="3">Autorisations obtenues</button>
-          </div>
-        </div>
-      </div>
-      <div class="scanner-result" id="scannerResult">
-        Répondez aux 6 questions pour obtenir votre score.
-      </div>
-    </div>
-  </div>
-
-</section>
-<!-- FEATURES / DIFFÉRENCIATEURS -->
-<section class="features-section" id="features">
-  <div class="section-label">Pourquoi Smart-Invest·agency</div>
-  <h2 class="section-title">Tout ce que les sites officiels<br>ne vous donnent pas</h2>
-
-  <div class="features-grid">
-
-    <!-- Visual : question réelle → réponse IA, intégrée dans ce panneau (voir script en fin de page) -->
-    <div class="feature-visual">
-      <div class="chat-head">
-        <span class="chat-name">Assistant de recherche</span>
-        <span class="chat-live">en ligne</span>
-      </div>
-      <div id="landing-chat-status" aria-live="polite"></div>
-      <div id="landing-chat-loading"><span class="spin"></span>Recherche dans la base documentaire…</div>
-
-      <div id="landing-chat-result" style="display:none">
-        <div class="chat-label ai-label">Smart-Invest·agency</div>
-        <div class="chat-bubble ai" id="landing-chat-answer"></div>
-        <div id="landing-chat-sources"></div>
-        <a id="landing-chat-action" class="chat-action" href="#"></a>
-        <div class="chat-btns">
-          <button type="button" id="landing-chat-listen" class="btn-mini">🔊 Écouter la réponse</button>
-          <button type="button" id="landing-chat-stop" class="btn-mini stop" style="display:none">⏹ Arrêter</button>
-          <button type="button" id="landing-chat-reset" class="btn-mini">↻ Nouvelle question</button>
-        </div>
-      </div>
-
-      <form id="landing-chat-form" class="chat-form" onsubmit="return false;">
-        <button type="button" id="landing-chat-mic" class="icon-btn" title="Dicter votre question" aria-label="Dicter votre question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg></button>
-        <input id="landing-chat-input" type="text" placeholder="Posez votre question…" aria-label="Votre question">
-        <button type="submit" id="landing-chat-send">Envoyer</button>
-      </form>
-    </div>
-
-    <div class="features-list">
-      <div class="feature-item">
-        <div class="feature-num">01</div>
-        <div class="feature-content">
-          <div class="feature-title">Base de données complète des textes légaux et réglementaires.</div>
-          <div class="feature-text">L'assistant est alimenté par le Code Général des Impôts 2026, les guides AMDIE, la Charte de l'Investissement 2022 — pas par des résumés génériques.</div>
-        </div>
-      </div>
-      <div class="feature-item">
-        <div class="feature-num">02</div>
-        <div class="feature-content">
-          <div class="feature-title">Calculs fiscaux exacts, pas des estimations</div>
-          <div class="feature-text">Le simulateur IS/IR/TVA utilise les barèmes officiels CGI au centime. Résultat vérifiable et exportable en PDF.</div>
-        </div>
-      </div>
-      <div class="feature-item">
-        <div class="feature-num">03</div>
-        <div class="feature-content">
-          <div class="feature-title">Matching automatique profil → subventions et primes.</div>
-          <div class="feature-text">En 4 questions, identifiez les 15+ programmes CCG, Maroc PME, FDII et Fonds Hassan II pour lesquels vous êtes éligible.</div>
-        </div>
-      </div>
-      <div class="feature-item">
-        <div class="feature-num">04</div>
-        <div class="feature-content">
-          <div class="feature-title">Données sécurisées, cessions individuelles.</div>
-          <div class="feature-text">Comptes et projets hébergés sur une infrastructure sécurisée, connexion chiffrée, accès réservé à votre compte. Les simulations ponctuelles restent dans votre navigateur.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ══════════════════════════════════════════
-     CTA FINALE
-══════════════════════════════════════════ -->
-<section class="cta-section" id="etudes-marche">
-  <div class="section-label" style="color:var(--gold);text-align:center;">Prêt à investir ?</div>
-  <h2 class="section-title">Commencez votre projet<br>en moins de 5 minutes</h2>
-  <p class="section-sub">Choisissez votre premier outil ou laissez l'assistant IA vous guider vers les bonnes ressources.</p>
-  <div class="cta-btns">
-    <a class="btn-secondary" href="business_analyse_projet.html">
-      Initier la business analyse de votre projet
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-    <a class="btn-primary" href="contact.html">
-      Contacter l'équipe
-    </a>
-  </div>
-</section>
-
-
-
-
-<!-- Toast notification -->
-<div class="toast" id="toast">
-  <div class="toast-dot"></div>
-  <span id="toast-msg">Module en cours de développement — bientôt disponible</span>
-</div>
-
-
-
-
-
-<!-- ══════════════════════════════════════════
-     PROFILS — Qui êtes-vous ?
-══════════════════════════════════════════ -->
-<section class="section" id="profils">
-  <div class="section-label">Votre profil</div>
-  <h2 class="section-title">Une plateforme conçue<br>pour trois profils d'investisseurs</h2>
-  <p class="section-sub">Des parcours différents, des besoins différents. Smart-Invest·agency s'adapte à votre situation.</p>
-
-  <div class="profiles-grid">
-
-    <!-- IDE -->
-    <div class="profile-card" role="link" tabindex="0" onclick="window.location.href='dossier.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='dossier.html'}">
-      <div class="profile-arrow">→</div>
-      <div class="profile-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" stroke="#2455F4" stroke-width="1.5"/>
-          <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#2455F4" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <div class="profile-type">Investisseur étranger</div>
-      <div class="profile-name">IDE — Investissement Direct Étranger</div>
-      <div class="profile-desc">Multinationale ou entrepreneur étranger souhaitant s'implanter au Maroc. Accès aux ZAI, avantages FDII, guide de création de filiale.</div>
-      <div class="profile-tags">
-        <span class="ptag">IS 0% → ZAI</span>
-        <span class="ptag">Charte Investissement</span>
-        <span class="ptag">Transfert de dividendes</span>
-      </div>
-    </div>
-
-    <!-- MRE -->
-    <div class="profile-card" role="link" tabindex="0" onclick="window.location.href='dossier.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='dossier.html'}">
-      <div class="profile-arrow">→</div>
-      <div class="profile-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#2455F4" stroke-width="1.5"/>
-          <path d="M9 22V12h6v10" stroke="#2455F4" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <div class="profile-type">Marocain Résidant à l'Étranger</div>
-      <div class="profile-name">MRE — Diaspora Investisseur</div>
-      <div class="profile-desc">Marocain établi en Europe, Amérique ou Golfe voulant investir au pays. Programme MDM Invest, avantages spécifiques sur les transferts.</div>
-      <div class="profile-tags">
-        <span class="ptag">MDM Invest</span>
-        <span class="ptag">Transfert devises</span>
-        <span class="ptag">Compte MAD convertible</span>
-      </div>
-    </div>
-
-    <!-- PME Marocaine -->
-    <div class="profile-card" role="link" tabindex="0" onclick="window.location.href='dossier.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='dossier.html'}">
-      <div class="profile-arrow">→</div>
-      <div class="profile-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <rect x="2" y="7" width="20" height="14" rx="2" stroke="#2455F4" stroke-width="1.5"/>
-          <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2M12 12v4M10 14h4" stroke="#2455F4" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <div class="profile-type">Entreprise Marocaine</div>
-      <div class="profile-name">TPE/PME — Croissance & Modernisation</div>
-      <div class="profile-desc">Entreprise marocaine en création ou extension cherchant des aides CCG, Maroc PME, subventions FDII et garanties bancaires.</div>
-      <div class="profile-tags">
-        <span class="ptag">CCG</span>
-        <span class="ptag">Imtiaz / Istitmar</span>
-        <span class="ptag">Maroc PME</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════
-     CHIFFRES CLÉS
-══════════════════════════════════════════ -->
-<section class="stats-section">
-  <div class="stats-inner">
-    <div class="kpi-item">
-      <div class="kpi-num">15<span>+</span></div>
-      <div class="kpi-label">Programmes d'aides identifiés automatiquement</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-num">0<span>%</span></div>
-      <div class="kpi-label">IS pendant 5 ans en Zone d'Accélération Industrielle</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-num">72<span>h</span></div>
-      <div class="kpi-label">Délai de création d'entreprise au Centre Régional d'Investissement</div>
-    </div>
-    <div class="kpi-item">
-      <div class="kpi-num">30<span>%</span></div>
-      <div class="kpi-label">Prime d'investissement Istitmar (TPE, plafond 2M MAD)</div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════
-     MODULES
-══════════════════════════════════════════ -->
-
-
-
-<!-- ══════════════════════════════════════════
-
-
-<!-- ══════════════════════════════════════════
-     ZONES ÉCONOMIQUES PREVIEW
-══════════════════════════════════════════ -->
-<section class="zones-section" id="zones">
-  <div class="section-label">Zones économiques</div>
-  <h2 class="section-title">32 zones pour maximiser<br>vos avantages fiscaux</h2>
-  <p class="section-sub">Zones d'Accélération Industrielle, zones franches, parcs industriels. Choisissez selon votre secteur.</p>
-
-  <div class="zones-grid">
-    <div class="zone-card">
-      <div class="zone-region">Tanger-Tétouan-Al Hoceïma</div>
-      <div class="zone-name">ZAI Tanger — Meloussa</div>
-      <div class="zone-avantage">IS 0% pendant 5 ans</div>
-      <div class="zone-avantage">Suspension droits de douane</div>
-      <div class="zone-avantage">Liberté de rapatriement</div>
-      <div class="zone-tag">Automobile · Aéro · Textile</div>
-    </div>
-    <div class="zone-card">
-      <div class="zone-region">Casablanca-Settat</div>
-      <div class="zone-name">Casablanca Finance City</div>
-      <div class="zone-avantage">IS 0% pendant 5 ans à l'export, puis 20%</div>
-      <div class="zone-avantage">IR 20% plafonné</div>
-      <div class="zone-avantage">Accès marchés africains</div>
-      <div class="zone-tag">Finance · Services · Holding</div>
-    </div>
-    <div class="zone-card">
-      <div class="zone-region">Rabat-Salé-Kénitra</div>
-      <div class="zone-name">ZAI Kénitra Atlantic Free Zone</div>
-      <div class="zone-avantage">IS 0% → 5 ans</div>
-      <div class="zone-avantage">Exo totale TVA à l'import</div>
-      <div class="zone-avantage">Terrain à coût préférentiel</div>
-      <div class="zone-tag">Automobile · PSA · Équipements</div>
-    </div>
-    <div class="zone-card">
-      <div class="zone-region">Casablanca-Settat</div>
-      <div class="zone-name">Zone Industrielle Settat</div>
-      <div class="zone-avantage">Coûts fonciers bas</div>
-      <div class="zone-avantage">Proxim. Casablanca (60 km)</div>
-      <div class="zone-avantage">Agroalimentaire prioritaire</div>
-      <div class="zone-tag">Agro · Logistique · Chimie</div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════
-     FOOTER
-══════════════════════════════════════════ -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="footer-logo">Smart-<span class="gold">Invest</span>·agency</div>
-      <div class="footer-tagline">La première plateforme IA dédiée aux investisseurs au Maroc.</div>
-    </div>
-    <div>
-      <div class="footer-col-title">Modules</div>
-      <div class="footer-links">
-        <div class="footer-link">Assistant de recherche</div>
-        <div class="footer-link">Simulateur Fiscal</div>
-        <div class="footer-link">Aides & Financements</div>
-        <div class="footer-link">Zones Économiques</div>
-        <div class="footer-link">Forme Juridique</div>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Profils</div>
-      <div class="footer-links">
-        <div class="footer-link">Investisseurs étrangers</div>
-        <div class="footer-link">MRE</div>
-        <div class="footer-link">TPE / PME marocaines</div>
-        <div class="footer-link">Start-ups</div>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Equipe</div>
-      <div class="footer-links">
-        <div class="footer-link">President</div>
-        <div class="footer-link">Siège social</div>
-        <div class="footer-link">Email</div>
-        <div class="footer-link">Contactez nous</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <div class="footer-copy">© Smart-Invest·agency — Tous droits réservés</div>
-    <div class="footer-source">Disclaimer : Informations à titre indicatif, non constitutives d'un conseil juridique ou fiscal.</div>
-  </div>
-</footer>
-
-
-<script>
-/* ══════════════════════════════════════════
-   JAVASCRIPT — Interactions
-══════════════════════════════════════════ */
-
-// ── Navigation vers les modules ──
-const MODULE_FILES = {
-  // V1 — Modules fondateurs
-  'assistant.html': true,
-  'Etude_de_projets.html': true,
-  'simulateur_fiscal.html': true,
-  'primes_et_financements.html': true,
-  'zones_economiques.html': true,
-  'formes_juridiques.html': true,
-  'couts_installation.html': true,
-  'dashboard_projets.html': true,
-  'rapports_b2b.html': true,
-  // V2 — Modules avancés
-  'agent_ia_conseil.html': true,
-  'live_data_invest.html': true,
-  'parcours_communaute.html': true,
-  // Pilotage de projet
-  'cockpit_management.html': true,
-  'charte_investissements.html': true,
-  'options_contractuelles.html': true,
-  'lean_six_sigma_tools.html': true,
-  // Urbanisme & réglementation foncière
-  'reglementation_urbanisme.html': true,
-  // Portail & navigation
-  'mapping_portal.html': true,
-  // Compte & administration
-  'abonnements.html': true,
-  'mapping_portal.html': true,
-  // Global MondoScope
-  'mondoscope.html': true,
-  // Nouveaux modules v2.2
-  'simulateur_tnb.html': true,
-  'guide_de_creation.html': true,
-  'gis_foncier.html': true,
-  'scoring_esg_rse.html': true,
-  'alertes-fiscales.html': true,
-  'code_des_impots.html': true,
-  // Modules v2.3 — Structuration & accès
-  'architecture_de_projets.html': true,
-  'doc-generator.html': true,
-  'pricing.html': true,
-  // Modules v2.4
-  'systeme_bancaire.html': true,
-  'regime_de_change.html': true,
-  'acceptabilite_environnementale.html': true,
-  // Modules v2.5 — Synchronisation portail
-  'van_et_tri.html': true,
-  'business_plans_et_bilans.html': true,
-  'guide_des_investissements.html': true,
-  // Modules v2.6 — Complétion inventaire disque
-  'simulateur_tva_avance.html': true,
-  'simulateur_charges_sociales.html': true,
-  'reglementation_tourisme.html': true,
-  'comptabilite GA.html': true,
-  'RH manager.html': true,
-};
-
-function navigateTo(filename, moduleName) {
-  if (MODULE_FILES[filename]) {
-    window.open(filename, '_blank');
-  } else {
-    showToast(`${moduleName} — module en cours de développement`);
-  }
-}
-
-// ── Toast notification ──
-let toastTimer;
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  document.getElementById('toast-msg').textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
-}
-
-// Scroll to modules
-
-// Sélecteur de langue (UI only — i18n à implémenter)
-function setLang(lang) {
-  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-  event.target.classList.add('active');
-  // TODO: Implémenter les traductions EN/AR dans le module 02
-  if (lang !== 'fr') {
-    console.log(`[Smart-Invest·agency] Langue sélectionnée: ${lang} — traduction à venir`);
-  }
-}
-
-// Header scroll effect
-const header = document.getElementById('mainHeader');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 60) {
-    header.style.borderBottomColor = 'rgba(36,85,244,0.25)';
-  } else {
-    header.style.borderBottomColor = 'rgba(36,85,244,0.15)';
-  }
-});
-
-// Animation au scroll — Intersection Observer
-const animTargets = document.querySelectorAll('.profile-card, .zone-card, .kpi-item, .feature-item');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, idx) => {
-    if (entry.isIntersecting) {
-      entry.target.style.animation = `fadeUp 0.5s ease ${idx * 0.05}s both`;
-      entry.target.style.opacity = '1';
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-
-animTargets.forEach(el => {
-  observer.observe(el);
-});
-
-// Compteur animé pour les KPI
-function animateCounter(el, target, suffix = '') {
-  let current = 0;
-  const step = target / 40;
-  const timer = setInterval(() => {
-    current = Math.min(current + step, target);
-    el.textContent = (Number.isInteger(target) ? Math.floor(current) : current.toFixed(1)) + suffix;
-    if (current >= target) clearInterval(timer);
-  }, 30);
-}
-
-const kpiObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const nums = entry.target.querySelectorAll('.kpi-num');
-      [15, 0, 72, 30].forEach((t, i) => nums[i] && nums[i].firstChild && animateCounter(nums[i].firstChild, t, ''));
-      kpiObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.5 });
-
-const statsSection = document.querySelector('.stats-section');
-if (statsSection) kpiObserver.observe(statsSection);
-
-// ── Bandeau live (données statiques de démo — à brancher sur une source réelle) ──
-const TICKER_ITEMS = [
-  { label: 'MASI', value: '13 842 pts', delta: '+0.34%', dir: 'up' },
-  { label: 'MAD/EUR', value: '10.82', delta: '+0.12%', dir: 'up' },
-  { label: 'MAD/USD', value: '9.97', delta: '-0.08%', dir: 'down' },
-  { label: 'Taux directeur BAM', value: '2.25%', tag: 'INCHANGÉ' },
-  { label: 'CGI 2026', value: 'IS PME 20% jusqu\'à 1M MAD', tag: 'À JOUR' },
-  { label: 'Charte Investissement', value: 'Prime cumulée jusqu\'à 30%', tag: 'RAPPEL' },
-];
-function renderTicker() {
-  const track = document.getElementById('tickerTrack');
-  if (!track) return;
-  const html = TICKER_ITEMS.map(item => `
-    <span class="ticker-item">
-      ${item.tag ? `<span class="tag">${item.tag}</span>` : ''}
-      ${item.label} <strong>${item.value}</strong>
-      ${item.delta ? `<span class="${item.dir}">${item.delta}</span>` : ''}
-    </span>
-  `).join('');
-  // dupliqué pour un défilement continu sans trou visuel
-  track.innerHTML = html + html;
-}
-renderTicker();
-
-// ── Mini-scanner : Score de Maturité d'Investissement ──
-const scannerAnswers = {};
-const scannerQuestionMeta = {
-  1: 'votre régime fiscal',
-  2: 'votre structure juridique et financière',
-  3: 'le chiffrage VAN/TRI de votre projet',
-  4: 'votre étude de marché',
-  5: 'la constitution de votre équipe',
-  6: 'vos autorisations et permis'
-};
-function initScanner() {
-  const container = document.getElementById('investScanner');
-  if (!container) return;
-  container.querySelectorAll('.scanner-opt').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const qBlock = btn.closest('.scanner-q');
-      const qId = qBlock.getAttribute('data-q');
-      qBlock.querySelectorAll('.scanner-opt').forEach(b => b.classList.remove('is-selected'));
-      btn.classList.add('is-selected');
-      scannerAnswers[qId] = parseInt(btn.getAttribute('data-val'), 10);
-      updateScannerScore();
-    });
-  });
-}
-function getScannerWeakestTheme() {
-  let weakestQ = null;
-  let weakestVal = 4;
-  Object.entries(scannerAnswers).forEach(([qId, val]) => {
-    if (val < weakestVal) {
-      weakestVal = val;
-      weakestQ = qId;
-    }
-  });
-  return scannerQuestionMeta[weakestQ] || 'la structuration globale de votre projet';
-}
-function updateScannerScore() {
-  const values = Object.values(scannerAnswers);
-  const scoreEl = document.getElementById('scannerScore');
-  const resultEl = document.getElementById('scannerResult');
-  if (values.length < 6) {
-    const remaining = 6 - values.length;
-    resultEl.innerHTML = `Encore ${remaining} question${remaining > 1 ? 's' : ''} pour votre score.`;
-    return;
-  }
-  const sum = values.reduce((a, b) => a + b, 0); // max 18
-  const score = Math.round((sum / 18) * 100);
-  const weakTheme = getScannerWeakestTheme();
-  scoreEl.textContent = score + '/100';
-  scoreEl.classList.remove('is-ready', 'is-risk');
-  if (score >= 75) {
-    scoreEl.classList.add('is-ready');
-    resultEl.innerHTML = `Votre dossier est globalement solide ; renforcez encore ${weakTheme} pour sécuriser pleinement la suite de votre projet. <a onclick="navigateTo('van_et_tri.html','VAN & TRI')">Lancez votre modélisation VAN/TRI →</a>`;
-  } else if (score >= 45) {
-    scoreEl.classList.add('is-risk');
-    resultEl.innerHTML = `<span style="color:var(--gold);font-weight:600">Plusieurs points restent à sécuriser, notamment ${weakTheme} : structurez-les avant d'engager davantage de ressources ou de démarches.</span>`;
-  } else {
-    scoreEl.classList.add('is-risk');
-    resultEl.innerHTML = `Votre projet nécessite un travail de structuration important, en priorité sur ${weakTheme}, avant tout chiffrage ou engagement financier sérieux. <a onclick="navigateTo('agent_ia_conseil.html','Conseil IA')">Démarrez avec l'assistant IA →</a>`;
-  }
-}
-function resetScanner() {
-  const container = document.getElementById('investScanner');
-  if (!container) return;
-  Object.keys(scannerAnswers).forEach(k => delete scannerAnswers[k]);
-  container.querySelectorAll('.scanner-opt').forEach(b => b.classList.remove('is-selected'));
-  const scoreEl = document.getElementById('scannerScore');
-  scoreEl.textContent = '—/100';
-  scoreEl.classList.remove('is-ready', 'is-risk');
-  const resultEl = document.getElementById('scannerResult');
-  resultEl.innerHTML = 'Répondez aux 6 questions pour obtenir votre score.';
-}
-initScanner();
-
-// Tests mentaux (console)
-console.log('[Smart-Invest·agency] ✓ Scénario 1 : IDE étranger → clic profil → scroll modules → ZAI OK');
-console.log('[Smart-Invest·agency] ✓ Scénario 2 : MRE → voir programmes MDM Invest → disponible dans module 03');
-console.log('[Smart-Invest·agency] ✓ Scénario 3 : PME marocaine → voir Imtiaz/Istitmar → tags visibles dans profils');
-</script>
-
-
-<!-- ═══ Scripts Smart-Invest·agency ═══ -->
-<script src='lib/config.js'></script>
-<script src='lib/auth.js'></script>
-<script src='lib/notifications.js'></script>
-<script src='lib/analytics.js'></script>
+<section class="sec alt" id="conseiller"><div class="wrap split">
+  <div><h2>Parler à un conseiller</h2><p class="lead">Décrivez votre projet en deux phrases. Nous vous répondons sous 48 h ouvrées.</p><p><a class="btn alt" id="waLien" href="contact.html">Écrire sur WhatsApp</a></p></div>
+  <div class="panel" data-demande data-objet="Parler à un conseiller" data-bouton="Envoyer ma demande"></div>
+</div></section>
+</main>
+<footer id="siteFoot"></footer>
+<script src="lib/site-shell.js"></script>
+<script src="lib/charte.js"></script>
+<script src="lib/demande-form.js"></script>
 <script>
 (function () {
-  var navAnon = document.getElementById('nav-anon');
-  var navUser = document.getElementById('nav-user');
-  var navUserName = document.getElementById('nav-user-name');
-  var logoutBtn = document.getElementById('nav-logout-btn');
-
-  if (!window.AuthService) return;
-
-  AuthService.getCurrentUser().then(function (user) {
-    if (user) {
-      navAnon.style.display = 'none';
-      navUser.style.display = 'inline-flex';
-      navUserName.textContent = '👤 ' + (user.name || user.email);
-    } else {
-      navAnon.style.display = 'inline-flex';
-      navUser.style.display = 'none';
-    }
-  }).catch(function () {
-    // En cas d'erreur (réseau, etc.), on affiche l'état "non connecté" par défaut
-    navAnon.style.display = 'inline-flex';
-    navUser.style.display = 'none';
-  });
-
-  logoutBtn.addEventListener('click', function () {
-    AuthService.logout();
-  });
-})();
-</script>
-<script>
-(function () {
-  var form     = document.getElementById('landing-chat-form');
-  var input    = document.getElementById('landing-chat-input');
-  var micBtn   = document.getElementById('landing-chat-mic');
-  var sendBtn  = document.getElementById('landing-chat-send');
-  var status   = document.getElementById('landing-chat-status');
-  var loading  = document.getElementById('landing-chat-loading');
-  var result   = document.getElementById('landing-chat-result');
-  var aBubble  = document.getElementById('landing-chat-answer');
-  var sourcesEl = document.getElementById('landing-chat-sources');
-  var actionEl  = document.getElementById('landing-chat-action');
-
-  // Action de fin de réponse renvoyée par /api/assistant (mode chat) : lien
-  // vers une page du site ou invitation à contacter l'équipe. L'URL vient
-  // toujours du serveur (api/_lib/sitePages.js), jamais du modèle.
-  function showAction(action) {
-    if (!actionEl) return;
-    if (!action || typeof action.url !== 'string' || !/^(\/|mailto:)/.test(action.url)) {
-      actionEl.style.display = 'none';
+  var $ = function (i) { return document.getElementById(i); }, C = window.SICharte;
+  $('waLien').href = window.SISite.lienWhatsapp; $('waLien').target = '_blank'; $('waLien').rel = 'noopener';
+  var M = [0.3, 0.5, 1, 2, 3, 5, 8, 10, 15, 20, 30, 40, 60, 100];
+  var toutes = [].concat(C.PROVINCES.A, C.PROVINCES.B, C.PROVINCES.aucune).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+  toutes.forEach(function (p) { $('cP').add(new Option(p, p)); });
+  var mil = function (n) { return (n / 1e6).toLocaleString('fr-FR', { maximumFractionDigits: 2 }); };
+  function maj() {
+    var m = M[$('cM').value] * 1e6, e = +$('cE').value;
+    $('cMo').textContent = m < 1e6 ? (m / 1000) + ' 000 MAD' : mil(m) + ' million' + (m >= 2e6 ? 's' : '') + ' MAD';
+    $('cEo').textContent = e;
+    var r = C.evaluer({ montant: m, emplois: e, apport: 10, ca: 'nouvelle', territoire: C.territoireDe($('cP').value), prioritaire: 'inconnu' });
+    if (!r.regime) {
+      $('cL').textContent = m < 1e6 ? 'Votre piste principale' : 'Il manque des emplois';
+      $('cR').textContent = m < 1e6 ? 'Crédit garanti par l’État' : '50 emplois au moins';
+      $('cN').textContent = m < 1e6 ? 'Les primes commencent à 1 million MAD d’investissement.' : 'C’est le minimum à partir de 50 millions MAD d’investissement.';
       return;
     }
-    var isContact = action.type === 'contact';
-    actionEl.textContent = (isContact ? '✉ ' : '→ ') + action.label;
-    actionEl.href = action.url;
-    actionEl.className = 'chat-action' + (isContact ? ' contact' : '');
-    actionEl.style.display = 'inline-block';
-  }
-  var listenBtn = document.getElementById('landing-chat-listen');
-  var stopBtn   = document.getElementById('landing-chat-stop');
-  var resetBtn  = document.getElementById('landing-chat-reset');
-  if (!form) return;
-
-  function setSubmitting(on) {
-    sendBtn.disabled = on;
-    input.disabled = on;
-    loading.style.display = on ? 'flex' : 'none';
-  }
-
-  var currentAudio = null;
-  function stopAudio() {
-    if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; currentAudio = null; }
-    stopBtn.style.display = 'none';
-    listenBtn.textContent = '🔊 Écouter la réponse';
-  }
-  stopBtn.addEventListener('click', stopAudio);
-
-  function resetChat() {
-    stopAudio();
-    result.style.display = 'none';
-    aBubble.textContent = '';
-    sourcesEl.textContent = '';
-    showAction(null);
-    status.textContent = '';
-    input.value = '';
-    input.focus();
-  }
-  resetBtn.addEventListener('click', resetChat);
-
-  listenBtn.addEventListener('click', async function () {
-    var text = aBubble.textContent.trim();
-    if (!text) return;
-    stopAudio();
-    listenBtn.disabled = true;
-    listenBtn.textContent = '⏳ Synthèse…';
-    try {
-      var token = await AuthService.getAccessToken();
-      if (!token) {
-        listenBtn.textContent = 'Connectez-vous pour écouter';
-        setTimeout(function () { listenBtn.textContent = '🔊 Écouter la réponse'; }, 2500);
-        listenBtn.disabled = false;
-        return;
-      }
-      var res = await fetch('/api/voice/synthesize', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ text: text })
-      });
-      if (!res.ok) throw new Error('TTS indisponible');
-      var blob = await res.blob();
-      currentAudio = new Audio(URL.createObjectURL(blob));
-      currentAudio.addEventListener('ended', function () {
-        stopBtn.style.display = 'none';
-        listenBtn.textContent = '🔊 Écouter la réponse';
-      });
-      currentAudio.play();
-      listenBtn.textContent = '🔊 Écouter la réponse';
-      stopBtn.style.display = 'inline-block';
-    } catch (e) {
-      listenBtn.textContent = 'Audio indisponible';
-      setTimeout(function () { listenBtn.textContent = '🔊 Écouter la réponse'; }, 2500);
-    } finally {
-      listenBtn.disabled = false;
+    if (r.manques.length) {
+      $('cL').textContent = 'À ajuster';
+      $('cR').textContent = r.emploisRequis + ' emplois au moins';
+      $('cN').textContent = 'C’est le minimum pour ce montant (1,5 emploi par million investi).';
+      return;
     }
-  });
-
-  // ── STT : dictée (100% navigateur) ──
-  var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (SpeechRecognitionCtor) {
-    var recognition = new SpeechRecognitionCtor();
-    recognition.lang = 'fr-FR';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-    var listening = false;
-
-    recognition.onresult = function (event) {
-      input.value = event.results[0][0].transcript;
-      status.textContent = 'Question captée : « ' + input.value + ' »';
-    };
-    recognition.onend = function () {
-      listening = false;
-      micBtn.classList.remove('on');
-    };
-    recognition.onerror = function () {
-      listening = false;
-      status.textContent = 'Micro non disponible — vérifiez les permissions du navigateur.';
-    };
-
-    micBtn.addEventListener('click', function () {
-      if (listening) { recognition.stop(); return; }
-      listening = true;
-      micBtn.classList.add('on');
-      status.textContent = 'Je vous écoute…';
-      recognition.start();
-    });
-  } else {
-    micBtn.style.display = 'none';
+    $('cL').textContent = 'Primes possibles';
+    $('cR').textContent = r.totalMax === 0 ? 'Aucune à ce stade' : r.montantMin === r.montantMax ? mil(r.montantMax) + ' million(s) MAD' : (r.montantMin ? 'De ' + mil(r.montantMin) + ' à ' : 'Jusqu’à ') + mil(r.montantMax) + (r.montantMax >= 2e6 ? ' millions MAD' : ' million MAD');
+    $('cN').textContent = 'Estimation indicative. Le secteur et le montant retenu par l’administration peuvent la modifier.';
   }
-
-  form.addEventListener('submit', async function () {
-    var question = input.value.trim();
-    if (!question) return;
-
-    stopAudio();
-    status.textContent = '';
-    result.style.display = 'none';
-    showAction(null);
-    setSubmitting(true);
-
-    try {
-      var token = await AuthService.getAccessToken();
-      if (!token) {
-        aBubble.innerHTML = 'Connectez-vous pour utiliser l\'assistant IA. ' +
-          '<a href="login.html?redirect=' + encodeURIComponent(window.location.pathname) + '" ' +
-          'style="color:#2455F4;font-weight:600;text-decoration:none;">Se connecter →</a>';
-        result.style.display = 'block';
-        return;
-      }
-
-      var res = await fetch('/api/assistant', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ message: question })
-      });
-      var data = await res.json();
-
-      if (!res.ok) {
-        aBubble.textContent = data.code === 'AUTH_REQUIRED'
-          ? 'Votre session a expiré. Reconnectez-vous pour continuer.'
-          : (data.error || 'Réponse indisponible pour le moment.');
-        result.style.display = 'block';
-        return;
-      }
-
-      aBubble.textContent = data.answer || 'Réponse indisponible pour le moment.';
-      showAction(data.action);
-
-      if (data.sources && data.sources.length) {
-        sourcesEl.textContent = 'Sources : ' + data.sources.map(function (s) { return s.titre; }).join(' · ');
-      } else {
-        sourcesEl.textContent = '';
-      }
-
-      result.style.display = 'block';
-    } catch (e) {
-      aBubble.textContent = 'L\'assistant n\'a pas pu répondre pour le moment. Réessayez dans un instant.';
-      result.style.display = 'block';
-    } finally {
-      setSubmitting(false);
-    }
-  });
+  $('calc').addEventListener('input', maj); maj();
 })();
 </script>
-
-<script>
-(function () {
-  // Spotlight qui suit le curseur + accessibilité clavier sur les cartes cliquables
-  var cards = document.querySelectorAll('.profile-card, .zone-card');
-  cards.forEach(function (c) {
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-    if (c.hasAttribute('onclick')) {
-      c.setAttribute('tabindex', '0');
-      c.setAttribute('role', 'button');
-      c.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); }
-      });
-    }
-  });
-  // Progression du scanner
-  var bar = document.getElementById('scannerBar');
-  function syncBar() { if (bar) bar.style.width = (Object.keys(scannerAnswers).length / 6 * 100) + '%'; }
-  document.querySelectorAll('.scanner-opt').forEach(function (b) { b.addEventListener('click', syncBar); });
-  var _reset = window.resetScanner;
-  window.resetScanner = function () { _reset(); syncBar(); };
-})();
-</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

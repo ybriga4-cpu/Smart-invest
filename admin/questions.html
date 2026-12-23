@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<base href="/admin/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions à l’assistant</title>
+<meta name="description" content="Outils internes de l’équipe.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Espace équipe | Smart-Invest·agency">
+<meta property="og:description" content="Outils internes de l’équipe.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta name="theme-color" content="#FAFAFC">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<main id="contenu">
+<div class="page-head"><div class="wrap"><p class="small"><a href="index.html">Espace équipe</a></p><h1>Questions à l’assistant</h1><p class="lead" id="bilan">Chargement…</p></div></div>
+<div class="wrap" style="padding-bottom:80px"><div class="f" style="max-width:420px"><label for="filtre">Rechercher</label><input type="text" id="filtre" placeholder="Un mot, un e-mail"></div>
+<div class="tbl" id="cadre" hidden><table><thead><tr><th scope="col">Date</th><th scope="col">Question et réponse</th><th scope="col">Qui</th></tr></thead><tbody id="lignes"></tbody></table></div></div>
+</main>
+<script src="../lib/config.js"></script>
+<script src="../lib/auth.js"></script>
+<script src="../lib/guard.js" data-acces="equipe"></script>
+<script>
+(function () {
+  // Les textes viennent du public : toujours textContent, jamais innerHTML.
+  var tout = [], NIV = { visiteur: 'Visiteur', email: 'E-mail laissé', compte: 'Compte', client: 'Client', equipe: 'Équipe' };
+  function el(t, x) { var e = document.createElement(t); if (x) e.textContent = x; return e; }
+  function afficher() {
+    var m = document.getElementById('filtre').value.trim().toLowerCase(), tb = document.getElementById('lignes'); tb.textContent = '';
+    tout.filter(function (q) { return !m || (q.question + ' ' + (q.email || '')).toLowerCase().indexOf(m) >= 0; }).forEach(function (q) {
+      var tr = el('tr'), a = el('td', new Date(q.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })), b = el('td'), c = el('td', NIV[q.niveau] || q.niveau), d = el('details');
+      d.appendChild(el('summary', q.question)); var r = el('p', q.reponse || 'Pas de réponse.'); r.style.whiteSpace = 'pre-wrap'; d.appendChild(r); b.appendChild(d);
+      if (q.email) { c.appendChild(el('br')); var l = el('a', q.email); l.href = 'mailto:' + encodeURIComponent(q.email); c.appendChild(l); }
+      tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); tb.appendChild(tr);
+    });
+  }
+  Promise.resolve(window.AuthService && AuthService.getAccessToken()).then(function (t) {
+    return fetch('../api/demandes?questions=1', { headers: { Authorization: 'Bearer ' + t } });
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    var b = document.getElementById('bilan');
+    if (!j.ok) { b.textContent = j.error || 'Chargement impossible.'; return; }
+    tout = j.items; var mails = {}; tout.forEach(function (q) { if (q.email) mails[q.email] = 1; });
+    b.textContent = tout.length ? tout.length + (tout.length > 1 ? ' questions' : ' question') + ', ' + Object.keys(mails).length + ' e-mail(s).' : 'Aucune question pour le moment.';
+    document.getElementById('cadre').hidden = !tout.length; afficher();
+  }).catch(function () { document.getElementById('bilan').textContent = 'Chargement impossible.'; });
+  document.getElementById('filtre').addEventListener('input', afficher);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test d’éligibilité gratuit | Primes et aides à l’investissement</title>
+<meta name="description" content="Sept questions pour savoir à quelles primes et aides votre projet au Maroc peut prétendre. Gratuit, sans compte.">
+<link rel="canonical" href="https://smart-invest.ma/eligibilite.html">
+<meta property="og:title" content="Test d’éligibilité gratuit | Primes et aides à l’investissement">
+<meta property="og:description" content="Sept questions pour savoir à quelles primes et aides votre projet au Maroc peut prétendre. Gratuit, sans compte.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta name="theme-color" content="#FAFAFC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>.split2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,72px)}@media(max-width:900px){.split2{grid-template-columns:1fr}}</style>
+<style>
+.test{max-width:760px;padding:clamp(36px,6vw,64px) 0 80px}.test h1{font-size:1.15rem;letter-spacing:0;color:var(--muted);font-weight:600;margin-bottom:22px}
+.test h2{outline:none}.test h2+.lead{margin-top:12px}.test h3{margin:34px 0 10px}#prog{margin:0 0 10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:36px}.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.opt-b{min-height:60px;padding:14px 18px;text-align:left;background:#fff;border:1px solid #8B95A9;border-radius:10px;font:500 1.02rem/1.35 var(--sans);color:var(--text);cursor:pointer}
+.opt-b:hover{border-color:var(--accent);background:var(--tint)}.opt-b[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
+#q .f{margin-top:28px;max-width:420px}.total{background:var(--ink);color:#C6CEDF;border-radius:14px;padding:26px 28px;margin:30px 0}.total p{margin:0}.total .gros{color:#fff;font-size:clamp(1.5rem,4.4vw,2.2rem);font-weight:650;letter-spacing:-.025em;line-height:1.2;margin:6px 0 8px}
+@media(max-width:620px){.choix{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="siteHead"></header>
+<main id="contenu">
+<div class="wrap test">
+  <h1 id="tT">Test d’éligibilité</h1>
+  <div id="quiz">
+    <p class="small" id="prog" aria-live="polite"></p><div class="bar" aria-hidden="true"><i id="barre"></i></div>
+    <form id="q" novalidate></form>
+  </div>
+  <div id="res" hidden></div>
+</div>
+<section class="sec alt" id="envoi" hidden><div class="wrap split2"><div><h2>Recevoir ce résultat et un premier avis</h2><p class="lead" style="margin-top:14px">Un conseiller relit vos réponses et vous écrit sous 48 h ouvrées. C’est gratuit et sans engagement.</p></div><div id="formZone"></div></div></section>
+</main>
+<footer id="siteFoot"></footer>
+<script src="lib/site-shell.js"></script>
+<script src="lib/charte.js"></script>
+<script src="lib/demande-form.js"></script>
+<script>
+(function () {
+  var C = SICharte, $ = function (i) { return document.getElementById(i); }, rep = {}, pos = 0;
+  var PROFILS = { pme: 'Mon entreprise existe et investit', nouvelle: 'Je crée une entreprise', mre: 'Je vis à l’étranger et j’investis au Maroc', etranger: 'Je suis investisseur étranger' };
+  var SECTEURS = { industrie: 'Industrie', agro: 'Agroalimentaire', tourisme: 'Tourisme ou restauration', numerique: 'Numérique et services à distance', energie: 'Énergie, recyclage, environnement', logistique: 'Transport et logistique', commerce: 'Commerce', immobilier: 'Immobilier', services: 'Autres services' };
+  var CAS = { tpme: 'De 1 à 200 millions MAD', nouvelle: 'Entreprise de moins de trois ans', micro: 'Moins de 1 million MAD', grande: 'Plus de 200 millions MAD' };
+  var ETAPES = [
+    { k: 'profil', t: 'Quelle est votre situation ?', o: PROFILS },
+    { k: 'secteur', t: 'Dans quel secteur investissez-vous ?', o: SECTEURS },
+    { k: 'montant', t: 'Quel montant prévoyez-vous d’investir ?', aide: 'Terrain, travaux, matériel et frais de départ. Une estimation suffit.', n: 'MAD', ex: '3 000 000', min: 1 },
+    { k: 'emplois', t: 'Combien d’emplois stables allez-vous créer ?', aide: 'Des contrats d’au moins 18 mois, déclarés à la CNSS.', n: 'emplois', ex: '6', min: 0 },
+    { k: 'province', t: 'Où sera votre projet ?', aide: 'La prime territoriale dépend de la province ou de la préfecture.', p: true },
+    { k: 'ca', t: 'Quel est le chiffre d’affaires annuel de l’entreprise ?', o: CAS, si: function () { return rep.profil !== 'nouvelle'; } },
+    { k: 'apport', t: 'Quelle part pouvez-vous financer vous-même ?', aide: 'Les primes TPME demandent au moins 10 % de fonds propres.', o: { 5: 'Moins de 10 %', 10: 'De 10 à 20 %', 20: 'De 20 à 40 %', 40: 'Plus de 40 %' } }
+  ];
+  var liste = function () { return ETAPES.filter(function (e) { return !e.si || e.si(); }); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var num = function (s) { return parseInt(String(s).replace(/[^0-9]/g, ''), 10); };
+  var mad = function (n) { return Math.round(n).toLocaleString('fr-FR') + ' MAD'; };
+
+  function afficher(focus) {
+    var L = liste(), e = L[pos], f = $('q');
+    $('prog').textContent = 'Question ' + (pos + 1) + ' sur ' + L.length;
+    $('barre').style.width = (pos / L.length * 100) + '%';
+    var h = '<h2 tabindex="-1">' + e.t + '</h2>' + (e.aide ? '<p class="lead">' + e.aide + '</p>' : '');
+    if (e.o) {
+      var ordre = e.k === 'apport' ? ['5', '10', '20', '40'] : Object.keys(e.o);
+      h += '<div class="choix">' + ordre.map(function (k) { return '<button type="button" class="opt-b" data-v="' + k + '" aria-pressed="' + (String(rep[e.k]) === k) + '">' + e.o[k] + '</button>'; }).join('') + '</div>';
+    } else if (e.p) {
+      var tous = [].concat(C.PROVINCES.A, C.PROVINCES.B, C.PROVINCES.aucune).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+      h += '<div class="f"><label for="val">Province ou préfecture</label><select id="val"><option value="">Je ne sais pas encore</option>' + tous.map(function (p) { return '<option' + (rep.province === p ? ' selected' : '') + ' value="' + esc(p) + '">' + esc(p) + (p === 'Oued Ed-Dahab' ? ' (Dakhla)' : p === 'Tanger-Assilah' ? ' (Tanger)' : p === 'Es-Semara' ? ' (Smara)' : '') + '</option>'; }).join('') + '</select></div>';
+    } else {
+      h += '<div class="f"><label for="val">' + (e.n === 'MAD' ? 'Montant en dirhams (MAD)' : 'Nombre d’emplois') + '</label><input type="text" inputmode="numeric" id="val" autocomplete="off" placeholder="Exemple : ' + e.ex + '" value="' + (rep[e.k] != null ? rep[e.k].toLocaleString('fr-FR') : '') + '"><p class="err" id="valE">Indiquez un nombre.</p></div>';
+    }
+    h += '<div class="actions">' + (pos ? '<button type="button" class="btn alt" id="prec">Question précédente</button>' : '') + (e.o ? '' : '<button type="submit" class="btn">Continuer</button>') + '</div>';
+    f.innerHTML = h;
+    if (pos) $('prec').onclick = function () { pos--; afficher(true); };
+    f.querySelectorAll('.opt-b').forEach(function (b) { b.onclick = function () { rep[e.k] = b.dataset.v; suite(); }; });
+    var v = $('val');
+    if (v && e.n) v.addEventListener('input', function () { var n = num(v.value); v.value = isNaN(n) ? '' : n.toLocaleString('fr-FR'); v.closest('.f').classList.remove('bad'); });
+    if (focus) f.querySelector('h2').focus();
+  }
+  $('q').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var e = liste()[pos], v = $('val'); if (!v) return;
+    if (e.p) rep.province = v.value;
+    else { var n = num(v.value); if (isNaN(n) || n < e.min) { v.closest('.f').classList.add('bad'); v.focus(); return; } rep[e.k] = n; }
+    suite();
+  });
+  function suite() { if (pos < liste().length - 1) { pos++; afficher(true); } else resultat(); }
+
+  function resultat() {
+    var ca = rep.profil === 'nouvelle' ? 'nouvelle' : rep.ca, m = rep.montant;
+    var hors = rep.secteur === 'commerce' || rep.secteur === 'immobilier';
+    var r = C.evaluer({ montant: m, emplois: rep.emplois, apport: +rep.apport, ca: ca, tourisme: rep.secteur === 'tourisme', territoire: C.territoireDe(rep.province), prioritaire: hors ? 'non' : 'inconnu' });
+    var aides = C.autresAides({ profil: rep.profil, montant: m, secteur: rep.secteur, ca: ca });
+    var points = r.manques.slice();
+    if (r.regime && hors) points.push('Vérifier votre activité auprès du CRI : le commerce et l’immobilier ne figurent pas dans les branches que nous avons relevées.');
+    var titre, intro, cle;
+    if (!r.regime) {
+      titre = m < 1e6 ? 'Votre projet est trop petit pour les primes, mais d’autres aides existent' : 'Les primes ne sont pas accessibles en l’état';
+      intro = r.motifs.join(' '); cle = m < 1e6 ? 'petit' : 'stop';
+    } else if (points.length) { titre = 'Votre projet peut devenir éligible'; intro = 'Voici ce qu’il faut régler avant de déposer une demande.'; cle = 'ajuster'; }
+    else { titre = 'Votre projet semble éligible aux primes de l’État'; intro = 'Il remplit les conditions que nous avons vérifiées. Le CRI doit encore confirmer votre activité et votre dossier.'; cle = 'ok'; }
+
+    var h = '<h2 tabindex="-1" class="rt">' + titre + '</h2><p class="lead">' + intro + '</p>';
+    if (r.regime) {
+      var pct = function (a) { return a[0] === a[1] ? a[0] + ' %' : 'de ' + a[0] + ' à ' + a[1] + ' %'; };
+      var total = r.totalMax === 0 ? 'Aucune prime à ce stade' : r.montantMin === r.montantMax ? mad(r.montantMax) : 'De ' + mad(r.montantMin) + ' à ' + mad(r.montantMax);
+      h += '<div class="total"><p>' + (points.length ? 'Primes possibles après ces ajustements' : 'Primes possibles') + '</p><p class="gros">' + total + '</p><p>' + pct([r.totalMin, r.totalMax]) + ' de l’investissement, dans la limite de 30 %</p></div>';
+      if (points.length) h += '<h3>À régler</h3><ul>' + points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
+      var terr = C.territoireDe(rep.province);
+      h += '<h3>Le détail</h3><div class="tbl"><table><tbody><tr><th scope="row">Dispositif</th><td>' + (r.regime === 'tpme' ? 'TPME, de 1 à 50 millions MAD' : 'Principal, pour les grands projets') + '</td></tr>' +
+        '<tr><th scope="row">Prime à l’emploi</th><td>' + pct(r.primes.emploi) + ' (' + r.ratio.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + (r.ratio >= 2 ? ' emplois' : ' emploi') + ' par million investi)</td></tr>' +
+        '<tr><th scope="row">Prime territoriale</th><td>' + pct(r.primes.territoire) + (rep.province ? ' (' + esc(rep.province) + ')' : ' : choisissez une province pour préciser') + '</td></tr>' +
+        '<tr><th scope="row">' + (r.regime === 'tpme' ? 'Activité prioritaire' : 'Prime sectorielle') + '</th><td>' + pct(r.primes.secteur) + (hors ? '' : ', selon la liste officielle') + '</td></tr></tbody></table></div>';
+    }
+    if (aides.length) h += '<h3>' + (r.regime ? 'À étudier aussi' : 'Vos pistes') + '</h3><ul>' + aides.map(function (a) { return '<li><b>' + a.nom + '.</b> ' + a.texte + (a.montant ? ' Pour votre projet : jusqu’à ' + mad(a.montant) + '.' : '') + ' <a href="' + a.lien + '"' + (a.lien.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>En savoir plus</a></li>'; }).join('') + '</ul>';
+    else if (!r.regime) h += '<h3>Votre piste</h3><p>Un financement bancaire bien préparé. Un conseiller peut chercher avec vous les garanties adaptées.</p>';
+    var suiteP = cle === 'petit' ? ['Préparer votre plan de financement', 'Un dossier clair est votre meilleur atout auprès de la banque.', 'dossier'] : cle === 'stop' ? ['Revoir le projet avec un conseiller', 'Un changement de montant, de calendrier ou d’emplois peut suffire.', 'eligibilite'] : cle === 'ajuster' ? ['Obtenir une note d’éligibilité', 'Nous confirmons les conditions et la façon de lever chaque point. Réponse sous 48 h ouvrées.', 'eligibilite'] : ['Vérifier que le projet tient', 'L’étude de faisabilité confirme les chiffres avant de déposer le dossier.', 'faisabilite'];
+    h += '<h3>Prochaine étape</h3><div class="note"><p><b>' + suiteP[0] + '.</b> ' + suiteP[1] + '</p><p><a href="prestations.html#' + suiteP[2] + '">Voir cette prestation</a></p></div>' +
+      '<div class="actions"><a class="btn" href="#envoi">Recevoir ce résultat</a><button type="button" class="btn alt" id="refaire">Modifier mes réponses</button></div>' +
+      '<p class="small" style="margin-top:24px">Résultat indicatif, calculé sur le montant total. L’administration peut retenir un montant inférieur. <a href="primes-tpme.html">Voir les règles</a>.</p>';
+    $('quiz').hidden = true; $('res').hidden = false; $('res').innerHTML = h; $('envoi').hidden = false;
+    $('refaire').onclick = function () { pos = 0; $('quiz').hidden = false; $('res').hidden = true; $('envoi').hidden = true; afficher(true); };
+
+    var tranche = m < 1e6 ? 'Moins de 1 million MAD' : m < 5e6 ? '1 à 5 millions MAD' : m < 20e6 ? '5 à 20 millions MAD' : m < 50e6 ? '20 à 50 millions MAD' : 'Plus de 50 millions MAD';
+    var resume = ['Profil : ' + PROFILS[rep.profil], 'Secteur : ' + SECTEURS[rep.secteur], 'Montant : ' + mad(m), 'Emplois stables : ' + rep.emplois, 'Province : ' + (rep.province || 'non précisée'), 'Chiffre d’affaires : ' + CAS[ca], 'Fonds propres : ' + ETAPES[6].o[rep.apport], 'Résultat : ' + titre];
+    if (r.regime) resume.push('Primes estimées : ' + mad(r.montantMin) + ' à ' + mad(r.montantMax));
+    if (points.length) resume.push('À régler : ' + points.join(' '));
+    try { sessionStorage.setItem('si_test', JSON.stringify({ profil: PROFILS[rep.profil], secteur: SECTEURS[rep.secteur], tranche: tranche, resume: resume.join('\n') })); } catch (e) {}
+    var z = $('formZone'); z.innerHTML = '<div class="panel" data-demande data-objet="Résultat du test d’éligibilité" data-bouton="Recevoir mon résultat" data-invite="Une précision sur votre projet"></div>';
+    SIDemande.monter(z.firstChild, 't');
+    $('res').querySelector('h2').focus({ preventScroll: true }); window.scrollTo(0, 0);
+  }
+  var p = new URLSearchParams(location.search).get('profil');
+  if (PROFILS[p]) { rep.profil = p; pos = 1; }
+  afficher(false);
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
