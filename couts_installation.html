@@ -354,7 +354,7 @@ table.bench .b-maroc .b-country{color:var(--gold-xfg)}
 
       <div class="note-data">
         <strong>Sources :</strong> ILO (OIT) · World Bank B-READY / Doing Business 2020 · KPMG Tax Summaries 2024 · GlobalPetrolPrices.com (jan. 2025) · ISSA Contribution Rates 2024 · SMIG Maroc : Décret n°2.25.983 (janv. 2026) · Upsilon Consulting · Tax Foundation 2024<br>
-        <strong>Maroc :</strong> SMIG 17,92 MAD/h · 3 429 MAD/mois brut · IS progressif 10% / 20% / 35% (CGI 2025) · ZAI : IS 0% sur 5 ans · CFC : taux réduit permanent · CNSS patronal 21,09% + AMO 2,26% + Formation 1,6% + autres = 27,83% total<br>
+        <strong>Maroc :</strong> SMIG 17,92 MAD/h · 3 429 MAD/mois brut · IS progressif 10% / 20% / 35% (CGI) · ZAI : IS 0% sur 5 ans · CFC : taux réduit permanent · CNSS patronal 21,09% + AMO 2,26% + Formation 1,6% + autres = 27,83% total<br>
         ⚠ Données indicatives à des fins de comparaison. Les taux effectifs peuvent varier selon secteur, statut, accords bilatéraux et conventions collectives. Actualisation annuelle recommandée.
       </div>
     </div>
@@ -527,7 +527,7 @@ const BENCH_DATA = [
     pays:'🇲🇦 Maroc', region:'Afrique du Nord',
     smig:350,       // 3 429 MAD ÷ 9,80 USD/MAD (janv.2026) · Décret n°2.25.983
     charges:27.83,  // CNSS 21,09% + AMO 2,26% + TFP 1,6% + OFPPT + autres
-    is:'10–35',     // CGI 2025 : ≤300k→10% / 300k–1M→20% / >1M→35% (progressif)
+    is:'10–35',     // CGI : ≤300k→10% / 300k–1M→20% / >1M→35% (progressif)
     isNum:22,       // valeur médiane pour tri
     kwh:0.10,       // Tarif HT industrie MT · Lydec/Redal (moy. pondérée HC+HP+Pointe)
     delai:9,        // Délai moyen création SARL via CRI (72h procédure accélérée)
@@ -568,7 +568,7 @@ const BENCH_DATA = [
     pays:"🇨🇮 Côte d'Ivoire", region:"Afrique de l'Ouest",
     smig:125,       // SMIG FCFA 75 000/mois ÷ ~600 CFA/USD
     charges:18.4,   // CNPS employeur (prévoyance + retraite + accidents) ~18,4%
-    is:25,          // IS standard Code Général des Impôts 2024
+    is:25,          // IS standard Code Général des Impôts
     isNum:25, kwh:0.12, delai:6, db:'110', dbNum:110,
     note:"1ère économie Afrique de l'Ouest. Croissance ~6–7%/an. CFA arrimé EUR = stabilité change."
   },

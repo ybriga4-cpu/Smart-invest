@@ -1,8 +1,80 @@
 {
   "crons": [
-    { "path": "/api/cron-article", "schedule": "0 6 * * *" }
+    {
+      "path": "/api/cron-article",
+      "schedule": "0 6 * * *"
+    }
   ],
   "functions": {
-    "api/cron-article.js": { "maxDuration": 60 }
-  }
+    "api/cron-article.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/dossier.html",
+      "destination": "/outils.html",
+      "permanent": false
+    },
+    {
+      "source": "/mondoscope.html",
+      "destination": "/outils.html",
+      "permanent": false
+    },
+    {
+      "source": "/abonnements.html",
+      "destination": "/prestations.html",
+      "permanent": false
+    },
+    {
+      "source": "/stopgo.html",
+      "destination": "/eligibilite.html",
+      "permanent": false
+    },
+    {
+      "source": "/diagnostic.html",
+      "destination": "/eligibilite.html",
+      "permanent": false
+    },
+    {
+      "source": "/tracker_cri.html",
+      "destination": "/guide_de_creation.html",
+      "permanent": false
+    },
+    {
+      "source": "/mapping_portal.html",
+      "destination": "/outils.html",
+      "permanent": false
+    },
+    {
+      "source": "/onboarding.html",
+      "destination": "/landing.html",
+      "permanent": false
+    },
+    {
+      "source": "/assistant.html",
+      "destination": "/outils.html#assistant",
+      "permanent": false
+    },
+    {
+      "source": "/agent_ia_conseil.html",
+      "destination": "/outils.html#assistant",
+      "permanent": false
+    },
+    {
+      "source": "/live_data_invest.html",
+      "destination": "/outils.html",
+      "permanent": false
+    },
+    {
+      "source": "/primes_et_financements.html",
+      "destination": "/eligibilite.html",
+      "permanent": false
+    },
+    {
+      "source": "/Etude_de_projets.html",
+      "destination": "/contact.html",
+      "permanent": false
+    }
+  ]
 }

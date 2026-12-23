@@ -2,12 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rapports Sectoriels IA + Annuaire B2B — Smart-Invest·agency</title>
+<title>Rapports sectoriels — Smart-Invest·agency</title>
 <style>
 /* ══════════════════════════════════════════
    DESIGN SYSTEM — Smart-Invest·agency — Module 09
-   Rapports Sectoriels IA + Annuaire B2B
+   Rapports sectoriels
 ══════════════════════════════════════════ */
 :root{
   --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
@@ -245,8 +246,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 </style>
 <script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
-<script src='lib/guard.js' data-plan="gratuit"></script>
-<script src='lib/upgrade-modal.js'></script>
+<script src="lib/guard.js" data-acces="equipe"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -276,10 +276,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 6h6M5 9h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
     Rapports Sectoriels IA
   </button>
-  <button class="page-tab" onclick="switchPageTab('annuaire',this)">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M1 14c0-2.5 2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M14 12c0-2-1-3-2-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    Annuaire Experts B2B
-  </button>
+  
 </div>
 
 <!-- ══════════ RAPPORTS IA ══════════ -->
@@ -287,9 +284,9 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 <div class="page">
   <!-- Hero -->
   <div class="rap-hero">
-    <div class="rap-hero-label">Intelligence Artificielle · Données AMDIE + CGI 2024</div>
+    <div class="rap-hero-label">Intelligence Artificielle · Données AMDIE + CGI</div>
     <h1 class="rap-hero-title">Rapports sectoriels IA<br>personnalisés en 60 secondes</h1>
-    <p class="rap-hero-sub">Sélectionnez votre secteur et votre profil. Claude génère un rapport d'opportunité complet avec avantages fiscaux précis, zones recommandées et contacts institutionnels.</p>
+    <p class="rap-hero-sub">Sélectionnez votre secteur et votre profil. L'assistant prépare un rapport d'opportunité complet avec avantages fiscaux précis, zones recommandées et contacts institutionnels.</p>
   </div>
 
   <!-- QUOTA -->
@@ -521,7 +518,7 @@ const PROFIL_LABELS = { multinationale:'Multinationale étrangère', 'pme-region
 
 // ── SYSTEM PROMPT ──
 function buildSystemPrompt(secteur, profil) {
-  return `Tu es un analyste économique senior spécialisé en investissement au Maroc pour Smart-Invest·agency. Tu maîtrises parfaitement le CGI 2024, les guides AMDIE, la Charte de l'Investissement 2022 et les dispositifs CCG/Maroc PME/FDII.
+  return `Tu es un analyste économique senior spécialisé en investissement au Maroc pour Smart-Invest·agency. Tu maîtrises parfaitement le CGI, les guides AMDIE, la Charte de l'Investissement 2022 et les dispositifs CCG/Maroc PME/FDII.
 
 Génère un rapport d'opportunité d'investissement dans le secteur "${SECT_LABELS[secteur]}" pour un investisseur de type "${PROFIL_LABELS[profil]}".
 
@@ -552,7 +549,7 @@ FORMAT HTML STRUCTURÉ REQUIS — utilise exactement ces balises :
 [3 investissements réussis dans ce secteur, montants et résultats publics]
 
 RÈGLES :
-- Citations légales précises (Art. X CGI 2024, Loi n°...)
+- Citations légales précises (Art. X CGI, Loi n°...)
 - Données chiffrées sourcées et datées
 - Mentionner les limites de certaines données (2020-2024)
 - Répondre au profil spécifique "${PROFIL_LABELS[profil]}"
@@ -626,11 +623,10 @@ async function genererRapport() {
         <div class="rapport-body">${rapportHtml}</div>
         <div class="rapport-footer">
           <div class="rapport-disclaimer">
-            ⚠️ Ce rapport est généré par IA à titre informatif uniquement. Il ne constitue pas un conseil juridique ou fiscal. Consultez un expert qualifié avant toute décision d'investissement. Données : AMDIE 2020, CGI 2024, Charte de l'Investissement 2022.
+            ⚠️ Ce rapport est généré par IA à titre informatif uniquement. Il ne constitue pas un conseil juridique ou fiscal. Consultez un expert qualifié avant toute décision d'investissement. Données : AMDIE 2020, CGI, Charte de l'Investissement 2022.
           </div>
           <div class="rapport-actions">
             <button class="rap-btn rap-btn-ghost" onclick="window.print()">🖨 Imprimer / PDF</button>
-            <button class="rap-btn rap-btn-ghost" onclick="switchPageTab('annuaire',document.querySelectorAll('.page-tab')[1])">👥 Trouver un expert</button>
             <button class="rap-btn rap-btn-gold" onclick="copyRapport()">⎘ Copier le rapport</button>
           </div>
         </div>
@@ -811,7 +807,6 @@ console.log('[Module 09] ✓ Scénario 2 : Filtre Annuaire par "Tanger" + "avoca
 console.log('[Module 09] ✓ Scénario 3 : Formulaire contact expert → modal + validation + toast confirmation');
 </script>
 <script src='lib/auth.js'></script>
-<script src='lib/upgrade-modal.js'></script>
 <script src='lib/notifications.js'></script>
 <!-- ← data-plan="pro" -->
 <script src='lib/notifications.js'></script>

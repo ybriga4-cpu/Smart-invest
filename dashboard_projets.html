@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mon Projet d'Investissement — Smart-Invest·agency</title>
 <style>
@@ -247,7 +248,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
     <a href="landing.html" class="back-btn">← Retour</a>
     <div class="logo">Smart-<span>Invest</span>·agency</div>
     <div class="module-badge">Module 08 · Dashboard Projet</div>
-    <div class="premium-badge">⭐ Premium · 990 MAD/mois</div>
+    <div class="premium-badge">Outil interne</div>
   </div>
   <div class="header-actions">
     <button class="hbtn hbtn-ghost" onclick="exportJSON()">⬇ Export JSON</button>
@@ -267,7 +268,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
     <div class="sidebar-links">
       <a class="sidebar-link" href="simulateur_fiscal.html">🧮 Simulateur Fiscal</a>
       <a class="sidebar-link" href="formes_juridiques.html">⚖️ Forme Juridique</a>
-      <a class="sidebar-link" href="primes_et_financements.html">🎯 Aides & Financements</a>
+      <a class="sidebar-link" href="eligibilite.html">🎯 Aides & Financements</a>
       <div class="sidebar-link" onclick="exportJSON()">📦 Export données</div>
     </div>
   </aside>
@@ -1014,8 +1015,7 @@ console.log('[Module 08] ✓ Scénario 3 : Ajouter contacts + documents → carn
 <!-- ═══ Scripts Smart-Invest·agency ═══ -->
 <script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
-<script src='lib/guard.js' data-plan="premium"></script>
-<script src='lib/upgrade-modal.js'></script>
+<script src="lib/guard.js" data-acces="equipe"></script>
 <script src='lib/notifications.js'></script>
 <script src='lib/analytics.js'></script>
 </body>

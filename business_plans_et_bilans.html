@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Business Plan & Bilan Financier — Smart-Invest·agency</title>
 <style>
 :root{
@@ -203,9 +204,9 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
               </select>
             </div>
             <div class="fg">
-              <label>Régime IS <span id="is_badge_lbl" class="is-badge">CGI 2025 Progressif</span></label>
+              <label>Régime IS <span id="is_badge_lbl" class="is-badge">CGI Progressif</span></label>
               <select id="p_tis" onchange="calcAll()">
-                <option value="progressif" selected>Progressif CGI 2025 (10/20/35%)</option>
+                <option value="progressif" selected>Progressif CGI (10/20/35%)</option>
                 <option value="0">0% — ZFE / Exonération totale</option>
                 <option value="10">10% — 1ère tranche uniquement</option>
                 <option value="17.5">17.5% — IS agricole / An 6-10 ZAI</option>
@@ -337,7 +338,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
         </div>
 
         <div id="is_detail_card" class="card" style="display:none">
-          <div class="card-title">🧮 Détail calcul IS progressif (CGI 2025)</div>
+          <div class="card-title">🧮 Détail calcul IS progressif (CGI)</div>
           <div id="is_detail_content"></div>
         </div>
 
@@ -709,7 +710,7 @@ function calcPrev() {
     { key:'ebit',     label:'EBIT', bold:true },
     { key:'c_fin',    label:'Charges financières', neg:true },
     { key:'ebt',      label:'Résultat avant IS' },
-    { key:'impot',    label:'IS (CGI 2025)', neg:true },
+    { key:'impot',    label:'IS (CGI)', neg:true },
     { key:'rn',       label:'Résultat Net', bold:true, color:true },
     { key:'cashflow', label:'FCF (incl. BFR + capital)', bold:true },
     { key:'cashflowSimple', label:'↳ Cash-flow opérationnel', sub:true },
@@ -1269,7 +1270,6 @@ document.addEventListener('DOMContentLoaded', () => { calcAll(); });
 <!-- ═══ Accès Smart-Invest·agency (plan requis : pro) ═══ -->
 <script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
-<script src='lib/guard.js' data-plan="pro"></script>
-<script src='lib/upgrade-modal.js'></script>
+<script src="lib/guard.js" data-acces="equipe"></script>
 </body>
 </html>

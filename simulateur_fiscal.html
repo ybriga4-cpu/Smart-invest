@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Fiscal Maroc — CGI 2026 · Smart-Invest·agency</title>
+<title>Simulateur Fiscal Maroc — CGI · Smart-Invest·agency</title>
 <style>
 :root {
   --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309; --gl:#B97309;--gl-xbg:#1D6A64;--gl-xfg:#B97309;--gl-xbd:#B97309; --gp:#3A3118;--gp-xbg:#3A3118;--gp-xfg:#FBF0D0;--gp-xbd:#DDB33C;
@@ -207,19 +207,15 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <header class="hdr">
   <div class="hdr-l">
     <div class="logo">Smart-<span>Invest</span>·agency</div>
-    <span class="badge">Simulateur Fiscal CGI 2026</span>
+    <span class="badge">Simulateur Fiscal CGI</span>
     <span class="badge warn">⚠ Barèmes LF n°60-24 — LF n°50-25</span>
   </div>
   <div class="disc">⚖ Outil indicatif — non opposable à l'administration fiscale</div>
 </header>
 <nav class="subnav">
   <a href="#sec-is">🏢 IS — Sociétés</a>
-  <a href="#sec-ir">👤 IR — Revenus</a>
   <a href="#sec-tva">🔄 TVA</a>
   <a href="#sec-comp">⚖️ IS vs IR</a>
-  <a href="#sec-consol">💼 Charge Dirigeant</a>
-  <a href="#sec-charte">🏆 Charte Invest.</a>
-  <a href="#sec-ae">🚀 Auto-Entrepreneur</a>
 </nav>
 
 <!-- ══ PAGE ════════════════════════════════════════════════════════ -->
@@ -324,7 +320,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <!-- ════════════════════════════════════════════════════
      MODULE 2 — IR
 ═════════════════════════════════════════════════════ -->
-<section id="sec-ir">
+<section hidden id="sec-ir">
   <div class="sec-head">
     <div class="sec-icon blue">👤</div>
     <div>
@@ -554,7 +550,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <!-- ════════════════════════════════════════════════════
      MODULE 5 — CHARGE CONSOLIDÉE DIRIGEANT
 ═════════════════════════════════════════════════════ -->
-<section id="sec-consol">
+<section hidden id="sec-consol">
   <div class="sec-head">
     <div class="sec-icon gold">💼</div>
     <div>
@@ -613,7 +609,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <!-- ════════════════════════════════════════════════════
      MODULE 6 — CHARTE INVESTISSEMENT 2023
 ═════════════════════════════════════════════════════ -->
-<section id="sec-charte">
+<section hidden id="sec-charte">
   <div class="sec-head">
     <div class="sec-icon green">🏗</div>
     <div>
@@ -705,7 +701,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <!-- ════════════════════════════════════════════════════
      MODULE 7 — AUTO-ENTREPRENEUR
 ═════════════════════════════════════════════════════ -->
-<section id="sec-ae">
+<section hidden id="sec-ae">
   <div class="sec-head">
     <div class="sec-icon red">🛠</div>
     <div>
@@ -752,7 +748,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <!-- ══ Footer ══════════════════════════════════════════════════════ -->
 <div style="margin-top:48px;padding:20px 0;border-top:1px solid var(--b3-xbd);text-align:center">
   <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);line-height:1.8">
-    <strong style="color:var(--is-xfg)">Bases légales :</strong> CGI 2026 (LF n°50-25) · Art.19 IS · Art.73 IR · Art.88-125 TVA · Art.42bis AE · Charte Investissement Dahir n°1-22-74<br>
+    <strong style="color:var(--is-xfg)">Bases légales :</strong> CGI (LF n°50-25) · Art.19 IS · Art.73 IR · Art.88-125 TVA · Art.42bis AE · Charte Investissement Dahir n°1-22-74<br>
     Barèmes IR mis à jour par LF n°60-24 pour 2025 · IS : taux 20% flat depuis LF n°50-22/2023 · Cotisation minimale : 0,25% CA, minimum 3 000 MAD (Art.144)<br>
     <span style="color:var(--er-xfg)">⚠ Simulation indicative — Non opposable à l'Administration fiscale — Consultez un expert-comptable agréé</span>
   </div>
@@ -761,7 +757,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 </div><!-- end .page -->
 
 <!-- ═══════════════════════════════════════════════════════════════
-     CALCULS JAVASCRIPT PURS — CGI 2026
+     CALCULS JAVASCRIPT PURS — CGI
 ════════════════════════════════════════════════════════════════ -->
 <script src="lib/charte.js"></script>
 <script>
@@ -892,7 +888,7 @@ function calcIS() {
   }
 
   // Source
-  set('is_src', 'Source : CGI 2026 Art.19 (LF n°50-22/2023) · Art.144 Cotisation minimale');
+  set('is_src', 'Source : CGI Art.19 (LF n°50-22/2023) · Art.144 Cotisation minimale');
 
   // Comparateur multi-régimes
   const regimes = [
@@ -1051,7 +1047,7 @@ function calcIR() {
     }).join('')}</tbody>
   `;
 
-  set('ir_src','Source : CGI 2026 Art.73-I · LF n°60-24 pour 2025 — Barème mis à jour (seuil exo 40 000 MAD, max 37%)');
+  set('ir_src','Source : CGI Art.73-I · LF n°60-24 pour 2025 — Barème mis à jour (seuil exo 40 000 MAD, max 37%)');
   renderIRBarem(revenu, tauxMoyen);
 }
 
@@ -1134,7 +1130,7 @@ function calcTVA() {
     '7-medicament':'Art.99-6°','0-export':'Art.92-I-1°','0-invest':'Art.92-I-6°',
     '0-zai':'Art.92-I (ZAI)','exo-agri':'Art.91','exo-edu':'Art.91','exo-sante':'Art.91',
   };
-  set('tva_src', `Base légale : CGI 2026 ${articles[type]||'Art.96'}`);
+  set('tva_src', `Base légale : CGI ${articles[type]||'Art.96'}`);
 }
 
 /* ══════════════════════════════════════════════════════════════════

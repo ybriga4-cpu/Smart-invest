@@ -1,6 +1,6 @@
 /**
  * ════════════════════════════════════════════════════════════════════
- *  FISCAL ENGINE v2 — Douane.ia · CGI 2026
+ *  FISCAL ENGINE v2 — Douane.ia · CGI
  *  Single Source of Truth : taux, échéances, circulaires, calculs
  *
  *  Architecture "Engine-First" :
@@ -10,7 +10,7 @@
  *
  *  ── CORRECTIONS v2 ────────────────────────────────────────────────
  *  [C1] IS ≤300K → 20% en 2026 (fin convergence Art. 247-XXXVII-A)
- *  [C2] TVA 7% retiré : Art. 100 ABROGÉ dans CGI 2026
+ *  [C2] TVA 7% retiré : Art. 100 ABROGÉ dans CGI
  *  [C3] IR tranche finale : 37% ✓ (Art. 73-I)
  *  [C4] dividendes2026 : 10% (taux cible atteint — 4ème palier)
  *  [C5] RAS loyers : 5% (Art. 73-II-A) — VEILLE_DATA v1 corrigé
@@ -25,7 +25,7 @@
   'use strict';
 
   /* ─────────────────────────────────────────────────────────────────
-   *  1. RÉFÉRENTIEL DES TAUX — CGI 2026 (UNIQUE SOURCE)
+   *  1. RÉFÉRENTIEL DES TAUX — CGI (UNIQUE SOURCE)
    * ───────────────────────────────────────────────────────────────── */
 
   const TAUX = {
@@ -64,17 +64,17 @@
         ],
         echeance2028: true,            // Prorogée LF 2026 jusqu'en 2028
       },
-      ref: 'Art. 19-I, 144, 170, 247-XXXVII-A, 267-273 CGI 2026',
+      ref: 'Art. 19-I, 144, 170, 247-XXXVII-A, 267-273 CGI',
     },
 
-    /* ── TVA — Art. 99 CGI 2026 — Architecture 2 taux finalisée ── */
+    /* ── TVA — Art. 99 CGI — Architecture 2 taux finalisée ── */
     TVA: {
       normal:   0.20,   // Art. 99-A : taux normal (large spectre)
       reduit:   0.10,   // Art. 99-B : hôtellerie, restauration, huiles alimentaires,
                         //             banques, photovoltaïque, chauffe-eau solaires,
                         //             gaz butane, opérations Mourabaha/Ijara, valeurs mob.
-      // [C2] Taux 7% ABROGÉ (Art. 100 abrogé CGI 2026)
-      // [C2] Taux 14% ABROGÉ (Art. 100 abrogé CGI 2026)
+      // [C2] Taux 7% ABROGÉ (Art. 100 abrogé CGI)
+      // [C2] Taux 14% ABROGÉ (Art. 100 abrogé CGI)
       peche:    0.07,   // Taux RAS spécifique pêche maritime (armateur/adjudicataire)
       exoneres: 0.00,   // Art. 91-92 : farine, sucre, eau, électricité, médicaments (exon. totale)
       tauxDisplayUI: [
@@ -82,7 +82,7 @@
         { taux: '10%', label: 'Taux réduit — Art. 99-B' },
         { taux: '0%',  label: 'Exonérations — Art. 91-92' },
       ],
-      ref: 'Art. 99, 91, 92 CGI 2026 — Art. 100 ABROGÉ',
+      ref: 'Art. 99, 91, 92 CGI — Art. 100 ABROGÉ',
     },
 
     /* ── IR — Barème progressif 2026 — Art. 73-I ── */
@@ -105,7 +105,7 @@
       tauxDividendes: 0.10,             // Art. 73-II-B-7°
       tauxProduitsBrutsNonResidents: 0.10,
       tauxLocationPP: 0.05,             // [C5] Art. 73-II-A (5%, non 15%)
-      ref: 'Art. 73 CGI 2026 — modifié LF n°60-24 (2025) et LF n°50-25 (2026)',
+      ref: 'Art. 73 CGI — modifié LF n°60-24 (2025) et LF n°50-25 (2026)',
     },
 
     /* ── Retenues à la source ── */
@@ -120,7 +120,7 @@
       ref: 'Art. 152–160 CGI · LF 2025–2026',
     },
 
-    /* ── Pénalités — Art. 208 CGI 2026 ── */
+    /* ── Pénalités — Art. 208 CGI ── */
     PENALITES: {
       retardPaiement: {
         penaliteBase:        0.10,    // IS/IR/Enreg : 10%
@@ -141,10 +141,10 @@
         toleranceSansPenalite: 0.10,  // 10% tolérance
         penaliteInsuffisance:  0.10,
       },
-      ref: 'Art. 184–210 CGI 2026',
+      ref: 'Art. 184–210 CGI',
     },
 
-    /* ── Droits d'enregistrement ── Art. 133 CGI 2026 ── */
+    /* ── Droits d'enregistrement ── Art. 133 CGI ── */
     DE: {
       taux: [
         { taux: '6%',   label: 'Fonds de commerce, clientèle' },
@@ -153,7 +153,7 @@
         { taux: '1.5%', label: 'Adjudications, partage indivision' },
         { taux: '1%',   label: 'Cessions fonds commerce' },
       ],
-      ref: 'Art. 133 CGI 2026',
+      ref: 'Art. 133 CGI',
     },
 
     /* ── Cotisations sociales CNSS ── indicatif ── */
@@ -1092,7 +1092,7 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
 
   global.FiscalEngine = {
     version: '2.0.0',
-    cgi:     'CGI 2026 — LF n°50-25',
+    cgi:     'CGI — LF n°50-25',
 
     /* Données */
     TAUX,

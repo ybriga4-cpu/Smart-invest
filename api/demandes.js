@@ -32,6 +32,8 @@ module.exports = async function handler(req, res) {
   if (!D.isAdmin(auth.user)) {
     return res.status(403).json({ ok: false, error: 'Accès réservé aux administrateurs', code: 'ADMIN_REQUIRED' });
   }
+  // Contrôle d'accès des outils internes (lib/guard.js data-acces="equipe") : aucune donnée renvoyée.
+  if (req.method === 'GET' && req.query && req.query.verif) return res.status(200).json({ ok: true });
   if (!process.env.DATABASE_URL) {
     return res.status(503).json({ ok: false, error: 'DATABASE_URL non configurée', code: 'DB_NOT_CONFIGURED' });
   }

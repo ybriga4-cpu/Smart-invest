@@ -161,12 +161,12 @@ input::placeholder{color:rgba(234,240,236,0.55)}
         <div class="step-circle active" id="sc1">1</div>
         <div class="step-label active" id="sl1">Informations</div>
       </div>
-      <div class="step-item">
+      <div class="step-item" style="display:none">
         <div class="step-circle" id="sc2">2</div>
         <div class="step-label" id="sl2">Plan</div>
       </div>
       <div class="step-item">
-        <div class="step-circle" id="sc3">3</div>
+        <div class="step-circle" id="sc3">2</div>
         <div class="step-label" id="sl3">Confirmation</div>
       </div>
     </div>
@@ -178,7 +178,7 @@ input::placeholder{color:rgba(234,240,236,0.55)}
     <div class="sp show" id="step1">
       <div class="alert alert-info" style="display:flex">
         <span>🎁</span>
-        <span>Essai <strong>7 jours gratuit</strong> sur le plan Pro — aucune carte requise pour commencer.</span>
+        <span>Compte gratuit : il donne accès à l'assistant de recherche.</span>
       </div>
       <div class="card">
         <div class="card-hd">
@@ -253,81 +253,17 @@ input::placeholder{color:rgba(234,240,236,0.55)}
             <input type="checkbox" id="cgv" required>
             J'accepte les <a href="conditions-generales.html#cgu" target="_blank">Conditions Générales d'Utilisation</a> et la <a href="conditions-generales.html#confidentialite" target="_blank">Politique de confidentialité</a>
           </label>
-          <label class="check-row">
-            <input type="checkbox" id="newsletter" checked>
-            Recevoir les actualités réglementaires et fiscales marocaines
-          </label>
+          
 
           <button class="btn-primary" id="btn1" onclick="goStep2()">
             <div class="spinner" id="sp1"></div>
-            <span>Continuer — Choisir mon plan →</span>
+            <span>Créer mon compte →</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- ══ ÉTAPE 2 — CHOIX DU PLAN ══ -->
-    <div class="sp" id="step2">
-      <div class="card">
-        <div class="card-hd">
-          <div class="card-title">Choisissez votre <span>plan</span></div>
-          <div class="card-sub">Changez à tout moment · Pas de carte requise pour l'essai</div>
-        </div>
-        <div class="card-body">
-          <div class="trial-badge">
-            🎁 <span>Essai <strong>Pro 7 jours gratuit</strong> — Accès à tous les modules Pro sans engagement</span>
-          </div>
-
-          <div class="plan-grid">
-            <!-- GRATUIT -->
-            <div class="plan-card" id="pc-gratuit" onclick="selectPlan('gratuit')">
-              <div class="pc-icon">🌱</div>
-              <div class="pc-name">Gratuit</div>
-              <div class="pc-price">Toujours <strong>0</strong> MAD</div>
-              <div class="pc-feats">
-                <div class="pc-feat"><span class="pc-tick">✓</span> 9 modules de base</div>
-                <div class="pc-feat"><span class="pc-tick">✓</span> Simulateur fiscal</div>
-                <div class="pc-feat"><span class="pc-tick">✓</span> IA 10 msg/j</div>
-              </div>
-            </div>
-            <!-- PRO -->
-            <div class="plan-card plan-popular selected" id="pc-pro" onclick="selectPlan('pro')">
-              <div class="pc-icon">⚡</div>
-              <div class="pc-name">Pro</div>
-              <div class="pc-price"><strong>490</strong> MAD/mois</div>
-              <div class="pc-feats">
-                <div class="pc-feat"><span class="pc-tick">✓</span> 19 modules</div>
-                <div class="pc-feat"><span class="pc-tick">✓</span> Cockpit EVM/Gantt</div>
-                <div class="pc-feat"><span class="pc-tick">✓</span> IA 100 msg/mois</div>
-              </div>
-            </div>
-            <!-- PREMIUM -->
-            <div class="plan-card" id="pc-premium" onclick="selectPlan('premium')">
-              <div class="pc-icon">👑</div>
-              <div class="pc-name">Premium</div>
-              <div class="pc-price"><strong>990</strong> MAD/mois</div>
-              <div class="pc-feats">
-                <div class="pc-feat"><span class="pc-tick">✓</span> 26 modules</div>
-                <div class="pc-feat"><span class="pc-tick">✓</span> Agent IA autonome</div>
-                <div class="pc-feat"><span class="pc-tick">✓</span> IA illimitée</div>
-              </div>
-            </div>
-          </div>
-
-          <div id="planNote" style="font-size:12px;color:var(--sm-xfg);text-align:center;margin-bottom:16px;font-family:var(--fm)">
-            ⚡ Plan Pro sélectionné — Essai 7 jours gratuit, sans engagement
-          </div>
-
-          <div style="display:flex;gap:10px">
-            <button class="btn-back" onclick="goStep1()">← Retour</button>
-            <button class="btn-primary" id="btn2" onclick="goStep3()" style="flex:1">
-              <div class="spinner" id="sp2"></div>
-              <span id="btn2txt">Créer mon compte →</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="sp" id="step2"></div>
 
     <!-- ══ ÉTAPE 3 — SUCCÈS ══ -->
     <div class="sp" id="step3">
@@ -336,9 +272,8 @@ input::placeholder{color:rgba(234,240,236,0.55)}
           <div class="success-icon">🎉</div>
           <div class="success-title">Compte créé avec succès !</div>
           <div id="successSub" class="success-sub">Votre espace Smart-Invest·agency est prêt.</div>
-          <div class="plan-confirm-badge" id="planBadge"></div>
-          <a href="landing.html" class="btn-primary" style="display:inline-flex;text-decoration:none;max-width:300px;margin:0 auto">
-            Accéder à mes modules →
+          <a href="suivi_engagements.html" class="btn-primary" style="display:inline-flex;text-decoration:none;max-width:300px;margin:0 auto">
+            Aller au suivi de mon projet →
           </a>
         </div>
       </div>
@@ -351,28 +286,7 @@ input::placeholder{color:rgba(234,240,236,0.55)}
 <script src='lib/auth.js'></script>
 <script>
 let currentStep = 1;
-let selectedPlan = 'pro';
-
-// ── PLAN SELECT ───────────────────────────────────────────────────────────
-function selectPlan(planId) {
-  selectedPlan = planId;
-  document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
-  document.getElementById('pc-' + planId).classList.add('selected');
-  const notes = {
-    gratuit: '🌱 Plan Gratuit — Accès permanent, 9 modules inclus',
-    pro: '⚡ Plan Pro sélectionné — Essai 7 jours gratuit, sans engagement',
-    premium: '👑 Plan Premium — Accès complet à tous les 26 modules'
-  };
-  document.getElementById('planNote').textContent = notes[planId];
-  const btnTxt = planId === 'gratuit' ? 'Commencer gratuitement →' : `Démarrer l'essai ${planId === 'pro' ? 'Pro' : 'Premium'} →`;
-  document.getElementById('btn2txt').textContent = btnTxt;
-}
-
-// Plan choisi sur la page Tarifs : sign_in_register.html?plan=gratuit|pro|premium
-(function () {
-  const demande = new URLSearchParams(window.location.search).get('plan');
-  if (['gratuit', 'pro', 'premium'].includes(demande)) selectPlan(demande);
-})();
+let selectedPlan = 'gratuit';
 
 // ── STEP 1 → 2 ───────────────────────────────────────────────────────────
 function goStep2() {
@@ -396,7 +310,7 @@ function goStep2() {
   if (!ok) return;
 
   setLoading(true, '1');
-  setTimeout(() => { setLoading(false, '1'); switchStep(2); }, 500);
+  goStep3();
 }
 
 // ── STEP 2 → 3 ───────────────────────────────────────────────────────────
@@ -408,7 +322,7 @@ function goStep3() {
   const company = document.getElementById('company').value.trim();
   const sector = document.getElementById('sector').value;
 
-  setLoading(true, '2');
+  setLoading(true, '1');
 
   (async () => {
     try {
@@ -419,7 +333,7 @@ function goStep3() {
         selectedPlan,
       });
 
-      setLoading(false, '2');
+      setLoading(false, '1');
 
       if (result.needsEmailConfirmation) {
         showAlert('ok', result.message || 'Vérifiez votre boîte mail pour confirmer votre compte avant de vous connecter.');
@@ -427,17 +341,9 @@ function goStep3() {
       }
 
       if (result.ok) {
-        const planLabels = { gratuit: '🌱 Plan Gratuit', pro: '⚡ Plan Pro — Essai 7 jours', premium: '👑 Plan Premium' };
-        const planColors = {
-          gratuit: 'background:rgba(92,203,146,0.13);color:#5CCB92;border:1.5px solid rgba(92,203,146,0.26)',
-          pro: 'background:rgba(226,169,59,0.13);color:#B97309;border:1.5px solid rgba(226,169,59,0.33)',
-          premium: 'background:rgba(79,179,169,0.13);color:#4FB3A9;border:1.5px solid rgba(79,179,169,0.26)',
-        };
-        document.getElementById('successSub').textContent = `Bienvenue, ${fname} ! Votre espace est prêt. ${selectedPlan !== 'gratuit' ? `Essai de 7 jours activé — aucune carte requise.` : ''}`;
-        document.getElementById('planBadge').textContent = planLabels[selectedPlan];
-        document.getElementById('planBadge').style.cssText = planColors[selectedPlan] + ';font-family:var(--fm);font-size:11px;padding:8px 18px;border-radius:100px;display:inline-block;margin-bottom:20px';
+        document.getElementById('successSub').textContent = `Bienvenue, ${fname}. Votre compte est prêt.`;
         switchStep(3);
-        // La redirection effective se fait via le bouton "Accéder à mes modules →" (étape 3),
+        // La redirection effective se fait via le bouton "Aller au suivi de mon projet →" (étape 3),
         // pour laisser le temps à l'utilisateur de voir la confirmation de son inscription.
       } else {
         showAlert('err', result.error);
@@ -447,7 +353,7 @@ function goStep3() {
       // inattendue (ex: script Supabase non chargé), on ne laisse jamais
       // le bouton bloqué en "chargement" indéfiniment.
       console.error('[goStep3] Erreur inattendue :', err);
-      setLoading(false, '2');
+      setLoading(false, '1');
       showAlert('err', 'Une erreur technique est survenue. Réessayez dans un instant.');
     }
   })();
