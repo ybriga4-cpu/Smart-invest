@@ -51,6 +51,7 @@ const { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules } = require('./_lib/
 const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
 const { pagesForPlan, findPage, contactAction, linkAction } = require('./_lib/sitePages')
 const { searchLeRef } = require('./_lib/leref')
+const { SOURCES_ECARTEES } = require('./_lib/sourcesEcartees')
 
 // ~200 mots FR ≈ 300 tokens ; marge pour le JSON de l'outil et le plafond
 // de 300 mots, afin de ne jamais couper la sortie structurée.
@@ -95,7 +96,8 @@ RÈGLE D'ANCRAGE DOCUMENTAIRE — IMPÉRATIVE, PRIORITAIRE SUR TOUTE AUTRE CONSI
 - Les délais, dates limites, taux, montants, seuils et numéros d'article que tu donnes doivent figurer dans les extraits du CONTEXTE DOCUMENTAIRE ci-dessus.
 - Cite le numéro d'article exactement tel qu'il apparaît dans l'en-tête ou le texte de l'extrait d'où provient l'information (ex. « Article 20 » → [Art. 20 CGI]). N'attribue jamais une règle à un autre article.
 - Si un point de la question n'est pas couvert par les extraits, ne le complète pas de mémoire : dis qu'il n'est pas précisé dans les textes consultés. Une réponse partielle exacte vaut mieux qu'une réponse complète inexacte.
-- Tes connaissances générales, y compris les chiffres cités plus haut dans ces instructions, peuvent être périmées : en cas de différence, les extraits prévalent toujours.
+- Tes connaissances générales peuvent être périmées : en cas de différence, les extraits prévalent.
+- EXCEPTION : si tes consignes contiennent des « REPÈRES VÉRIFIÉS », ils prévalent sur tout extrait qui les contredit. Un tel extrait est périmé : ne le cite pas et ne présente pas ses chiffres. Seul un texte officiel d'une édition postérieure à 2026 peut l'emporter sur un repère.
 - Quand une règle comporte plusieurs cas (selon le régime, le type de revenu, le mode de dépôt…), indique les cas présents dans l'extrait plutôt qu'un seul.
 - VERSIONS : un extrait marqué [VERSION HISTORIQUE] ou [TEXTE ABROGÉ] ne décrit PAS le droit en vigueur. Ne l'utilise que si la question porte sur une période passée ou une ancienne version, et dis alors explicitement de quelle version ou édition il s'agit. Sans cette mention, l'extrait est présumé en vigueur.
 - FIABILITÉ : préfère toujours un texte officiel (loi, décret, code, circulaire, guide administratif) à un extrait marqué [SOURCE NON OFFICIELLE]. Si une information ne figure que dans une source non officielle, signale-le (« selon une source non officielle, à confirmer »).`
@@ -169,16 +171,18 @@ async function searchChunks(embedding, queryText) {
       s.titre AS source_titre,
       s.type_document,
       s.url_source,
+      CASE WHEN s.statut = 'synthese_non_officielle' THEN false ELSE true END AS officiel,
       1 - (c.embedding <=> $1::vector) AS vec_score,
       COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0) AS fts_score
     FROM chunks_juridiques c
     JOIN sources_juridiques s ON s.id = c.source_id
+    WHERE s.titre <> ALL($4::text[]) AND s.statut IS DISTINCT FROM 'a_valider'
     ORDER BY
       (0.65 * (1 - (c.embedding <=> $1::vector))
        + 0.35 * COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0)) DESC
     LIMIT $3
   `
-  const { rows } = await getPool().query(sql, [vectorLiteral, queryText, MATCH_COUNT])
+  const { rows } = await getPool().query(sql, [vectorLiteral, queryText, MATCH_COUNT, SOURCES_ECARTEES])
   // Score sur la même échelle que LeRef : 0.7 × similarité + 0.3 × texte
   // (pertinence plein texte normalisée sur les résultats).
   const maxFts = Math.max(0, ...rows.map((r) => Number(r.fts_score) || 0))

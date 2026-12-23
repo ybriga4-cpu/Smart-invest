@@ -34,6 +34,7 @@ Site d'une agence qui prépare des dossiers d'investissement au Maroc : test d'�
 - Consignes : `docs/investmaroc_system_prompt.md`.
 - **Avant la mise en ligne**, exécuter `supabase/migrations/20261223_assistant_questions.sql`. Sans cette table, l'assistant répond qu'il est indisponible.
 - Questions reçues : `admin/questions.html`.
+- Documents écartés de la recherche (périmés ou faux) : `api/_lib/sourcesEcartees.js`.
 
 ## Suivi des demandes
 
