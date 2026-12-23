@@ -29,7 +29,7 @@ const SITE_PAGES = [
   { slug: 'secteur-tourisme', path: '/secteur-tourisme.html', minPlan: 'gratuit', title: 'Dossier tourisme', description: 'Investir dans un hôtel, une maison d\'hôtes, un restaurant' },
   { slug: 'secteur-industrie', path: '/secteur-industrie.html', minPlan: 'gratuit', title: 'Dossier industrie', description: 'Investir dans une usine, un atelier, une ligne de production' },
   { slug: 'business_analyse_projet', path: '/business_analyse_projet.html', minPlan: 'gratuit', title: 'Fiche projet complète', description: 'Décrire son projet en détail pour une étude' },
-  { slug: 'outils', path: '/outils.html', minPlan: 'gratuit', title: 'Outils gratuits', description: 'Liste de tous les outils et simulateurs' },
+  { slug: 'outils', path: '/outils.html', minPlan: 'gratuit', title: 'Outils et simulateurs', description: 'Liste de tous les outils et simulateurs' },
   { slug: 'parcours_communaute', path: '/parcours_communaute.html', minPlan: 'gratuit', title: 'Communauté', description: 'Rejoindre la communauté des porteurs de projet' },
   { slug: 'guide_des_investissements', path: '/guide_des_investissements.html', minPlan: 'gratuit', title: 'Guide des IDE', description: 'Investir au Maroc en tant qu\'étranger (IDE), cadre général, secteurs, démarches de l\'investisseur' },
   { slug: 'formes_juridiques', path: '/formes_juridiques.html', minPlan: 'gratuit', title: 'Choisir sa forme juridique', description: 'SARL, SA, SAS, SARL AU, auto-entrepreneur : capital, associés, choix de la forme de société' },

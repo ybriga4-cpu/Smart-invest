@@ -1,6 +1,6 @@
 # Smart-Invest·agency
 
-Site d'une agence qui prépare des dossiers d'investissement au Maroc : test d'éligibilité, prestations, outils gratuits et suivi des engagements.
+Site d'une agence qui prépare des dossiers d'investissement au Maroc : test d'éligibilité, prestations, outils et simulateurs et suivi des engagements.
 
 ## Architecture
 
