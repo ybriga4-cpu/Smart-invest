@@ -27,7 +27,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
 #hero,#features,#profils,#zones,#etudes-marche,#investScanner{scroll-margin-top:110px}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:64px;line-height:1.55}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:0;line-height:1.55}
 a{text-decoration:none;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--accent);color:var(--on-accent)}
@@ -113,7 +113,7 @@ a{text-decoration:none;color:inherit}
   --ft:var(--font-title);--fb:var(--font-body);--fm:var(--font-mono);
   --studio-top:64px;--studio-h:56px;
 }
-body{padding-top:64px}
+body{padding-top:0}
 
 
 /* CARDS / SECTIONS */
@@ -414,11 +414,7 @@ body{padding-top:64px}
 <input type="file" id="doc-input" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt" multiple style="display:none" onchange="addFiles(event)">
 
 
-<header class="header" id="mainHeader">
-  <a class="logo" href="landing.html">Smart-<span class="logo-ia">Invest</span><span class="logo-dot">·</span>agency</a>
-  <nav class="nav"><a class="nav-item" href="prestations.html">Prestations</a><a class="nav-item" href="primes-tpme.html">Primes de l’État</a><a class="nav-item" href="profils.html">Votre profil</a><a class="nav-item" href="outils.html">Outils gratuits</a><a class="nav-item" href="a-propos.html">À propos</a></nav>
-  <div class="header-right"><a class="btn-ghost" href="contact.html">Parler à un conseiller</a></div>
-</header>
+
 
 <div class="studio-bar">
   <div class="studio-id">
