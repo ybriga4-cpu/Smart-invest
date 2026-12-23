@@ -53,6 +53,7 @@ const { pagesForPlan, findPage, contactAction, linkAction } = require('./_lib/si
 const { searchLeRef } = require('./_lib/leref')
 const { SOURCES_ECARTEES } = require('./_lib/sourcesEcartees')
 const { PROVINCES } = require('../lib/charte')
+const { blocCalcul } = require('./_lib/calculPrimes')
 
 // ~200 mots FR ≈ 300 tokens ; marge pour le JSON de l'outil et le plafond
 // de 300 mots, afin de ne jamais couper la sortie structurée.
@@ -460,7 +461,10 @@ module.exports = async function handler(req, res) {
     const limits = limitsForPlan(qui.plan)
     const chatRules = chatMode ? buildChatRules(limits.target, allowedPages) : ''
 
-    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest·agency) :\n${context}${GROUNDING_INSTRUCTION}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}`
+    // Le calcul des primes est fait par le programme du test d'éligibilité, jamais par le modèle.
+    const calcul = chatMode ? blocCalcul(message, echanges.map((e) => e.question)) : ''
+
+    const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest·agency) :\n${context}${GROUNDING_INSTRUCTION}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}${calcul}`
 
     // 4) Réponse
     const anthropicStart = Date.now()
