@@ -75,6 +75,11 @@
       "source": "/Etude_de_projets.html",
       "destination": "/contact.html",
       "permanent": false
+    },
+    {
+      "source": "/profils.html",
+      "destination": "/outils.html",
+      "permanent": false
     }
   ]
 }
