@@ -57,6 +57,12 @@ function lire(texte) {
   }
 }
 
+// Libellé des paliers de primeEmploi (lib/charte.js) : sans lui, le modèle en invente un.
+const PALIERS = {
+  tpme: { 5: 'de 2 à 5 emplois stables par million', 7: 'plus de 5 et jusqu’à 10 emplois stables par million', 10: 'plus de 10 emplois stables par million' },
+  principal: { 5: 'plus de 1 et jusqu’à 1,5 emploi stable par million', 7: 'plus de 1,5 et jusqu’à 3 emplois stables par million', 10: 'plus de 3 emplois stables par million' },
+}
+
 const mad = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ' ') + ' MAD'
 const dec = (n) => String(Math.round(n * 100) / 100).replace('.', ',')
 
@@ -95,7 +101,7 @@ function blocCalcul(message, precedentes = []) {
       l.push(`Avec ${r.emploisRequis} emplois stables, le total irait de ${c.totalMin} % à ${c.totalMax} %, soit de ${mad(c.montantMin)} à ${mad(c.montantMax)}.`)
     } else {
       const [t0, t1] = r.primes.territoire
-      l.push(`Prime à l'emploi : ${r.primes.emploi[0]} %${r.primes.emploi[0] ? '' : ' (le projet n’atteint pas le premier palier)'}.`)
+      l.push(`Prime à l'emploi : ${r.primes.emploi[0]} %${r.primes.emploi[0] ? ` (palier : ${PALIERS[r.regime][r.primes.emploi[0]]})` : ' (le projet n’atteint pas le premier palier)'}.`)
       l.push(`Prime territoriale : ${t0 === t1 ? t0 + ' %' : `${t0}, 10 ou ${t1} % selon la province`}.`)
       l.push(`Prime d'activité prioritaire : ${r.primes.secteur[1]} % si l'activité figure sur la liste de la région, sinon 0 %.`)
       l.push(`Total : de ${r.totalMin} % à ${r.totalMax} % (plafond 30 % compris), soit de ${mad(r.montantMin)} à ${mad(r.montantMax)} si tout le montant est retenu.`)

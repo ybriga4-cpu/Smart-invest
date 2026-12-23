@@ -18,7 +18,7 @@ test('lecture des montants, emplois et provinces', () => {
 })
 test('5 MDH, 12 emplois, Fès : 5 + 10 + 0 à 10 %', () => {
   const b = blocCalcul(Q1)
-  assert.match(b, /emploi : 5 %/); assert.match(b, /de 15 % à 25 %/); assert.match(b, /750 000 MAD à 1 250 000 MAD/)
+  assert.match(b, /emploi : 5 % \(palier : de 2 à 5/); assert.match(b, /de 15 % à 25 %/); assert.match(b, /750 000 MAD à 1 250 000 MAD/)
 })
 test('20 MDH, 20 emplois, Oujda : non admis, 30 emplois demandés', () => {
   const b = blocCalcul('Et pour 20 millions MAD et 20 emplois à Oujda ?', [Q1])
