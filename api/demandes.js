@@ -2,6 +2,7 @@
  * /api/demandes — suivi des demandes clients (réservé aux administrateurs)
  *   GET   /api/demandes?statut=&source=&q=&limit=&offset=   liste + compteurs par statut
  *   GET   /api/demandes?id=<uuid>                           détail complet (diagnostic, fiche, historique)
+ *   GET   /api/demandes?questions=1                         300 dernières questions posées à l'assistant
  *   PATCH /api/demandes?id=<uuid>   { statut?, prix_mad?, notes_internes?, devis_envoye_le?, livre_le? }
  *
  * Accès : jeton de session Supabase (Authorization: Bearer …) ET adresse e-mail présente dans la variable
@@ -41,6 +42,13 @@ module.exports = async function handler(req, res) {
   const q = req.query || {};
   try {
     const pool = getPool();
+    // Questions posées à l'assistant (page admin/questions.html)
+    if (req.method === 'GET' && q.questions) {
+      const { rows } = await pool.query(
+        `select created_at, niveau, email, page, question, reponse, jetons_entree, jetons_sortie
+           from public.assistant_questions order by created_at desc limit 300`);
+      return res.status(200).json({ ok: true, items: rows });
+    }
     if (req.method === 'GET') {
       if (q.id) {
         if (!/^[0-9a-f-]{36}$/i.test(String(q.id))) return res.status(400).json({ ok: false, error: 'id invalide' });
@@ -56,6 +64,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true, demande: out.demande });
   } catch (err) {
     console.error('[demandes]', err && err.message);
+    if (err && err.code === '42P01') return res.status(503).json({ ok: false, error: 'La table des questions n’est pas encore créée.', code: 'TABLE_ABSENTE' });
     return res.status(500).json({ ok: false, error: 'Erreur serveur' });
   }
 };

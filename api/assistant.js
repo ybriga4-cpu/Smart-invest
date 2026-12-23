@@ -15,20 +15,19 @@
 //      du schéma réel audité le 11/09/2026)
 //   3. Construction du contexte documentaire à partir des chunks retenus
 //   4. Appel à Claude avec :
-//        - le system prompt InvestBot (docs/investmaroc_system_prompt.md)
+//        - le system prompt (docs/investmaroc_system_prompt.md)
 //          si aucun `system` n'est fourni dans la requête, sinon celui fourni
 //          par l'appelant (permet à agent_ia_conseil.html de garder ses
 //          personas AGENT_SYSTEM / VEILLE_SYSTEM / BIZPLAN_SYSTEM tout en
 //          bénéficiant du même enrichissement documentaire)
 //        - le contexte documentaire injecté à la suite
-//   5. Renvoi de { answer, sources }
+//   5. Renvoi de { answer, action, conversationId, restant, niveau }
 //
 // ── MODE CHAT (octobre 2026) ───────────────────────────────────────────────
-// Pour les widgets de conversation (landing.html, assistant-ia.js, InvestBot
-// de van_et_tri.html), la réponse est ciblée sur 200 mots et se termine par
+// Pour les widgets de conversation (landing.html, assistant-ia.js), la réponse est ciblée sur 200 mots et se termine par
 // UNE action : lien vers une page du site OU invitation à contacter l'équipe
 // (voir api/_lib/chatRules.js, sitePages.js, responseLength.js). Réponse :
-// { answer, action: { type, label, url }, sources, conversationId }.
+// { answer, action: { type, label, url }, conversationId, restant, niveau }.
 //
 // Le mode chat est actif quand l'appelant n'envoie pas de `system` (widgets)
 // ou envoie explicitement `format: 'chat'`. Les analyses longues qui
@@ -45,7 +44,8 @@
 const { Pool } = require('pg')
 const fs = require('fs')
 const path = require('path')
-const { requireAuth } = require('./_lib/requireAuth')
+const crypto = require('crypto')
+const quota = require('./_lib/assistantQuota')
 const { extractMemoryFromMessage, generateMemoryKey } = require('./_lib/memoryTriggers')
 const { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules } = require('./_lib/chatRules')
 const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
@@ -125,7 +125,7 @@ function getDefaultSystemPrompt() {
     cachedDefaultSystem = fs.readFileSync(filePath, 'utf-8')
   } catch (err) {
     console.error('Impossible de lire docs/investmaroc_system_prompt.md, repli sur un prompt minimal:', err.message)
-    cachedDefaultSystem = 'Tu es InvestBot, assistant IA de Smart-Invest·agency spécialisé en investissement et fiscalité au Maroc. Réponds en français de façon précise et sourcée.'
+    cachedDefaultSystem = 'Tu es l’assistant de Smart-Invest·agency, spécialisé en investissement et fiscalité au Maroc. Réponds en français, uniquement à partir des extraits fournis.'
   }
   return cachedDefaultSystem
 }
@@ -302,11 +302,13 @@ async function resolveConversation(userId, conversationId, moduleTag, firstMessa
     if (rows[0]) return rows[0].id
   }
   const titre = (firstMessage || '').trim().slice(0, 80) || null
+  // L'identifiant vient de l'appel : les questions suivantes retrouvent la même conversation.
   const { rows } = await pool.query(
-    `insert into public.conversations (user_id, titre, langue, module) values ($1, $2, 'fr', $3) returning id`,
-    [userId, titre, moduleTag || null]
+    `insert into public.conversations (id, user_id, titre, langue, module) values ($1, $2, $3, 'fr', $4)
+     on conflict (id) do nothing returning id`,
+    [conversationId, userId, titre, moduleTag || null]
   )
-  return rows[0].id
+  return rows[0] ? rows[0].id : null
 }
 
 async function saveMessage(conversationId, role, contenu, extra = {}) {
@@ -321,7 +323,7 @@ async function saveMessage(conversationId, role, contenu, extra = {}) {
       conversationId,
       role,
       contenu,
-      sourcesUtilisees ? JSON.stringify(sourcesUtilisees) : null,
+      JSON.stringify(sourcesUtilisees || []), // colonne obligatoire : une valeur vide faisait échouer l'enregistrement des questions
       queryEmbeddingLiteral,
       modeleReponse,
       latenceMs,
@@ -374,32 +376,52 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ error: 'Trop de requêtes, réessayez dans une minute.' })
   }
 
-  // AUTH (2026-10-01) : compte requis (plan gratuit suffit — cette route est
-  // appelée depuis des pages publiques comme landing.html ET depuis des
-  // pages réservées comme van_et_tri.html/agent_ia_conseil.html ; on exige
-  // ici uniquement une session valide, pas un plan précis).
-  // minPlan 'gratuit' : tout compte connecté passe, mais on récupère son
-  // palier (nécessaire au mode chat pour ne proposer que des pages accessibles).
-  const auth = await requireAuth(req, res, { minPlan: 'gratuit' })
-  if (!auth) return
-
-  const { message, system, conversationId, module: moduleTag, format } = req.body || {}
+  const { system, module: moduleTag, format, email, consentement } = req.body || {}
+  const message = typeof (req.body || {}).message === 'string' ? req.body.message.trim() : ''
   const hasCustomSystem = Boolean(system && String(system).trim())
   const chatMode = !hasCustomSystem || format === 'chat'
-  if (!message || typeof message !== 'string' || !message.trim()) {
-    return res.status(400).json({ error: 'message requis' })
-  }
+  if (!message) return res.status(400).json({ error: 'message requis' })
+  res.setHeader('Cache-Control', 'no-store')
   if (!process.env.ANTHROPIC_API_KEY || !process.env.OPENAI_API_KEY) {
     console.error('Clé(s) API manquante(s) dans les variables d\'environnement Vercel')
     return res.status(500).json({ error: 'Configuration serveur incomplète' })
   }
 
+  // ACCÈS (décembre 2026) : ouvert sans compte, avec une limite par personne et un plafond
+  // par jour — voir api/_lib/assistantQuota.js.
+  let pool, qui, reservation, conversationId = quota.UUID.test(String((req.body || {}).conversationId || '')) ? req.body.conversationId : null
   try {
+    pool = getPool()
+    qui = await quota.identifier(req, res, pool, { ip, email, consentement })
+    // Les consignes personnalisées (analyses du code des impôts, rapports) restent réservées aux
+    // comptes : sinon n'importe qui pourrait détourner la clé du site.
+    if (hasCustomSystem && !qui.user) return res.status(401).json({ error: 'Connexion requise.', code: 'AUTH_REQUIRED' })
+    if (message.length > (hasCustomSystem ? 20000 : 1500)) return res.status(400).json({ error: 'Votre question est trop longue. Limitez-la à 1 500 caractères.', code: 'TROP_LONG' })
+    reservation = await quota.reserver(pool, qui, {
+      question: message.slice(0, 1500),
+      conversation: conversationId || (conversationId = crypto.randomUUID()),
+      page: String(req.headers.referer || '').replace(/^https?:\/\/[^/]+/, '').split('?')[0].slice(0, 120) || null,
+    })
+  } catch (err) {
+    console.error('[assistant] contrôle des limites impossible:', err.message)
+    const absente = err.code === quota.TABLE_ABSENTE
+    return res.status(503).json({ error: 'L’assistant est indisponible pour le moment. Écrivez-nous, nous vous répondrons.', code: absente ? 'TABLE_ABSENTE' : 'INDISPONIBLE' })
+  }
+  if (!reservation.ok) {
+    return res.status(429).json({ error: reservation.error, code: reservation.code, inscription: reservation.inscription, action: contactAction() })
+  }
+
+  try {
+    // Suite d'une conversation : « et pour Fès ? » n'a de sens qu'avec la question précédente.
+    const echanges = chatMode ? await quota.historique(pool, qui, conversationId).catch(() => []) : []
+    // Une question longue se suffit à elle-même : on ne mélange alors pas les deux sujets.
+    const precedente = echanges.length && message.length < 90 ? echanges[echanges.length - 1].question + '\n' : ''
+
     // 1) Analyse — embedding de la question
-    const embedding = await embedQuery(message.trim())
+    const embedding = await embedQuery(precedente + message)
 
     // 2) Recherche RAG — LeRef (base partagée) + chunks_juridiques (renfort)
-    const chunks = await searchAllSources(embedding, message.trim())
+    const chunks = await searchAllSources(embedding, precedente + message)
 
     // 3) Contexte
     const context = buildContext(chunks)
@@ -411,24 +433,24 @@ module.exports = async function handler(req, res) {
     // casser la réponse de l'assistant).
     let memoryBlock = ''
     let conversationIdResolved = null
-    try {
-      const memories = await recallMemories(auth.user.id, embedding, moduleTag)
+    if (qui.user) try {
+      const memories = await recallMemories(qui.user.id, embedding, moduleTag)
       memoryBlock = buildMemoryBlock(memories)
     } catch (memErr) {
       console.error('Rappel mémoire échoué (non bloquant):', memErr.message)
     }
-    try {
-      conversationIdResolved = await resolveConversation(auth.user.id, conversationId, moduleTag, message.trim())
+    if (qui.user) try {
+      conversationIdResolved = await resolveConversation(qui.user.id, conversationId, moduleTag, message)
       // query_embedding réutilise l'embedding déjà calculé à l'étape 1 — pas
       // d'appel OpenAI supplémentaire pour ce message utilisateur.
-      await saveMessage(conversationIdResolved, 'user', message.trim(), { queryEmbedding: embedding })
+      if (conversationIdResolved) await saveMessage(conversationIdResolved, 'user', message, { queryEmbedding: embedding })
     } catch (convErr) {
       console.error('Persistance conversation échouée (non bloquante):', convErr.message)
     }
 
     // Mode chat : catalogue des pages accessibles à ce palier + règles prioritaires.
-    const allowedPages = chatMode ? pagesForPlan(auth.plan) : []
-    const limits = limitsForPlan(auth.plan)
+    const allowedPages = chatMode ? pagesForPlan(qui.plan) : []
+    const limits = limitsForPlan(qui.plan)
     const chatRules = chatMode ? buildChatRules(limits.target, allowedPages) : ''
 
     const fullSystem = `${baseSystem}\n\nCONTEXTE DOCUMENTAIRE (base de connaissances Smart-Invest·agency) :\n${context}${GROUNDING_INSTRUCTION}${memoryBlock}${FORMAT_INSTRUCTION}${chatRules}`
@@ -450,7 +472,9 @@ module.exports = async function handler(req, res) {
               system: fullSystem,
               tools: [buildRespondTool(allowedPages)],
               tool_choice: { type: 'tool', name: RESPOND_TOOL_NAME },
-              messages: [{ role: 'user', content: message.trim() }],
+              messages: echanges
+                .flatMap((e) => [{ role: 'user', content: e.question }, { role: 'assistant', content: e.reponse }])
+                .concat({ role: 'user', content: message }),
             }
           : {
               model: MODEL,
@@ -464,7 +488,8 @@ module.exports = async function handler(req, res) {
     const data = await anthropicRes.json()
     if (!anthropicRes.ok) {
       console.error('Erreur Anthropic:', data)
-      return res.status(anthropicRes.status).json({ error: data.error?.message || 'Erreur API modèle' })
+      await quota.annuler(pool, reservation.id)
+      return res.status(502).json({ error: 'L’assistant n’a pas pu répondre. Réessayez dans un instant.' })
     }
 
     // Mode chat : sortie structurée de l'outil `repondre` (repli sur un
@@ -508,7 +533,7 @@ module.exports = async function handler(req, res) {
         page ? page.slug : '-',
         lengthCheck.words,
         lengthCheck.wasCut,
-        auth.plan
+        qui.plan
       )
     }
 
@@ -527,20 +552,25 @@ module.exports = async function handler(req, res) {
         console.error('Sauvegarde réponse échouée (non bloquante):', saveErr.message)
       }
     }
-    try {
-      await captureMemoryIfRequested(auth.user.id, message.trim(), moduleTag)
+    if (qui.user) try {
+      await captureMemoryIfRequested(qui.user.id, message.trim(), moduleTag)
     } catch (captureErr) {
       console.error('Capture mémoire échouée (non bloquante):', captureErr.message)
     }
 
+    await quota.terminer(pool, reservation.id, { reponse: answer, action: action ? action.url : null, usage: data.usage })
+      .catch((e) => console.error('[assistant] réponse non enregistrée:', e.message))
+
     return res.status(200).json({
       answer,
       ...(action ? { action } : {}),
-      sources: extractSources(chunks),
-      conversationId: conversationIdResolved,
+      conversationId,
+      restant: reservation.restant,
+      niveau: qui.niveau,
     })
   } catch (err) {
     console.error('Erreur /api/assistant:', err)
+    await quota.annuler(pool, reservation.id)
     return res.status(500).json({ error: 'Erreur serveur lors de la génération' })
   }
 }

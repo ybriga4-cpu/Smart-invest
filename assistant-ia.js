@@ -1,8 +1,7 @@
 /**
  * Smart-Invest·agency — Widget Assistant IA (réutilisable sur toute page statique)
  * ────────────────────────────────────────────────────────────────────
- * Appelle /api/assistant (analyse de la question → recherche RAG dans
- * chunks_juridiques/sources_juridiques → réponse Claude sourcée) et
+ * Appelle /api/assistant (via lib/assistant-client.js, qui gère les limites) et
  * /api/voice/synthesize (TTS ElevenLabs). Reprend exactement le schéma
  * d'interaction déjà utilisé sur Import-IA (trans-txp) :
  *   micro pour dicter → spinner pendant la recherche → une fois la réponse
@@ -28,14 +27,14 @@
   // relatifs "../lib/..." utilisés ailleurs sur le site).
   var authLoadPromise = null;
   function ensureAuthLoaded() {
-    if (window.AuthService) return Promise.resolve();
+    if (window.AuthService && window.SIAssistant) return Promise.resolve();
     if (authLoadPromise) return authLoadPromise;
     authLoadPromise = new Promise(function (resolve, reject) {
       function loadScript(src) {
         return new Promise(function (res, rej) {
           var existing = document.querySelector('script[src="' + src + '"]');
           if (existing) {
-            if (window.AuthService) return res();
+            if (window.AuthService && src.indexOf('assistant-client') < 0) return res();
             existing.addEventListener('load', res);
             existing.addEventListener('error', rej);
             return;
@@ -49,6 +48,7 @@
       }
       loadScript('/lib/config.js')
         .then(function () { return loadScript('/lib/auth.js'); })
+        .then(function () { return window.SIAssistant || loadScript('/lib/assistant-client.js'); })
         .then(resolve)
         .catch(reject);
     });
@@ -70,12 +70,12 @@
     .sia-fab {
       position: fixed; bottom: 24px; right: 24px; z-index: 9999;
       width: 56px; height: 56px; border-radius: 50%;
-      background: #96690F; color: #FFFFFE; border: none;
-      box-shadow: 0 4px 14px rgba(150,105,15,.35);
+      background: #2455F4; color: #FFFFFE; border: none;
+      box-shadow: 0 4px 14px rgba(36,85,244,.35);
       font-size: 22px; display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: transform .15s ease, background .15s ease;
     }
-    .sia-fab:hover { background: #B8862A; transform: scale(1.05); }
+    .sia-fab:hover { background: #1B41C4; transform: scale(1.05); }
     .sia-panel {
       position: fixed; bottom: 92px; right: 24px; z-index: 9999;
       width: 360px; max-width: calc(100vw - 32px); max-height: 70vh;
@@ -86,66 +86,66 @@
     }
     .sia-panel.sia-open { display: flex; }
     .sia-header {
-      background: #1A1A16; color: #FBF3DE; padding: 12px 16px;
+      background: #0B1020; color: #F1F3F8; padding: 12px 16px;
       font-size: 13px; letter-spacing: .04em; display: flex;
       justify-content: space-between; align-items: center;
     }
     .sia-header b { font-weight: 600; }
-    .sia-close { background: none; border: none; color: #FBF3DE; font-size: 18px; cursor: pointer; line-height: 1; opacity: .8; }
+    .sia-close { background: none; border: none; color: #F1F3F8; font-size: 18px; cursor: pointer; line-height: 1; opacity: .8; }
     .sia-close:hover { opacity: 1; }
-    .sia-body { padding: 14px 16px; overflow-y: auto; flex: 1; font-size: 13px; color: #1A1A16; }
+    .sia-body { padding: 14px 16px; overflow-y: auto; flex: 1; font-size: 13px; color: #0B1020; }
     .sia-body p { margin: 0 0 10px; line-height: 1.5; white-space: pre-wrap; }
-    .sia-intro { color: #6A6A60; }
+    .sia-intro { color: #4C566B; }
 
-    .sia-status { font-size: 11px; color: #6A6A60; margin-top: 6px; min-height: 14px; }
+    .sia-status { font-size: 11px; color: #4C566B; margin-top: 6px; min-height: 14px; }
 
-    .sia-loading { display: none; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: #6A6A60; }
+    .sia-loading { display: none; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: #4C566B; }
     .sia-loading.show { display: flex; }
     .sia-spinner {
-      width: 14px; height: 14px; border: 2px solid rgba(0,0,0,.12); border-top-color: #96690F;
+      width: 14px; height: 14px; border: 2px solid rgba(0,0,0,.12); border-top-color: #2455F4;
       border-radius: 50%; animation: sia-spin .7s linear infinite; flex-shrink: 0;
     }
     @keyframes sia-spin { to { transform: rotate(360deg); } }
 
-    .sia-answer { display: none; margin-top: 10px; padding: 12px; background: #FBF3DE; border: 1px solid rgba(150,105,15,.15); border-radius: 8px; }
+    .sia-answer { display: none; margin-top: 10px; padding: 12px; background: #F1F3F8; border: 1px solid rgba(36,85,244,.15); border-radius: 8px; }
     .sia-answer.show { display: block; }
     .sia-answer-text { white-space: pre-wrap; line-height: 1.55; }
-    .sia-sources { font-size: 11px; color: #6A6A60; margin-top: 8px; }
-    .sia-action { display: none; margin-top: 10px; padding: 7px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; text-decoration: none; background: #1C1C1C; color: #F3E7C9; border: 1px solid #1C1C1C; }
+    .sia-sources { font-size: 11px; color: #4C566B; margin-top: 8px; }
+    .sia-action { display: none; margin-top: 10px; padding: 7px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; text-decoration: none; background: #0B1020; color: #FFFFFF; border: 1px solid #0B1020; }
     .sia-action.show { display: inline-block; }
-    .sia-action.contact { background: #fff; color: #1C1C1C; border-color: #B8862A; }
+    .sia-action.contact { background: #fff; color: #0B1020; border-color: #1B41C4; }
     .sia-answer-actions { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 
     .sia-btn-listen, .sia-btn-stop, .sia-btn-reset {
       padding: 6px 12px; font-size: 11px; letter-spacing: .03em; border-radius: 6px; cursor: pointer;
     }
-    .sia-btn-listen { background: #1A1A16; color: #FBF3DE; border: none; }
-    .sia-btn-listen:hover { background: #96690F; color: #fff; }
+    .sia-btn-listen { background: #0B1020; color: #F1F3F8; border: none; }
+    .sia-btn-listen:hover { background: #2455F4; color: #fff; }
     .sia-btn-listen:disabled { opacity: .5; cursor: default; }
     .sia-btn-stop { background: #FFFFFE; color: #B5032C; border: 1px solid rgba(181,3,44,.3); display: none; }
     .sia-btn-stop.show { display: inline-block; }
     .sia-btn-stop:hover { background: #FFF0F0; }
     .sia-btn-reset { background: #FFFFFE; color: #4A4A40; border: 1px solid rgba(0,0,0,.15); }
-    .sia-btn-reset:hover { border-color: #96690F; color: #96690F; }
+    .sia-btn-reset:hover { border-color: #2455F4; color: #2455F4; }
 
     .sia-footer { border-top: 1px solid rgba(0,0,0,0.10); padding: 10px; display: flex; gap: 6px; }
     .sia-input {
       flex: 1; border: 1px solid rgba(0,0,0,0.15); border-radius: 6px; padding: 8px 10px;
-      font-size: 13px; font-family: inherit; resize: none; outline: none; background: #FFFFFE; color: #1A1A16;
+      font-size: 13px; font-family: inherit; resize: none; outline: none; background: #FFFFFE; color: #0B1020;
     }
-    .sia-input:focus { border-color: #96690F; }
+    .sia-input:focus { border-color: #2455F4; }
     .sia-send {
-      background: #96690F; color: #FFFFFE; border: none; border-radius: 6px;
+      background: #2455F4; color: #FFFFFE; border: none; border-radius: 6px;
       padding: 0 14px; font-size: 12px; letter-spacing: .04em; cursor: pointer;
     }
-    .sia-send:hover { background: #B8862A; }
+    .sia-send:hover { background: #1B41C4; }
     .sia-send:disabled { opacity: .5; cursor: default; }
     .sia-mic {
-      background: #FBF3DE; color: #96690F; border: 1px solid rgba(150,105,15,.25);
+      background: #F1F3F8; color: #2455F4; border: 1px solid rgba(36,85,244,.25);
       border-radius: 6px; width: 34px; font-size: 15px; cursor: pointer; flex-shrink: 0;
     }
-    .sia-mic:hover { background: #F0E4C8; }
-    .sia-mic-active { background: #96690F; color: #fff; animation: sia-pulse 1.2s infinite; }
+    .sia-mic:hover { background: #E3EAFF; }
+    .sia-mic-active { background: #2455F4; color: #fff; animation: sia-pulse 1.2s infinite; }
     @keyframes sia-pulse { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
     .sia-login-link { color: #1E4D6B; text-decoration: underline; }
   `;
@@ -173,13 +173,13 @@
     header.appendChild(closeBtn);
 
     var body = el('div', 'sia-body');
-    var intro = el('p', 'sia-intro', "Posez une question sur la fiscalité, la Charte de l'investissement ou la réglementation au Maroc — je consulte la base documentaire du site avant de répondre.");
+    var intro = el('p', 'sia-intro', "Posez une question sur la fiscalité, la Charte de l'investissement ou la réglementation au Maroc — l’assistant automatique cherche dans les textes avant de répondre. Vous pouvez commencer sans compte. Vos questions sont enregistrées : n’y mettez pas de données confidentielles.");
     var status = el('div', 'sia-status');
     var loading = el('div', 'sia-loading', '<span class="sia-spinner"></span>Recherche dans la base documentaire…');
 
     var answerBox = el('div', 'sia-answer');
     var answerText = el('div', 'sia-answer-text');
-    var sourcesEl = el('div', 'sia-sources');
+    var suiteEl = el('div', 'sia-suite');
     // Action de fin de réponse (mode chat de /api/assistant) : lien vers une
     // page du site ou invitation à contacter l'équipe. URL fournie par le
     // serveur (api/_lib/sitePages.js), jamais par le modèle.
@@ -187,13 +187,13 @@
     var actions = el('div', 'sia-answer-actions');
     var listenBtn = el('button', 'sia-btn-listen', '🔊 Écouter la réponse');
     var stopBtn = el('button', 'sia-btn-stop', '⏹ Arrêter');
-    var resetBtn = el('button', 'sia-btn-reset', '↻ Nouvelle question');
+    var resetBtn = el('button', 'sia-btn-reset', 'Changer de sujet');
     listenBtn.type = 'button'; stopBtn.type = 'button'; resetBtn.type = 'button';
     actions.appendChild(listenBtn);
     actions.appendChild(stopBtn);
     actions.appendChild(resetBtn);
     answerBox.appendChild(answerText);
-    answerBox.appendChild(sourcesEl);
+    answerBox.appendChild(suiteEl);
     answerBox.appendChild(actionLink);
     answerBox.appendChild(actions);
 
@@ -251,13 +251,13 @@
       showAction(null);
       answerBox.classList.remove('show');
       answerText.textContent = '';
-      sourcesEl.textContent = '';
+      suiteEl.textContent = '';
       stopBtn.classList.remove('show');
       status.textContent = '';
       input.value = '';
       input.focus();
     }
-    resetBtn.addEventListener('click', resetCopilot);
+    resetBtn.addEventListener('click', function () { if (window.SIAssistant) SIAssistant.nouvelle(); resetCopilot(); });
 
     // ── STT : dictée de la question (100% navigateur, aucun coût serveur) ──
     var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -341,70 +341,30 @@
       }
     });
 
-    async function ask() {
-      var question = input.value.trim();
+    async function ask(question, email) {
+      question = typeof question === 'string' ? question : input.value.trim();
       if (!question) return;
-
       stopAudio();
       status.textContent = '';
       answerBox.classList.remove('show');
       showAction(null);
       setSubmitting(true);
-
-      try {
-        var token = await getAuthToken();
-        if (!token) {
-          answerText.textContent = 'Connectez-vous pour utiliser l\'assistant IA.';
-          answerBox.classList.add('show');
-          sourcesEl.textContent = '';
-          var loginLink = document.createElement('a');
-          loginLink.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname);
-          loginLink.textContent = 'Se connecter →';
-          loginLink.style.cssText = 'display:inline-block;margin-top:8px;color:#B8862A;font-weight:600;text-decoration:none;';
-          answerBox.appendChild(loginLink);
-          return;
-        }
-
-        var res = await fetch('/api/assistant', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-          body: JSON.stringify({ message: question }),
-        });
-
-        var data = await res.json();
-
-        if (!res.ok) {
-          if (data.code === 'AUTH_REQUIRED') {
-            answerText.textContent = 'Votre session a expiré. Reconnectez-vous pour continuer.';
-          } else {
-            answerText.textContent = data.error || 'Réponse indisponible pour le moment.';
-          }
-          answerBox.classList.add('show');
-          return;
-        }
-
-        answerText.textContent = data.answer || 'Réponse indisponible pour le moment.';
-        showAction(data.action);
-
-        if (data.sources && data.sources.length) {
-          sourcesEl.textContent = 'Sources : ' + data.sources
-            .map(function (s) { return s.titre; })
-            .join(' · ');
-        } else {
-          sourcesEl.textContent = '';
-        }
-
-        answerBox.classList.add('show');
-      } catch (e) {
-        answerText.textContent = "L'assistant n'a pas pu répondre pour le moment. Réessayez dans un instant.";
-        answerBox.classList.add('show');
-      } finally {
-        setSubmitting(false);
-        body.scrollTop = body.scrollHeight;
+      var r;
+      try { await ensureAuthLoaded(); r = await SIAssistant.demander(question, { email: email }); }
+      catch (e) { r = { ok: false, error: 'L’assistant n’a pas pu répondre pour le moment. Réessayez dans un instant.' }; }
+      setSubmitting(false);
+      answerText.textContent = r.ok ? r.answer : r.error;
+      showAction(r.action);
+      if (window.SIAssistant) {
+        SIAssistant.suite(suiteEl, r, function (mail) { ask(question, mail); });
+        SIAssistant.jeton().then(function (t) { listenBtn.style.display = t ? '' : 'none'; });
       }
+      if (r.ok) input.value = '';
+      answerBox.classList.add('show');
+      body.scrollTop = body.scrollHeight;
     }
 
-    sendBtn.addEventListener('click', ask);
+    sendBtn.addEventListener('click', function () { ask(); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();

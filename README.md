@@ -28,6 +28,13 @@ Site d'une agence qui prépare des dossiers d'investissement au Maroc : test d'�
 - Tout nouvel outil public : l'ajouter à `outils.html`, `sitemap.xml` et `api/_lib/sitePages.js`, avec `lib/site-shell.js` en `data-mode="outil"`.
 - Une page supprimée garde une redirection dans `vercel.json`.
 
+## Assistant
+
+- Accès et limites : `api/_lib/assistantQuota.js` (3 questions sans compte, 10 par mois avec e-mail ou compte, 200 pour un client dont la demande est « acceptée » ou « en cours », 300 par jour pour tout le site).
+- Consignes : `docs/investmaroc_system_prompt.md`.
+- **Avant la mise en ligne**, exécuter `supabase/migrations/20261223_assistant_questions.sql`. Sans cette table, l'assistant répond qu'il est indisponible.
+- Questions reçues : `admin/questions.html`.
+
 ## Suivi des demandes
 
 Table Supabase `public.demandes` (migration : `supabase/migrations/20261210_demandes.sql`). RLS activée sans politique : seul le serveur y accède (`DATABASE_URL`). Alimentée par `/api/contact` (demandes de prestations, avec diagnostic joint) et `/api/send-fiche` (Business analyse). Administration : `admin/demandes.html` → `/api/demandes` (accès par `ADMIN_EMAILS`).

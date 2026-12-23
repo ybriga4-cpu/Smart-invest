@@ -3,6 +3,8 @@
 ## Refonte de décembre (branche `refonte-decembre`)
 - Offre unique : le dossier d'investissement, en quatre prestations à prix affiché. Abonnements retirés.
 - Nouvelles pages : accueil, test d'éligibilité, primes TPME, prestations, profils, outils, à propos, trois secteurs, suivi des engagements.
+- Trois packs : Décider, Déposer, Tenir. Chaque outil mène à l'un d'eux.
+- Assistant ouvert sans compte, avec limites. **Exécuter `supabase/migrations/20261223_assistant_questions.sql` avant la mise en ligne.**
 - Pages retirées : MondoScope, Données live, InvestPilot, InvestBot, portail, onboarding, ancienne page d'accueil. Redirections dans `vercel.json`.
 - Outils internes réservés à l'équipe. Outils publics remis en clair et lisibles sur téléphone.
 - Corrections : impôt sur les sociétés, dividendes, zones, SMIG, calendrier fiscal (figé au 8 mai), prévisionnel.
