@@ -52,6 +52,7 @@ const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
 const { pagesForPlan, findPage, contactAction, linkAction } = require('./_lib/sitePages')
 const { searchLeRef } = require('./_lib/leref')
 const { SOURCES_ECARTEES } = require('./_lib/sourcesEcartees')
+const { PROVINCES } = require('../lib/charte')
 
 // ~200 mots FR ≈ 300 tokens ; marge pour le JSON de l'outil et le plafond
 // de 300 mots, afin de ne jamais couper la sortie structurée.
@@ -124,7 +125,9 @@ function getDefaultSystemPrompt() {
   if (cachedDefaultSystem) return cachedDefaultSystem
   try {
     const filePath = path.join(process.cwd(), 'docs', 'investmaroc_system_prompt.md')
-    cachedDefaultSystem = fs.readFileSync(filePath, 'utf-8')
+    cachedDefaultSystem = fs.readFileSync(filePath, 'utf-8') +
+      // Mêmes listes que le test d'éligibilité (lib/charte.js) : une seule source à mettre à jour.
+      `\n\n## PRIME TERRITORIALE — LISTES (REPÈRES VÉRIFIÉS)\n\nCatégorie A, 10 % : ${PROVINCES.A.join(', ')}.\nCatégorie B, 15 % : ${PROVINCES.B.join(', ')}.\nSans prime territoriale : ${PROVINCES.aucune.join(', ')}.\n`
   } catch (err) {
     console.error('Impossible de lire docs/investmaroc_system_prompt.md, repli sur un prompt minimal:', err.message)
     cachedDefaultSystem = 'Tu es l’assistant de Smart-Invest·agency, spécialisé en investissement et fiscalité au Maroc. Réponds en français, uniquement à partir des extraits fournis.'
