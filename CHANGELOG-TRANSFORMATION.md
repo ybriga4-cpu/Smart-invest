@@ -1,4 +1,15 @@
-# Transformation commerciale — journal des changements
+# Journal des changements
+
+## Refonte de décembre (branche `refonte-decembre`)
+- Offre unique : le dossier d'investissement, en quatre prestations à prix affiché. Abonnements retirés.
+- Nouvelles pages : accueil, test d'éligibilité, primes TPME, prestations, profils, outils, à propos, trois secteurs, suivi des engagements.
+- Pages retirées : MondoScope, Données live, InvestPilot, InvestBot, portail, onboarding, ancienne page d'accueil. Redirections dans `vercel.json`.
+- Outils internes réservés à l'équipe. Outils publics remis en clair et lisibles sur téléphone.
+- Corrections : impôt sur les sociétés, dividendes, zones, SMIG, calendrier fiscal (figé au 8 mai), prévisionnel.
+
+---
+
+# Transformation commerciale — étapes précédentes
 
 Base : dépôt `ybriga4-cpu/Smart-invest`, branche `main`, commit `92f1d54`. Changements validés par lecture du code et contrôle syntaxique JS ; **non testés en ligne** (voir « À tester avant mise en production »).
 

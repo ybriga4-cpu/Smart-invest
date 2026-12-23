@@ -27,7 +27,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
 #hero,#features,#profils,#zones,#etudes-marche,#investScanner{scroll-margin-top:110px}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:96px;line-height:1.55}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:64px;line-height:1.55}
 a{text-decoration:none;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--accent);color:var(--on-accent)}
@@ -44,7 +44,7 @@ a{text-decoration:none;color:inherit}
 .ticker-item .tag{border:1px solid var(--tick-text);color:var(--tick-strong);padding:0 6px;border-radius:4px;font-size:10px;letter-spacing:.08em;opacity:.85}
 
 /* HEADER */
-.header{position:fixed;top:32px;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 40px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.header{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 40px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
 .logo{font:700 20px var(--font-title);letter-spacing:-.03em;display:flex;align-items:center;color:var(--text);white-space:nowrap}
 .logo-ia{color:var(--accent)}
 .logo-dot{color:var(--muted);font-size:20px;margin:0 2px}
@@ -111,9 +111,9 @@ a{text-decoration:none;color:inherit}
   --ink-m:var(--text);--ink-s:var(--muted);--white:var(--surface);
   --suc:var(--c-free);--acc:var(--accent);--bdr:var(--line);--danger:var(--c-alerte);
   --ft:var(--font-title);--fb:var(--font-body);--fm:var(--font-mono);
-  --studio-top:96px;--studio-h:56px;
+  --studio-top:64px;--studio-h:56px;
 }
-body{padding-top:96px}
+body{padding-top:64px}
 
 
 /* CARDS / SECTIONS */
@@ -413,7 +413,6 @@ body{padding-top:96px}
 <input type="file" id="load-input" accept=".json" style="display:none" onchange="doLoad(event)">
 <input type="file" id="doc-input" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt" multiple style="display:none" onchange="addFiles(event)">
 
-<div class="ticker-bar" id="tickerBar"><div class="ticker-track" id="tickerTrack"></div></div>
 
 <header class="header" id="mainHeader">
   <a class="logo" href="landing.html">Smart-<span class="logo-ia">Invest</span><span class="logo-dot">·</span>agency</a>
@@ -1095,7 +1094,7 @@ async function fetchRates() {
       const rateStr = rate.toFixed(4) + ' MAD';
       if (fxEl) { fxEl.value = rateStr; fxEl.style.color = 'var(--suc)'; }
       if (fxInvEl) { fxInvEl.value = rateStr; }
-      if (srcEl) srcEl.textContent = `Source : cours du marché en temps réel · Mis à jour : ${today}`;
+      if (srcEl) srcEl.textContent = `Source : taux de change public, relevé : ${today}`;
       if (srcInvEl) srcInvEl.textContent = `Cours du marché · ${today}`;
     } else {
       throw new Error('no rate');
@@ -1686,19 +1685,7 @@ setTimeout(fetchRates, 500);
 })();
 </script>
 
-<script>
-const TICKER_ITEMS = [
-  { label: 'MASI', value: '13 842 pts', delta: '+0.34%', dir: 'up' },
-  { label: 'MAD/EUR', value: '10.82', delta: '+0.12%', dir: 'up' },
-  { label: 'MAD/USD', value: '9.97', delta: '-0.08%', dir: 'down' },
-  { label: 'Taux directeur BAM', value: '2.25%', tag: 'INCHANGÉ' },
-  { label: 'CGI', value: 'IS PME 20% jusqu\'à 1M MAD', tag: 'À JOUR' },
-  { label: 'Charte Investissement', value: 'Prime cumulée jusqu\'à 30%', tag: 'RAPPEL' },
-];
-(function(){var t=document.getElementById('tickerTrack');if(!t)return;
-var h=TICKER_ITEMS.map(function(i){return '<span class="ticker-item">'+(i.tag?'<span class="tag">'+i.tag+'</span>':'')+i.label+' <strong>'+i.value+'</strong>'+(i.delta?'<span class="'+i.dir+'">'+i.delta+'</span>':'')+'</span>';}).join('');
-t.innerHTML=h+h;})();
-</script>
+
 <script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
 

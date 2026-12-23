@@ -7,22 +7,22 @@
 <meta name="description" content="Forme Juridique. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <style>
 :root{
-  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
-  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;--ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;--smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
-  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#2455F4;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#0E8F63;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
-  --border:rgba(255,255,255,0.08);--border-xbg:rgba(255,255,255,0.08);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.08);
-  --font-title:'Bricolage Grotesque',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
+  --gold:#2455F4;--gold-xbg:#D5F7F2;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.60);--gold-light:#2455F4;--gold-light-xbg:#D5F7F2;--gold-light-xfg:#1E3FBF;--gold-light-xbd:rgba(36,85,244,0.60);--gold-pale:#F1F3F8;--gold-pale-xbg:#F1F3F8;--gold-pale-xfg:#1E3FBF;--gold-pale-xbd:#D9DEE8;
+  --ink:#0B1020;--ink-xbg:#F1F3F8;--ink-xfg:#0B1020;--ink-xbd:#D9DEE8;--ink-mid:#0B1020;--ink-mid-xbg:#FFFFFF;--ink-mid-xfg:#0B1020;--ink-mid-xbd:#D9DEE8;--ink-soft:#0B1020;--ink-soft-xbg:#F1F3F8;--ink-soft-xfg:#0B1020;--ink-soft-xbd:#D9DEE8;--smoke:#566075;--smoke-xbg:#F1F3F8;--smoke-xfg:#566075;--smoke-xbd:#D9DEE8;
+  --bg:#FFFFFF;--bg-xbg:#FFFFFF;--bg-xfg:#0B1020;--bg-xbd:#D9DEE8;--bg2:#FFFFFF;--bg2-xbg:#FFFFFF;--bg2-xfg:#0B1020;--bg2-xbd:#D9DEE8;--white:#FFFFFF;--white-xbg:#FFFFFF;--white-xfg:#0B1020;--white-xbd:#D9DEE8;--accent:#00665F;--accent-xbg:#2455F4;--accent-xfg:#00665F;--accent-xbd:#4FB3A9;--success:#016941;--success-xbg:#0E8F63;--success-xfg:#016941;--success-xbd:#5CCB92;
+  --border:rgba(11,16,32,0.68);--border-xbg:rgba(11,16,32,0.06);--border-xfg:rgba(11,16,32,0.8);--border-xbd:rgba(11,16,32,0.12);
+  --font-title:Geist,Inter,system-ui,sans-serif;--font-body:Geist,Inter,system-ui,sans-serif;--font-mono:Geist Mono,ui-monospace,monospace;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
 
-.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(226,169,59,0.26)}
+.header{position:sticky;top:0;z-index:50;height:56px;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(36,85,244,0.30)}
 .header-left{display:flex;align-items:center;gap:16px}
-.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(11,16,32,0.68);text-decoration:none;transition:color 0.2s}
 .back-btn:hover{color:var(--gold-light-xfg)}
-.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white-xfg)}
+.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--#0B1020-xfg)}
 .logo span{color:var(--gold-light-xfg)}
-.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light-xfg);background:rgba(226,169,59,0.16);border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
+.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light-xfg);background:rgba(36,85,244,0.12);border:1px solid rgba(36,85,244,0.33);padding:4px 10px;border-radius:100px}
 
 .page{max-width:1100px;margin:0 auto;padding:32px 32px 80px}
 .page-hero{text-align:center;margin-bottom:40px}
@@ -33,7 +33,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 /* TABS */
 .tabs{display:flex;gap:4px;background:var(--bg2-xbg);border-radius:12px;padding:4px;width:fit-content;margin:0 auto 40px}
 .tab{padding:10px 22px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--smoke-xfg);transition:all 0.2s;font-family:var(--font-body)}
-.tab.active{background:var(--white-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.tab.active{background:var(--white-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(16,24,40,0.08)}
 
 /* QUESTIONNAIRE */
 .quiz-wrap{max-width:640px;margin:0 auto}
@@ -61,18 +61,18 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 .q-nav{display:flex;justify-content:space-between;margin-top:20px}
 .btn-prev{padding:10px 20px;border:1.5px solid var(--border-xbd);border-radius:9px;background:none;cursor:pointer;font-family:var(--font-body);font-size:13.5px;color:var(--ink-soft-xfg);transition:all 0.2s}
 .btn-prev:hover{border-color:var(--ink-xbd)}
-.btn-next{padding:10px 24px;border-radius:9px;background:var(--gold-xbg);border:none;cursor:pointer;font-family:var(--font-body);font-size:13.5px;font-weight:600;color:var(--ink-xfg);transition:all 0.2s}
-.btn-next:hover{background:var(--gold-light-xbg)}
+.btn-next{padding:10px 24px;border-radius:9px;background:#2455F4;border:none;cursor:pointer;font-family:var(--font-body);font-size:13.5px;font-weight:600;color:#FFFFFF;transition:all 0.2s}
+.btn-next:hover{background:#2455F4;color:#FFFFFF}
 .btn-next:disabled{opacity:0.35;cursor:not-allowed}
 
 /* RÉSULTAT */
 .result-wrap{max-width:800px;margin:0 auto}
 .result-hero{background:var(--ink-xbg);border-radius:20px;padding:32px;margin-bottom:24px;display:flex;gap:24px;align-items:flex-start}
 .result-badge{font-family:var(--font-title);font-size:48px;font-weight:800;color:var(--gold-light-xfg);line-height:1;flex-shrink:0}
-.result-name{font-family:var(--font-title);font-size:28px;font-weight:800;color:var(--white-xfg);margin-bottom:6px}
-.result-fullname{font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:14px}
+.result-name{font-family:var(--font-title);font-size:28px;font-weight:800;color:var(--#0B1020-xfg);margin-bottom:6px}
+.result-fullname{font-size:14px;color:rgba(11,16,32,0.68);margin-bottom:14px}
 .result-score{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--gold-light-xfg)}
-.score-bar{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;flex:1;overflow:hidden}
+.score-bar{height:6px;background:rgba(11,16,32,0.06);border-radius:3px;flex:1;overflow:hidden}
 .score-fill{height:100%;background:var(--gold-xbg);border-radius:3px}
 
 .result-details{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
@@ -81,7 +81,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 .detail-item{font-size:13.5px;color:var(--ink-soft-xfg);margin-bottom:8px;display:flex;gap:6px}
 .detail-item::before{content:'→';color:var(--gold-xfg);flex-shrink:0;font-family:var(--font-mono)}
 .detail-item.pro{color:var(--success-xfg)} .detail-item.pro::before{content:'✓'}
-.detail-item.con{color:#E87272} .detail-item.con::before{content:'✗'}
+.detail-item.con{color:#992A31} .detail-item.con::before{content:'✗'}
 .source-ref{font-family:var(--font-mono);font-size:10px;background:var(--gold-pale-xbg);color:var(--gold-xfg);padding:4px 10px;border-radius:4px;display:inline-block;margin-top:4px}
 
 .alts-title{font-family:var(--font-title);font-size:16px;font-weight:700;margin-bottom:14px}
@@ -102,9 +102,9 @@ table.comp th:hover{background:var(--ink-mid-xbg)}
 table.comp td{padding:10px 12px;border-bottom:1px solid var(--border-xbd);color:var(--ink-soft-xfg);vertical-align:top}
 table.comp tr:hover td{background:var(--gold-pale-xbg)}
 table.comp .label-col{font-weight:600;color:var(--ink-xfg);width:180px;font-size:12px}
-.check{color:var(--success-xfg);font-weight:700} .cross{color:#E87272;font-weight:700}
+.check{color:var(--success-xfg);font-weight:700} .cross{color:#992A31;font-weight:700}
 .tag-free2{font-family:var(--font-mono);font-size:9px;background:rgba(92,203,146,0.13);color:var(--success-xfg);padding:2px 6px;border-radius:3px}
-.tag-prem2{font-family:var(--font-mono);font-size:9px;background:rgba(226,169,59,0.13);color:var(--gold-xfg);padding:2px 6px;border-radius:3px}
+.tag-prem2{font-family:var(--font-mono);font-size:9px;background:rgba(36,85,244,0.12);color:var(--gold-xfg);padding:2px 6px;border-radius:3px}
 
 /* CHECKLIST */
 .checklist-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
@@ -114,7 +114,7 @@ table.comp .label-col{font-weight:600;color:var(--ink-xfg);width:180px;font-size
 
 .step-card{background:var(--white-xbg);border:1px solid var(--border-xbd);border-radius:12px;padding:20px 24px;margin-bottom:12px;transition:all 0.2s;cursor:pointer}
 .step-card:hover{border-color:var(--gold-xbd)}
-.step-card.done{background:rgba(92,203,146,0.05);border-color:rgba(92,203,146,0.26)}
+.step-card.done{background:rgba(92,203,146,0.05);border-color:rgba(92,203,146,0.35)}
 .step-card.doing{border-color:var(--gold-xbd);background:var(--gold-pale-xbg)}
 .step-header{display:flex;align-items:flex-start;gap:14px}
 .step-checkbox{
@@ -122,7 +122,7 @@ table.comp .label-col{font-weight:600;color:var(--ink-xfg);width:180px;font-size
   flex-shrink:0;display:flex;align-items:center;justify-content:center;
   transition:all 0.2s;cursor:pointer;margin-top:2px;
 }
-.step-card.done .step-checkbox{background:var(--success-xbg);border-color:var(--success-xbd);color:#FFFFFF}
+.step-card.done .step-checkbox{background:#0E8F63;border-color:var(--success-xbd);color:#FFFFFF}
 .step-card.doing .step-checkbox{border-color:var(--gold-xbd);background:var(--gold-pale-xbg)}
 .step-num{font-family:var(--font-mono);font-size:10px;color:var(--smoke-xfg);margin-bottom:3px}
 .step-title{font-family:var(--font-title);font-size:15px;font-weight:700}
@@ -141,12 +141,8 @@ table.comp .label-col{font-weight:600;color:var(--ink-xfg);width:180px;font-size
 .status-btn{margin-top:12px;display:flex;gap:6px}
 .sbtn{font-size:11px;font-family:var(--font-mono);padding:4px 10px;border-radius:5px;border:1px solid var(--border-xbd);cursor:pointer;transition:all 0.2s;background:none}
 .sbtn:hover{border-color:var(--gold-xbd)}
-.sbtn.active{background:var(--gold-xbg);border-color:var(--gold-xbd);color:var(--ink-xfg);font-weight:600}
+.sbtn.active{background:#2455F4;border-color:var(--gold-xbd);color:#FFFFFF;font-weight:600}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
 <style id="si-mobile">@media(max-width:760px){.tabs{overflow-x:auto;max-width:100%}.tabs .tab{flex:none}}</style>
 </head>
@@ -156,7 +152,7 @@ table.comp .label-col{font-weight:600;color:var(--ink-xfg);width:180px;font-size
   <div class="header-left">
     <a href="outils.html" class="back-btn">← Retour</a>
     <div class="logo">Smart-<span>Invest</span>·agency</div>
-    <div class="module-badge">Module 05 · Forme Juridique</div>
+    <div class="module-badge">Forme juridique</div>
   </div>
 </header>
 
@@ -168,7 +164,7 @@ table.comp .label-col{font-weight:600;color:var(--ink-xfg);width:180px;font-size
   </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('quiz',this)">Questionnaire IA</button>
+    <button class="tab active" onclick="switchTab('quiz',this)">Questionnaire</button>
     <button class="tab" onclick="switchTab('comp',this)">Comparateur</button>
     <button class="tab" onclick="switchTab('checklist',this)">Checklist Création</button>
   </div>
@@ -218,7 +214,7 @@ table.comp .label-col{font-weight:600;color:var(--ink-xfg);width:180px;font-size
         <div>
           <div class="progress-ring-label">Complété : <strong id="done-count">0</strong>/10</div>
           <div style="height:4px;width:160px;background:var(--bg2-xbg);border-radius:2px;margin-top:4px;overflow:hidden">
-            <div id="check-progress" style="height:100%;background:var(--success-xbg);border-radius:2px;width:0%;transition:width 0.4s"></div>
+            <div id="check-progress" style="height:100%;background:#0E8F63;border-radius:2px;width:0%;transition:width 0.4s;color:#FFFFFF"></div>
           </div>
         </div>
         <button onclick="resetChecklist()" style="font-size:11px;color:var(--smoke-xfg);background:none;border:none;cursor:pointer;font-family:var(--font-mono)">↺ Réinitialiser</button>
@@ -398,7 +394,7 @@ function showResult() {
           <div class="result-score">
             Score d'adéquation <div class="score-bar"><div class="score-fill" style="width:${Math.min(100,bestScore)}%"></div></div> ${bestScore}pts
           </div>
-          <div style="margin-top:12px;font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.3)">Source légale : ${f.loi}</div>
+          <div style="margin-top:12px;font-family:var(--font-mono);font-size:10px;color:rgba(11,16,32,0.68)">Source légale : ${f.loi}</div>
         </div>
       </div>
 
@@ -429,7 +425,7 @@ function showResult() {
 
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="restart-btn" onclick="restartQuiz()">↺ Recommencer le questionnaire</button>
-        <button class="restart-btn" onclick="switchTab('checklist',document.querySelectorAll('.tab')[2])" style="background:var(--gold-xbg);border-color:var(--gold-xbd);color:var(--ink-xfg)">📋 Voir checklist de création →</button>
+        <button class="restart-btn" onclick="switchTab('checklist',document.querySelectorAll('.tab')[2])" style="background:#2455F4;border-color:var(--gold-xbd);color:#FFFFFF">📋 Voir checklist de création →</button>
       </div>
     </div>`;
 }

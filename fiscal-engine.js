@@ -381,45 +381,45 @@
   const VEILLE_DATA = [
     {
       id: 'v1', statut: 'nouveau',
-      titre: 'LF 2026 · Finalisation IS/TVA/IR — taux définitifs',
-      texte: 'IS : taux 20% (≤100M MAD) et 35% (≥100M MAD) désormais permanents. TVA : architecture 20%/10% finalisée — taux 7% et 14% abrogés. RAS loyers professionnels : 5% (Art. 73-II-A), par entités ≥200M MAD CA, État et organismes publics.',  // [C5] corrigé
-      source: 'NC n°737 · LF n°50-25', date: 'Fév. 2026',
+      titre: 'IS, TVA et IR : taux en vigueur',
+      texte: 'IS : taux 20% (≤100M MAD) et 35% (≥100M MAD). TVA : architecture 20%/10% finalisée — taux 7% et 14% abrogés. RAS loyers professionnels : 5% (Art. 73-II-A), par entités ≥200M MAD CA, État et organismes publics.',  // [C5] corrigé
+      source: 'NC n°737', date: 'En vigueur',
     },
     {
       id: 'v2', statut: 'nouveau',
       titre: 'CSS reconduite jusqu\'en 2028 · Seuil entrée 1M MAD',
-      texte: 'La contribution sociale de solidarité (Art. 267-273) est prolongée jusqu\'en 2028 (LF 2026). Rappel : seuil d\'assujettissement = 1M MAD de bénéfice net. Taux maximal 5% à partir de 40M MAD. Non déductible de l\'IS.',
-      source: 'Art. 267-273 CGI · NC n°737', date: 'En vigueur 2026',
+      texte: 'La contribution sociale de solidarité (Art. 267-273) est prolongée jusqu\'en 2028. Rappel : seuil d\'assujettissement = 1M MAD de bénéfice net. Taux maximal 5% à partir de 40M MAD. Non déductible de l\'IS.',
+      source: 'Art. 267-273 CGI · NC n°737', date: 'En vigueur',
     },
     {
       id: 'v3', statut: 'actif',
-      titre: 'RAS dividendes 2026 : 10% — taux cible atteint',
-      texte: 'La retenue à la source sur dividendes atteint son taux cible de 10% en 2026, après 4 paliers progressifs : 13,75% (2023) → 12,50% (2024) → 11,25% (2025) → 10% (2026). Taux définitif à compter de 2026.',  // [C4]
-      source: 'Art. 158 CGI · LF n°50-25', date: 'En vigueur 2026',
+      titre: 'Retenue à la source de 10% sur les dividendes',
+      texte: 'La société qui distribue des dividendes retient 10% et les verse à la DGI.',  // [C4]
+      source: 'Art. 158 CGI', date: 'En vigueur',
     },
     {
       id: 'v4', statut: 'actif',
       titre: 'Auto-liquidation TVA hors champ — Art. 125 quinquies',
-      texte: 'Régime d\'auto-liquidation TVA pour achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction. En vigueur depuis juillet 2024. Précisions LF 2026 sur le périmètre (Art. 125 quinquies CGI).',
-      source: 'Art. 125 quinquies CGI · LF 2024–2026', date: 'Juil. 2024',  // [C6]
+      texte: 'Régime d\'auto-liquidation TVA pour achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction.',
+      source: 'Art. 125 quinquies CGI', date: 'En vigueur',  // [C6]
     },
     {
       id: 'v5', statut: 'info',
       titre: 'Loi 69-21 · Délais de paiement B2B',
       texte: 'Obligation de déclarer les factures impayées au-delà des délais légaux. Applicable aux entreprises CA ≥ 2M MAD. Plateforme SIMPL-Délais (tax.gov.ma).',
-      source: 'Loi 69-21', date: '2025–2026',
+      source: 'Loi 69-21', date: 'En vigueur',
     },
     {
       id: 'v6', statut: 'nouveau',
-      titre: 'Exonération retraites CIMR secteur privé (LF 2026)',
-      texte: 'Les pensions versées par la CIMR aux retraités du secteur privé dans le cadre de contrats d\'assurance retraite complémentaire de groupe sont désormais exonérées de l\'IR (Art. 57-27° CGI modifié LF 2026).',
-      source: 'Art. 57-27° CGI · NC n°737', date: 'En vigueur 2026',
+      titre: 'Exonération retraites CIMR secteur privé',
+      texte: 'Les pensions versées par la CIMR aux retraités du secteur privé dans le cadre de contrats d\'assurance retraite complémentaire de groupe sont désormais exonérées de l\'IR (Art. 57-27° CGI).',
+      source: 'Art. 57-27° CGI · NC n°737', date: 'En vigueur',
     },
     {
       id: 'v7', statut: 'info',
       titre: 'Dématérialisation totale — SIMPL obligatoire (adresse email libre)',
-      texte: 'LF 2026 supprime l\'obligation d\'une adresse électronique chez un prestataire certifié. Tous les contribuables fournissent leur email de choix à la DGI via SIMPL (formulaire ADC450). Toutes les notifications DGI sont désormais électroniques.',
-      source: 'Art. 145, 155 CGI · NC n°737', date: 'En vigueur 2026',
+      texte: 'L\'adresse électronique chez un prestataire certifié n\'est plus obligatoire. Tous les contribuables fournissent leur email de choix à la DGI via SIMPL (formulaire ADC450). Toutes les notifications DGI sont désormais électroniques.',
+      source: 'Art. 145, 155 CGI · NC n°737', date: 'En vigueur',
     },
   ];
 

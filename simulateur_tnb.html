@@ -7,27 +7,27 @@
 <meta name="description" content="Simulateur TNB / Taxe Foncière. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <style>
 :root{
-  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
-  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;--ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;--smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
-  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#2455F4;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#0E8F63;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
-  --border:rgba(255,255,255,0.08);--border-xbg:rgba(255,255,255,0.08);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.08);--danger:#E57676;--danger-xbg:#891A1A;--danger-xfg:#E57676;--danger-xbd:#DB3E3E;
-  --font-title:'Bricolage Grotesque',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
+  --gold:#2455F4;--gold-xbg:#D5F7F2;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.60);--gold-light:#2455F4;--gold-light-xbg:#D5F7F2;--gold-light-xfg:#1E3FBF;--gold-light-xbd:rgba(36,85,244,0.60);--gold-pale:#F1F3F8;--gold-pale-xbg:#F1F3F8;--gold-pale-xfg:#1E3FBF;--gold-pale-xbd:#D9DEE8;
+  --ink:#0B1020;--ink-xbg:#F1F3F8;--ink-xfg:#0B1020;--ink-xbd:#D9DEE8;--ink-mid:#0B1020;--ink-mid-xbg:#FFFFFF;--ink-mid-xfg:#0B1020;--ink-mid-xbd:#D9DEE8;--ink-soft:#0B1020;--ink-soft-xbg:#F1F3F8;--ink-soft-xfg:#0B1020;--ink-soft-xbd:#D9DEE8;--smoke:#566075;--smoke-xbg:#F1F3F8;--smoke-xfg:#566075;--smoke-xbd:#D9DEE8;
+  --bg:#FFFFFF;--bg-xbg:#FFFFFF;--bg-xfg:#0B1020;--bg-xbd:#D9DEE8;--bg2:#FFFFFF;--bg2-xbg:#FFFFFF;--bg2-xfg:#0B1020;--bg2-xbd:#D9DEE8;--white:#FFFFFF;--white-xbg:#FFFFFF;--white-xfg:#0B1020;--white-xbd:#D9DEE8;--accent:#00665F;--accent-xbg:#2455F4;--accent-xfg:#00665F;--accent-xbd:#4FB3A9;--success:#016941;--success-xbg:#0E8F63;--success-xfg:#016941;--success-xbd:#5CCB92;
+  --border:rgba(11,16,32,0.68);--border-xbg:rgba(11,16,32,0.06);--border-xfg:rgba(11,16,32,0.8);--border-xbd:rgba(11,16,32,0.12);--danger:#962E34;--danger-xbg:#FFE9E6;--danger-xfg:#962E34;--danger-xbd:#DB3E3E;
+  --font-title:Geist,Inter,system-ui,sans-serif;--font-body:Geist,Inter,system-ui,sans-serif;--font-mono:Geist Mono,ui-monospace,monospace;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);min-height:100vh;-webkit-font-smoothing:antialiased}
 
 .header{
-  position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:50;height:56px;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);
   display:flex;align-items:center;justify-content:space-between;padding:0 32px;
-  border-bottom:1px solid rgba(226,169,59,0.26);
+  border-bottom:1px solid rgba(36,85,244,0.30);
 }
 .header-left{display:flex;align-items:center;gap:16px}
-.back-btn{font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color .2s}
+.back-btn{font-size:12px;color:rgba(11,16,32,0.68);text-decoration:none;transition:color .2s}
 .back-btn:hover{color:var(--gold-light-xfg)}
-.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white-xfg)}
+.logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--#0B1020-xfg)}
 .logo span{color:var(--gold-light-xfg)}
-.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light-xfg);background:rgba(226,169,59,0.16);border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
+.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light-xfg);background:rgba(36,85,244,0.12);border:1px solid rgba(36,85,244,0.33);padding:4px 10px;border-radius:100px}
 
 .page{max-width:1100px;margin:0 auto;padding:36px 32px 80px}
 
@@ -39,8 +39,8 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 
 /* ALERT BANNER */
 .alert-banner{
-  background:linear-gradient(135deg,rgba(226,121,121,0.1),rgba(226,169,59,0.08));
-  border:1px solid rgba(226,121,121,0.26);border-left:4px solid #DD3C3C;
+  background:linear-gradient(135deg,rgba(226,121,121,0.1),rgba(36,85,244,0.08));
+  border:1px solid rgba(226,121,121,0.35);border-left:4px solid #DD3C3C;
   border-radius:12px;padding:16px 20px;margin-bottom:32px;display:flex;gap:14px;align-items:flex-start;
 }
 .alert-icon{font-size:22px;flex-shrink:0}
@@ -50,7 +50,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 /* TABS */
 .tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--bg2-xbg);border-radius:12px;padding:4px;width:fit-content}
 .tab{padding:9px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--smoke-xfg);transition:all .2s;font-family:var(--font-body)}
-.tab.active{background:var(--white-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.tab.active{background:var(--white-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(16,24,40,0.08)}
 
 .sim-panel{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
 @media(max-width:900px){.sim-panel{grid-template-columns:1fr}}
@@ -87,16 +87,16 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
 .zone-opt .zone-desc{font-size:11px;color:var(--smoke-xfg);margin-top:3px}
 
 /* RESULTS */
-.result-card{background:var(--ink-xbg);border-radius:16px;padding:28px;color:var(--white-xfg)}
+.result-card{background:var(--ink-xbg);border-radius:16px;padding:28px;color:var(--#0B1020-xfg)}
 .result-title{font-family:var(--font-title);font-size:16px;font-weight:700;color:var(--gold-light-xfg);margin-bottom:20px}
-.result-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13.5px}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(11,16,32,0.12);font-size:13.5px}
 .result-row:last-of-type{border-bottom:none}
-.result-label{color:rgba(255,255,255,0.55)}
-.result-val{font-family:var(--font-mono);font-weight:500;color:var(--white-xfg)}
-.result-row.total{background:rgba(226,169,59,0.13);border-radius:8px;padding:12px 14px;margin-top:8px}
+.result-label{color:rgba(11,16,32,0.8)}
+.result-val{font-family:var(--font-mono);font-weight:500;color:var(--#0B1020-xfg)}
+.result-row.total{background:rgba(36,85,244,0.12);border-radius:8px;padding:12px 14px;margin-top:8px}
 .result-row.total .result-label{color:var(--gold-light-xfg);font-weight:700}
 .result-row.total .result-val{color:var(--gold-light-xfg);font-size:18px}
-.result-row.danger .result-val{color:#FF6B6B}
+.result-row.danger .result-val{color:#A60922}
 
 /* TNB TABLE */
 .tnb-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:20px}
@@ -104,7 +104,7 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
 .tnb-table td{padding:10px 10px;border-bottom:1px solid var(--border-xbd);vertical-align:middle}
 .tnb-table tr:last-child td{border-bottom:none}
 .tnb-table .zone-tag{display:inline-flex;padding:3px 10px;border-radius:100px;font-family:var(--font-mono);font-size:10px}
-.tnb-table tr.highlight-row{background:rgba(226,169,59,0.07)}
+.tnb-table tr.highlight-row{background:rgba(36,85,244,0.07)}
 
 /* PANEL VISIBILITY */
 .calc-panel{display:none}
@@ -112,14 +112,14 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
 
 /* BTN */
 .btn-calc{
-  width:100%;padding:13px;border-radius:10px;background:var(--gold-xbg);border:none;
-  font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--ink-xfg);
+  width:100%;padding:13px;border-radius:10px;background:#2455F4;border:none;
+  font-family:var(--font-body);font-size:15px;font-weight:600;color:#FFFFFF;
   cursor:pointer;margin-top:8px;transition:all .2s;
 }
-.btn-calc:hover{background:var(--gold-light-xbg);transform:translateY(-1px)}
+.btn-calc:hover{background:#2455F4;transform:translateY(-1px);color:#FFFFFF}
 
 .source-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.source-badge{font-family:var(--font-mono);font-size:10px;background:rgba(226,169,59,0.13);border:1px solid rgba(226,169,59,0.26);color:var(--gold-xfg);padding:3px 9px;border-radius:4px}
+.source-badge{font-family:var(--font-mono);font-size:10px;background:rgba(36,85,244,0.12);border:1px solid rgba(36,85,244,0.30);color:var(--gold-xfg);padding:3px 9px;border-radius:4px}
 
 /* SIMULATOR TAB PANEL */
 .tab-content{display:none}
@@ -127,12 +127,6 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
 </style>
 <script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
-
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
@@ -143,7 +137,7 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
     <div class="logo">Smart-<span>Invest</span>·agency</div>
     <span class="module-badge">TNB</span>
   </div>
-  <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.25)">Loi TNB révisée · DGI Maroc</span>
+  <span style="font-family:var(--font-mono);font-size:10px;color:rgba(11,16,32,0.68)">Loi TNB révisée · DGI Maroc</span>
 </header>
 
 <div class="page">
@@ -337,14 +331,14 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
         </thead>
         <tbody>
           <tr class="highlight-row">
-            <td><span class="tnb-table zone-tag" style="background:rgba(235,112,112,0.13);color:#EB7070">Zone A</span></td>
+            <td><span class="tnb-table zone-tag" style="background:rgba(235,112,112,0.13);color:#9B262F">Zone A</span></td>
             <td>Voirie + Eau potable + Électricité + Assainissement</td>
-            <td style="font-family:var(--font-mono);font-weight:700;color:#EB7070">15 ‰</td>
+            <td style="font-family:var(--font-mono);font-weight:700;color:#9B262F">15 ‰</td>
             <td>Casablanca centre, Agdal Rabat, Tanger ville</td>
-            <td style="font-family:var(--font-mono);font-size:11px;color:#EB7070">↑ +5‰ (était 10‰)</td>
+            <td style="font-family:var(--font-mono);font-size:11px;color:#9B262F">↑ +5‰ (était 10‰)</td>
           </tr>
           <tr>
-            <td><span class="tnb-table zone-tag" style="background:rgba(226,169,59,0.16);color:var(--gold-xfg)">Zone B</span></td>
+            <td><span class="tnb-table zone-tag" style="background:rgba(36,85,244,0.12);color:var(--gold-xfg)">Zone B</span></td>
             <td>3 réseaux sur 4 (voirie + 2 autres)</td>
             <td style="font-family:var(--font-mono);font-weight:700;color:var(--gold-xfg)">10 ‰</td>
             <td>Périphéries urbaines équipées, nouvelles zones résidentielles</td>
@@ -358,7 +352,7 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
             <td style="font-family:var(--font-mono);font-size:11px;color:var(--smoke-xfg)">= Inchangé</td>
           </tr>
           <tr>
-            <td><span class="tnb-table zone-tag" style="background:rgba(255,255,255,0.05);color:var(--smoke-xfg)">Zone D</span></td>
+            <td><span class="tnb-table zone-tag" style="background:rgba(11,16,32,0.05);color:var(--smoke-xfg)">Zone D</span></td>
             <td>Aucun ou équipement minimal</td>
             <td style="font-family:var(--font-mono);font-weight:700;color:var(--smoke-xfg)">3 ‰</td>
             <td>Zones rurales urbanisées, périphérie lointaine</td>
@@ -379,7 +373,7 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
             <td style="font-family:var(--font-mono);font-size:11px;color:var(--smoke-xfg)">= Inchangé</td>
           </tr>
           <tr>
-            <td><span class="tnb-table zone-tag" style="background:rgba(226,169,59,0.16);color:var(--gold-xfg)">PC en cours</span></td>
+            <td><span class="tnb-table zone-tag" style="background:rgba(36,85,244,0.12);color:var(--gold-xfg)">PC en cours</span></td>
             <td>Permis de construire accordé (36 mois max)</td>
             <td style="font-family:var(--font-mono);font-weight:700;color:var(--gold-xfg)">50% réduction</td>
             <td>Terrain avec PC accordé mais chantier non démarré</td>
@@ -402,9 +396,9 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
           <div style="font-family:var(--font-title);font-size:20px;font-weight:700">30 septembre</div>
           <div style="font-size:12px;color:var(--smoke-xfg);margin-top:4px">Date limite de paiement sans pénalité</div>
         </div>
-        <div style="background:rgba(235,112,112,0.08);border-radius:10px;padding:16px;text-align:center;border:1px solid rgba(235,112,112,0.2)">
-          <div style="font-family:var(--font-mono);font-size:11px;color:#EB7070;margin-bottom:6px">PÉNALITÉS</div>
-          <div style="font-family:var(--font-title);font-size:20px;font-weight:700;color:#EB7070">+ 5% / mois</div>
+        <div style="background:rgba(235,112,112,0.08);border-radius:10px;padding:16px;text-align:center;border:1px solid rgba(235,112,112,0.35)">
+          <div style="font-family:var(--font-mono);font-size:11px;color:#9B262F;margin-bottom:6px">PÉNALITÉS</div>
+          <div style="font-family:var(--font-title);font-size:20px;font-weight:700;color:#9B262F">+ 5% / mois</div>
           <div style="font-size:12px;color:var(--smoke-xfg);margin-top:4px">Majoration par mois de retard après le 30/09</div>
         </div>
         <div style="background:var(--bg2-xbg);border-radius:10px;padding:16px;text-align:center">
@@ -427,7 +421,7 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
           Les terrains situés dans les <strong>Zones d'Accélération Industrielle (ZAI)</strong> sont totalement exonérés de TNB. Pour un terrain de 5 000 m² en zone A (valeur 5M MAD) :
         </div>
         <div style="background:var(--bg2-xbg);border-radius:10px;padding:14px;margin:14px 0;font-family:var(--font-mono);font-size:12px;line-height:2">
-          TNB Zone A : 5 000 000 × 15‰ = <strong style="color:#EB7070">75 000 MAD/an</strong><br>
+          TNB Zone A : 5 000 000 × 15‰ = <strong style="color:#9B262F">75 000 MAD/an</strong><br>
           TNB en ZAI : <strong style="color:var(--success-xfg)">0 MAD/an</strong><br>
           Économie sur 5 ans : <strong style="color:var(--success-xfg)">375 000 MAD</strong>
         </div>
@@ -454,10 +448,10 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
         <div style="font-size:13px;line-height:1.7;color:var(--ink-soft-xfg)">
           La TNB alourdissant le coût de détention, comparez avec la TPI (Taxe sur les Plus-values Immobilières) en cas de cession. La TPI au Maroc est de <strong>20% sur la plus-value</strong> (minimum 3% du prix de cession).
         </div>
-        <div style="background:rgba(79,179,169,0.08);border-radius:10px;padding:14px;margin:14px 0;font-size:13px;line-height:1.7;border:1px solid rgba(79,179,169,0.2)">
+        <div style="background:rgba(79,179,169,0.08);border-radius:10px;padding:14px;margin:14px 0;font-size:13px;line-height:1.7;border:1px solid rgba(79,179,169,0.35)">
           <strong>Point de rupture :</strong> Si le coût TNB cumulé dépasse la TPI attendue sur la plus-value, la cession est plus avantageuse que la détention prolongée. Utilisez notre Simulateur Fiscal (onglet IR) pour calculer la TPI.
         </div>
-        <a href="simulateur_fiscal.html" style="display:inline-block;padding:9px 18px;border-radius:8px;background:var(--gold-pale-xbg);border:1px solid rgba(226,169,59,0.39);font-size:13px;font-weight:600;color:var(--gold-xfg);text-decoration:none">→ Calculer ma TPI</a>
+        <a href="simulateur_fiscal.html" style="display:inline-block;padding:9px 18px;border-radius:8px;background:var(--gold-pale-xbg);border:1px solid rgba(36,85,244,0.39);font-size:13px;font-weight:600;color:var(--gold-xfg);text-decoration:none">→ Calculer ma TPI</a>
       </div>
 
       <div class="card">
@@ -466,7 +460,7 @@ select:focus,input[type=number]:focus{border-color:var(--gold-xbd)}
         <div style="font-size:13px;line-height:1.7;color:var(--ink-soft-xfg)">
           Un terrain classé <strong>usage agricole</strong> est exonéré de TNB. Cette classification nécessite une déclaration auprès du Ministère de l'Agriculture et doit correspondre à une utilisation réelle.
         </div>
-        <div style="background:rgba(235,112,112,0.07);border-radius:10px;padding:14px;margin:14px 0;font-size:12px;color:var(--smoke-xfg);line-height:1.6;border:1px solid rgba(235,112,112,0.16)">
+        <div style="background:rgba(235,112,112,0.07);border-radius:10px;padding:14px;margin:14px 0;font-size:12px;color:var(--smoke-xfg);line-height:1.6;border:1px solid rgba(235,112,112,0.35)">
           ⚠️ <strong>Attention :</strong> Un terrain classé agricole qui n'est pas effectivement exploité agricole peut faire l'objet d'un redressement fiscal. La DGI contrôle l'usage réel sur 3 ans.
         </div>
       </div>
@@ -534,7 +528,7 @@ function updateCalc() {
   document.getElementById('rTotal').textContent = fmt(tnbTotal);
   document.getElementById('rDureeLabel').textContent = duree + ' an' + (duree>1?'s':'');
   document.getElementById('rStatut').textContent = statut;
-  document.getElementById('rStatut').style.color = reduction===0 ? '#7AE1A6' : reduction<1 ? 'var(--gold-light)' : '#FF6B6B';
+  document.getElementById('rStatut').style.color = reduction===0 ? '#006A3E' : reduction<1 ? 'var(--gold-light)' : '#A60922';
 
   document.getElementById('exemptions').innerHTML = note || 'Aucune exonération applicable dans la situation sélectionnée.';
 

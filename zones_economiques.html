@@ -7,62 +7,62 @@
 <meta name="description" content="Zones Économiques : Benchmark Afrique &amp; Monde. Outil gratuit de Smart-Invest·agency pour préparer un investissement au Maroc.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script>if(window.Chart&&Chart.defaults){Chart.defaults.color="#9DB0A8";Chart.defaults.borderColor="rgba(255,255,255,.08)";}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script>if(window.Chart&&Chart.defaults){Chart.defaults.color="#566075";Chart.defaults.borderColor="rgba(11,16,32,0.12)";}</script>
 <style>
 :root{
-  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-h:#DBB861;--gold-h-xbg:#775E22;--gold-h-xfg:#DBB861;--gold-h-xbd:#D5AB44;--gold-pale:#0F1916;--gold-pale-xbg:#0F1916;--gold-pale-xfg:#FBF5E6;--gold-pale-xbd:#2A3B36;--gold-bd:rgba(226,169,59,0.33);--gold-bd-xbg:rgba(226,169,59,0.33);--gold-bd-xfg:rgba(226,169,59,0.33);--gold-bd-xbd:rgba(226,169,59,0.33);--gold-dim:rgba(226,169,59,0.13);--gold-dim-xbg:rgba(226,169,59,0.13);--gold-dim-xfg:rgba(226,169,59,0.13);--gold-dim-xbd:rgba(226,169,59,0.13);
-  --ink:#EAF0EC;--ink-xbg:#0D1915;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--mid:#B7C6BF;--mid-xbg:#24332F;--mid-xfg:#B7C6BF;--mid-xbd:#2A3B36;--muted:#9DB0A8;--muted-xbg:#24332F;--muted-xfg:#9DB0A8;--muted-xbd:#2A3B36;
-  --bg:#0D1613;--bg-xbg:#0D1613;--bg-xfg:#F9F8F4;--bg-xbd:#2A3B36;--bg2:#0F1A17;--bg2-xbg:#0F1A17;--bg2-xfg:#F2F0EA;--bg2-xbd:#2A3B36;--surface:#16231F;--surface-xbg:#16231F;--surface-xfg:#FFFFFF;--surface-xbd:#2A3B36;
-  --border:#13201C;--border-xbg:#13201C;--border-xfg:#E4E2DA;--border-xbd:#2A3B36;--border-mid:#D0CEC4;--border-mid-xbg:#555244;--border-mid-xfg:#D0CEC4;--border-mid-xbd:#BAAB5E;
-  --green:#7CDFAB;--green-xbg:#1E7A4A;--green-xfg:#7CDFAB;--green-xbd:#47D289;--green-bg:#0F1816;--green-bg-xbg:#0F1816;--green-bg-xfg:#EBF7EE;--green-bg-xbd:#2A3B36;--green-bd:#B0DDB8;--green-bd-xbg:#2E6B39;--green-bd-xfg:#B0DDB8;--green-bd-xbd:#5EBA6F;
-  --red:#E18079;--red-xbg:#86241E;--red-xfg:#E18079;--red-xbd:#D54D43;--red-bg:#0D1614;--red-bg-xbg:#0D1614;--red-bg-xfg:#FEF0EE;--red-bg-xbd:#2A3B36;--red-bd:#F0B0A8;--red-bd-xbg:#3A1B18;--red-bd-xfg:#F0B0A8;--red-bd-xbd:#DD4E3C;
-  --amber:#E7AE55;--amber-xbg:#8A5A10;--amber-xfg:#E7AE55;--amber-xbd:#DD9D3C;--amber-bg:#3A2E18;--amber-bg-xbg:#3A2E18;--amber-bg-xfg:#FEF5E4;--amber-bg-xbd:#DDA53C;--amber-bd:#F0D080;--amber-bd-xbg:#775F22;--amber-bd-xfg:#F0D080;--amber-bd-xbd:#DDAF3C;
-  --blue:#7390E7;--blue-xbg:#18358B;--blue-xfg:#7390E7;--blue-xbd:#3C64DD;--blue-bg:#0D1614;--blue-bg-xbg:#0D1614;--blue-bg-xfg:#EEF4FE;--blue-bg-xbd:#2A3B36;--blue-bd:#18233A;--blue-bd-xbg:#18233A;--blue-bd-xfg:#B0C8F8;--blue-bd-xbd:#3C71DD;
-  --purple:#A57EDD;--purple-xbg:#492281;--purple-xfg:#A57EDD;--purple-xbd:#8049CF;--purple-bg:#0D1614;--purple-bg-xbg:#0D1614;--purple-bg-xfg:#F3EEFE;--purple-bg-xbd:#2A3B36;--purple-bd:#C8A8F8;--purple-bd-xbg:#25183A;--purple-bd-xfg:#C8A8F8;--purple-bd-xbd:#7C3CDD;
-  --sh:0 1px 4px rgba(255,255,255,0.08);--sh-md:0 4px 20px rgba(255,255,255,0.13);
+  --gold:#2455F4;--gold-xbg:#D5F7F2;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.60);--gold-h:#2455F4;--gold-h-xbg:#E3EAFF;--gold-h-xfg:#1E3FBF;--gold-h-xbd:rgba(36,85,244,0.60);--gold-pale:#FFFFFF;--gold-pale-xbg:#FFFFFF;--gold-pale-xfg:#0B1020;--gold-pale-xbd:#D9DEE8;--gold-bd:#2455F4;--gold-bd-xbg:rgba(36,85,244,0.12);--gold-bd-xfg:#1E3FBF;--gold-bd-xbd:rgba(36,85,244,0.33);--gold-dim:#2455F4;--gold-dim-xbg:rgba(36,85,244,0.12);--gold-dim-xfg:#1E3FBF;--gold-dim-xbd:rgba(36,85,244,0.30);
+  --ink:#0B1020;--ink-xbg:#FFFFFF;--ink-xfg:#0B1020;--ink-xbd:#D9DEE8;--mid:#2B3448;--mid-xbg:#F1F3F8;--mid-xfg:#2B3448;--mid-xbd:#D9DEE8;--muted:#566075;--muted-xbg:#F1F3F8;--muted-xfg:#566075;--muted-xbd:#D9DEE8;
+  --bg:#FFFFFF;--bg-xbg:#FFFFFF;--bg-xfg:#0B1020;--bg-xbd:#D9DEE8;--bg2:#FFFFFF;--bg2-xbg:#FFFFFF;--bg2-xfg:#0B1020;--bg2-xbd:#D9DEE8;--surface:#FFFFFF;--surface-xbg:#FFFFFF;--surface-xfg:#0B1020;--surface-xbd:#D9DEE8;
+  --border:#FFFFFF;--border-xbg:#FFFFFF;--border-xfg:#0B1020;--border-xbd:#D9DEE8;--border-mid:#2B3448;--border-mid-xbg:#F1F3F8;--border-mid-xfg:#2B3448;--border-mid-xbd:rgba(36,85,244,0.60);
+  --green:#046942;--green-xbg:#1E7A4A;--green-xfg:#046942;--green-xbd:#47D289;--green-bg:#FFFFFF;--green-bg-xbg:#FFFFFF;--green-bg-xfg:#0B1020;--green-bg-xbd:#D9DEE8;--green-bd:#2B3448;--green-bd-xbg:#E0F5E1;--green-bd-xfg:#2B3448;--green-bd-xbd:#5EBA6F;
+  --red:#8F3734;--red-xbg:#FFE9E5;--red-xfg:#8F3734;--red-xbd:#D54D43;--red-bg:#FFFFFF;--red-bg-xbg:#FFFFFF;--red-bg-xfg:#0B1020;--red-bg-xbd:#D9DEE8;--red-bd:#2B3448;--red-bd-xbg:#FFE9E6;--red-bd-xfg:#2B3448;--red-bd-xbd:#DD4E3C;
+  --amber:#2455F4;--amber-xbg:#2455F4;--amber-xfg:#1E3FBF;--amber-xbd:rgba(36,85,244,0.60);--amber-bg:#F1F3F8;--amber-bg-xbg:#F1F3F8;--amber-bg-xfg:#0B1020;--amber-bg-xbd:rgba(36,85,244,0.60);--amber-bd:#2455F4;--amber-bd-xbg:#E3EAFF;--amber-bd-xfg:#1E3FBF;--amber-bd-xbd:rgba(36,85,244,0.60);
+  --blue:#3A51A2;--blue-xbg:#E7EFFE;--blue-xfg:#3A51A2;--blue-xbd:#3C64DD;--blue-bg:#FFFFFF;--blue-bg-xbg:#FFFFFF;--blue-bg-xfg:#0B1020;--blue-bg-xbd:#D9DEE8;--blue-bd:#E7EFFE;--blue-bd-xbg:#E7EFFE;--blue-bd-xfg:#2B3448;--blue-bd-xbd:#3C71DD;
+  --purple:#673F99;--purple-xbg:#F0EBFE;--purple-xfg:#673F99;--purple-xbd:#8049CF;--purple-bg:#FFFFFF;--purple-bg-xbg:#FFFFFF;--purple-bg-xfg:#0B1020;--purple-bg-xbd:#D9DEE8;--purple-bd:#65468D;--purple-bd-xbg:#F1EBFE;--purple-bd-xfg:#65468D;--purple-bd-xbd:#7C3CDD;
+  --sh:0 1px 4px rgba(11,16,32,0.68);--sh-md:0 4px 20px rgba(11,16,32,0.68);
   --r:8px;--r-lg:12px;--r-xl:16px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.hdr{background:rgba(22,35,31,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-xbd);padding:10px 2rem;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
+body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'Geist',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.hdr{background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-xbd);padding:10px 2rem;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
 #section-carte.active{top:112px!important}
 .hdr-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:16px;height:auto;min-height:56px;flex-wrap:wrap}
 .logo-area{display:flex;align-items:center;gap:12px;padding:2px 20px 2px 0;border-right:1px solid var(--border-xbd);margin-right:2px;flex-shrink:0}
 .logo-mark{width:30px;height:30px;background:var(--gold-xbg);border-radius:6px;display:flex;align-items:center;justify-content:center}
-.logo-mark svg{fill:#16231F}
-.logo-txt{font-family:'Bricolage Grotesque',serif;font-size:15px;color:var(--ink-xfg);line-height:1.1}
-.logo-txt span{display:block;font-size:9px;font-family:"JetBrains Mono",monospace;color:var(--muted-xfg);letter-spacing:.1em;text-transform:uppercase}
+.logo-mark svg{fill:#FFFFFF}
+.logo-txt{font-family:'Geist',sans-serif;font-size:15px;color:var(--ink-xfg);line-height:1.1}
+.logo-txt span{display:block;font-size:9px;font-family:"Geist Mono",monospace;color:var(--muted-xfg);letter-spacing:.1em;text-transform:uppercase}
 .hdr-nav{display:flex;flex-direction:column;flex:1;gap:8px;min-height:56px}
 .hdr-nav-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px}
 .hdr-nav-row2{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px;border-top:none;background:transparent;padding-top:0}
-.nav-btn{padding:0 15px;height:38px;border:none;cursor:pointer;border-bottom:none;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:9px}
-.nav-btn:hover{filter:brightness(.88);color:#FFFFFF!important;transform:translateY(-1px)}
-.nav-btn.active{filter:brightness(.8);color:#FFFFFF!important;border-bottom:none;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
-.nb-ref{background:#27557C;color:#cde2f5}
-.nb-carte{background:#1A6B4A;color:#c2edda}
-.nb-sim{background:#583073;color:#e5d5f8}
-.nb-incit{background:#8A5A10;color:#f8e8c8}
-.nb-check{background:#1A4A7A;color:#c8dcf5}
-.nb-bench{background:#6A2A20;color:#f5cec8}
-.nb-lex{background:#2A6A5A;color:#c5eae0}
-.nb-poles{background:#43356F;color:#ddd2f5}
-.nb-tanger{background:#2A4A6A;color:#ccddf5}
-.nb-proc{background:#5A4A10;color:#f2e8c5}
+.nav-btn{padding:0 15px;height:38px;border:none;cursor:pointer;border-bottom:none;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:'Geist',sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:9px}
+.nav-btn:hover{filter:brightness(.88);color:#0B1020!important;transform:translateY(-1px)}
+.nav-btn.active{filter:brightness(.8);color:#0B1020!important;border-bottom:none;box-shadow:0 2px 8px rgba(16,24,40,0.16)}
+.nb-ref{background:#E2F1FE;color:#0B1020}
+.nb-carte{background:#1A6B4A;color:#FFFFFF}
+.nb-sim{background:#F5E9FE;color:#0B1020}
+.nb-incit{background:#8A5A10;color:#FFFFFF}
+.nb-check{background:#E3F0FF;color:#0B1020}
+.nb-bench{background:#FFE9E5;color:#0B1020}
+.nb-lex{background:#D8F7ED;color:#0B1020}
+.nb-poles{background:#EEECFF;color:#0B1020}
+.nb-tanger{background:#E3F0FF;color:#0B1020}
+.nb-proc{background:#E3EAFF;color:#0B1020}
 .hdr-badges{display:flex;align-items:center;gap:6px;margin-left:auto;padding-left:14px;flex-shrink:0}
-.hb{font-family:"JetBrains Mono",monospace;font-size:9px;padding:3px 10px;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;border:1px solid}
+.hb{font-family:"Geist Mono",monospace;font-size:9px;padding:3px 10px;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;border:1px solid}
 .hb-gold{background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)}
 .hb-blue{background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)}
 .wrap{max-width:1300px;margin:0 auto;padding:0 2rem 5rem}
 .section{display:none}.section.active{display:block}
 .hero{padding:30px 0 22px;border-bottom:1px solid var(--border-xbd);margin-bottom:26px}
-.hero h1{font-family:'Bricolage Grotesque',serif;font-size:clamp(22px,3.5vw,40px);color:var(--ink-xfg);line-height:1.05}
+.hero h1{font-family:'Geist',sans-serif;font-size:clamp(22px,3.5vw,40px);color:var(--ink-xfg);line-height:1.05}
 .hero h1 em{font-style:italic;color:var(--gold-xfg)}
 .hero p{color:var(--mid-xfg);font-size:13px;margin-top:8px;max-width:640px;line-height:1.75}
 .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.htag{font-family:"JetBrains Mono",monospace;font-size:9.5px;padding:3px 10px;border-radius:100px;border:1px solid}
+.htag{font-family:"Geist Mono",monospace;font-size:9.5px;padding:3px 10px;border-radius:100px;border:1px solid}
 .card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh);margin-bottom:14px}
-.card-title{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-xbd);display:flex;align-items:center;gap:7px}
+.card-title{font-family:"Geist Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-xbd);display:flex;align-items:center;gap:7px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 @media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
@@ -70,20 +70,20 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .flow-step{display:flex;gap:14px;position:relative;padding-bottom:0}
 .flow-step:not(:last-child){padding-bottom:20px}
 .flow-step:not(:last-child)::before{content:"";position:absolute;left:17px;top:34px;bottom:0;width:1px;background:var(--border-mid-xbg)}
-.flow-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;flex-shrink:0;position:relative;z-index:1;border:2px solid}
+.flow-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Geist Mono",monospace;font-size:11px;font-weight:700;flex-shrink:0;position:relative;z-index:1;border:2px solid}
 .flow-body{flex:1;padding-top:4px}
 .flow-title{font-size:13px;font-weight:700;color:var(--ink-xfg);margin-bottom:3px}
 .flow-desc{font-size:12.5px;color:var(--mid-xfg);line-height:1.6}
-.flow-meta{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted-xfg);margin-top:4px}
+.flow-meta{font-family:"Geist Mono",monospace;font-size:10px;color:var(--muted-xfg);margin-top:4px}
 .flow-docs{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.flow-doc-tag{font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 8px;border-radius:100px;border:1px solid var(--border-xbd);background:var(--bg2-xbg);color:var(--mid-xfg)}
+.flow-doc-tag{font-family:"Geist Mono",monospace;font-size:9px;padding:2px 8px;border-radius:100px;border:1px solid var(--border-xbd);background:var(--bg2-xbg);color:var(--mid-xfg)}
 .info-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.info-table th{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-xfg);text-align:left;padding:7px 10px;border-bottom:1px solid var(--border-xbd);background:var(--bg2-xbg)}
+.info-table th{font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-xfg);text-align:left;padding:7px 10px;border-bottom:1px solid var(--border-xbd);background:var(--bg2-xbg)}
 .info-table td{padding:8px 10px;border-bottom:1px solid var(--bg2-xbd);vertical-align:middle;color:var(--mid-xfg)}
 .info-table td:first-child{font-weight:600;color:var(--ink-xfg)}
 .info-table tr:last-child td{border-bottom:none}
 .info-table tr:hover td{background:var(--gold-pale-xbg)}
-.td-badge{font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 8px;border-radius:100px;border:1px solid;display:inline-block}
+.td-badge{font-family:"Geist Mono",monospace;font-size:9px;padding:2px 8px;border-radius:100px;border:1px solid;display:inline-block}
 .alert{border-radius:var(--r);padding:10px 14px;font-size:12.5px;display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
 .alert svg{flex-shrink:0;margin-top:1px}
 .a-info{background:var(--blue-bg-xbg);border:1px solid var(--blue-bd-xbd);color:var(--blue-xfg)}
@@ -93,11 +93,11 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 @media(max-width:700px){.kpi-row{grid-template-columns:1fr 1fr}}
 .kpi{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:14px;text-align:center;box-shadow:var(--sh)}
-.kpi-val{font-family:'IBM Plex Sans',sans-serif;font-size:22px;font-weight:700;color:var(--gold-xfg);line-height:1}
-.kpi-lbl{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-xfg);margin-top:4px}
-.law-ref{font-family:"JetBrains Mono",monospace;font-size:10px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);border-radius:var(--r);padding:8px 12px;color:var(--mid-xfg);line-height:1.6}
+.kpi-val{font-family:'Geist',sans-serif;font-size:22px;font-weight:700;color:var(--gold-xfg);line-height:1}
+.kpi-lbl{font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-xfg);margin-top:4px}
+.law-ref{font-family:"Geist Mono",monospace;font-size:10px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);border-radius:var(--r);padding:8px 12px;color:var(--mid-xfg);line-height:1.6}
 .law-ref strong{color:var(--ink-xfg)}
-.pill{font-family:"JetBrains Mono",monospace;font-size:10px;padding:4px 12px;border-radius:100px;border:1px solid;display:inline-flex;align-items:center;gap:5px}
+.pill{font-family:"Geist Mono",monospace;font-size:10px;padding:4px 12px;border-radius:100px;border:1px solid;display:inline-flex;align-items:center;gap:5px}
 .pill-blue{background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)}
 .pill-gold{background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)}
 .pill-green{background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)}
@@ -110,19 +110,19 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .chk-item:hover{border-color:var(--gold-bd-xbd);background:var(--gold-pale-xbg)}
 .chk-item.done{background:var(--green-bg-xbg);border-color:var(--green-bd-xbd)}
 .chk-box{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border-mid-xbd);background:var(--surface-xbg);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s}
-.chk-item.done .chk-box{background:var(--green-xbg);border-color:var(--green-xbd);color:#FFFFFF}
+.chk-item.done .chk-box{background:#1E7A4A;border-color:var(--green-xbd);color:#FFFFFF}
 .chk-lbl{flex:1;color:var(--ink-xfg)}
-.chk-who{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted-xfg)}
+.chk-who{font-family:"Geist Mono",monospace;font-size:9.5px;color:var(--muted-xfg)}
 /* ZONE CARDS */
 .zone-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh);cursor:default;transition:all .18s;border-top:3px solid transparent;margin-bottom:10px}
 .zone-card:hover{box-shadow:var(--sh-md)}
-.zc-type{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.zc-name{font-family:'Bricolage Grotesque',serif;font-size:17px;color:var(--ink-xfg);margin-bottom:3px;line-height:1.2}
+.zc-type{font-family:"Geist Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.zc-name{font-family:'Geist',sans-serif;font-size:17px;color:var(--ink-xfg);margin-bottom:3px;line-height:1.2}
 .zc-reg{font-size:11px;color:var(--muted-xfg);margin-bottom:10px}
-.zc-is{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;display:inline-block;margin-bottom:8px}
+.zc-is{font-family:"Geist Mono",monospace;font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;display:inline-block;margin-bottom:8px}
 .zc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
 .zc-stat{font-size:11px;color:var(--muted-xfg)}.zc-stat strong{display:block;font-size:13px;font-weight:700;color:var(--ink-xfg)}
-.filt-btn{padding:7px 14px;border-radius:var(--r);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.filt-btn{padding:7px 14px;border-radius:var(--r);font-family:'Geist',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
 .filt-btn.filt-active{border:1px solid var(--gold-bd-xbd);background:var(--gold-dim-xbg);color:var(--gold-xfg)}
 .filt-btn.filt-off{border:1px solid var(--border-xbd);background:var(--surface-xbg);color:var(--mid-xfg)}
 /* POLES */
@@ -130,16 +130,16 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .port-card:hover{box-shadow:var(--sh-md);border-top-color:var(--gold-xbd)}
 .port-card.active{border-top-color:var(--gold-xbd);background:var(--gold-pale-xbg);border-color:var(--gold-bd-xbd)}
 .ports-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:20px}
-.port-name{font-family:'Bricolage Grotesque',serif;font-size:16px;color:var(--ink-xfg);margin-bottom:4px}
-.port-code{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--gold-xfg);letter-spacing:.1em;margin-bottom:8px}
+.port-name{font-family:'Geist',sans-serif;font-size:16px;color:var(--ink-xfg);margin-bottom:4px}
+.port-code{font-family:"Geist Mono",monospace;font-size:10px;color:var(--gold-xfg);letter-spacing:.1em;margin-bottom:8px}
 .port-stats{display:flex;gap:12px;flex-wrap:wrap}
 .port-stat{font-size:11px;color:var(--muted-xfg)}
 .port-stat strong{color:var(--ink-xfg);font-size:13px;font-weight:700;display:block}
 .port-detail{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-xl);padding:24px;box-shadow:var(--sh-md);margin-bottom:16px}
 .port-detail-hdr{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-xbd)}
 .port-flag{width:56px;height:56px;border-radius:var(--r-lg);background:var(--blue-bg-xbg);border:1px solid var(--blue-bd-xbd);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
-.port-detail-name{font-family:'Bricolage Grotesque',serif;font-size:24px;color:var(--ink-xfg);margin-bottom:4px}
-.b-tag{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;border:1px solid;cursor:default}
+.port-detail-name{font-family:'Geist',sans-serif;font-size:24px;color:var(--ink-xfg);margin-bottom:4px}
+.b-tag{font-family:'Geist',sans-serif;font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;border:1px solid;cursor:default}
 .b-tag-blue{background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)}
 .b-tag-green{background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)}
 .b-tag-gold{background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)}
@@ -149,11 +149,11 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 /* ── SIMULATEUR ── */
 .sim-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:20px 24px;margin-bottom:14px;box-shadow:var(--sh)}
 .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.sim-field label{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
-.sim-field input,.sim-field select{width:100%;padding:9px 12px;border-radius:var(--r);border:1.5px solid var(--border-xbd);font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--ink-xfg);background:var(--bg-xbg);transition:border-color .2s;outline:none}
+.sim-field label{display:block;font-family:"Geist Mono",monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
+.sim-field input,.sim-field select{width:100%;padding:9px 12px;border-radius:var(--r);border:1.5px solid var(--border-xbd);font-family:'Geist',sans-serif;font-size:13px;color:var(--ink-xfg);background:var(--bg-xbg);transition:border-color .2s;outline:none}
 .sim-field input:focus,.sim-field select:focus{border-color:var(--gold-xbd)}
-.sim-btn{background:var(--gold-xbg);color:var(--ink-xfg);border:none;padding:11px 28px;border-radius:var(--r-lg);font-size:14px;font-weight:700;font-family:'IBM Plex Sans',sans-serif;cursor:pointer;transition:all .18s}
-.sim-btn:hover{background:var(--gold-h-xbg);transform:translateY(-1px)}
+.sim-btn{background:#2455F4;color:#FFFFFF;border:none;padding:11px 28px;border-radius:var(--r-lg);font-size:14px;font-weight:700;font-family:'Geist',sans-serif;cursor:pointer;transition:all .18s}
+.sim-btn:hover{background:#2455F4;transform:translateY(-1px);color:#FFFFFF}
 .trans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
 .trans-chk{display:flex;align-items:flex-start;gap:8px;background:var(--bg2-xbg);border:1.5px solid var(--border-xbd);border-radius:var(--r);padding:9px 11px;cursor:pointer;transition:all .18s}
 .trans-chk:hover{border-color:var(--gold-xbd)}
@@ -161,62 +161,62 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .trans-chk input{margin-top:3px;accent-color:var(--gold-xfg);cursor:pointer}
 .trans-lbl strong{display:block;font-size:12px;color:var(--ink-xfg)}
 .trans-lbl span{font-size:11px;color:var(--mid-xfg)}
-.hub-alert-sim{display:none;background:var(--blue-bg-xbg);border:1px solid var(--blue-bd-xbd);color:var(--blue-xfg);border-radius:var(--r);padding:9px 13px;font-size:12px;font-family:"JetBrains Mono",monospace;margin-top:10px}
+.hub-alert-sim{display:none;background:var(--blue-bg-xbg);border:1px solid var(--blue-bd-xbd);color:var(--blue-xfg);border-radius:var(--r);padding:9px 13px;font-size:12px;font-family:"Geist Mono",monospace;margin-top:10px}
 .hub-alert-sim.visible{display:block}
 .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
 .res-card{background:var(--bg2-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:14px 16px}
-.res-card.hl{background:linear-gradient(135deg,rgba(226,169,59,0.16),rgba(226,169,59,0.07));border-color:var(--gold-bd-xbd)}
-.res-val{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;color:var(--gold-xfg)}
+.res-card.hl{background:linear-gradient(135deg,rgba(36,85,244,0.12),rgba(36,85,244,0.07));border-color:var(--gold-bd-xbd)}
+.res-val{font-family:"Geist Mono",monospace;font-size:20px;font-weight:700;color:var(--gold-xfg)}
 .res-lbl{font-size:11.5px;color:var(--mid-xfg);margin-top:3px}
 .rank-item{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:var(--r);margin-bottom:7px;border:1px solid var(--border-xbd);background:var(--bg-xbg);cursor:pointer;transition:all .18s}
 .rank-item:hover{border-color:var(--gold-xbd);background:var(--gold-pale-xbg)}
-.rank-num{font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:800;color:var(--muted-xfg);width:26px}
+.rank-num{font-family:"Geist Mono",monospace;font-size:16px;font-weight:800;color:var(--muted-xfg);width:26px}
 .rank-num.gold{color:var(--gold-xfg)}
 .rank-name{flex:1;font-weight:600;font-size:13px}
-.rank-score{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--green-xfg);font-weight:700}
+.rank-score{font-family:"Geist Mono",monospace;font-size:12px;color:var(--green-xfg);font-weight:700}
 .score-bar-wrap{height:5px;background:var(--border-xbg);border-radius:3px;margin-top:5px}
-.score-bar{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold-xbg),var(--gold-h-xbg));transition:width .6s ease}
+.score-bar{height:5px;border-radius:3px;background:#D5F7F2;transition:width .6s ease}
 .chart-box{position:relative;height:260px;margin-top:14px}
 /* ── BENCHMARK ── */
 .bm-table-wrap{overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border-xbd);margin-bottom:20px}
 table.bm-table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--surface-xbg)}
-table.bm-table th{background:var(--ink-xbg);color:var(--gold-pale-xfg);font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.06em;padding:10px 14px;text-align:left;white-space:nowrap}
+table.bm-table th{background:var(--ink-xbg);color:var(--gold-pale-xfg);font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.06em;padding:10px 14px;text-align:left;white-space:nowrap}
 table.bm-table td{padding:10px 14px;border-bottom:1px solid var(--border-xbd);color:var(--mid-xfg);vertical-align:top}
 table.bm-table tr.maroc td{background:var(--gold-pale-xbg);font-weight:600;color:var(--ink-xfg)}
 table.bm-table tr:hover td{background:var(--bg2-xbg)}
 .stars{color:var(--gold-xfg);letter-spacing:-2px;font-size:12px}
-.badge-1st{background:var(--gold-xbg);color:var(--ink-xfg);font-size:8.5px;font-family:"JetBrains Mono",monospace;padding:2px 6px;border-radius:3px;font-weight:700;vertical-align:middle;margin-left:4px}
+.badge-1st{background:var(--gold-xbg);color:var(--ink-xfg);font-size:8.5px;font-family:"Geist Mono",monospace;padding:2px 6px;border-radius:3px;font-weight:700;vertical-align:middle;margin-left:4px}
 .bm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
 .bm-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:15px 18px}
 .bm-card.maroc{border-color:var(--gold-bd-xbd);background:var(--gold-pale-xbg)}
-.bm-card-title{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:9px}
+.bm-card-title{font-family:"Geist Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:9px}
 .bm-card.maroc .bm-card-title{color:var(--gold-xfg)}
 .bm-stat{font-size:12px;color:var(--mid-xfg);padding:3.5px 0;border-bottom:1px solid var(--border-xbd);display:flex;justify-content:space-between;align-items:center}
 .bm-stat:last-child{border-bottom:none}
-.bm-stat strong{font-family:"JetBrains Mono",monospace;color:var(--ink-xfg);font-size:12px}
+.bm-stat strong{font-family:"Geist Mono",monospace;color:var(--ink-xfg);font-size:12px}
 .mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .mat-card{border-radius:var(--r-lg);padding:13px 15px;border:1.5px solid var(--border-xbd)}
-.mat-card.green{background:rgba(124,223,171,0.07);border-color:rgba(124,223,171,0.33)}
-.mat-card.blue{background:rgba(115,144,231,0.07);border-color:rgba(115,144,231,0.33)}
+.mat-card.green{background:rgba(124,223,171,0.07);border-color:rgba(124,223,171,0.35)}
+.mat-card.blue{background:rgba(115,144,231,0.07);border-color:rgba(115,144,231,0.35)}
 .mat-card.gold{background:var(--gold-pale-xbg);border-color:var(--gold-bd-xbd)}
-.mat-card.purple{background:rgba(165,126,221,0.07);border-color:rgba(165,126,221,0.33)}
-.mat-card h4{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
+.mat-card.purple{background:rgba(165,126,221,0.07);border-color:rgba(165,126,221,0.35)}
+.mat-card h4{font-family:"Geist Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
 .mat-item{font-size:12px;color:var(--mid-xfg);padding:2.5px 0;display:flex;gap:5px}
 .mat-item::before{content:'→';opacity:.5;flex-shrink:0}
 /* ── LEXIQUE ── */
 .lex-search-wrap{position:relative;margin-bottom:14px}
 .lex-search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
-.lex-search{width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--surface-xbg);font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--ink-xfg);outline:none;box-shadow:var(--sh)}
+.lex-search{width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--surface-xbg);font-family:'Geist',sans-serif;font-size:13px;color:var(--ink-xfg);outline:none;box-shadow:var(--sh)}
 .lex-search:focus{border-color:var(--gold-xbd)}
 .lex-cat-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
 .lex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-bottom:20px}
 .lex-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:16px 18px;transition:box-shadow .15s}
 .lex-card:hover{box-shadow:var(--sh-md)}
-.lex-cat-tag{font-family:"JetBrains Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:5px}
-.lex-term{font-family:'Bricolage Grotesque',serif;font-size:15px;color:var(--ink-xfg);margin-bottom:4px;line-height:1.2}
+.lex-cat-tag{font-family:"Geist Mono",monospace;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:5px}
+.lex-term{font-family:'Geist',sans-serif;font-size:15px;color:var(--ink-xfg);margin-bottom:4px;line-height:1.2}
 .lex-def{font-size:12px;color:var(--mid-xfg);line-height:1.6;margin-bottom:9px}
 .lex-langs{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:11.5px}
-.lex-lc{font-family:"JetBrains Mono",monospace;font-size:9px;background:var(--bg2-xbg);padding:1px 6px;border-radius:3px;color:var(--muted-xfg);align-self:center}
+.lex-lc{font-family:"Geist Mono",monospace;font-size:9px;background:var(--bg2-xbg);padding:1px 6px;border-radius:3px;color:var(--muted-xfg);align-self:center}
 .lex-lv{color:var(--mid-xfg);align-self:center}
 .lex-lv.ar{direction:rtl;text-align:right;font-size:12.5px}
 .lex-card.hidden{display:none}
@@ -228,9 +228,9 @@ table.bm-table tr:hover td{background:var(--bg2-xbg)}
 .lex-tile-header{display:flex;align-items:center;gap:10px;padding:11px 18px;cursor:pointer;user-select:none;transition:background .15s}
 .lex-tile-header:hover{background:var(--gold-pale-xbg)}
 .lex-tile.open .lex-tile-header{background:var(--gold-pale-xbg);border-bottom:1px solid var(--gold-bd-xbd)}
-.lex-tile-num{font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;color:var(--muted-xfg);min-width:28px}
-.lex-tile-term{flex:1;font-family:'Bricolage Grotesque',serif;font-size:14px;color:var(--ink-xfg);line-height:1.2}
-.lex-tile-cat{font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:100px;border:1px solid;flex-shrink:0}
+.lex-tile-num{font-family:"Geist Mono",monospace;font-size:9px;font-weight:700;color:var(--muted-xfg);min-width:28px}
+.lex-tile-term{flex:1;font-family:'Geist',sans-serif;font-size:14px;color:var(--ink-xfg);line-height:1.2}
+.lex-tile-cat{font-family:"Geist Mono",monospace;font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:100px;border:1px solid;flex-shrink:0}
 .lex-tile-en{font-size:11px;color:var(--muted-xfg);flex-shrink:0;max-width:220px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .lex-tile-chevron{font-size:11px;color:var(--muted-xfg);transition:transform .2s;flex-shrink:0}
 .lex-tile.open .lex-tile-chevron{transform:rotate(180deg)}
@@ -239,33 +239,30 @@ table.bm-table tr:hover td{background:var(--bg2-xbg)}
 .lex-tile-def{font-size:13px;color:var(--mid-xfg);line-height:1.7;margin-bottom:10px}
 .lex-tile-langs{display:inline-flex;gap:14px;flex-wrap:wrap}
 .lex-tile-lrow{display:flex;align-items:center;gap:6px}
-.lex-tile-lc{font-family:"JetBrains Mono",monospace;font-size:9px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);padding:1px 7px;border-radius:3px;color:var(--muted-xfg);flex-shrink:0}
+.lex-tile-lc{font-family:"Geist Mono",monospace;font-size:9px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);padding:1px 7px;border-radius:3px;color:var(--muted-xfg);flex-shrink:0}
 .lex-tile-lv{font-size:12px;color:var(--mid-xfg)}
 .lex-tile-lv.ar{direction:rtl;font-size:13px}
 
 .lex-matrix{overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border-xbd);margin-top:14px}
 table.lex-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--surface-xbg)}
-table.lex-table th{background:var(--ink-xbg);color:var(--gold-pale-xfg);font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.06em;padding:9px 13px;text-align:left}
+table.lex-table th{background:var(--ink-xbg);color:var(--gold-pale-xfg);font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.06em;padding:9px 13px;text-align:left}
 table.lex-table td{padding:8px 13px;border-bottom:1px solid var(--border-xbd);color:var(--mid-xfg)}
 table.lex-table td:last-child{direction:rtl;text-align:right;font-size:12.5px}
 table.lex-table tr:hover td{background:var(--bg2-xbg)}
 
-footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:center;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted-xfg);letter-spacing:.07em;background:var(--surface-xbg);margin-top:2rem}
+footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:center;font-family:"Geist Mono",monospace;font-size:10px;color:var(--muted-xfg);letter-spacing:.07em;background:var(--surface-xbg);margin-top:2rem}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
-<style data-si-map>#carte-map-el{height:100%;width:100%;background:radial-gradient(ellipse at 30% 40%,#0F2428 0%,#0A171A 70%)!important}.carte-ville span{position:absolute;left:6px;top:-8px;white-space:nowrap;font:500 11px/1 "IBM Plex Sans",sans-serif;color:#D3DDD8;text-shadow:0 0 3px #0E1716,0 0 3px #0E1716}.carte-z-petit .carte-ville span{display:none}.carte-lbl-mer span,.carte-lbl-pays span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase}.carte-lbl-mer span{color:rgba(79,179,169,.45);font-style:italic;letter-spacing:.12em;text-transform:none;font-size:12px}.carte-lbl-pays span{color:rgba(157,176,168,.4)}.leaflet-container .leaflet-control-attribution{background:rgba(14,23,22,.8);color:#9DB0A8}.leaflet-container .leaflet-control-attribution a{color:#4FB3A9}</style>
+<style data-si-map>#carte-map-el{height:100%;width:100%;background:#FFFFFF}.carte-ville span{position:absolute;left:6px;top:-8px;white-space:nowrap;font:500 11px/1 Geist,Inter,system-ui,sans-serif;color:#0B1020;text-shadow:0 0 3px rgba(16,24,40,0.16),0 0 3px rgba(16,24,40,0.16)}.carte-z-petit .carte-ville span{display:none}.carte-lbl-mer span,.carte-lbl-pays span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 10px/1 Geist Mono,ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}.carte-lbl-mer span{color:rgba(10,99,92,0.85);font-style:italic;letter-spacing:.12em;text-transform:none;font-size:12px}.carte-lbl-pays span{color:rgba(11,16,32,0.68)}.leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,0.8);color:#566075}.leaflet-container .leaflet-control-attribution a{color:#00665F}</style>
 <style data-si-nwm>
 .carte-nouveau{animation:nwmPulse 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes nwmPulse{0%,100%{stroke-opacity:.9}50%{stroke-opacity:.25}}
-.carte-tag-nouveau span{position:absolute;left:18px;top:-30px;white-space:nowrap;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#0E1716;background:#B97309;padding:4px 7px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.port-card .nwm-badge{display:inline-block;margin-left:6px;font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#0E1716;background:#B97309;padding:3px 6px;border-radius:4px;vertical-align:middle}
+.carte-tag-nouveau span{position:absolute;left:18px;top:-30px;white-space:nowrap;font:600 10px/1 Geist Mono,ui-monospace,monospace;letter-spacing:.06em;color:#FFFFFF;background:#B97309;padding:4px 7px;border-radius:5px;box-shadow:0 2px 8px rgba(16,24,40,0.16)}
+.port-card .nwm-badge{display:inline-block;margin-left:6px;font:600 9px/1 Geist Mono,ui-monospace,monospace;letter-spacing:.08em;color:#FFFFFF;background:#B97309;padding:3px 6px;border-radius:4px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.carte-nouveau{animation:none}}
 </style>
 <link rel="stylesheet" href="theme-cobalt.css">
 <style id="si-mobile">@media(max-width:760px){.info-table{display:block;overflow-x:auto;max-width:100%}}</style>
+<style>.hdr{background:#fff!important}.hdr .nav-btn{background:#F1F3F8!important;color:#2B3448!important;border-color:transparent!important;box-shadow:none!important}.hdr .nav-btn.active{background:#2455F4!important;color:#fff!important}</style>
 </head>
 <body>
 
@@ -304,7 +301,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 <!-- ══════════════════ BUREAUX = RÉFÉRENTIEL ZONES ══════════════════ -->
 <div id="section-bureaux" class="section active">
   <div class="hero">
-    <h1>Zones Économiques — <em>Référentiel 2025</em></h1>
+    <h1>Zones Économiques</h1>
     <p>Cartographie complète des zones d'investissement au Maroc : ZAI, Zones Franches, CFC et Pôles régionaux. Régimes fiscaux, primes Charte 03-22, foncier et connectivité logistique.</p>
     <div class="hero-meta">
       <span class="htag" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">Art. 6 CGI</span>
@@ -330,7 +327,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     <div style="flex:1;position:relative;min-width:220px">
       <svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="zone-search" type="text" placeholder="Rechercher une zone..." oninput="filterZoneTable()"
-        style="width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--surface-xbg);font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--ink-xfg);outline:none;box-shadow:var(--sh)">
+        style="width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--surface-xbg);font-family:'Geist',sans-serif;font-size:13px;color:var(--ink-xfg);outline:none;box-shadow:var(--sh)">
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button onclick="filterZoneType('tous',this)" class="filt-btn filt-active" id="fzt-tous">Toutes</button>
@@ -353,23 +350,23 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         </tr>
       </thead>
       <tbody>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Tanger — Meloussa</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~50 000</td><td>400–600</td><td>Tanger Med 5 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Tanger Tech</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>Obj. 100 000</td><td>300–450</td><td>Tanger Med 10 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Kénitra — AFZ</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~12 000</td><td>350–500</td><td>Port Kénitra 15 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Bouknadel (RSK)</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10%</td><td>Obj. 5 000</td><td>280–380</td><td>Port Kénitra 25 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Fès — Aïn Chkef</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>~8 000</td><td>200–320</td><td>Tanger Med 220 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Oujda — Selouane</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+15% (Cat.B)</td><td>~3 000</td><td>150–250</td><td>Nador W.Med 150 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Casablanca — Bouskoura</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0%</td><td>~15 000</td><td>500–750</td><td>Casa Port 30 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Nouaceur / Midparc</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~18 000</td><td>480–680</td><td>Casa Port 35 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Settat</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">0%</td><td>~5 000</td><td>300–420</td><td>Casa Port 80 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Agadir — Aït Melloul</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>~9 000</td><td>280–400</td><td>Port Agadir 5 km</td></tr>
-        <tr class="zone-row" data-type="ZAI"><td>ZAI Souss-Massa Étendue</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>Obj. 3 000</td><td>250–360</td><td>Port Agadir 8 km</td></tr>
-        <tr class="zone-row" data-type="ZF"><td>TFZ — Tanger Free Zone</td><td><span class="td-badge" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">ZF</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--blue-xfg)">0% → 20%</td><td style="color:var(--muted-xfg)">N/A (ZF)</td><td>~30 000</td><td>380–550</td><td>Tanger Med 0 km</td></tr>
-        <tr class="zone-row" data-type="ZF"><td>ZFAC — Aéroport Casablanca</td><td><span class="td-badge" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">ZF</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--blue-xfg)">0% → 20%</td><td style="color:var(--muted-xfg)">N/A (ZF)</td><td>~2 500</td><td>600–900</td><td>Casa Port 35 km</td></tr>
-        <tr class="zone-row" data-type="CFC"><td>Casablanca Finance City</td><td><span class="td-badge" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">CFC</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--gold-xfg)">0% → 20% (5 ex.)</td><td style="color:var(--muted-xfg)">N/A</td><td>~8 000</td><td>Loyer 150–280/m²/mois</td><td>Non pertinent</td></tr>
-        <tr class="zone-row" data-type="POLE"><td>Tanger Med — Pôle Portuaire</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--mid-xfg)">Selon implantation</td><td style="color:var(--green-xfg)">30% (adj.)</td><td>80 000 directs</td><td>Tarif TMPA</td><td>0 km — 11,1M EVP</td></tr>
-        <tr class="zone-row" data-type="POLE"><td>Agadir — Pôle Agro-Maritime</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--mid-xfg)">DC / ZAI si éligible</td><td style="color:var(--green-xfg)">0%</td><td>~25 000</td><td>250–380</td><td>0 km — 1er pêche Afr.</td></tr>
-        <tr class="zone-row" data-type="POLE"><td>Zone Atlantic Dakhla</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:JetBrains Mono,monospace;color:var(--green-xfg)">IS 0% PERMANENT</td><td style="color:var(--green-xfg)">+10%</td><td>~5 000 terme</td><td>100–200</td><td>Dakhla Atl. 2027</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Tanger — Meloussa</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~50 000</td><td>400–600</td><td>Tanger Med 5 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Tanger Tech</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>Obj. 100 000</td><td>300–450</td><td>Tanger Med 10 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Kénitra — AFZ</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~12 000</td><td>350–500</td><td>Port Kénitra 15 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Bouknadel (RSK)</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10%</td><td>Obj. 5 000</td><td>280–380</td><td>Port Kénitra 25 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Fès — Aïn Chkef</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>~8 000</td><td>200–320</td><td>Tanger Med 220 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Oujda — Selouane</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+15% (Cat.B)</td><td>~3 000</td><td>150–250</td><td>Nador W.Med 150 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Casablanca — Bouskoura</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0%</td><td>~15 000</td><td>500–750</td><td>Casa Port 30 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Nouaceur / Midparc</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--amber-xfg)">0% (Hub)</td><td>~18 000</td><td>480–680</td><td>Casa Port 35 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Settat</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">0%</td><td>~5 000</td><td>300–420</td><td>Casa Port 80 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Agadir — Aït Melloul</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>~9 000</td><td>280–400</td><td>Port Agadir 5 km</td></tr>
+        <tr class="zone-row" data-type="ZAI"><td>ZAI Souss-Massa Étendue</td><td><span class="td-badge" style="background:var(--blue-bg-xbg);border-color:var(--blue-bd-xbd);color:var(--blue-xfg)">ZAI</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">0% → 20%</td><td style="color:var(--green-xfg)">+10% (Cat.A)</td><td>Obj. 3 000</td><td>250–360</td><td>Port Agadir 8 km</td></tr>
+        <tr class="zone-row" data-type="ZF"><td>TFZ — Tanger Free Zone</td><td><span class="td-badge" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">ZF</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--blue-xfg)">0% → 20%</td><td style="color:var(--muted-xfg)">N/A (ZF)</td><td>~30 000</td><td>380–550</td><td>Tanger Med 0 km</td></tr>
+        <tr class="zone-row" data-type="ZF"><td>ZFAC — Aéroport Casablanca</td><td><span class="td-badge" style="background:var(--green-bg-xbg);border-color:var(--green-bd-xbd);color:var(--green-xfg)">ZF</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--blue-xfg)">0% → 20%</td><td style="color:var(--muted-xfg)">N/A (ZF)</td><td>~2 500</td><td>600–900</td><td>Casa Port 35 km</td></tr>
+        <tr class="zone-row" data-type="CFC"><td>Casablanca Finance City</td><td><span class="td-badge" style="background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)">CFC</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--gold-xfg)">0% → 20% (5 ex.)</td><td style="color:var(--muted-xfg)">N/A</td><td>~8 000</td><td>Loyer 150–280/m²/mois</td><td>Non pertinent</td></tr>
+        <tr class="zone-row" data-type="POLE"><td>Tanger Med — Pôle Portuaire</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--mid-xfg)">Selon implantation</td><td style="color:var(--green-xfg)">30% (adj.)</td><td>80 000 directs</td><td>Tarif TMPA</td><td>0 km — 11,1M EVP</td></tr>
+        <tr class="zone-row" data-type="POLE"><td>Agadir — Pôle Agro-Maritime</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--mid-xfg)">DC / ZAI si éligible</td><td style="color:var(--green-xfg)">0%</td><td>~25 000</td><td>250–380</td><td>0 km — 1er pêche Afr.</td></tr>
+        <tr class="zone-row" data-type="POLE"><td>Zone Atlantic Dakhla</td><td><span class="td-badge" style="background:var(--purple-bg-xbg);border-color:var(--purple-bd-xbd);color:var(--purple-xfg)">PÔLE</span></td><td style="font-family:Geist Mono,ui-monospace,monospace;color:var(--green-xfg)">IS 0% PERMANENT</td><td style="color:var(--green-xfg)">+10%</td><td>~5 000 terme</td><td>100–200</td><td>Dakhla Atl. 2027</td></tr>
       </tbody>
     </table>
   </div>
@@ -552,14 +549,14 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
 
   <div style="background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:16px 20px;box-shadow:var(--sh);margin-top:4px">
-    <div style="font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:10px">Progression globale</div>
+    <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:10px">Progression globale</div>
     <div style="display:flex;align-items:center;gap:12px">
       <div style="flex:1;height:8px;background:var(--border-xbg);border-radius:4px;overflow:hidden"><div id="global-progress-bar" style="height:100%;background:var(--gold-xbg);border-radius:4px;transition:width .3s;width:0%"></div></div>
-      <div id="global-progress-txt" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;color:var(--gold-xfg);min-width:60px;text-align:right">0 / 0</div>
+      <div id="global-progress-txt" style="font-family:Geist Mono,ui-monospace,monospace;font-size:12px;font-weight:700;color:var(--gold-xfg);min-width:60px;text-align:right">0 / 0</div>
     </div>
     <div style="margin-top:10px;display:flex;gap:8px">
-      <button onclick="checkAll()" style="padding:6px 16px;background:var(--gold-xbg);color:#FFFFFF;border:none;border-radius:var(--r);font-family:'IBM Plex Sans',sans-serif;font-size:12px;cursor:pointer">Tout cocher</button>
-      <button onclick="uncheckAll()" style="padding:6px 16px;background:none;border:1px solid var(--border-xbd);border-radius:var(--r);color:var(--mid-xfg);font-family:'IBM Plex Sans',sans-serif;font-size:12px;cursor:pointer">Réinitialiser</button>
+      <button onclick="checkAll()" style="padding:6px 16px;background:#2455F4;color:#FFFFFF;border:none;border-radius:var(--r);font-family:'Geist',sans-serif;font-size:12px;cursor:pointer">Tout cocher</button>
+      <button onclick="uncheckAll()" style="padding:6px 16px;background:none;border:1px solid var(--border-xbd);border-radius:var(--r);color:var(--mid-xfg);font-family:'Geist',sans-serif;font-size:12px;cursor:pointer">Réinitialiser</button>
     </div>
   </div>
 </div>
@@ -748,7 +745,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
           <tr><td>Prime emploi féminin</td><td style="color:var(--blue-xfg);font-weight:700">+3%</td><td>≥30% femmes dans les emplois créés</td></tr>
           <tr><td>Prime transition verte</td><td style="color:var(--blue-xfg);font-weight:700">+3%</td><td>Certification ISO 14001 ou équivalent</td></tr>
           <tr><td>Prime R&D</td><td style="color:var(--blue-xfg);font-weight:700">+3%</td><td>Budget R&D ≥2% CA prévisionnel</td></tr>
-          <tr><td><strong>PLAFOND TOTAL</strong></td><td style="color:var(--gold-xfg);font-weight:700;font-family:JetBrains Mono,monospace">30%</td><td>du CAPEX (toutes primes cumulées)</td></tr>
+          <tr><td><strong>PLAFOND TOTAL</strong></td><td style="color:var(--gold-xfg);font-weight:700;font-family:Geist Mono,ui-monospace,monospace">30%</td><td>du CAPEX (toutes primes cumulées)</td></tr>
         </tbody>
       </table>
       <div class="alert a-warn" style="margin-top:10px">
@@ -787,7 +784,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
             <tr><td>Provinces du Sud</td><td style="color:var(--green-xfg);font-weight:700">0%</td><td style="color:var(--green-xfg);font-weight:700">0%</td><td style="color:var(--green-xfg);font-weight:700">0% PERM.</td></tr>
           </tbody>
         </table>
-        <div style="font-family:JetBrains Mono,monospace;font-size:9px;color:var(--muted-xfg);margin-top:8px">NB : après les 5 premiers exercices, ZAI et CFC sont imposées à 20%.</div>
+        <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9px;color:var(--muted-xfg);margin-top:8px">NB : après les 5 premiers exercices, ZAI et CFC sont imposées à 20%.</div>
       </div>
 
       <div class="card">
@@ -880,7 +877,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         </select>
       </div>
     </div>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin:16px 0 9px">Primes transverses Charte 03-22 — cocher si applicable</div>
+    <div style="font-family:'Geist Mono',monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin:16px 0 9px">Primes transverses Charte 03-22 — cocher si applicable</div>
     <div class="trans-grid">
       <label class="trans-chk" onclick="this.classList.toggle('checked')"><input type="checkbox" id="sc-genre"><div class="trans-lbl"><strong>Emploi féminin &gt;30% → +3%</strong><span>Taux féminin &gt; 30% des effectifs</span></div></label>
       <label class="trans-chk" onclick="this.classList.toggle('checked')"><input type="checkbox" id="sc-green"><div class="trans-lbl"><strong>Décarbonation / Vert → +3%</strong><span>Énergies renouvelables utilisées</span></div></label>
@@ -906,7 +903,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <div style="font-size:11.5px;color:var(--muted-xfg);margin-bottom:12px">Basé sur secteur, CAPEX, export et éligibilité primes</div>
         <div id="s-ranking"></div>
       </div>
-      <div class="sim-card" style="background:linear-gradient(135deg,rgba(226,169,59,0.09),rgba(226,169,59,0.03));border-color:var(--gold-bd-xbd)">
+      <div class="sim-card" style="background:linear-gradient(135deg,rgba(36,85,244,0.09),rgba(36,85,244,0.03));border-color:var(--gold-bd-xbd)">
         <div class="card-title" style="color:var(--gold-xfg)">Charte 03-22 — Primes directes estimées</div>
         <div id="s-charte-results"></div>
       </div>
@@ -916,8 +913,8 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       <p style="font-size:12px;color:var(--muted-xfg);margin-bottom:4px">IS ZAI : 0% pendant les 5 premiers exercices, puis <strong>20%</strong>, le taux de droit commun.</p>
       <div class="chart-box"><canvas id="is-chart"></canvas></div>
       <div class="grid2" style="margin-top:14px;gap:10px">
-        <div style="border-left:3px solid var(--blue-xbd);padding-left:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue-xfg);text-transform:uppercase;margin-bottom:3px">Droit commun (cible)</div><div style="font-size:12px;color:var(--mid-xfg)">Convergence vers 20% pour entreprises industrielles. Écart résiduel de 5 pts avec le régime ZAI.</div></div>
-        <div style="border-left:3px solid var(--green-xbd);padding-left:10px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--green-xfg);text-transform:uppercase;margin-bottom:3px">Provinces du Sud (Dakhla)</div><div style="font-size:12px;color:var(--mid-xfg)">IS 0% permanent (Art. 247 CGI). Régime le plus favorable du Maroc — applicable à toute activité implantée à Dakhla ou Laâyoune.</div></div>
+        <div style="border-left:3px solid var(--blue-xbd);padding-left:10px"><div style="font-family:'Geist Mono',monospace;font-size:9px;color:var(--blue-xfg);text-transform:uppercase;margin-bottom:3px">Droit commun (cible)</div><div style="font-size:12px;color:var(--mid-xfg)">Convergence vers 20% pour entreprises industrielles. Écart résiduel de 5 pts avec le régime ZAI.</div></div>
+        <div style="border-left:3px solid var(--green-xbd);padding-left:10px"><div style="font-family:'Geist Mono',monospace;font-size:9px;color:var(--green-xfg);text-transform:uppercase;margin-bottom:3px">Provinces du Sud (Dakhla)</div><div style="font-size:12px;color:var(--mid-xfg)">IS 0% permanent (Art. 247 CGI). Régime le plus favorable du Maroc — applicable à toute activité implantée à Dakhla ou Laâyoune.</div></div>
       </div>
     </div>
   </div>
@@ -1051,12 +1048,12 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
   <div class="lex-cat-btns" id="lex-cat-btns">
     <button onclick="filterLexCat('all',this)" class="filt-btn filt-active">Tous (100)</button>
-    <button onclick="filterLexCat('fiscal',this)" class="filt-btn filt-off" style="border-color:#3C64DD;color:#7390E7">Fiscal &amp; Régimes</button>
-    <button onclick="filterLexCat('investissement',this)" class="filt-btn filt-off" style="border-color:#B97309;color:#B97309">Investissement &amp; Charte</button>
-    <button onclick="filterLexCat('douane',this)" class="filt-btn filt-off" style="border-color:#47D289;color:#7CDFAB">Douane &amp; Commerce</button>
-    <button onclick="filterLexCat('logistique',this)" class="filt-btn filt-off" style="border-color:#8049CF;color:#A57EDD">Logistique &amp; Infra</button>
-    <button onclick="filterLexCat('juridique',this)" class="filt-btn filt-off" style="border-color:#DD9D3C;color:#E7AE55">Juridique &amp; Instit.</button>
-    <button onclick="filterLexCat('finance',this)" class="filt-btn filt-off" style="border-color:#D54D43;color:#E18079">Finance &amp; Change</button>
+    <button onclick="filterLexCat('fiscal',this)" class="filt-btn filt-off" style="border-color:#3C64DD;color:#3A51A2">Fiscal &amp; Régimes</button>
+    <button onclick="filterLexCat('investissement',this)" class="filt-btn filt-off" style="border-color:rgba(36,85,244,0.60);color:#1E3FBF">Investissement &amp; Charte</button>
+    <button onclick="filterLexCat('douane',this)" class="filt-btn filt-off" style="border-color:#47D289;color:#046942">Douane &amp; Commerce</button>
+    <button onclick="filterLexCat('logistique',this)" class="filt-btn filt-off" style="border-color:#8049CF;color:#673F99">Logistique &amp; Infra</button>
+    <button onclick="filterLexCat('juridique',this)" class="filt-btn filt-off" style="border-color:rgba(36,85,244,0.60);color:#1E3FBF">Juridique &amp; Instit.</button>
+    <button onclick="filterLexCat('finance',this)" class="filt-btn filt-off" style="border-color:#D54D43;color:#8F3734">Finance &amp; Change</button>
   </div>
 
   <div style="display:flex;gap:8px;margin-bottom:12px">
@@ -1065,7 +1062,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
 
   <div id="lex-tiles-container" class="lex-tiles-wrap"></div>
-  <div style="margin-top:10px;font-size:10.5px;color:var(--muted-xfg);font-family:'JetBrains Mono',monospace">Sources : OMD/WCO · AMDIE · Loi-cadre 03-22 · CGI · OCDE Guide des ZES · Banque Mondiale · CNUCED · Office des Changes</div>
+  <div style="margin-top:10px;font-size:10.5px;color:var(--muted-xfg);font-family:'Geist Mono',monospace">Sources : OMD/WCO · AMDIE · Loi-cadre 03-22 · CGI · OCDE Guide des ZES · Banque Mondiale · CNUCED · Office des Changes</div>
 </div>
 
 </div><!-- /wrap -->
@@ -1077,34 +1074,34 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     .carte-layout{display:flex;flex:1;min-height:0;overflow:hidden}
     .carte-sidebar{width:270px;flex-shrink:0;background:var(--surface-xbg);border-right:1px solid var(--border-xbd);display:flex;flex-direction:column;overflow:hidden}
     .carte-sb-head{padding:12px 14px;border-bottom:1px solid var(--border-xbd);flex-shrink:0}
-    .carte-sb-head h2{font-family:'Bricolage Grotesque',serif;font-size:14px;color:var(--ink-xfg);margin-bottom:6px}
-    .carte-search{width:100%;padding:7px 10px 7px 30px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--bg-xbg);font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:var(--ink-xfg);outline:none}
+    .carte-sb-head h2{font-family:'Geist',sans-serif;font-size:14px;color:var(--ink-xfg);margin-bottom:6px}
+    .carte-search{width:100%;padding:7px 10px 7px 30px;border:1px solid var(--border-xbd);border-radius:var(--r);background:var(--bg-xbg);font-family:'Geist',sans-serif;font-size:12px;color:var(--ink-xfg);outline:none}
     .carte-search-wrap{position:relative;margin-bottom:8px}
     .carte-search-wrap svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);pointer-events:none}
     .carte-layer-btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-    .carte-lyr{font-family:"JetBrains Mono",monospace;font-size:9px;padding:3px 7px;border-radius:100px;border:1.5px solid;cursor:pointer;transition:opacity .15s;font-weight:700;letter-spacing:.04em}
+    .carte-lyr{font-family:"Geist Mono",monospace;font-size:9px;padding:3px 7px;border-radius:100px;border:1.5px solid;cursor:pointer;transition:opacity .15s;font-weight:700;letter-spacing:.04em}
     .carte-lyr.off{opacity:.32}
     .carte-sb-list{flex:1;overflow-y:auto;padding:6px 0}
-    .carte-grp-hdr{padding:5px 14px 4px;font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);border-bottom:1px solid var(--border-xbd)}
-    .carte-item{padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .12s;border-bottom:1px solid #2A3B36}
+    .carte-grp-hdr{padding:5px 14px 4px;font-family:"Geist Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);border-bottom:1px solid var(--border-xbd)}
+    .carte-item{padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .12s;border-bottom:1px solid #D9DEE8}
     .carte-item:hover{background:var(--gold-pale-xbg)}
     .carte-item.hl{background:var(--gold-pale-xbg);border-left:3px solid var(--gold-xbd)}
     .carte-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;border:2px solid}
     .carte-nm{font-size:12px;color:var(--ink-xfg);font-weight:500;flex:1}
-    .carte-lbl{font-family:"JetBrains Mono",monospace;font-size:8px;padding:1px 5px;border-radius:100px;border:1px solid;flex-shrink:0}
+    .carte-lbl{font-family:"Geist Mono",monospace;font-size:8px;padding:1px 5px;border-radius:100px;border:1px solid;flex-shrink:0}
     #carte-map-el{flex:1;min-height:0;height:100%}
     #carte-map-el .leaflet-tile-pane{filter:grayscale(.55) brightness(1.06) contrast(.92)}
     .carte-legend{position:absolute;bottom:20px;right:14px;z-index:400;background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--sh-md);font-size:11px}
-    .carte-legend h4{font-family:'Bricolage Grotesque',serif;font-size:12px;color:var(--ink-xfg);margin-bottom:7px}
+    .carte-legend h4{font-family:'Geist',sans-serif;font-size:12px;color:var(--ink-xfg);margin-bottom:7px}
     .lg-row{display:flex;align-items:center;gap:7px;margin-bottom:4px}
     .lg-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:2px solid}
     .lg-txt{font-size:10.5px;color:var(--mid-xfg)}
     .leaflet-popup-content-wrapper{border-radius:var(--r-lg);box-shadow:var(--sh-md);border:1px solid var(--border-xbd)}
-    .leaflet-popup-content{margin:12px 14px;min-width:200px;font-family:'IBM Plex Sans',sans-serif}
-    .lf-pname{font-family:'Bricolage Grotesque',serif;font-size:14px;color:var(--ink-xfg);margin-bottom:3px}
-    .lf-pbadge{font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:7px;font-weight:700}
+    .leaflet-popup-content{margin:12px 14px;min-width:200px;font-family:'Geist',sans-serif}
+    .lf-pname{font-family:'Geist',sans-serif;font-size:14px;color:var(--ink-xfg);margin-bottom:3px}
+    .lf-pbadge{font-family:"Geist Mono",monospace;font-size:9px;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:7px;font-weight:700}
     .lf-pitems{font-size:11.5px;color:var(--mid-xfg);line-height:1.7}
-    .lf-pitems li{list-style:none;padding:2px 0;border-bottom:1px solid #2A3B36}
+    .lf-pitems li{list-style:none;padding:2px 0;border-bottom:1px solid #D9DEE8}
   </style>
   <div class="carte-layout">
     <aside class="carte-sidebar">
@@ -1128,12 +1125,12 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       <div id="carte-map-el"></div>
       <div class="carte-legend">
         <h4>Légende</h4>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(79,179,169,0.26);border-color:#4FB3A9"></div><span class="lg-txt">ZAI — IS 0%→20%</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(92,203,146,0.26);border-color:#5CCB92"></div><span class="lg-txt">Zone Franche — IS 0%→20%</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(226,169,59,0.33);border-color:#B97309"></div><span class="lg-txt">CFC — IS 0%→20%</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(165,126,221,0.2);border-color:#8049CF"></div><span class="lg-txt">Pôle régional prioritaire</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(79,179,169,0.14);border-color:#4FB3A9"></div><span class="lg-txt">ZAI — IS 0%→20%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(92,203,146,0.14);border-color:#5CCB92"></div><span class="lg-txt">Zone Franche — IS 0%→20%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(36,85,244,0.12);border-color:rgba(36,85,244,0.60)"></div><span class="lg-txt">CFC — IS 0%→20%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(165,126,221,0.14);border-color:#8049CF"></div><span class="lg-txt">Pôle régional prioritaire</span></div>
         <div class="lg-row"><div class="lg-dot" style="background:var(--bg2-xbg);border-color:var(--border-mid-xbd);border-style:dashed"></div><span class="lg-txt">CRI — Guichet unique</span></div>
-        <div style="margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--muted-xfg)">Charte 03-22 · CGI · AMDIE</div>
+        <div style="margin-top:6px;font-family:'Geist Mono',monospace;font-size:8.5px;color:var(--muted-xfg)">Charte 03-22 · CGI · AMDIE</div>
       </div>
     </div>
   </div>
@@ -1231,7 +1228,7 @@ function showPole(key, btn) {
       <div class="port-detail-hdr">
         <div class="port-flag">${p.flag}</div>
         <div>
-          <div style="font-family:JetBrains Mono,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:3px">${p.code}</div>
+          <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:3px">${p.code}</div>
           <div class="port-detail-name">${p.name}</div>
           <div style="font-size:13px;color:var(--mid-xfg);margin-top:4px;max-width:560px;line-height:1.65">${p.desc}</div>
         </div>
@@ -1239,14 +1236,14 @@ function showPole(key, btn) {
       <div class="info-pills">${p.pills.map(pill => '<span class="pill pill-gold">'+pill+'</span>').join('')}</div>
       <div class="grid2">
         <div>
-          <div style="font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:8px">Caractéristiques</div>
+          <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:8px">Caractéristiques</div>
           <table class="info-table" style="margin-bottom:12px">
             <tbody>${p.stats.map(([k,v]) => '<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')}</tbody>
           </table>
         </div>
         <div>
-          <div style="font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:8px">Régimes fiscaux</div>
-          <div style="background:var(--gold-pale-xbg);border:1px solid var(--gold-bd-xbd);border-radius:var(--r);padding:10px 14px;font-family:JetBrains Mono,monospace;font-size:11px;color:var(--gold-xfg);margin-bottom:12px">${p.regime}</div>
+          <div style="font-family:Geist Mono,ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:8px">Régimes fiscaux</div>
+          <div style="background:var(--gold-pale-xbg);border:1px solid var(--gold-bd-xbd);border-radius:var(--r);padding:10px 14px;font-family:Geist Mono,ui-monospace,monospace;font-size:11px;color:var(--gold-xfg);margin-bottom:12px">${p.regime}</div>
           <div class="alert a-info"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/></svg><span>${p.note}</span></div>
         </div>
       </div>
@@ -1347,25 +1344,25 @@ const CARTE_LOCS = [
 ];
 
 const CARTE_STYLES = {
-  ZAI:  {fill:'rgba(79,179,169,0.75)',   stroke:'#4FB3A9', r:10, dash:null},
-  ZF:   {fill:'rgba(92,203,146,0.75)',   stroke:'#5CCB92', r:10, dash:null},
-  CFC:  {fill:'rgba(226,169,59,0.8)', stroke:'#B97309', r:13, dash:null},
-  POLE: {fill:'rgba(165,126,221,0.7)',  stroke:'#A57EDD', r:12, dash:null},
-  CRI:  {fill:'rgba(183,198,191,0.55)',    stroke:'#B7C6BF', r:7,  dash:'3 2'},
+  ZAI:  {fill:'rgba(10,99,92,0.85)',   stroke:'#00665F', r:10, dash:null},
+  ZF:   {fill:'rgba(0,102,62,0.85)',   stroke:'#016941', r:10, dash:null},
+  CFC:  {fill:'#2455F4', stroke:'#2455F4', r:13, dash:null},
+  POLE: {fill:'rgba(100,61,149,0.85)',  stroke:'#673F99', r:12, dash:null},
+  CRI:  {fill:'rgba(11,16,32,0.8)',    stroke:'#2B3448', r:7,  dash:'3 2'},
 };
 const CARTE_BADGE = {
-  ZAI:  {bg:'rgba(79,179,169,0.13)',  bd:'rgba(79,179,169,0.4)',  col:'#4FB3A9', txt:'ZAI'},
-  ZF:   {bg:'rgba(92,203,146,0.13)',  bd:'rgba(92,203,146,0.4)',  col:'#5CCB92', txt:'Zone Franche'},
-  CFC:  {bg:'rgba(226,169,59,0.13)',bd:'rgba(226,169,59,0.4)', col:'#B97309', txt:'CFC'},
-  POLE: {bg:'rgba(165,126,221,0.13)', bd:'rgba(165,126,221,0.4)',  col:'#A57EDD', txt:'Pôle Régional'},
-  CRI:  {bg:'rgba(255,255,255,0.1)', bd:'rgba(255,255,255,0.39)',   col:'#B7C6BF', txt:'CRI'},
+  ZAI:  {bg:'rgba(79,179,169,0.13)',  bd:'rgba(79,179,169,0.4)',  col:'#00665F', txt:'ZAI'},
+  ZF:   {bg:'rgba(92,203,146,0.13)',  bd:'rgba(92,203,146,0.4)',  col:'#016941', txt:'Zone Franche'},
+  CFC:  {bg:'rgba(36,85,244,0.12)',bd:'rgba(36,85,244,0.40)', col:'#1E3FBF', txt:'CFC'},
+  POLE: {bg:'rgba(165,126,221,0.13)', bd:'rgba(165,126,221,0.4)',  col:'#673F99', txt:'Pôle Régional'},
+  CRI:  {bg:'rgba(11,16,32,0.06)', bd:'rgba(11,16,32,0.35)',   col:'#2B3448', txt:'CRI'},
 };
 const CARTE_SB_GROUPS = [
-  {key:'ZAI',  label:"Zones d'Accélération Industrielle", dot:'#4FB3A9', bg:'rgba(79,179,169,0.09)'},
-  {key:'ZF',   label:'Zones Franches',                    dot:'#5CCB92', bg:'rgba(92,203,146,0.09)'},
-  {key:'CFC',  label:'Casablanca Finance City',           dot:'#B97309', bg:'rgba(226,169,59,0.09)'},
-  {key:'POLE', label:'Pôles Régionaux Prioritaires',      dot:'#A57EDD', bg:'rgba(165,126,221,0.09)'},
-  {key:'CRI',  label:"Centres Régionaux d'Investissement",dot:'#B7C6BF', bg:'rgba(255,255,255,0.07)'},
+  {key:'ZAI',  label:"Zones d'Accélération Industrielle", dot:'#00665F', bg:'rgba(79,179,169,0.09)'},
+  {key:'ZF',   label:'Zones Franches',                    dot:'#016941', bg:'rgba(92,203,146,0.09)'},
+  {key:'CFC',  label:'Casablanca Finance City',           dot:'#2455F4', bg:'rgba(36,85,244,0.09)'},
+  {key:'POLE', label:'Pôles Régionaux Prioritaires',      dot:'#673F99', bg:'rgba(165,126,221,0.09)'},
+  {key:'CRI',  label:"Centres Régionaux d'Investissement",dot:'#2B3448', bg:'rgba(11,16,32,0.06)'},
 ];
 
 let carteMap = null;
@@ -1402,14 +1399,14 @@ function carteFondVectoriel(map) {
   map.attributionControl.setPrefix('');
   map.attributionControl.addAttribution('Fond de carte : Natural Earth (domaine public)');
   // Pays voisins (atténués)
-  L.geoJSON(CARTE_GEO.voisins, { interactive:false, style:{ color:'#2A3B36', weight:0.8, fillColor:'#15211E', fillOpacity:1 } }).addTo(map);
+  L.geoJSON(CARTE_GEO.voisins, { interactive:false, style:{ color:'#2A3B36', weight:0.8, fillColor:'#FFFFFF', fillOpacity:1 } }).addTo(map);
   // Maroc : halo + contour
-  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#4FB3A9', weight:6, opacity:0.10, fill:false } }).addTo(map);
-  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#4FB3A9', weight:1.4, opacity:0.9, fillColor:'#1E312C', fillOpacity:1 } }).addTo(map);
+  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#00665F', weight:6, opacity:0.10, fill:false } }).addTo(map);
+  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#00665F', weight:1.4, opacity:0.9, fillColor:'#F1F3F8', fillOpacity:1 } }).addTo(map);
   // Villes
   var villes = L.layerGroup().addTo(map);
   CARTE_VILLES.forEach(function (v) {
-    L.circleMarker(v.c, { radius: v.cap ? 3.5 : 2.5, color:'#EAF0EC', weight:1, fillColor: v.cap ? '#B97309' : '#B7C6BF', fillOpacity:1, interactive:false }).addTo(villes);
+    L.circleMarker(v.c, { radius: v.cap ? 3.5 : 2.5, color:'#0B1020', weight:1, fillColor: v.cap ? '#2455F4' : '#2B3448', fillOpacity:1, interactive:false }).addTo(villes);
     L.marker(v.c, { interactive:false, keyboard:false, icon: L.divIcon({ className:'carte-ville', html:'<span>'+v.n+'</span>', iconSize:[0,0] }) }).addTo(villes);
   });
   // Étiquettes de mer et de pays voisins
@@ -1441,7 +1438,7 @@ function initCarte() {
     m.bindPopup('<div class="lf-pname">'+loc.name+'</div><span class="lf-pbadge" style="background:'+b.bg+';border-color:'+b.bd+';color:'+b.col+'">'+b.txt+'</span><ul class="lf-pitems">'+loc.items.map(i=>'<li>→ '+i+'</li>').join('')+'</ul>', {maxWidth:300});
     m.on('click', () => carteHl(loc.id));
     if (loc.nouveau) {
-      const halo = L.circleMarker([loc.lat, loc.lng], { radius:s.r + 9, color:'#B97309', weight:2, opacity:.9, fill:false, className:'carte-nouveau', interactive:false });
+      const halo = L.circleMarker([loc.lat, loc.lng], { radius:s.r + 9, color:'#1E3FBF', weight:2, opacity:.9, fill:false, className:'carte-nouveau', interactive:false });
       carteLayers[loc.type].push(halo);
       const tag = L.marker([loc.lat, loc.lng], { interactive:false, keyboard:false, icon:L.divIcon({ className:'carte-tag-nouveau', html:'<span>NOUVEAU · Nador West Med</span>', iconSize:[0,0] }) });
       carteLayers[loc.type].push(tag);
@@ -1602,10 +1599,10 @@ function runSimulation(){
         datasets:[
           {label:'Droit Commun (20%)',data:[20,20,20,20,20,20,20,20,20,20],borderColor:'#3C64DD',backgroundColor:'transparent',borderDash:[6,3],borderWidth:2,tension:.1,pointRadius:3},
           {label:'ZAI (0%→20%) — CGI',data:[0,0,0,0,0,20,20,20,20,20],borderColor:'#47D289',backgroundColor:'rgba(124,223,171,0.13)',fill:true,stepped:true,borderWidth:2.5,tension:0,pointRadius:4,pointBackgroundColor:'#1E7A4A'},
-          {label:'Provinces du Sud — Dakhla (0% perm.)',data:[0,0,0,0,0,0,0,0,0,0],borderColor:'#B97309',backgroundColor:'rgba(226,169,59,0.09)',fill:true,borderDash:[3,2],borderWidth:2,tension:0,pointRadius:2}
+          {label:'Provinces du Sud — Dakhla (0% perm.)',data:[0,0,0,0,0,0,0,0,0,0],borderColor:'rgba(36,85,244,0.60)',backgroundColor:'rgba(36,85,244,0.09)',fill:true,borderDash:[3,2],borderWidth:2,tension:0,pointRadius:2}
         ]
       },
-      options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:25,ticks:{callback:v=>v+'%'},grid:{color:'rgba(234,240,236,0.55)'}},x:{grid:{color:'rgba(234,240,236,0.55)'}}},plugins:{legend:{position:'top',labels:{font:{family:'IBM Plex Sans',size:11},padding:14,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
+      options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:25,ticks:{callback:v=>v+'%'},grid:{color:'rgba(11,16,32,0.35)'}},x:{grid:{color:'rgba(11,16,32,0.35)'}}},plugins:{legend:{position:'top',labels:{font:{family:'Geist',size:11},padding:14,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
     });
   }
 }
@@ -1726,7 +1723,7 @@ const LEX_DATA = [
 ];
 
 let lexCatActive = 'all';
-const CAT_COLORS = {fiscal:'#7390E7',investissement:'#B97309',douane:'#7CDFAB',logistique:'#A57EDD',juridique:'#E7AE55',finance:'#E18079'};
+const CAT_COLORS = {fiscal:'#3A51A2',investissement:'#2455F4',douane:'#046942',logistique:'#673F99',juridique:'#2455F4',finance:'#8F3734'};
 const CAT_BG    = {fiscal:'var(--blue-bg)',investissement:'var(--gold-dim)',douane:'var(--green-bg)',logistique:'var(--purple-bg)',juridique:'var(--amber-bg)',finance:'var(--red-bg)'};
 const CAT_LABEL = {fiscal:'Fiscal',investissement:'Investissement',douane:'Douane',logistique:'Logistique',juridique:'Juridique',finance:'Finance'};
 
@@ -1761,7 +1758,7 @@ function renderLex(){
         '<div class="lex-tile-header">' +
           '<span class="lex-tile-num">'+n+'</span>' +
           '<span class="lex-tile-term">'+t.fr+'</span>' +
-          '<span class="lex-tile-cat" style="background:'+bg+';border-color:'+col+';color:'+col+'">'+lbl+'</span>' +
+          '<span class="lex-tile-cat" style="background:#fff;border-color:#CBD2DF;color:#2B3448">'+lbl+'</span>' +
           '<span class="lex-tile-en">'+t.en+'</span>' +
           '<span class="lex-tile-chevron">▼</span>' +
         '</div>' +

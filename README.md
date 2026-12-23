@@ -1,6 +1,6 @@
 # Smart-Invest·agency
 
-Plateforme d'aide à l'investissement au Maroc : simulateurs, matching d'aides, zones, assistant IA, et prestations packagées.
+Site d'une agence qui prépare des dossiers d'investissement au Maroc : test d'éligibilité, prestations, outils gratuits et suivi des engagements.
 
 ## Architecture
 
@@ -8,11 +8,15 @@ Plateforme d'aide à l'investissement au Maroc : simulateurs, matching d'aides, 
 - **Hébergement** : Vercel (`vercel.json` : cron `/api/cron-article`, durée max des fonctions).
 - **Fonctions serveur** : dossier `api/` (Node, déployées par Vercel) — assistant RAG (`api/assistant.js`), contact (`api/contact.js`), envoi de fiche, CGI, etc.
 - **Authentification et base** : Supabase (Auth + tables, règles RLS). Clé publique `anon` dans `lib/config.js` (conçue pour être exposée ; la sécurité repose sur les règles RLS).
-- **Accès par plan** : `lib/auth.js` + `lib/guard.js` (`data-plan="pro"` ou `"premium"`). Chaque page payante doit charger, dans l'ordre : `lib/config.js`, `lib/auth.js`, `lib/guard.js`. Liste de référence : `IM_MODULES` dans `lib/config.js`.
+- **Pages publiques** : ouvertes à tous, sans abonnement. **Outils internes** : `lib/guard.js` avec `data-acces="equipe"` ; le serveur vérifie `ADMIN_EMAILS`.
 
-## Référentiel unique
+## Où modifier quoi
 
-`assets/data/referentiel.json` : profils (4), secteurs (8 + Autre), plans et tarifs, étapes, packs de prestations. À modifier en premier ; la page `prestations.html` en lit le contenu.
+- Menu, pied de page, WhatsApp, e-mail : `SITE` dans `lib/site-shell.js`.
+- Prix des prestations : `prestations.html` et les cartes de `landing.html`.
+- Règles des primes (seuils, taux, provinces) : `lib/charte.js`, contrôlé par `tests/charte.test.js`.
+- Taux et échéances fiscales : `fiscal-engine.js`.
+- Style commun : `site.css` (nouvelles pages), `theme-cobalt.css` (outils).
 
 ## Variables d'environnement (Vercel)
 
@@ -21,8 +25,8 @@ Plateforme d'aide à l'investissement au Maroc : simulateurs, matching d'aides, 
 ## Conventions
 
 - Fichiers `*.bak` exclus du suivi (`.gitignore`).
-- Toute nouvelle page payante : ajouter le garde d'accès **et** l'entrée `IM_MODULES`.
-- Tout nouveau module : l'ajouter à `POLES` dans `dossier.html` et au portail `mapping_portal.html`, puis mettre à jour les compteurs.
+- Tout nouvel outil public : l'ajouter à `outils.html`, `sitemap.xml` et `api/_lib/sitePages.js`, avec `lib/site-shell.js` en `data-mode="outil"`.
+- Une page supprimée garde une redirection dans `vercel.json`.
 
 ## Suivi des demandes
 
@@ -30,4 +34,4 @@ Table Supabase `public.demandes` (migration : `supabase/migrations/20261210_dema
 
 ## Tests
 
-`node tests/demandes.test.js`, `node tests/contact.test.js`, `node tests/api-demandes.test.js` (sans dépendance) ; `tests/recette-front.js` (diagnostic et prestations, demande `jsdom` et un serveur statique sur le port 8099).
+`for t in tests/*.test.js; do node $t; done` (sans dépendance).
