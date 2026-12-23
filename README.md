@@ -13,7 +13,7 @@ Site d'une agence qui prépare des dossiers d'investissement au Maroc : test d'�
 ## Où modifier quoi
 
 - Menu, pied de page, WhatsApp, e-mail : `SITE` dans `lib/site-shell.js`.
-- Prix des prestations : `prestations.html` et les cartes de `landing.html`.
+- Prestations (contenu, délais) : `prestations.html`, les cartes de `landing.html` et le tableau de `primes-tpme.html`. Aucun prix n'est affiché : tout passe par un devis.
 - Règles des primes (seuils, taux, provinces) : `lib/charte.js`, contrôlé par `tests/charte.test.js`.
 - Taux et échéances fiscales : `fiscal-engine.js`.
 - Style commun : `site.css` (nouvelles pages), `theme-cobalt.css` (outils).

@@ -21,8 +21,8 @@ const { PLAN_LEVEL } = require('./requireAuth')
 
 const SITE_PAGES = [
   { slug: 'eligibilite', path: '/eligibilite.html', minPlan: 'gratuit', title: 'Test d\'éligibilité', description: 'Primes de l\'État, aides, subventions, Charte de l\'investissement, éligibilité d\'un projet, Damane Intelak, MDM Invest' },
-  { slug: 'primes-tpme', path: '/primes-tpme.html', minPlan: 'gratuit', title: 'Primes TPME de l\'État', description: 'Conditions, taux, provinces, dossier et versement des primes TPME, décret 2-25-342' },
-  { slug: 'prestations', path: '/prestations.html', minPlan: 'gratuit', title: 'Prestations et prix', description: 'Prix, étude de faisabilité, business plan, dossier bancaire, dossier CRI, accompagnement' },
+  { slug: 'primes-tpme', path: '/primes-tpme.html', minPlan: 'gratuit', title: 'Primes du projet', description: 'Conditions, taux, provinces, dossier et versement des primes TPME, décret 2-25-342' },
+  { slug: 'prestations', path: '/prestations.html', minPlan: 'gratuit', title: 'Prestations', description: 'Devis, étude de faisabilité, business plan, dossier bancaire, dossier CRI, accompagnement' },
   { slug: 'profils', path: '/profils.html', minPlan: 'gratuit', title: 'Votre profil', description: 'MRE, Marocain du Monde, PME, création d\'entreprise, investisseur étranger, cabinet' },
   { slug: 'suivi_engagements', path: '/suivi_engagements.html', minPlan: 'gratuit', title: 'Suivi des engagements', description: 'Suivre les emplois et dépenses promis dans une convention d\'investissement' },
   { slug: 'secteur-agroalimentaire', path: '/secteur-agroalimentaire.html', minPlan: 'gratuit', title: 'Dossier agroalimentaire', description: 'Investir dans l\'agroalimentaire, transformation, conditionnement, ONSSA' },
