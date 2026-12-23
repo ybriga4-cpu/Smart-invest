@@ -290,6 +290,13 @@ a{text-decoration:none;color:inherit}
 .stat-item{border-color:rgba(255,255,255,.18)!important}
 .stat-num{color:var(--on-dark)!important}.stat-num b{color:var(--accent-on-dark)!important}
 .stat-label{color:rgba(255,255,255,.75)!important}
+/* 4 · Bandeau SMART (hero) : cinq engagements, tuiles compactes */
+.hero{row-gap:30px!important}
+.smart-strip{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.smart-tile{box-sizing:border-box;flex:0 1 142px;max-width:142px;padding:6px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
+.smart-tile b{display:flex;align-items:center;gap:6px;font:600 12px/1.2 var(--font-title);color:#fff;margin-bottom:2px}
+.smart-tile b i{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--accent);color:#fff;font:500 9px var(--font-mono);font-style:normal;flex-shrink:0}
+.smart-tile span{display:block;font-size:11px;line-height:1.4;color:rgba(255,255,255,.78)}
 
 /* 3 · Bandeau « Commencez votre projet en moins de 5 minutes » : fond sombre, texte blanc */
 .cta-section{background:#0B1020!important;border-bottom:0!important}
@@ -347,6 +354,7 @@ a{text-decoration:none;color:inherit}
     <a href="#features" class="nav-item">Assistant de recherche</a>
     <a href="business_analyse_projet.html" class="nav-item">Business analyse</a>
     <a href="dossier.html" class="nav-item">Initier votre dossier</a>
+      <a href="prestations.html" class="nav-item">Prestations</a>
     <a href="#profils" class="nav-item">Profils</a>
     <a href="#zones" class="nav-item">Zones</a>
   </nav>
@@ -378,11 +386,20 @@ a{text-decoration:none;color:inherit}
     <circle cx="300" cy="300" r="120" stroke="rgba(36,85,244,0.12)" stroke-width="1" fill="none"/>
   </svg>
 
+  <!-- Bandeau SMART : engagements de nos prestations -->
+  <ul class="smart-strip" aria-label="Nos prestations SMART">
+    <li class="smart-tile"><b><i aria-hidden="true">S</i>Sur-mesure</b><span>Votre projet, selon votre secteur, votre montant et votre profil.</span></li>
+    <li class="smart-tile"><b><i aria-hidden="true">M</i>Modulable</b><span>Des packs indépendants ou enchaînés.</span></li>
+    <li class="smart-tile"><b><i aria-hidden="true">A</i>Actionnable</b><span>Prêt à l'emploi : vous savez quoi faire dès demain.</span></li>
+    <li class="smart-tile"><b><i aria-hidden="true">R</i>Rigoureux</b><span>Sourcé et chiffré, avec hypothèses et scénarios défendables.</span></li>
+    <li class="smart-tile"><b><i aria-hidden="true">T</i>Tangible</b><span>Vous repartez avec un livrable en main.</span></li>
+  </ul>
+
   <!-- Colonne gauche : texte -->
   <div class="hero-content">
     <div class="hero-badge"><div class="badge-dot"></div>DIAGNOSTIC GRATUIT · 2 MINUTES</div>
     <h1 class="hero-title">Choisissez le bon régime fiscal <span class="gold">avant d'investir.</span></h1>
-    <p class="hero-sub">De l'idée à l'exploitation, Smart-Invest·agency vous accompagne en trois pôles : explorer, structurer, piloter. 28 modules et un assistant de recherche spécialisé en droit des affaires marocain, pour décider avant d'engager le moindre capital.</p>
+    <p class="hero-sub">De l'idée à l'exploitation, Smart-Invest·agency vous accompagne en trois pôles : explorer, structurer, piloter. 34 modules et un assistant de recherche spécialisé en droit des affaires marocain, pour décider avant d'engager le moindre capital.</p>
     <div class="hero-ctas">
       <a class="btn-primary" href="#investScanner">Calculer mon score en 2 minutes <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn-secondary" href="dossier.html">Initier votre dossier →</a>
@@ -458,6 +475,7 @@ a{text-decoration:none;color:inherit}
       <div class="scanner-result" id="scannerResult">
         Répondez aux 6 questions pour obtenir votre score.
       </div>
+<a href="diagnostic.html" style="display:inline-block;margin-top:12px;font:600 13px var(--font-body);color:var(--accent);border-bottom:1px solid var(--accent)">Diagnostic personnalisé en 2 minutes →</a>
     </div>
   </div>
 
