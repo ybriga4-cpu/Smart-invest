@@ -17,44 +17,73 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-.presta{border-top:1px solid var(--line2);padding:44px 0}.p-g,.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,5vw,72px);align-items:start}.presta .price{margin-top:0}
-.split .lead{margin-top:14px}@media(max-width:820px){.p-g,.split{grid-template-columns:1fr}}
+.sous{position:sticky;top:68px;z-index:60;background:rgba(250,250,252,.96);border-block:1px solid var(--line)}.sous .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.sous a{flex:none;padding:14px 12px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;border-bottom:2px solid transparent}.sous a:hover{color:var(--text)}.sous a.on{color:var(--text);border-color:var(--accent)}
+html{scroll-padding-top:140px}
+.choix{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}.choix button{min-height:48px;padding:10px 18px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--text);font:600 1rem/1.2 var(--sans);cursor:pointer}
+.choix button:hover{border-color:var(--accent)}.choix button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pp{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,5vw,72px);background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,36px);margin-bottom:16px}.pp h3{font-size:1.5rem}.pp .tick{margin:0}.pp[hidden]{display:none}
+.et{display:grid;grid-template-columns:.8fr 1.3fr auto;gap:clamp(18px,3.5vw,52px);padding:34px 0;border-top:1px solid var(--line2)}.et h3{font-size:1.45rem}.et .q{color:var(--muted);margin:8px 0 0}.et .cd{width:236px}.et .cd .btn{white-space:nowrap;padding-inline:16px}.et .dl{font-weight:650;font-size:1.15rem;margin:0 0 14px}
+.rec{display:inline-block;margin:14px 0 0;padding:5px 10px;border-radius:6px;background:var(--ok-bg);color:var(--ok);font-weight:600;font-size:.9rem}.rec[hidden]{display:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}.duo .note{margin:0}.dc{max-width:720px;padding-bottom:14px}.dc h4{margin:18px 0 6px;font-size:1.02rem;color:var(--text)}.dc h4:first-child{margin-top:0}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,5vw,72px);align-items:start}
+@media(max-width:860px){.pp,.et,.duo,.split{grid-template-columns:1fr}.et{gap:14px}.et .cd{width:auto}.choix{flex-direction:column}.choix button{text-align:left}}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header id="siteHead"></header>
 <main id="contenu">
-<div class="page-head"><div class="wrap"><h1>Prestations</h1><p class="lead">Chaque prestation répond à une question et se termine par un document. Vous pouvez en prendre une seule ou les enchaîner.</p></div></div>
-<div class="wrap"><section class="presta" id="eligibilite"><div class="p-g">
-  <div><h2>1. Éligibilité</h2><p class="lead">Combien puis-je obtenir, et à quelles conditions ?</p></div>
-  <div><p class="price">Sous 48 h ouvrées</p>
-  <h3 style="margin:22px 0 6px">Ce que vous recevez</h3><ul class="tick"><li>Une note signée de 3 à 5 pages</li><li>Les primes et aides possibles, avec leur montant estimé</li><li>Les points bloquants et la façon de les lever</li><li>30 minutes d’échange avec un conseiller</li></ul>
-  <details><summary>Voir le sommaire type</summary><ol><li>Résumé du projet</li><li>Conditions remplies et conditions manquantes</li><li>Primes et aides, avec les textes de référence</li><li>Trois prochaines étapes datées</li></ol></details>
-  <p style="margin-top:22px"><a class="btn alt" href="#demande" data-choix="Prestation Éligibilité" data-p="eligibilite">Demander cette prestation</a></p></div>
-</div></section><section class="presta" id="faisabilite"><div class="p-g">
-  <div><h2>2. Faisabilité</h2><p class="lead">Le projet tient-il ?</p></div>
-  <div><p class="price">10 jours ouvrés</p><p class="small">À partir de la réception de vos informations.</p>
-  <h3 style="margin:22px 0 6px">Ce que vous recevez</h3><ul class="tick"><li>Une synthèse de décision de 10 pages</li><li>Un avis clair : continuer, modifier ou arrêter</li><li>Un modèle Excel que vous pouvez réutiliser</li><li>Trois scénarios : prudent, central, favorable</li><li>Les détails et les sources en annexe</li></ul>
-  <details><summary>Voir le sommaire type</summary><ol><li>Décision recommandée</li><li>Marché et concurrence</li><li>Investissement et calendrier</li><li>Prévisions sur cinq ans</li><li>Rentabilité : VAN, TRI, délai de récupération</li><li>Plan de financement et primes</li><li>Risques et conditions de réussite</li><li>Annexes : hypothèses et sources</li></ol></details>
-  <p style="margin-top:22px"><a class="btn alt" href="#demande" data-choix="Prestation Faisabilité" data-p="faisabilite">Demander cette prestation</a></p></div>
-</div></section><section class="presta" id="dossier"><div class="p-g">
-  <div><h2>3. Dossier CRI et banque</h2><p class="lead">Mon dossier est-il prêt à être déposé ?</p></div>
-  <div><p class="price">15 jours ouvrés</p>
-  <h3 style="margin:22px 0 6px">Ce que vous recevez</h3><ul class="tick"><li>Le business plan et le plan de financement</li><li>La liste des pièces, contrôlée une par une</li><li>Les mêmes chiffres dans tous les documents</li><li>La préparation de votre entretien avec la banque ou le CRI</li></ul>
-  <details><summary>Voir le sommaire type</summary><ol><li>Présentation du porteur et du projet</li><li>Business plan</li><li>Plan de financement et garanties</li><li>Demande de primes et engagements d’emploi</li><li>Pièces administratives</li><li>Questions probables et réponses préparées</li></ol></details>
-  <p style="margin-top:22px"><a class="btn alt" href="#demande" data-choix="Prestation Dossier CRI et banque" data-p="dossier">Demander cette prestation</a></p></div>
-</div></section><section class="presta" id="suivi"><div class="p-g">
-  <div><h2>4. Suivi des engagements</h2><p class="lead">Vais-je garder mes primes ?</p></div>
-  <div><p class="price">Chaque mois</p>
-  <h3 style="margin:22px 0 6px">Ce que vous recevez</h3><ul class="tick"><li>Un tableau mensuel : emplois, dépenses, échéances</li><li>Le classement des justificatifs, dont ceux de la CNSS</li><li>Une alerte quand un engagement prend du retard</li><li>La préparation des demandes de versement</li></ul>
-  <details><summary>Voir le sommaire type</summary><ol><li>Engagements inscrits dans la convention</li><li>Réalisé, prévu et écart</li><li>Justificatifs reçus et manquants</li><li>Actions du mois suivant</li></ol></details><p class="small" style="margin-top:14px">Vous pouvez commencer seul avec l’outil gratuit <a href="suivi_engagements.html">Suivi des engagements</a>.</p>
-  <p style="margin-top:22px"><a class="btn alt" href="#demande" data-choix="Suivi des engagements" data-p="">Demander cette prestation</a></p></div>
+<div class="page-head"><div class="wrap"><h1>Prestations</h1><p class="lead">Dites-nous qui vous êtes : nous vous montrons l’étape utile, les primes possibles et ce que vous recevrez.</p></div></div>
+<nav class="sous" aria-label="Dans cette page"><div class="wrap"><a href="#profil">Votre situation</a><a href="#etapes-service">Nos étapes</a><a href="#primes">Primes du projet</a><a href="#engagements">Nos engagements</a><a href="#demande">Demander un devis</a></div></nav>
+<section class="sec" id="profil" style="padding-top:44px"><div class="wrap"><h2>Votre situation</h2>
+<div class="choix" role="tablist" aria-label="Votre situation"><button type="button" role="tab" id="t-createur" aria-controls="createur" aria-selected="true" data-reco="dossier">Je crée mon entreprise</button><button type="button" role="tab" id="t-pme" aria-controls="pme" aria-selected="false" tabindex="-1" data-reco="eligibilite">Mon entreprise investit</button><button type="button" role="tab" id="t-mre" aria-controls="mre" aria-selected="false" tabindex="-1" data-reco="faisabilite">Je vis à l’étranger</button><button type="button" role="tab" id="t-etranger" aria-controls="etranger" aria-selected="false" tabindex="-1" data-reco="faisabilite">Je suis investisseur étranger</button><button type="button" role="tab" id="t-cabinet" aria-controls="cabinet" aria-selected="false" tabindex="-1" data-reco="">Je conseille des clients</button></div>
+<div class="pp" role="tabpanel" id="createur" aria-labelledby="t-createur"><div><h3>Vous créez votre entreprise</h3><p class="lead" style="margin-top:14px">L’essentiel est de choisir la bonne forme de société et de financer le départ.</p><p style="margin-top:22px"><a class="btn alt" href="eligibilite.html?profil=nouvelle">Tester mon projet</a></p></div><ul class="tick"><li><b>À étudier d’abord :</b> le crédit garanti Damane Intelak, jusqu’à 1,2 million MAD.</li><li><b>À partir de 1 million MAD :</b> les primes TPME, ouvertes aux entreprises de moins de trois ans.</li><li><b>Outils utiles :</b> <a href="formes_juridiques.html">formes juridiques</a>, <a href="couts_installation.html">coûts d’installation</a>, <a href="guide_de_creation.html">étapes de création</a>.</li><li><b>Notre rôle :</b> un plan de financement réaliste et un dossier que la banque peut lire.</li></ul></div>
+<div class="pp" role="tabpanel" id="pme" aria-labelledby="t-pme"><div><h3>Votre entreprise investit</h3><p class="lead" style="margin-top:14px">Extension, nouvelle ligne, modernisation : votre projet peut ouvrir droit à des primes de l’État.</p><p style="margin-top:22px"><a class="btn alt" href="eligibilite.html?profil=pme">Estimer mes primes</a></p></div><ul class="tick"><li><b>À étudier d’abord :</b> les <a href="#primes">primes TPME</a>, jusqu’à 30 % du montant retenu.</li><li><b>Point de vigilance :</b> le nombre d’emplois stables, que vous devrez tenir.</li><li><b>Outils utiles :</b> <a href="simulateur_charges_sociales.html">charges sociales</a>, <a href="simulateur_fiscal.html">simulateur fiscal</a>, <a href="zones_economiques.html">zones économiques</a>.</li><li><b>Notre rôle :</b> le dossier complet, puis le suivi de vos engagements.</li></ul></div>
+<div class="pp" role="tabpanel" id="mre" aria-labelledby="t-mre"><div><h3>Vous vivez à l’étranger</h3><p class="lead" style="margin-top:14px">Vous avez besoin d’un avis franc avant d’engager votre épargne, et d’un interlocuteur que vous pouvez joindre.</p><p style="margin-top:22px"><a class="btn alt" href="eligibilite.html?profil=mre">Tester mon projet</a></p></div><ul class="tick"><li><b>À étudier d’abord :</b> MDM Invest, 10 % du projet à partir de 1 million MAD, et les primes TPME.</li><li><b>Point de vigilance :</b> le transfert de vos fonds. Consultez le <a href="regime_de_change.html">régime de change</a> avant tout virement.</li><li><b>À distance :</b> échanges par visioconférence et WhatsApp, y compris le soir et le week-end sur rendez-vous.</li><li><b>Notre rôle :</b> vérifier que le projet tient, avant que vous ne signiez quoi que ce soit.</li></ul></div>
+<div class="pp" role="tabpanel" id="etranger" aria-labelledby="t-etranger"><div><h3>Vous êtes investisseur étranger</h3><p class="lead" style="margin-top:14px">Vous comparez des zones, des coûts et des délais avant de choisir le Maroc.</p><p style="margin-top:22px"><a class="btn alt" href="contact.html">Parler à un conseiller</a></p></div><ul class="tick"><li><b>À étudier d’abord :</b> les <a href="zones_economiques.html">zones d’accélération industrielle</a> et la Charte de l’investissement.</li><li><b>Point de vigilance :</b> le rapatriement des bénéfices, encadré par le <a href="regime_de_change.html">régime de change</a>.</li><li><b>Outils utiles :</b> <a href="guide_des_investissements.html">guide des investissements étrangers</a>, <a href="couts_installation.html">coûts d’installation</a>.</li><li><b>Notre rôle :</b> une étude qui compare vos options d’implantation.</li></ul></div>
+<div class="pp" role="tabpanel" id="cabinet" aria-labelledby="t-cabinet"><div><h3>Vous conseillez des clients</h3><p class="lead" style="margin-top:14px">Fiduciaires, experts-comptables, avocats : nous pouvons préparer l’étude, vous gardez la relation.</p><p style="margin-top:22px"><a class="btn alt" href="contact.html?objet=partenariat">Proposer un partenariat</a></p></div><ul class="tick"><li><b>En marque blanche :</b> le document porte votre nom.</li><li><b>Sans contact direct :</b> nous ne sollicitons pas votre client.</li><li><b>Un prix convenu d’avance</b> pour chaque étude.</li><li><b>Pour commencer :</b> proposez-nous un premier dossier.</li></ul></div>
 </div></section>
-<p class="small" style="padding:8px 0 40px">Chaque prestation fait l’objet d’un devis, selon la taille du projet et l’état des pièces. En option, avec des partenaires : douane et comptabilité.</p></div>
-<section class="sec alt"><div class="wrap">
-  <h2>Notre engagement SMART</h2><p class="lead">Cinq mots, et pour chacun une preuve que vous pouvez vérifier.</p>
-  <div class="tbl"><table><tbody>
+<section class="sec alt" id="etapes-service"><div class="wrap"><h2>Nos étapes, du premier avis au versement</h2><p class="lead" style="margin-bottom:36px">Vous pouvez choisir une seule étape ou nous confier l’ensemble.</p>
+<article class="et" id="eligibilite"><div><h3>1. Éligibilité</h3><p class="q">Combien puis-je obtenir, et à quelles conditions ?</p><p class="rec" hidden>Conseillé pour votre situation</p></div>
+<div><p>Nous comparons votre projet aux conditions de chaque prime.</p><ul class="tick"><li>Une note signée de 3 à 5 pages</li><li>Les primes et aides possibles, avec leur montant estimé</li><li>Les points bloquants et la façon de les lever</li><li>30 minutes d’échange avec un conseiller</li></ul><details><summary>Voir le sommaire type</summary><ol><li>Résumé du projet</li><li>Conditions remplies et conditions manquantes</li><li>Primes et aides, avec les textes de référence</li><li>Trois prochaines étapes datées</li></ol></details></div><div class="cd"><p class="dl">Sous 48 h ouvrées</p><a class="btn alt" href="#demande" data-choix="Prestation Éligibilité" data-p="eligibilite">Demander cette prestation</a></div></article>
+<article class="et" id="faisabilite"><div><h3>2. Faisabilité</h3><p class="q">Le projet tient-il ?</p><p class="rec" hidden>Conseillé pour votre situation</p></div>
+<div><p>Nous étudions le marché, l’investissement et la rentabilité, avec et sans les primes.</p><ul class="tick"><li>Une synthèse de décision de 10 pages</li><li>Un avis clair : continuer, modifier ou arrêter</li><li>Un modèle Excel que vous pouvez réutiliser</li><li>Trois scénarios : prudent, central, favorable</li><li>Les détails et les sources en annexe</li></ul><details><summary>Voir le sommaire type</summary><ol><li>Décision recommandée</li><li>Marché et concurrence</li><li>Investissement et calendrier</li><li>Prévisions sur cinq ans</li><li>Rentabilité : VAN, TRI, délai de récupération</li><li>Plan de financement et primes</li><li>Risques et conditions de réussite</li><li>Annexes : hypothèses et sources</li></ol></details></div><div class="cd"><p class="dl">10 jours ouvrés</p><a class="btn alt" href="#demande" data-choix="Prestation Faisabilité" data-p="faisabilite">Demander cette prestation</a></div></article>
+<article class="et" id="dossier"><div><h3>3. Dossier CRI et banque</h3><p class="q">Mon dossier est-il prêt à être déposé ?</p><p class="rec" hidden>Conseillé pour votre situation</p></div>
+<div><p>Nous rédigeons le dossier, contrôlons chaque pièce et préparons vos entretiens.</p><ul class="tick"><li>Le business plan et le plan de financement</li><li>La liste des pièces, contrôlée une par une</li><li>Les mêmes chiffres dans tous les documents</li><li>La préparation de votre entretien avec la banque ou le CRI</li></ul><details><summary>Voir le sommaire type</summary><ol><li>Présentation du porteur et du projet</li><li>Business plan</li><li>Plan de financement et garanties</li><li>Demande de primes et engagements d’emploi</li><li>Pièces administratives</li><li>Questions probables et réponses préparées</li></ol></details></div><div class="cd"><p class="dl">15 jours ouvrés</p><a class="btn alt" href="#demande" data-choix="Prestation Dossier CRI et banque" data-p="dossier">Demander cette prestation</a></div></article>
+<article class="et" id="suivi"><div><h3>4. Suivi des engagements</h3><p class="q">Vais-je garder mes primes ?</p><p class="rec" hidden>Conseillé pour votre situation</p></div>
+<div><p>Nous suivons les emplois, les dépenses et les justificatifs promis dans la convention.</p><ul class="tick"><li>Un tableau mensuel : emplois, dépenses, échéances</li><li>Le classement des justificatifs, dont ceux de la CNSS</li><li>Une alerte quand un engagement prend du retard</li><li>La préparation des demandes de versement</li></ul><p class="small" style="margin-top:14px">Vous pouvez commencer seul avec l’outil gratuit <a href="suivi_engagements.html">Suivi des engagements</a>.</p><details><summary>Voir le sommaire type</summary><ol><li>Engagements inscrits dans la convention</li><li>Réalisé, prévu et écart</li><li>Justificatifs reçus et manquants</li><li>Actions du mois suivant</li></ol></details></div><div class="cd"><p class="dl">Chaque mois</p><a class="btn alt" href="#demande" data-choix="Suivi des engagements" data-p="">Demander cette prestation</a></div></article>
+<p class="small" style="border-top:1px solid var(--line2);padding-top:22px;margin:0">Chaque prestation fait l’objet d’un devis, selon la taille du projet et l’état des pièces. En option, avec des partenaires : douane et comptabilité.</p></div></section>
+<section class="sec" id="primes"><div class="wrap"><h2>Primes du projet</h2><p class="lead">L’État peut financer jusqu’à 30&nbsp;% du montant retenu pour les projets de 1 à 50 millions MAD des petites et moyennes entreprises.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Prime</th><th scope="col">Condition</th><th scope="col">Taux</th></tr></thead><tbody>
+<tr><th scope="row" rowspan="3">Emplois stables</th><td>De 2 à 5 emplois par million investi</td><td class="n">5 %</td></tr><tr><td>Plus de 5 et jusqu’à 10</td><td class="n">7 %</td></tr><tr><td>Plus de 10</td><td class="n">10 %</td></tr>
+<tr><th scope="row" rowspan="2">Territoire</th><td>36 provinces et préfectures de catégorie A</td><td class="n">10 %</td></tr><tr><td>24 provinces et préfectures de catégorie B</td><td class="n">15 %</td></tr>
+<tr><th scope="row">Activité prioritaire</th><td>Activité inscrite sur la liste de votre région</td><td class="n">10 %</td></tr></tbody></table></div>
+<div class="duo"><div><h3 style="margin-bottom:14px">Votre province ouvre-t-elle droit à une prime ?</h3><div class="f" style="max-width:420px"><label for="pv">Province ou préfecture</label><select id="pv"><option value="">Choisir</option></select></div><p id="pvR" role="status" style="font-weight:600;margin-top:14px;min-height:1.6em"></p>
+<details><summary>Voir les 36 provinces à 10 %</summary><p id="lA"></p></details><details><summary>Voir les 24 provinces à 15 %</summary><p id="lB"></p></details><details><summary>Voir les 15 provinces sans prime territoriale</summary><p id="lC"></p></details></div><div class="note"><p><b>Exemple.</b> Une entreprise investit 5 millions MAD à Fès et crée 12 emplois. Elle peut viser 5 % pour l’emploi et 10 % pour le territoire, soit 750 000 MAD. Si son activité est prioritaire, elle atteint 25 %, soit 1 250 000 MAD.</p></div></div>
+<div style="margin-top:44px"><details id="conditions" open><summary>Conditions à remplir</summary><div class="dc"><h4>Pour le projet</h4><ul class="tick">
+<li><b>Un montant de 1 million à moins de 50 millions MAD.</b></li>
+<li><b>Au moins 10 % de fonds propres.</b> Pour 5 millions MAD, il faut donc 500 000 MAD.</li>
+<li><b>1,5 emploi stable par million investi,</b> ou 1 dans le tourisme. Pour 8 millions MAD, cela fait 12 emplois, ou 8 dans le tourisme.</li>
+<li><b>Une activité admise dans votre région.</b> La liste change d’une région à l’autre.</li></ul>
+<p>Un emploi stable est un poste créé avec un contrat d’au moins 18 mois consécutifs, occupé par une personne de nationalité marocaine déclarée à la CNSS.</p><h4>Pour l’entreprise</h4>
+<ul class="tick"><li>Une société de droit marocain, avec un chiffre d’affaires hors taxes de 1 à 200 millions MAD. Les entreprises de moins de trois ans en sont dispensées.</li>
+<li>Pas plus de 25 % du capital détenu par une entreprise dont le chiffre d’affaires dépasse 200 millions MAD.</li><li>Aucun actionnaire public.</li></ul>
+</div></details>
+<details id="retenu"><summary>Sur quel montant les primes sont-elles calculées ?</summary><div class="dc"><p>Sur le montant retenu par l’administration, qui peut être inférieur à votre budget total :</p>
+<ul><li>le terrain privé compte pour 20 % au plus, dans la limite de 5 millions MAD ;</li><li>les études, marques et procédés comptent pour 5 % au plus, dans la limite de 500 000 MAD ;</li><li>les véhicules ne comptent pas.</li></ul></div></details>
+<details id="pieces"><summary>Pièces à réunir</summary><div class="dc"><ul><li>Statuts et dernier procès-verbal de l’organe de décision</li><li>Extrait du registre du commerce (modèle J), de moins de 6 mois</li><li>Attestation de régularité fiscale, de moins de 6 mois</li><li>Attestation de la CNSS, de moins de 6 mois</li><li>États financiers des trois derniers exercices, ou ceux disponibles</li><li>Déclaration du projet : nature, montant, calendrier, lieu, emplois, financement</li><li>Titre, bail ou promesse pour le terrain ou le local</li><li>Pièce d’identité du représentant légal</li></ul></div></details>
+<details id="etapes"><summary>De la demande à la convention</summary><div class="dc"><ol><li>Vous déposez le dossier en ligne sur <a href="https://www.cri-invest.ma" target="_blank" rel="noopener">cri-invest.ma</a>.</li><li>Le CRI de votre région l’examine, puis la commission régionale d’investissement se prononce.</li><li>Vous signez une convention avec l’État. Elle fixe vos engagements et les primes.</li></ol>
+<p>Le CRI de Fès-Meknès annonce un délai moyen d’environ 22 jours pour un dossier complet.</p></div></details>
+<details id="versement"><summary>Conditions de déboursement</summary><div class="dc"><ul><li><b>Primes de territoire et d’activité :</b> la moitié quand vous justifiez 50 % de l’investissement, le reste quand tous les engagements sont constatés.</li><li><b>Prime à l’emploi :</b> sur présentation des justificatifs de la CNSS.</li></ul>
+<p>Vous devez donc financer le début du projet. Si les engagements ne sont pas tenus, l’État peut demander le remboursement des primes : <a href="suivi_engagements.html">suivez-les dès la signature</a>.</p></div></details>
+<details id="autres"><summary>Autres aides, si votre projet ne remplit pas ces conditions</summary><div class="dc"><h4>Moins de 1 million MAD</h4><p>La garantie Damane Intelak couvre 80 % d’un crédit, jusqu’à 1,2 million MAD et sans commission. Elle s’adresse aux entreprises de cinq ans au plus, avec un chiffre d’affaires de 10 millions MAD au plus. La promotion immobilière et la pêche hauturière sont exclues. <a href="https://www.tamwilcom.ma/nos-solutions/tres-petites-entreprises-accueil/damane-intelak" target="_blank" rel="noopener">Fiche Tamwilcom</a></p>
+<h4>50 millions MAD et plus</h4><p>Le dispositif principal demande 50 millions MAD et 50 emplois stables, ou 150 emplois stables. Il prévoit aussi des primes, plafonnées à 30 %. <a href="https://casainvest.ma/fr/charte-de-l%e2%80%99investissement" target="_blank" rel="noopener">Page du CRI Casablanca-Settat</a></p>
+<h4>Marocains du Monde</h4><p>MDM Invest apporte 10 % du projet, dans la limite de 5 millions MAD, avec au moins 20 % de fonds propres. La contribution est versée après la réalisation du projet. <a href="https://www.ccg.ma/fr/votre-projet/mdm-invest" target="_blank" rel="noopener">Fiche Tamwilcom</a></p></div></details>
+</div>
+<div class="actions"><a class="btn" href="eligibilite.html">Tester mon éligibilité</a><a class="btn alt" href="zones_economiques.html">Comparer les zones</a></div></div></section>
+<section class="sec alt" id="engagements"><div class="wrap"><h2>Nos engagements</h2>
+<div class="tbl"><table><tbody>
     <tr><th scope="row">Sur mesure</th><td>Un devis fixe, écrit pour votre projet</td></tr>
     <tr><th scope="row">Modulable</th><td>Des étapes séparées : vous arrêtez quand vous voulez</td></tr>
     <tr><th scope="row">Actionnable</th><td>Un plan d’action daté à la fin de chaque document</td></tr>
@@ -66,22 +95,55 @@
     <div class="note" style="margin:0"><h3>Ce que nous ne faisons pas</h3><p style="margin-top:8px">Nous ne garantissons pas l’obtention d’une prime ou d’un crédit. Les avis juridiques et fiscaux sont confiés à des professionnels habilités.</p></div>
   </div>
 </div></section>
-<section class="sec" id="demande"><div class="wrap split">
-  <div><h2 id="demandeT">Demander un devis</h2><p class="lead">Un conseiller vous appelle pour confirmer le besoin et le prix. Vous ne payez rien avant d’avoir accepté le devis.</p><p>Vous préférez tout détailler dès maintenant ? <a href="business_analyse_projet.html">Remplir la fiche projet complète</a>.</p></div>
-  <div class="panel" data-demande data-objet="Demande de devis" data-bouton="Envoyer ma demande"></div>
-</div></section>
+<section class="sec" id="demande"><div class="wrap split"><div><h2 id="demandeT">Demander un devis</h2><p class="lead">Un conseiller vous appelle pour confirmer le besoin et le prix. Vous ne payez rien avant d’avoir accepté le devis.</p><p>Vous préférez tout détailler dès maintenant ? <a href="business_analyse_projet.html">Remplir la fiche projet complète</a>.</p></div>
+<div class="panel" data-demande data-objet="Demande de devis" data-bouton="Envoyer ma demande"></div></div></section>
 </main>
 <footer id="siteFoot"></footer>
 <script src="lib/site-shell.js"></script>
+<script src="lib/charte.js"></script>
 <script src="lib/demande-form.js"></script>
 <script>
-document.querySelectorAll('[data-choix]').forEach(function (a) {
-  a.addEventListener('click', function () {
+(function () {
+  var onglets = [].slice.call(document.querySelectorAll('[role=tab]')), etape = '', situation = '';
+  function objet() {
     var d = document.querySelector('[data-demande]');
-    d.dataset.objet = a.dataset.choix; if (a.dataset.p) d.dataset.pack = a.dataset.p; else delete d.dataset.pack;
-    document.getElementById('demandeT').textContent = 'Demander : ' + a.dataset.choix.replace('Prestation ', '');
+    d.dataset.objet = (etape || 'Demande de devis') + (situation ? ' (' + situation + ')' : '');
+    document.getElementById('demandeT').textContent = etape ? 'Demander : ' + etape.replace('Prestation ', '') : 'Demander un devis';
+  }
+  function choisir(t, choisi) {
+    onglets.forEach(function (o) { var a = o === t; o.setAttribute('aria-selected', a); o.tabIndex = a ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = !a; });
+    document.querySelectorAll('.et').forEach(function (e) { e.querySelector('.rec').hidden = !choisi || e.id !== t.dataset.reco; });
+    situation = choisi ? t.textContent : ''; objet();
+  }
+  onglets.forEach(function (t, i) {
+    t.addEventListener('click', function () { choisir(t, true); });
+    t.addEventListener('keydown', function (e) {
+      var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); var n = onglets[(i + d + onglets.length) % onglets.length]; choisir(n, true); n.focus();
+    });
   });
-});
+  function ancre() { // un lien direct ouvre le bon profil ou le bon volet
+    var c = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (!c) return;
+    var t = document.getElementById('t-' + c.id); if (t) { choisir(t, true); document.getElementById('profil').scrollIntoView(); return; }
+    if (c.tagName === 'DETAILS') { c.open = true; c.scrollIntoView(); }
+  }
+  choisir(onglets[0], false); ancre(); addEventListener('hashchange', ancre);
+  document.querySelectorAll('[data-choix]').forEach(function (a) {
+    a.addEventListener('click', function () { var d = document.querySelector('[data-demande]'); etape = a.dataset.choix; if (a.dataset.p) d.dataset.pack = a.dataset.p; else delete d.dataset.pack; objet(); });
+  });
+  // sommaire de la page : partie en cours de lecture
+  var liens = [].slice.call(document.querySelectorAll('.sous a'));
+  function lire() { var c = liens[0]; liens.forEach(function (l) { if (document.querySelector(l.hash).getBoundingClientRect().top < 200) c = l; }); liens.forEach(function (l) { l.classList.toggle('on', l === c); }); }
+  addEventListener('scroll', lire, { passive: true }); lire();
+  // provinces
+  var P = SICharte.PROVINCES, s = document.getElementById('pv'), r = document.getElementById('pvR');
+  [['lA', 'A'], ['lB', 'B'], ['lC', 'aucune']].forEach(function (x) { document.getElementById(x[0]).textContent = P[x[1]].join(', ') + '.'; });
+  [].concat(P.A, P.B, P.aucune).sort(function (a, b) { return a.localeCompare(b, 'fr'); }).forEach(function (p) { s.add(new Option(p, p)); });
+  s.addEventListener('change', function () {
+    var t = SICharte.territoireDe(s.value);
+    r.textContent = !s.value ? '' : t === 'A' ? s.value + ' : prime territoriale de 10 %.' : t === 'B' ? s.value + ' : prime territoriale de 15 %.' : s.value + ' : pas de prime territoriale. Les primes d’emploi et d’activité restent possibles.';
+  });
+})();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
