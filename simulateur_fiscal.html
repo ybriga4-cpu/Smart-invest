@@ -198,6 +198,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 </style>
 <link rel="stylesheet" href="theme-cobalt.css">
 <style id="si-mobile">@media(max-width:760px){.cmp-item{flex-wrap:wrap}.cmp-item>div{min-width:0}}</style>
+<style>.src:empty{display:none}</style>
 </head>
 <body>
 
@@ -688,7 +689,6 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
       <div class="card">
         <div class="card-title">💰 Primes calculées — Charte 2023</div>
         <div id="charte_result"></div>
-        <div class="src">Base légale : loi-cadre 03-22 · décret 2-23-1 (dispositif principal) · décret 2-25-342 (TPME)</div>
       </div>
     </div>
   </div>
@@ -886,7 +886,7 @@ function calcIS() {
   }
 
   // Source
-  set('is_src', 'Source : CGI Art.19 · Art.144 Cotisation minimale');
+  set('is_src', '');
 
   // Comparateur multi-régimes
   const regimes = [
@@ -972,7 +972,7 @@ function calcIR() {
       <div class="r-row"><span class="rl">Revenu net</span><span class="rv ok">${fmt(revenu - irDu)}</span></div>
     `;
     document.getElementById('ir_tranches').innerHTML = '';
-    set('ir_src','CGI Art.73-II-B-5° · Retenue libératoire — dispense de déclaration');
+    set('ir_src','Retenue libératoire — dispense de déclaration');
     renderIRBarem(revenu, 10);
     return;
   }
@@ -991,7 +991,7 @@ function calcIR() {
       <div class="r-row"><span class="rl">Net perçu après RAS</span><span class="rv ok">${fmt(revenu - irDu)}</span></div>
     `;
     document.getElementById('ir_tranches').innerHTML = '';
-    set('ir_src','CGI Art.73-II-B-7° · RAS libératoire sur dividendes résidents');
+    set('ir_src','RAS libératoire sur dividendes résidents');
     renderIRBarem(revenu, 10);
     return;
   }
@@ -1045,7 +1045,7 @@ function calcIR() {
     }).join('')}</tbody>
   `;
 
-  set('ir_src','Source : CGI Art.73-I — Barème (seuil exo 40 000 MAD, max 37%)');
+  set('ir_src','');
   renderIRBarem(revenu, tauxMoyen);
 }
 
@@ -1128,7 +1128,7 @@ function calcTVA() {
     '7-medicament':'Art.99-6°','0-export':'Art.92-I-1°','0-invest':'Art.92-I-6°',
     '0-zai':'Art.92-I (ZAI)','exo-agri':'Art.91','exo-edu':'Art.91','exo-sante':'Art.91',
   };
-  set('tva_src', `Base légale : CGI ${articles[type]||'Art.96'}`);
+  set('tva_src', '');
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -1362,7 +1362,7 @@ function calcAE() {
       </div>
     </div>
 
-    <div class="src">CGI Art.42 bis · LF n°60-24/2025 · Plafonds : Commerce 500K / Services 200K MAD</div>
+    <div class="src">Plafonds : Commerce 500K / Services 200K MAD</div>
   `;
 }
 

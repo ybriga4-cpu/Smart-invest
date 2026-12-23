@@ -554,7 +554,7 @@ body{padding-top:64px}
             <input type="text" id="fx" readonly placeholder="Chargement..." style="flex:1;background:var(--bg2);color:var(--ink-m);font-family:var(--fm);font-size:13px;border-color:var(--bdr);">
             <button onclick="fetchRates()" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--bg);cursor:pointer;font-size:12px;white-space:nowrap;" title="Actualiser le cours">↻ Actualiser</button>
           </div>
-          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-source">Source : Bank Al-Maghrib — cours du jour</div>
+          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-source">Taux indicatif</div>
         </div>
       </div>
     </div>
@@ -593,7 +593,7 @@ body{padding-top:64px}
             <input type="text" id="fx-inv" readonly placeholder="Chargement..." style="flex:1;background:var(--bg2);color:var(--ink-m);font-family:var(--fm);font-size:13px;border-color:var(--bdr);">
             <button onclick="fetchRates()" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--bg);cursor:pointer;font-size:12px;white-space:nowrap;" title="Actualiser">↻</button>
           </div>
-          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-inv-source">Source : Bank Al-Maghrib — cours officiel</div>
+          <div style="font-size:10px;color:var(--smoke);font-family:var(--fm);margin-top:3px;" id="fx-inv-source">Taux indicatif</div>
         </div>
       </div>
     </div>
@@ -1094,7 +1094,7 @@ async function fetchRates() {
       const rateStr = rate.toFixed(4) + ' MAD';
       if (fxEl) { fxEl.value = rateStr; fxEl.style.color = 'var(--suc)'; }
       if (fxInvEl) { fxInvEl.value = rateStr; }
-      if (srcEl) srcEl.textContent = `Source : taux de change public, relevé : ${today}`;
+      if (srcEl) srcEl.textContent = `Taux indicatif du ${today}`;
       if (srcInvEl) srcInvEl.textContent = `Cours du marché · ${today}`;
     } else {
       throw new Error('no rate');
@@ -1104,7 +1104,7 @@ async function fetchRates() {
     const rateStr = fallback.toFixed(4) + ' MAD';
     if (fxEl) { fxEl.value = rateStr; fxEl.style.color = 'var(--gold)'; }
     if (fxInvEl) { fxInvEl.value = rateStr; }
-    if (srcEl) srcEl.textContent = `Source : cours indicatif BAM (connexion indisponible) · Vérifiez sur bkam.ma`;
+    if (srcEl) srcEl.textContent = `Taux indicatif, connexion indisponible. Vérifiez-le sur bkam.ma`;
     if (srcInvEl) srcInvEl.textContent = `Cours indicatif · bkam.ma pour le cours officiel`;
   }
   markMod();

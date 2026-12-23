@@ -408,8 +408,7 @@ footer{background:var(--ink-xbg);padding:40px 0 28px}
       <div>
         <div class="footer-brand">Réglementation Urbanisme & Construction — Maroc</div>
         <div class="footer-brand-sub">
-          Base documentaire compilée à partir des textes officiels publiés au Bulletin Officiel du Royaume du Maroc.<br>
-          Source de référence : Ordre des Architectes du Centre — ordrearchicentre.org
+          Base documentaire compilée à partir des textes officiels publiés au Bulletin Officiel du Royaume du Maroc.
         </div>
       </div>
       <div>
@@ -1056,7 +1055,6 @@ function selectGlosTerm(i) {
       <div class="glos-panel-cat-badge">${g.cat}</div>
       <div class="glos-panel-full">${g.full}</div>
       <div class="glos-panel-def">${g.def}</div>
-      <div class="glos-panel-source">${g.source}</div>
     </div>`;
 }
 
@@ -1422,10 +1420,6 @@ function askFaq(e, q) {
         <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''">✕</button>
       </div>
       <div class="modal-body">
-        <div style="background:var(--green-50-xbg);border-left:3px solid var(--green-600-xbd);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 14px;margin-bottom:18px">
-          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--green-700-xfg);margin-bottom:3px">Source</div>
-          <div style="font-size:13px;color:var(--green-800-xfg);font-weight:500">${answer.source}</div>
-        </div>
         <div style="font-size:14px;color:var(--ink-60-xfg);line-height:1.85">${answer.reponse}</div>
         <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--cream-dark-xbd);display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn-outline" onclick="document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''">Fermer</button>

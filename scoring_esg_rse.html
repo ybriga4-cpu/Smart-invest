@@ -778,7 +778,6 @@ function buildRecos(sE, sS, sG, global) {
         <div class="reco-title">${r.title}</div>
         <div class="reco-text">${r.text}</div>
         ${r.ref ? `<span class="reco-prio prio-${r.prio}">${r.prio==='high'?'PRIORITAIRE':r.prio==='med'?'RECOMMANDÉ':'BONUS'}</span>` : ''}
-        ${r.ref ? `<div class="source-row"><span class="source-badge">${r.ref}</span></div>` : ''}
       </div>
     </div>`).join('');
   document.getElementById('recosSection').innerHTML = html;

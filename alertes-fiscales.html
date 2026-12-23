@@ -342,7 +342,6 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 <div class="hn-section" id="sec-sim">
   <div class="hn-section-title">
     🧮 Simulateur de pénalités de retard
-    <span class="hn-source">Art. 208 CGI</span>
   </div>
   <div class="hn-section-sub">Calcul basé sur l'article 208 du CGI — données officielles uniquement. Résultat indicatif, non opposable à l'administration.</div>
 
@@ -393,7 +392,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
     </div>
   </div>
   <div class="sim-note">
-    📘 Références légales : Art. 208-I CGI — Pénalité 10% (ou 5% si retard ≤30j, ou 20% pour TVA/RAS) + majoration 5% pour le 1er mois + 0,50% par mois ou fraction de mois supplémentaire. Art. 208-II : minimum 100 MAD pour droits d'enregistrement. Art. 208 bis : majoration 1% pour non-télépaiement (min. 1 000 MAD).
+    Calcul : Pénalité 10% (ou 5% si retard ≤30j, ou 20% pour TVA/RAS) + majoration 5% pour le 1er mois + 0,50% par mois ou fraction de mois supplémentaire. Art. 208-II : minimum 100 MAD pour droits d'enregistrement. Art. 208 bis : majoration 1% pour non-télépaiement (min. 1 000 MAD).
   </div>
   <div class="sim-note" style="color:#9A2830;margin-top:6px">⚠️ Informations non incluses (non disponibles dans le CGI) : taux de change, délais de prescription, majorations spécifiques conventions fiscales.</div>
 </div>
@@ -401,8 +400,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 <!-- VEILLE FISCALE -->
 <div class="hn-section" id="sec-veille">
   <div class="hn-section-title">
-    📡 Veille fiscale — Sources officielles
-    <span class="hn-source">CGI</span>
+    📡 Veille fiscale
   </div>
   <div class="hn-section-sub">Principales mesures du Code général des impôts. Vérifiez le texte en vigueur avant de décider.</div>
 
@@ -465,7 +463,6 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 <div class="hn-section" id="sec-bareme">
   <div class="hn-section-title">
     📊 Barème fiscal
-    <span class="hn-source">CGI — Art. 19, 73, 99, 144</span>
   </div>
   <div class="hn-section-sub">Données extraites du Code Général des Impôts. Seules les données expressément mentionnées dans le CGI sont incluses.</div>
 
@@ -615,7 +612,6 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
         IR : exonération jusqu’à 40 000 DH par an · retenue à la source de 10 % sur les dividendes · contribution sociale de solidarité à partir d’un million de dirhams de bénéfice ·
         autoliquidation de la TVA · délais de paiement (loi 69-21).
       </div>
-      <span class="conf-tag">Source : DGI · tax.gov.ma · Bulletin Officiel</span>
     </div>
   </div>
 
@@ -950,7 +946,6 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
         <div>
           <div class="vi-t">${v.titre}</div>
           <div class="vi-d">${v.texte}</div>
-          <div class="vi-src">${v.source} · ${v.date}</div>
         </div>
       </div>`)
       .join('');
