@@ -1,7 +1,7 @@
 // node --test tests/charte.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-const { evaluer } = require('../lib/charte.js');
+const { evaluer, autresAides, territoireDe, PROVINCES } = require('../lib/charte.js');
 const base = { apport: 20, ca: 'tpme', tourisme: false, territoire: 'aucune', prioritaire: 'non' };
 const ev = o => evaluer({ ...base, ...o });
 
@@ -9,10 +9,11 @@ test('5 MDH et 10 emplois : éligible TPME (refusé par l\'ancien outil)', () =>
   const r = ev({ montant: 5e6, emplois: 10 });
   assert.equal(r.regime, 'tpme'); assert.equal(r.verdict, 'go'); assert.equal(r.totalMin, 5);
 });
-test('seuils de montant 1 et 50 MDH inclus', () => {
+test('de 1 MDH inclus à 50 MDH exclu', () => {
   assert.equal(ev({ montant: 999999, emplois: 5 }).verdict, 'stop');
   assert.equal(ev({ montant: 1e6, emplois: 2 }).regime, 'tpme');
-  assert.equal(ev({ montant: 50e6, emplois: 49 }).regime, 'tpme');
+  assert.equal(ev({ montant: 49999999, emplois: 49 }).regime, 'tpme');
+  assert.equal(ev({ montant: 50e6, emplois: 49 }).verdict, 'stop');
   assert.equal(ev({ montant: 50e6, emplois: 50 }).regime, 'principal');
   assert.equal(ev({ montant: 50000001, emplois: 49 }).verdict, 'stop');
 });
@@ -50,3 +51,16 @@ test('chiffre d\'affaires hors bornes', () => {
   assert.equal(ev({ montant: 5e6, emplois: 10, ca: 'nouvelle' }).verdict, 'go');
 });
 test('entrées vides', () => assert.equal(ev({ montant: '', emplois: '' }).verdict, 'stop'));
+test('75 provinces et préfectures : 36 A, 24 B, 15 sans prime, sans doublon', () => {
+  const { A, B, aucune } = PROVINCES;
+  assert.deepEqual([A.length, B.length, aucune.length], [36, 24, 15]);
+  assert.equal(new Set([...A, ...B, ...aucune]).size, 75);
+  assert.deepEqual(['Fès', 'Oujda-Angad', 'Casablanca', 'x'].map(territoireDe), ['A', 'B', 'aucune', 'inconnu']);
+});
+test('autres soutiens selon le profil et la taille', () => {
+  const noms = o => autresAides(o).map(a => a.nom.split(' ')[0]);
+  assert.deepEqual(noms({ profil: 'nouvelle', ca: 'nouvelle', montant: 4e5, secteur: 'services' }), ['Damane']);
+  assert.deepEqual(noms({ profil: 'mre', ca: 'nouvelle', montant: 6e7, secteur: 'services' }), ['MDM']);
+  assert.equal(autresAides({ profil: 'mre', montant: 6e7, secteur: 'services' })[0].montant, 5e6);
+  assert.deepEqual(noms({ profil: 'nouvelle', ca: 'nouvelle', montant: 4e5, secteur: 'immobilier' }), []);
+});

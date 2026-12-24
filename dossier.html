@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Initier votre dossier — Smart-Invest·agency</title>
+<title>Simulateurs de projets — Smart-Invest·agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="theme-color" content="#FAFAFC">
@@ -420,6 +420,7 @@ a{text-decoration:none;color:inherit}
 @media (max-width:1200px){ .header .nav .nav-item{padding:7px 6px!important;font-size:12.5px!important} .header{padding:0 14px!important} }
 @media (max-width:1400px){ .header .hr-link span{display:none} .header .hr-link{padding:9px!important} }
 </style>
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
 
@@ -440,15 +441,17 @@ a{text-decoration:none;color:inherit}
     Smart-<span class="logo-ia">Invest</span><span class="logo-dot">·</span><span class="logo-ia">agency</span>
   </a>
 
-  <nav class="nav">
+  <nav class="nav" id="menuPrincipal" aria-label="Menu principal">
     <a href="landing.html#hero" class="nav-item">Diagnostic</a>
     <a href="landing.html#features" class="nav-item">Assistant de recherche</a>
     <a href="business_analyse_projet.html" class="nav-item">Business analyse</a>
-    <a href="dossier.html" class="nav-item is-active">Initier votre dossier</a>
-    <a href="landing.html#profils" class="nav-item">Profils</a>
-    <a href="landing.html#zones" class="nav-item">Zones</a>
+    <a href="dossier.html" class="nav-item is-active" aria-current="page">Simulateurs de projets</a>
+    <a href="prestations.html" class="nav-item">Prestations</a>
+    <a href="primes-tpme.html" class="nav-item">Primes du projet</a>
+    <a href="outils.html" class="nav-item">Outils par profil</a>
   </nav>
 
+  <button type="button" class="menu-mobile" aria-expanded="false" aria-controls="menuPrincipal">Menu</button>
   <div class="header-right">
     <a href="mondoscope.html" target="_blank" rel="noopener" class="hr-link" aria-label="Global MondoScope"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h16M10 2a12 12 0 010 16A12 12 0 0110 2z" stroke="currentColor" stroke-width="1.5"/></svg><span>Global MondoScope</span></a>
     <a href="abonnements.html" target="_blank" rel="noopener" class="hr-link" aria-label="Mon compte"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 9h16" stroke="currentColor" stroke-width="1.5"/></svg><span>Mon compte</span></a>
@@ -688,5 +691,6 @@ applyHash();
   });
 })();
 </script>
+<script src="lib/menu.js"></script>
 </body>
 </html>

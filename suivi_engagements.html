@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi des engagements du projet | Gardez vos primes d’investissement</title>
+<meta name="description" content="Suivez les emplois, les dépenses et les justificatifs promis à l’État. Outil gratuit, enregistré dans votre navigateur.">
+<link rel="canonical" href="https://smart-invest.ma/suivi_engagements.html">
+<meta property="og:title" content="Suivi des engagements du projet | Gardez vos primes d’investissement">
+<meta property="og:description" content="Suivez les emplois, les dépenses et les justificatifs promis à l’État. Outil gratuit, enregistré dans votre navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta name="theme-color" content="#FAFAFC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>.split2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,72px)}@media(max-width:900px){.split2{grid-template-columns:1fr}}</style>
+<style>.lg{margin:22px 0}.lg p{margin:0 0 6px;display:block}.lg p span{float:right;font-weight:600}.jg{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.jg i{display:block;height:100%;background:var(--accent)}.jg i.r{background:#C2410C}
+.cases{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}.cases li{margin:0}.cases label{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}.cases input{width:22px;height:22px;accent-color:var(--accent);flex:none}@media(max-width:680px){.cases{grid-template-columns:1fr}}
+@media print{.site-head,.site-foot,.actions,.sec.alt{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="siteHead"></header>
+<main id="contenu">
+<div class="page-head"><div class="wrap"><h1>Suivi des engagements du projet</h1><p class="lead">Vous avez signé une convention ? Notez ici ce que vous avez promis et ce qui est fait. L’outil vous montre où vous êtes en retard.</p></div></div>
+<div class="wrap" style="padding-bottom:80px">
+  <form id="sv" class="panel" onsubmit="return false">
+    <div class="form">
+      <div class="f full"><label for="nom">Nom du projet</label><input type="text" id="nom"></div>
+      <div class="f"><label for="debut">Signature de la convention</label><input type="date" id="debut"></div>
+      <div class="f"><label for="fin">Fin prévue du projet</label><input type="date" id="fin"></div>
+      <div class="f"><label for="invP">Investissement promis (MAD)</label><input type="number" id="invP" min="0" inputmode="numeric"></div>
+      <div class="f"><label for="invR">Investissement déjà justifié (MAD)</label><input type="number" id="invR" min="0" inputmode="numeric"></div>
+      <div class="f"><label for="empP">Emplois stables promis</label><input type="number" id="empP" min="0" inputmode="numeric"></div>
+      <div class="f"><label for="empR">Emplois stables déclarés à la CNSS</label><input type="number" id="empR" min="0" inputmode="numeric"></div>
+    </div>
+  </form>
+  <h2 style="margin-top:56px">Où en êtes-vous ?</h2>
+  <div id="etat" aria-live="polite"></div>
+  <h2 style="margin-top:56px">Justificatifs</h2><p class="lead">Cochez ce que vous avez classé.</p>
+  <ul id="just" class="cases"></ul>
+  <div class="actions"><button class="btn" type="button" id="csv">Télécharger le tableau (CSV)</button><button class="btn alt" type="button" onclick="print()">Imprimer</button><button class="btn alt" type="button" id="raz">Tout effacer</button></div>
+  <p class="small" style="margin-top:20px">Vos données restent dans ce navigateur : nous ne les recevons pas. Si vous videz votre navigateur ou changez d’appareil, elles seront perdues. Téléchargez le tableau pour les garder.</p>
+</div>
+<section class="sec alt"><div class="wrap split2"><div><h2>Nous confier le suivi</h2><p class="lead" style="margin-top:14px">Nous tenons le tableau, classons les justificatifs et préparons les demandes de versement. Le prix est fixé sur devis.</p></div><div class="panel" data-demande data-objet="Suivi des engagements du projet" data-bouton="Envoyer ma demande"></div></div></section>
+</main>
+<footer id="siteFoot"></footer>
+<script src="lib/site-shell.js"></script>
+<script src="lib/demande-form.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, CLE = 'si_suivi_v1', champs = ['nom', 'debut', 'fin', 'invP', 'invR', 'empP', 'empR'];
+  var J = ['Convention signée', 'Factures et preuves de paiement', 'Contrats de travail d’au moins 18 mois', 'Déclarations CNSS', 'Attestation fiscale de moins de 6 mois', 'Autorisations d’exploitation', 'Photos et procès-verbaux de réception'];
+  var d = { j: {} };
+  try { d = Object.assign(d, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch (e) {}
+  champs.forEach(function (c) { if (d[c] != null) $(c).value = d[c]; });
+  $('just').innerHTML = J.map(function (t, i) { return '<li><label><input type="checkbox" data-i="' + i + '"' + (d.j[i] ? ' checked' : '') + '><span>' + t + '</span></label></li>'; }).join('');
+  function garder() { try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {} }
+  function part(a, b) { return b > 0 ? Math.min(100, Math.round(a / b * 100)) : null; }
+  function maj() {
+    champs.forEach(function (c) { d[c] = $(c).value; });
+    var inv = part(+d.invR, +d.invP), emp = part(+d.empR, +d.empP), a = Date.parse(d.debut), b = Date.parse(d.fin), temps = a && b && b > a ? Math.max(0, Math.min(100, Math.round((Date.now() - a) / (b - a) * 100))) : null;
+    if (inv === null && emp === null) { $('etat').innerHTML = '<p class="lead">Remplissez les montants et les emplois promis pour voir votre avancement.</p>'; garder(); return; }
+    var ligne = function (n, p, detail) { if (p === null) return ''; var r = temps !== null && p < 100 && p < temps - 10; return '<div class="lg"><p><b>' + n + '</b> <span>' + p + ' %</span></p><div class="jg"><i style="width:' + p + '%"' + (r ? ' class="r"' : '') + '></i></div><p class="small">' + detail + (r ? ' <b>En retard sur le calendrier.</b>' : '') + '</p></div>'; };
+    var h = (temps !== null ? '<p class="lead">' + temps + ' % de la durée du projet est écoulée.</p>' : '') +
+      ligne('Investissement justifié', inv, (+d.invR || 0).toLocaleString('fr-FR') + ' sur ' + (+d.invP).toLocaleString('fr-FR') + ' MAD.') + ligne('Emplois stables', emp, (+d.empR || 0) + ' sur ' + (+d.empP) + '.');
+    if (inv !== null) h += '<div class="note"><p>' + (inv >= 50 ? '<b>Vous avez justifié au moins la moitié de l’investissement.</b> Dans le dispositif TPME, vous pouvez demander la première moitié des primes de territoire et d’activité.' : 'Dans le dispositif TPME, la première moitié des primes de territoire et d’activité se demande quand 50 % de l’investissement est justifié. Il manque ' + Math.max(0, d.invP / 2 - d.invR).toLocaleString('fr-FR') + ' MAD.') + ' Vérifiez les conditions de votre convention.</p></div>';
+    $('etat').innerHTML = h; garder();
+  }
+  $('sv').addEventListener('input', maj);
+  $('just').addEventListener('change', function (e) { d.j[e.target.dataset.i] = e.target.checked; garder(); });
+  $('raz').onclick = function () { if (!confirm('Effacer toutes vos données de suivi sur cet appareil ?')) return; d = { j: {} }; $('sv').reset(); $('just').querySelectorAll('input').forEach(function (i) { i.checked = false; }); maj(); };
+  $('csv').onclick = function () {
+    var q = function (x) { x = String(x == null ? '' : x); if (/^[=+@-]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+    var L = [['Projet', d.nom, ''], ['Signature', d.debut, ''], ['Fin prévue', d.fin, ''], ['Engagement', 'Promis', 'Réalisé'], ['Investissement (MAD)', d.invP, d.invR], ['Emplois stables', d.empP, d.empR], ['Justificatif', 'Classé', '']].concat(J.map(function (t, i) { return [t, d.j[i] ? 'oui' : 'non', '']; }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.map(function (l) { return l.map(q).join(';'); }).join('\r\n')], { type: 'text/csv' })); a.download = 'suivi-engagements.csv'; a.click();
+  };
+  maj();
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
