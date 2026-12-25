@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget d’équipement d’un hôtel au Maroc (3, 4, 5 étoiles) | Smart-Invest·agency</title>
+<meta name="description" content="Estimez le budget d’équipement d’un hôtel au Maroc : coût par chambre, budget par lot, droits d’importation, surfaces minimales du règlement de construction. Sans compte.">
+<link rel="canonical" href="https://smart-invest.ma/simulateur_equipement_hotelier.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--green:#0B1020;--green-2:#2455F4;--gold:#2455F4;--ink:#0B1020;--muted:#566075;--line:#E2E6EE;--bg:#FAFAFC;--card:#fff;--soft:#EDF1FE;--edit:#FFF8E6;--accent:#2455F4;--accent-dark:#1E3FBF}
+*{box-sizing:border-box}
+body{margin:0;font-family:Geist,Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+.tete{background:#fff;color:var(--ink);padding:18px 28px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line)}
+.tete h1{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.tete p{margin:6px 0 0;font-size:15px;color:var(--muted);max-width:75ch}
+.badge{background:var(--soft);color:var(--accent-dark);padding:6px 12px;border-radius:14px;font-size:13px;font-weight:600}
+.wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;padding:20px 28px;max-width:1560px;margin:0 auto}
+main{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 12px;align-self:start;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+.panel h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:6px 0 10px}
+.field{margin-bottom:12px}
+.field>label{display:block;font-size:12.5px;font-weight:bold;margin-bottom:5px}
+.pair{display:grid;grid-template-columns:1fr 78px;gap:10px;align-items:center}
+input[type=number]{width:100%;padding:7px 8px;border:1px solid #CBD2DF;border-radius:6px;font-size:14px;font-family:inherit;background:#fff;font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--green)}
+.seg{display:flex;border:1px solid #CBD2DF;border-radius:7px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:8px 0;font-weight:bold;font-family:inherit;cursor:pointer;color:var(--ink);font-size:14px}
+.seg button+button{border-left:1px solid #CBD2DF}
+.seg button.on{background:var(--accent);color:#fff}
+.tog{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0}
+.tog input{accent-color:var(--green);width:16px;height:16px}
+details{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+summary{cursor:pointer;font-size:12.5px;font-weight:bold;color:var(--green);margin-bottom:10px}
+.small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:23px;font-weight:bold;color:var(--green);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:3px}
+.kpi.gold{background:var(--ink);border-color:var(--ink);grid-column:1/-1;padding:18px 20px}.kpi.gold .v{color:#fff;font-size:30px;letter-spacing:-.02em}.kpi.gold .l{color:#C6CEDF;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:15.5px;color:var(--green)}
+.card .sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1200px){.grid2{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{border:1px solid #CBD2DF;background:#fff;border-radius:16px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:#F1F3F8;color:var(--ink);text-align:left;padding:7px 8px;font-weight:bold;position:sticky;top:0;z-index:1}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:nth-child(even) td{background:#FAFAFC}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.q{font-weight:bold;color:var(--green)}
+td.in{width:92px;background:var(--edit)!important}
+#tSp{font-size:12px}#tSp th{white-space:normal;vertical-align:bottom}#tSp th,#tSp td{padding:5px 5px}#tSp td.in{width:60px}#tSp td.in input{width:56px;padding:4px 5px}#tSp td input[type=text]{width:140px}#tSp.off{opacity:.45}
+#tbl{min-width:1180px}#tbl td:first-child{min-width:230px}#tBuy td:nth-child(2){min-width:240px}
+td.in input{padding:5px 6px;font-size:13px;text-align:right}
+#tImp{font-size:12px}#tImp td,#tImp th{padding:5px 5px}#tImp td.in{width:62px}#tImp td.in input{width:58px;padding:4px 5px}#tImp td select{width:auto;max-width:150px;padding:4px}#tImp td input[type=text]{width:105px}#tImp td:first-child{min-width:150px}#tImp td select{max-width:112px}
+td.in input.mod{border-color:var(--gold);background:#fff3d6;font-weight:bold}
+tr.grp td{background:var(--soft)!important;font-weight:bold;color:var(--accent-dark);border-top:1px solid #CBD2DF}
+tr.tot td{background:#E9EDF6!important;font-weight:bold}
+.tblwrap{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.toolbar{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.toolbar .r{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:38px;background:var(--gold);color:#fff;border:0;border-radius:6px;padding:8px 12px;font-weight:bold;cursor:pointer;font-family:inherit;font-size:12.5px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #CBD2DF}.btn.ghost:hover{border-color:var(--accent)}
+select,input[type=search]{padding:7px 9px;border:1px solid #CBD2DF;border-radius:6px;font-family:inherit;font-size:13px;background:#fff}
+.chk{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.warn{font-size:12px;padding:8px 10px;border-radius:6px;background:#fbf3e1;color:#7a5712;margin-top:8px}
+.ok{background:#DDF5EA;color:#0A6B4A}
+.bars .row{display:grid;grid-template-columns:minmax(180px,38%) 1fr 80px;align-items:center;gap:10px;padding:4px 0;font-size:12.5px}
+.bars .track{background:#EEF1F7;height:14px;border-radius:4px}
+.bars .fill{height:14px;border-radius:0 4px 4px 0;background:var(--green-2)}
+.bars .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:bold}
+.cmp .row{grid-template-columns:minmax(160px,30%) 1fr 120px}
+.cmp .stack{display:flex;flex-direction:column;gap:3px}
+.cmp .b{height:9px;border-radius:0 3px 3px 0}
+.legend{display:flex;gap:14px;font-size:12px;margin:4px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px}
+.kpi.red .v{color:#9B2C10}
+.kpi.blue .v{color:var(--accent)}
+.neg{color:#b3261e;font-weight:bold}.pos{color:#0A6B4A;font-weight:bold}
+.subtabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+.subtabs button{border:0;background:none;padding:9px 14px;font-family:inherit;font-size:13px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.subtabs button.on{color:var(--green);font-weight:bold;border-bottom-color:var(--gold)}
+.pane{display:none}.pane.on{display:block}
+.heat{display:grid;grid-template-columns:28px repeat(5,1fr);gap:3px;max-width:420px;font-size:11px}
+.heat div{height:46px;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:bold;color:#1C1C1C;padding:2px}
+.heat .ax{background:none;font-weight:normal;color:var(--muted);height:auto}
+.tor .row{display:grid;grid-template-columns:minmax(170px,30%) 1fr 1fr 150px;align-items:center;gap:0;padding:4px 0;font-size:12.5px}
+.tor .l{display:flex;justify-content:flex-end}.tor .bl{height:14px;background:#7fb08a;border-radius:4px 0 0 4px}.tor .br{height:14px;background:#d98b84;border-radius:0 4px 4px 0}
+.tor .mid{border-left:2px solid var(--ink)}
+td select,td input[type=text]{width:100%;padding:5px 6px;border:1px solid #CBD2DF;border-radius:5px;font-family:inherit;font-size:12.5px;background:#fff}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr);padding:14px}.panel{position:static;max-height:none}.bars .row{grid-template-columns:minmax(120px,42%) 1fr 64px}.cmp .row{grid-template-columns:1fr;gap:4px}.tete{padding:14px}}
+@media print{.panel,.tabs,.toolbar,.tete .badge{display:none}.wrap{grid-template-columns:1fr;padding:0}.tblwrap{max-height:none;overflow:visible}body{background:#fff}.card{break-inside:auto;border:0}}
+
+/* vue simple : le budget, les minimums et la suite ; le détail reste à un clic */
+.vue{display:flex;gap:8px;align-items:center}.vue .seg{min-width:250px}
+.simple .adv{display:none!important}
+.lots{display:grid;gap:2px}.lots .tog{margin:4px 0;align-items:flex-start;line-height:1.3}.lots .tog input{flex:none;margin-top:1px}
+.suite{background:var(--ink);color:#fff;border-radius:12px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-bottom:16px}
+.suite h3{margin:0 0 4px;font-size:18px}.suite p{margin:0;color:#C6CEDF}.suite div{flex:1 1 320px}.suite a{background:var(--accent);color:#fff;font-weight:600;padding:13px 20px;border-radius:10px;text-decoration:none}
+.st-ok{color:#0A6B4A;font-weight:600}.st-ko{color:#9B2C10;font-weight:600}.st-pt{color:#7A4A00;font-weight:600}
+.subtabs button{min-height:40px}
+.simple #kpis{grid-template-columns:repeat(4,1fr)}
+.simple #tBud tr>:nth-child(2),.simple #tBud tr>:nth-child(4),.simple .sansbudget{display:none}
+#bk .kpi.gold{background:var(--soft);border-color:var(--soft);padding:12px 14px}#bk .kpi.gold .v{color:var(--ink)}#bk .kpi.gold .l{color:var(--muted);font-size:12.5px}
+.tog input,input[type=range]{accent-color:var(--accent)!important}
+main,.grid2>*{min-width:0}
+.toolbar select,.toolbar input,.toolbar .r{max-width:100%}
+@media(max-width:700px){.simple #kpis{grid-template-columns:1fr 1fr}.vue{width:100%;flex-wrap:wrap}}
+@media(max-width:560px){.tete h1{font-size:23px}.kpi.gold .v{font-size:23px}.vue .seg{min-width:0;flex:1}.wrap{gap:14px}td,th{padding:6px}}
+@media print{.suite,.vue{display:none}}
+</style>
+<link rel="stylesheet" href="theme-cobalt.css">
+</head>
+<body class="simple">
+<div class="tete">
+  <div>
+    <h1>Budget d’équipement d’un hôtel</h1>
+    <p>Indiquez le nombre de chambres et le classement visé : le budget par chambre et par lot s’affiche tout de suite.</p>
+  </div>
+  <div class="vue"><div class="seg" id="vue" role="group" aria-label="Niveau de détail"><button type="button" data-v="simple">Vue simple</button><button type="button" data-v="detail">Vue détaillée</button></div><div class="badge adv" id="hdrbadge">—</div></div>
+</div>
+<div class="wrap">
+  <aside class="panel" aria-label="Paramètres du projet">
+    <h2>Projet</h2>
+    <div class="field"><label for="ch">Nombre de chambres</label><input id="ch" type="number" min="5" max="3000" step="1" value="150"></div>
+    <div class="field"><label>Standing</label><div class="seg" id="st"><button data-v="3">3 ★</button><button data-v="4" class="on">4 ★</button><button data-v="5">5 ★</button></div></div>
+    <div class="field"><label for="pers">Personnes par chambre</label><div class="pair"><input id="pers_r" type="range" min="1" max="4" step="0.1"><input id="pers" type="number" min="1" max="4" step="0.1"></div></div>
+    <div class="field"><label for="niv">Étages au-dessus du rez-de-chaussée</label><input id="niv" type="number" min="0" max="30" step="1" value="3"></div>
+    <div class="field adv"><label for="occ">Taux d'occupation moyen (%)</label><div class="pair"><input id="occ_r" type="range" min="30" max="100" step="1"><input id="occ" type="number" min="30" max="100" step="1"></div></div>
+    <div class="tog"><input type="checkbox" id="pisc" checked><label for="pisc">Piscine et snack-bar piscine</label></div>
+    <div class="tog"><input type="checkbox" id="spa" checked><label for="spa">Spa (4★ et 5★)</label></div>
+    <div class="tog"><input type="checkbox" id="kids" checked><label for="kids">Kids club et aires de jeux</label></div>
+    <h2 style="margin-top:16px">Lots à chiffrer</h2>
+    <div class="lots" id="lots"></div>
+    <details class="adv" open>
+      <summary>Postes complémentaires</summary>
+      <div class="lots">
+        <div class="tog"><input type="checkbox" id="asc" checked><label for="asc">Ascenseurs</label></div>
+        <div class="tog"><input type="checkbox" id="blan" checked><label for="blan">Blanchisserie dans l’hôtel (décocher si sous-traitée)</label></div>
+        <div class="tog"><input type="checkbox" id="it" checked><label for="it">Systèmes informatiques (PMS, caisses, réseau, TV)</label></div>
+        <div class="tog"><input type="checkbox" id="pso" checked><label for="pso">Tenues, vestiaires et réfectoire du personnel</label></div>
+        <div class="tog"><input type="checkbox" id="sec" checked><label for="sec">Sécurité incendie et gaz de la cuisine</label></div>
+        <div class="tog"><input type="checkbox" id="exterieur" checked><label for="exterieur">Aménagements extérieurs</label></div>
+        <div class="tog"><input type="checkbox" id="stk" checked><label for="stk">Stock d’ouverture (consommables)</label></div>
+      </div>
+      <div class="field" style="margin-top:8px"><label for="emp">Employés par chambre</label><input id="emp" type="number" min="0" max="4" step="0.05" value="0.8"></div>
+      <div class="field"><label for="jst">Stock d’ouverture (jours)</label><input id="jst" type="number" min="0" max="180" step="5" value="60"></div>
+    </details>
+    <details class="adv" open>
+      <summary>Jour de pointe</summary>
+      <div class="tog"><input type="checkbox" id="pk" checked><label for="pk">Dimensionner cuisine et salles sur un jour de pointe</label></div>
+      <div class="field"><label for="occp">Occupation le jour de pointe (%)</label><input id="occp" type="number" min="30" max="100" step="1" value="95"></div>
+      <div class="field"><label for="cext">Couverts extérieurs ce jour-là</label><input id="cext" type="number" min="0" step="10" value="0"></div>
+      <div class="field"><label for="evtp">Remplissage des salles de banquet (%)</label><input id="evtp" type="number" min="0" max="100" step="5" value="50"></div>
+    </details>
+    <details class="adv" open>
+      <summary>Paramètres avancés</summary>
+      <div class="field"><label for="par">Jeux de linge par lit (par)</label><div class="pair"><input id="par_r" type="range" min="2" max="6" step="1"><input id="par" type="number" min="2" max="6" step="1"></div></div>
+      <div class="field"><label for="lits">Lits par chambre</label><div class="pair"><input id="lits_r" type="range" min="1" max="2" step="0.05"><input id="lits" type="number" min="1" max="2" step="0.05"></div></div>
+      <div class="field"><label for="banq">Places banquet / chambre</label><div class="pair"><input id="banq_r" type="range" min="0" max="2" step="0.05"><input id="banq" type="number" min="0" max="2" step="0.05"></div></div>
+      <div class="field"><label for="suites">Part de suites (%)</label><div class="pair"><input id="suites_r" type="range" min="0" max="40" step="1"><input id="suites" type="number" min="0" max="40" step="1"></div></div>
+      <button class="btn ghost" id="stdDefaults" style="width:100%">Valeurs par défaut du standing</button>
+    </details>
+    <h2 style="margin-top:16px">Budget</h2>
+    <div class="field"><label for="budget">Budget alloué aux équipements (MAD HT)</label><input id="budget" type="number" min="0" step="100000" placeholder="Facultatif"></div>
+    <div class="field adv"><label for="mode">Ajustement au budget</label>
+      <select id="mode" style="width:100%">
+        <option value="mixte">Mixte : gamme et postes non essentiels</option>
+        <option value="gamme">Gamme : prix unitaires cibles, quantités inchangées</option>
+        <option value="qte">Quantités : réduire ou étoffer les postes non essentiels</option>
+      </select></div>
+    <div class="tog adv"><input type="checkbox" id="provIn" checked><label for="provIn">Réserver la provision pour aléas dans le budget</label></div>
+    <div class="adv"><h2 style="margin-top:16px">Importation et coût rendu</h2>
+    <div class="pair" style="grid-template-columns:1fr 1fr;margin-bottom:12px">
+      <div><label for="fx" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:5px">USD → MAD</label><input id="fx" type="number" step="0.01" value="9.80"></div>
+      <div><label for="fxe" style="font-size:12.5px;font-weight:bold;display:block;margin-bottom:5px">EUR → MAD</label><input id="fxe" type="number" step="0.01" value="10.95"></div>
+    </div>
+    <div class="tog"><input type="checkbox" id="impOn" checked><label for="impOn">Inclure fret, transit et droits d’importation</label></div>
+    <div class="tog"><input type="checkbox" id="exo"><label for="exo">Exonération des droits d’importation (convention d’investissement)</label></div>
+    <div class="tog"><input type="checkbox" id="poseOn" checked><label for="poseOn">Inclure pose et installation</label></div>
+    <div class="field" style="margin-top:8px"><label for="hon">Honoraires d’achat et coordination (%)</label><input id="hon" type="number" min="0" max="20" step="0.5" value="3"></div>
+    <p class="small">Les paramètres par catégorie (part importée, devise, origine, droits, fret, pose) se règlent dans la carte « Importation, droits et coût rendu ». Cours proposés : ordre de grandeur de décembre 2026, à mettre à jour.</p></div>
+    <button class="btn ghost" id="newProj" style="width:100%;margin-top:6px">Nouveau projet (valeurs de démonstration)</button>
+    <p class="small" id="saveInfo" style="margin-top:6px"></p>
+  </aside>
+
+  <main>
+    <div class="kpis" id="kpis"></div>
+
+
+    <section class="card adv">
+      <h3>Éléments déterminants du projet</h3>
+      <div class="sub">Les valeurs calculées proviennent des ratios moyens. Saisissez les données réelles du projet dans les cases jaunes pour ajuster tous les besoins ; laissez vide pour garder la valeur calculée.</div>
+      <div class="grid2">
+        <div>
+          <div class="tblwrap" style="max-height:none"><table id="tSurf"><thead><tr><th>Surfaces et répartition architecturale</th><th class="n">Calculé (m²)</th><th class="n">Saisie (m²)</th><th class="n">Retenu (m²)</th><th class="n">%</th></tr></thead><tbody></tbody></table></div>
+          <div id="surfMsg"></div>
+        </div>
+        <div>
+          <div class="tblwrap" style="max-height:none"><table id="tCap"><thead><tr><th>Capacités et fréquentation</th><th class="n">Calculé</th><th class="n">Saisie</th><th class="n">Retenu</th></tr></thead><tbody></tbody></table></div>
+          <div class="toolbar" style="margin-top:10px"><span class="small">Une surface saisie recalcule les capacités correspondantes (places bar, restaurant, banquet, transats).</span><button class="btn ghost" id="resetDet">Effacer les saisies</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card adv" id="spCard">
+      <h3>Programme des suites</h3>
+      <div class="sub">Pour les projets avec des suites composées : chaque type de suite se programme par son nombre, ses chambres, ses lits, sa capacité et ses surfaces (chambres, salles de bain, salon, boudoir, espace commun). Les suites font partie du nombre de clés saisi dans « Nombre de chambres ». Chaque chambre de suite est équipée comme une chambre (lit, linge, salle de bain, CVC…), et chaque salon, boudoir et espace commun reçoit son propre équipement (zone A2). <b>Lits / chambre</b> : 1 = un lit double, 2 = deux lits simples ; 1,5 sur une suite de 2 chambres = une chambre double + une chambre à deux lits. Une surface laissée à 0 supprime la pièce (par exemple, boudoir à 0 pour une suite sans boudoir).</div>
+      <div class="toolbar"><label class="tog" style="margin:0;font-weight:bold"><input type="checkbox" id="spOn">Activer le programme détaillé des suites</label>
+        <div class="r"><button class="btn ghost" id="spAdd">Ajouter un type de suite</button><button class="btn ghost" id="spStd">Surfaces types du standing</button></div></div>
+      <div class="tblwrap" style="max-height:none"><table id="tSp"><thead><tr><th>Type de suite</th><th class="n">Nombre</th><th class="n">Chambres / suite</th><th class="n">Lits / chambre</th><th class="n">Personnes / suite</th><th class="n">m² / chambre (SdB incl.)</th><th class="n">dont SdB</th><th class="n">m² salon</th><th class="n">m² boudoir</th><th class="n">m² espace commun (entrée, office, WC)</th><th class="n">m² / suite</th><th class="n">m² total</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div id="spMsg"></div>
+    </section>
+
+    <section class="card">
+      <h3>Budget des équipements</h3>
+      <div class="sub adv">Trois niveaux comparés : le référentiel moyen (ratios et prix moyens du standing), le projet (vos saisies de surfaces, de capacités, de ratios et de prix) et la prévision ajustée au budget alloué.</div>
+      <div class="kpis" id="bk" style="margin-bottom:12px"></div>
+      <div id="bmsg"></div>
+      <div class="toolbar" style="margin-top:10px"><div class="subtabs" id="bview" style="margin:0;border:0"><button data-v="lot" class="on">Par lot</button><button data-v="zone">Par zone</button><button data-v="cat">Par catégorie</button></div><button class="btn ghost" id="csvBud">Exporter (CSV)</button></div>
+      <div class="tblwrap" style="max-height:none"><table id="tBud"><thead><tr><th>Poste</th><th class="n">Référentiel moyen (MAD)</th><th class="n">Projet (MAD)</th><th class="n">Selon budget alloué (MAD)</th><th class="n">Par chambre (MAD)</th><th class="n">Part</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card">
+      <h3>Contrôle du projet</h3>
+      <div class="sub">Surfaces minimales du règlement de construction des établissements touristiques (décret n° 2-22-867, <a href="https://mtaess.gov.ma/wp-content/uploads/2026/02/BO_7462-bis_fr-Decret-2.22.867-Etablissements-dhebergement-touristique-–-Approbation-du-reglement-general-de-construction_compressed.pdf" target="_blank" rel="noopener">Bulletin officiel n° 7462 bis du 4 décembre 2025</a>). Il s’applique aux constructions, transformations et extensions. Les normes à points sont au choix : il faut réunir 70 % du total. Lecture indicative, à confirmer par votre architecte.</div>
+      <label class="tog"><input type="checkbox" id="norm" checked><span>Relever l’accueil, le restaurant et la cuisine au minimum obligatoire quand le calcul est en dessous</span></label>
+      <div class="tblwrap" style="max-height:none"><table id="tNorm"><thead><tr><th>Point contrôlé</th><th class="n">Minimum</th><th class="n">Projet</th><th>Résultat</th></tr></thead><tbody></tbody></table></div>
+      <div id="ffeMsg"></div>
+    </section>
+
+    <section class="card adv" id="impCard">
+      <h3>Importation, droits et coût rendu</h3>
+      <div class="sub">Les prix unitaires du référentiel sont des prix fournisseur hors frais d’importation (niveau 4★, cours de référence USD 9,80 et EUR 10,80). Le coût rendu ajoute, pour la part importée, l’effet de change, le fret et l’assurance, les droits d’importation et le transit ; puis la pose et les honoraires d’achat. La TVA à l’import est présentée à part : c’est une avance de trésorerie, en principe récupérable.</div>
+      <div class="kpis" id="ik" style="margin-bottom:12px"></div>
+      <div class="warn">Codes SH et taux de droits <b>indicatifs</b> : à valider sur le tarif douanier en vigueur, selon l’origine réelle (accords de libre-échange) et la position tarifaire exacte de chaque article. L’origine « UE / AELE » applique un droit nul.</div>
+      <div class="toolbar" style="margin-top:10px"><span class="small">Cases jaunes modifiables. Une saisie s’applique à tous les articles de la catégorie.</span><div class="r"><button class="btn ghost" id="resetCat">Rétablir les paramètres types</button><button class="btn ghost" id="csvImp">Exporter (CSV)</button></div></div>
+      <div class="tblwrap" style="max-height:none"><table id="tImp"><thead><tr><th>Catégorie</th><th>Codes SH indicatifs</th><th class="n">Part importée (%)</th><th>Devise</th><th>Origine</th><th class="n">Droit (%)</th><th class="n">Fret (%)</th><th class="n">Transit (%)</th><th class="n">Pose (%)</th><th class="n">Coût rendu (MAD)</th><th class="n">dont droits</th><th class="n">TVA import</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card adv">
+      <h3>Besoins par zone — ratios moyens ajustables</h3>
+      <div class="sub">Quantité = ratio × base de calcul (arrondie à l'unité supérieure). Modifiez le ratio dans la colonne « Ratio ajusté » pour l'adapter au projet.</div>
+      <div class="toolbar"><div class="tabs" id="tabs" style="margin:0"></div></div>
+      <div class="toolbar"><span class="small" id="zoneInfo"></span><div class="r"><button class="btn ghost" id="resetRatios">Rétablir les ratios moyens</button><button class="btn ghost" id="csvZone">Exporter la zone (CSV)</button></div></div>
+      <div class="tblwrap"><table id="tbl"><thead><tr><th>Article / famille</th><th>Unité</th><th>Base de calcul</th><th class="n">Valeur de la base</th><th class="n">Ratio moyen</th><th class="n">Ratio ajusté</th><th class="n">Par chambre</th><th class="n">Total projet</th><th class="n">Prix unitaire moyen (MAD)</th><th class="n">Prix ajusté</th><th class="n">Coût rendu (MAD)</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card adv">
+      <h3>Liste détaillée des achats par catégorie</h3>
+      <div class="sub">Articles à acheter avec les quantités nécessaires pour le projet, regroupés selon la nomenclature des catégories de matériels. La quantité à commander est arrondie au conditionnement usuel.</div>
+      <div class="toolbar">
+        <div class="r"><select id="fCat"><option value="">Toutes les catégories</option></select><input type="search" id="fTxt" placeholder="Rechercher un article…"><label class="chk"><input type="checkbox" id="fPack" checked>Arrondir aux conditionnements</label></div>
+        <div class="r"><button class="btn ghost" id="csvBuy">Exporter la liste (CSV)</button><button class="btn" id="print">Imprimer</button></div>
+      </div>
+      <div class="small" id="buyInfo" style="margin-bottom:8px"></div>
+      <div class="tblwrap" style="max-height:680px"><table id="tBuy"><thead><tr><th class="n">N°</th><th>Article à acheter</th><th>Zone / destination</th><th>Code SH</th><th>Unité</th><th class="n">Besoin</th><th class="n">Cond.</th><th class="n">À commander</th><th class="n">Prix unitaire rendu (MAD)</th><th class="n">Montant (MAD)</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card adv">
+      <h3>Totaux par catégorie de matériels</h3>
+      <div class="sub">Unités, ensembles et paires (hors m², mètres linéaires et litres).</div>
+      <div class="bars" id="bars"></div>
+    </section>
+
+    <section class="card adv" id="riskCard">
+      <h3>Scénarios et risques</h3>
+      <div class="sub">Scénarios de coûts, comparaison de variantes enregistrées, sensibilité aux paramètres clés et registre des risques. La provision pour aléas issue du registre est réservée dans le budget si l’option est cochée.</div>
+      <div class="subtabs" id="rtabs"><button data-p="pq" class="on">Scénarios bas / central / haut</button><button data-p="ps">Scénarios enregistrés</button><button data-p="pt">Sensibilité</button><button data-p="pr">Registre des risques</button></div>
+      <div class="pane on" id="pq">
+        <div class="tblwrap" style="max-height:none"><table id="tQ"><thead><tr><th>Hypothèse / résultat</th><th class="n">Bas</th><th class="n">Central</th><th class="n">Haut</th></tr></thead><tbody></tbody></table></div>
+        <p class="small">L’écart au budget déduit la provision pour aléas seulement si l’option « Réserver la provision » est cochée. Bas : prix −10 %, change −5 %, pertes 0 %. Central : paramètres saisis. Haut : prix +15 %, change +10 %, pertes et casse +5 % sur les quantités. Les écarts sont mesurés par rapport au budget alloué.</p>
+      </div>
+      <div class="pane" id="ps">
+        <div class="toolbar"><div class="r"><input type="text" id="scName" placeholder="Nom du scénario" style="padding:7px 9px;border:1px solid #CBD2DF;border-radius:6px;font-family:inherit"><button class="btn" id="scSave">Enregistrer le scénario courant</button></div>
+          <div class="r"><button class="btn ghost" id="scExport">Exporter (JSON)</button><label class="btn ghost" style="display:inline-block">Importer (JSON)<input type="file" id="scImport" accept=".json" hidden></label></div></div>
+        <div class="tblwrap" style="max-height:none"><table id="tS"><thead><tr><th>Indicateur</th></tr></thead><tbody></tbody></table></div>
+        <p class="small" id="scInfo"></p>
+      </div>
+      <div class="pane" id="pt">
+        <div class="tor" id="tor"></div>
+        <p class="small">Variation du coût projet (MAD) lorsque chaque paramètre varie seul ; vert = baisse du coût, rouge = hausse.</p>
+      </div>
+      <div class="pane" id="pr">
+        <div class="tblwrap" style="max-height:none"><table id="tR"><thead><tr><th style="width:38%">Risque</th><th style="width:22%">Périmètre</th><th class="n">Probabilité (1–5)</th><th class="n">Impact (% du périmètre)</th><th class="n">Provision (MAD)</th></tr></thead><tbody></tbody></table></div>
+        <div class="toolbar" style="margin-top:8px"><button class="btn ghost" id="rAdd">Ajouter un risque</button><button class="btn ghost" id="rReset">Rétablir le registre type</button></div>
+        <div class="grid2" style="margin-top:8px">
+          <div><b style="font-size:13px">Matrice probabilité × gravité</b><div class="heat" id="heat" style="margin-top:8px"></div><div id="rSum" style="margin-top:12px"></div></div>
+          <div><div class="tblwrap" style="max-height:none"><table id="tRm"><thead><tr><th>Risque</th><th>Mesures de maîtrise</th></tr></thead><tbody></tbody></table></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="suite"><div><h3>Faire vérifier ce budget</h3><p>Un conseiller compare ces chiffres à vos plans et à des devis. Votre simulation est jointe au message.</p></div><a href="secteur-tourisme.html#demande" id="demander">Envoyer ma simulation</a></section>
+    <p class="small">Estimation indicative, hors terrain, gros œuvre, honoraires de maîtrise d’œuvre et TVA. Les prix, ratios, codes et droits de douane sont des hypothèses de travail, à confronter à des devis et au tarif douanier. Version 3.2, décembre 2026.</p>
+  </main>
+</div>
+<script>
+// ====================== PARAMÈTRES PAR STANDING
+const STD = {
+ 3:{lits:1.25,suites:3,occ:70,par:3,capt:0.85,rot:2.0,dej:0.20,din:0.35,spec:0,bar:0.15,pisc:0.10,banq:0.30,fit_r:0.25,fit_min:30,spa_c:0,transat:0.30,
+    emp:0.45,kgl:3,extm:10,couloir:3.6,surf_ch:20,surf_sdb:5.5,hall:0.8,adm:1.0,tech:2.5,m2_resto:1.4,m2_bar:1.6,wet:0,ffe:[3500,5000],LD:'160×200',CD:'220×240'},
+ 4:{lits:1.30,suites:7,occ:72,par:4,capt:0.85,rot:1.8,dej:0.25,din:0.45,spec:0.15,bar:0.25,pisc:0.15,banq:0.60,fit_r:0.40,fit_min:60,spa_c:0.06,transat:0.45,
+    emp:0.8,kgl:4.5,extm:20,couloir:4.0,surf_ch:26,surf_sdb:6,hall:1.0,adm:1.2,tech:3.5,m2_resto:1.6,m2_bar:1.8,wet:60,ffe:[6000,10000],LD:'160×200',CD:'220×240'},
+ 5:{lits:1.30,suites:12,occ:72,par:5,capt:0.90,rot:1.6,dej:0.30,din:0.55,spec:0.30,bar:0.35,pisc:0.25,banq:1.00,fit_r:0.60,fit_min:100,spa_c:0.10,transat:0.60,
+    emp:1.3,kgl:6.5,extm:35,couloir:4.5,surf_ch:34,surf_sdb:9,hall:1.4,adm:1.5,tech:5.0,m2_resto:1.8,m2_bar:2.0,wet:120,ffe:[15000,25000],LD:'180×200',CD:'240×260'}
+};
+// valeurs de démonstration
+const DEMO = {ch:150, st:'4', pers:2.5, occ:72, par:4, lits:1.30, banq:0.60, suites:7, emp:0.8};
+// Minimums du règlement général de construction, section « Hôtel » (décret 2-22-867, BO 7462 bis du 4/12/2025).
+// rest / rest2 / bar : [part de la capacité d'hébergement, lue ici en personnes, m² par place] ; asc : nombre d'étages à partir duquel l'ascenseur est prévu.
+// Le règlement distingue les normes obligatoires et les normes « complémentaires », notées par points : polyO dit si la salle polyvalente est obligatoire.
+const NORMES = {
+ 3:{unit:19,sdb:5.5,hall:30,rest:[0.7,1],rest2:null,bar:[0.4,1],poly:70,polyO:false,fit:20,ling:15,atel:15,asc:3,service:false},
+ 4:{unit:20,sdb:5.5,hall:40,rest:[0.7,1.2],rest2:null,bar:[0.4,1.2],poly:100,polyO:false,fit:25,ling:15,atel:20,asc:2,service:false},
+ 5:{unit:25,sdb:6.5,hall:50,rest:[0.8,1.5],rest2:[0.4,1.5],bar:[0.6,1.5],poly:120,polyO:true,fit:30,ling:20,atel:25,asc:2,service:true}
+};
+// Surface construite par chambre : fourchettes Avison Young (Royaume-Uni, T3 2018) : milieu de gamme 50–53 m², luxe 56–75 m², économique 28–32 m².
+const M2CLE = {3:[28,53,'de l’économique au milieu de gamme'],4:[50,53,'milieu de gamme'],5:[56,75,'luxe']};
+
+// ====================== BASES
+const BL = {
+ CH:'Chambres',LIT:'Lits',SUITE:'Suites',PERSPAR:'Personnes × par linge',LITPAR:'Lits × par linge',CHPAR:'Chambres × par linge',
+ S_CH:'m² de chambres',S_SDB:'m² de salles de bain',S_COUL:'m² de couloirs',S_HALL:'m² hall / réception / lobby',S_COMM:'m² espaces communs (hall + couloirs)',
+ S_ADMTECH:'m² administration + services',S_ADM:'m² administration & personnel',S_BAR:'m² bars & lounges',PL_BAR:'Places bar / lounge',
+ S_CUI:'m² cuisine & réserves',K100:'Tranches de 100 repas / jour',PL_SALLE:'Places restaurants',PL_FB:'Places restaurants + bars',S_RESTO:'m² salles de restaurant',
+ PL_BANQ:'Places banquet / réunion',S_BANQ:'m² banquet & réunions',S_FIT:'m² fitness',CAB:'Cabines de soin',S_SPA:'m² spa',CABPAR:'Cabines × par linge',
+ TRANSAT:'Transats',S_PISC:'m² plage piscine',S_TOT:'m² surface totale construite',S_SERV:'m² cuisine + services',S_PUB:'m² zones publiques (hall, restaurants, banquet)',
+ ASC:'Ascenseurs clients requis',ASCS:'Ascenseurs de service',KG100:'Tranches de 100 kg de linge / jour',EMP:'Employés',S_EXT:'m² aménagements extérieurs',NUITS:'Chambres occupées × jours de stock',S_NONCH:'m² hors chambres',FORF:'Forfait établissement',PERS_OCC:'Clients présents / jour'
+};
+
+// ====================== RÉFÉRENTIEL (zone, catégorie, article, unité, base, ratios 3/4/5, détail [désignation, multiplicateur, conditionnement], options)
+const ZA='A. Chambres & suites',ZA2='A2. Suites — salons, boudoirs & espaces communs',ZB='B. Espaces communs, couloirs & réception',ZC='C. Bars, lounges & espaces de détente',ZD='D. Restauration — cuisine & production',
+      ZE='E. Restauration — salles clients',ZF='F. Sport, spa, piscine & activités annexes',ZG='G. Construction & équipement technique',ZH='H. Ascenseurs, blanchisserie, systèmes & ouverture';
+const C01='01. Cuisine professionnelle & production',C02='02. Arts de la table & petit matériel F&B',C03='03. Mobilier chambres & hébergement',C04='04. Mobilier zones communes, restauration & extérieur',
+ C05='05. Mobilier & équipement de bureau',C06='06. Literie & linge',C07='07. Textiles d’ameublement, décoration & art',C08='08. Équipements & accessoires de chambres',C09='09. Réception, conciergerie, étages & buanderie',
+ C10='10. Éclairage & luminaires',C10b='10b. Électricité — courants forts & énergie',C11='11. Sécurité incendie & sûreté',C12='12. Courants faibles, IT, domotique & audiovisuel',C13='13. Piscine, plage & traitement d’eau',
+ C13b='13b. CVC — climatisation, chauffage, ventilation',C13c='13c. Plomberie & sanitaires',C14='14. Spa, bien-être & coiffure',C15='15. Sport & fitness',C16='16. Loisirs, animation & attractions',
+ C17='17. Agencement, aménagement & second œuvre',C18='18. Outillage, maintenance & matériel roulant',C13d='13d. Ascenseurs & transport vertical',C19='19. Stock d’ouverture & consommables';
+const R = [
+ // ---------- A. CHAMBRES & SUITES
+ [ZA,C03,'Ensemble lit (tête de lit + sommier + piètement)','U','LIT',[1,1,1],[['Ensemble lit double {LD} (tête de lit + sommier + piètement)','D'],['Ensemble lit simple 90×200 (tête de lit + sommier + piètement)','S']]],
+ [ZA,C06,'Matelas','U','LIT',[1,1,1],[['Matelas hôtelier ressorts ensachés {LD}','D'],['Matelas hôtelier ressorts ensachés 90×200','S']]],
+ [ZA,C03,'Tables de chevet','U','CH',[2,2,2],[['Table de chevet avec tiroir',1]]],
+ [ZA,C03,'Armoire / penderie','U','CH',[1,1,1],[['Armoire-penderie avec étagères et tiroirs',1]]],
+ [ZA,C03,'Bureau et chaise','ens.','CH',[1,1,1],[['Bureau / table de travail avec passe-câbles',1],['Chaise de bureau',1]]],
+ [ZA,C03,'Fauteuils / chaises d’appoint','U','CH',[1,1,2],[['Fauteuil de chambre',1]]],
+ [ZA,C03,'Tables basses / guéridons','U','CH',[0,1,1],[['Table basse / guéridon',1]]],
+ [ZA,C03,'Porte-bagages','U','CH',[1,1,1],[['Porte-bagages / range-valise',1]]],
+ [ZA,C03,'Bancs bout de lit','U','CH',[0,0,1],[['Banc bout de lit tapissé',1]]],
+ [ZA,C03,'Salons de suite','ens.','SUITE_L',[1,1,1],[['Canapé 3 places (suite)',1],['Fauteuil de salon (suite)',2],['Table basse de salon (suite)',1],['Table de repas 4 places + 4 chaises (suite)',0.5]]],
+ [ZA,C08,'Téléviseurs','U','CH',[1,1,1.15],[['Téléviseur LED Smart TV hôtelier (43–55")',1],['Support mural orientable TV',1]]],
+ [ZA,C08,'Minibars','U','CH',[0,1,1],[['Minibar silencieux à absorption 30–40 L',1]]],
+ [ZA,C08,'Coffres-forts','U','CH',[1,1,1],[['Coffre-fort électronique format ordinateur portable',1]]],
+ [ZA,C08,'Plateaux de courtoisie','ens.','CH',[1,1,1],[['Bouilloire électrique 0,8 L',1],['Plateau de courtoisie',1],['Tasse et sous-tasse (chambre)',2],['Verre à eau (chambre)',2]]],
+ [ZA,C08,'Machines à café capsules','U','CH',[0,0.5,1],[['Machine à café à capsules',1]]],
+ [ZA,C08,'Sèche-cheveux','U','CH',[1,1,1],[['Sèche-cheveux mural ou à poser 1 600 W',1]]],
+ [ZA,C08,'Téléphones','U','CH',[1,1,1.5],[['Téléphone hôtelier filaire',1]]],
+ [ZA,C08,'Fers et planches à repasser','ens.','CH',[0.1,0.3,1],[['Fer à repasser',1],['Planche à repasser',1]]],
+ [ZA,C08,'Miroirs','U','CH',[1,2,3],[['Miroir de salle de bain anti-buée',0.5],['Miroir sur pied / psyché',0.3],['Miroir grossissant mural',0.2]]],
+ [ZA,C08,'Corbeilles et poubelles','U','CH',[2,2,2],[['Corbeille de chambre',0.5],['Poubelle à pédale salle de bain',0.5]]],
+ [ZA,C08,'Cintres','U','CH',[8,12,20],[['Cintre bois pour vestes',0.5],['Cintre à pinces jupes / pantalons',0.3],['Cintre antivol',0.2]],{pack:50}],
+ [ZA,C08,'Accessoires de salle de bain','U','CH',[5,7,9],[['Porte-serviettes',0.25],['Patère double',0.2],['Porte-papier toilette',0.15],['Distributeur savon / amenities mural',0.15],['Porte-gobelet / tablette',0.1],['Balayette WC',0.15]]],
+ [ZA,C10,'Luminaires de chambre','U','CH',[4,6,8],[['Lampe de chevet',0.33],['Liseuse murale LED',0.17],['Downlight / plafonnier LED',0.25],['Applique de salle de bain',0.12],['Lampadaire',0.13]]],
+ [ZA,C07,'Rideaux (ensembles)','ens.','CH',[2,2,3],[['Voilage confectionné',0.5],['Rideau occultant confectionné',0.5]]],
+ [ZA,C07,'Rails et tringles à rideaux','U','CH',[1,1,1.5],[['Rail à rideaux double (manuel ou motorisé)',1]]],
+ [ZA,C07,'Tissus d’ameublement (têtes de lit, coussins)','M','CH',[1.2,1.5,2],[['Tissu d’ameublement têtes de lit / coussins',1]]],
+ [ZA,C07,'Décoration et coussins','U','CH',[1,4,5],[['Tableau / œuvre murale encadrée',0.4],['Coussin décoratif',0.6]]],
+ [ZA,C12,'Serrures électroniques','U','CH',[1,1,1],[['Serrure électronique RFID avec lecteur',1]]],
+ [ZA,C12,'Cartes clients RFID','U','CH',[3,4,4],[['Carte client RFID',1]],{pack:100}],
+ [ZA,C12,'Modules de gestion de chambre','U','CH',[0,1,1],[['Module de gestion de chambre (GRMS) + porte-carte',1]]],
+ [ZA,C06,'Oreillers','U','LIT',[2,3,4],[['Oreiller 50×70 fibre creuse',0.75],['Oreiller ferme / mémoire de forme',0.25]]],
+ [ZA,C06,'Couettes','U','LIT',[1,1,2],[['Couette 4 saisons {CD}','D'],['Couette 4 saisons 140×200','S']]],
+ [ZA,C06,'Protège-matelas','U','LITPAR',[0.67,0.6,0.6],[['Protège-matelas imperméable {LD}','D'],['Protège-matelas imperméable 90×200','S']]],
+ [ZA,C06,'Draps','U','LITPAR',[2,2,2],[['Drap housse {LD}','0.5*D'],['Drap plat 270×300','0.5*D'],['Drap housse 90×200','0.5*S'],['Drap plat 180×300','0.5*S']]],
+ [ZA,C06,'Housses de couette','U','LITPAR',[1,1,1],[['Housse de couette {CD}','D'],['Housse de couette 140×200','S']]],
+ [ZA,C06,'Taies et protège-oreillers','U','LITPAR',[2,3,4],[['Taie d’oreiller 50×70',0.7],['Protège-oreiller 50×70',0.3]]],
+ [ZA,C06,'Serviettes éponge','U','PERSPAR',[3,3,3],[['Drap de bain 70×140',1/3],['Serviette de toilette 50×100',1/3],['Serviette invité / visage 30×50',1/3]],{pack:12}],
+ [ZA,C06,'Tapis de bain','U','CHPAR',[1,1,1],[['Tapis de bain éponge 50×80',1]],{pack:12}],
+ [ZA,C06,'Peignoirs','U','CHPAR',[0,0.67,0.8],[['Peignoir éponge taille M',0.4],['Peignoir éponge taille L',0.4],['Peignoir éponge taille XL',0.2]]],
+ [ZA,C06,'Chaussons (stock initial)','paires','CH',[0,2,4],[['Chaussons éponge (paire)',1]],{pack:50}],
+ // ---------- A2. SUITES PROGRAMMÉES : SALONS, BOUDOIRS, ESPACES COMMUNS (actif seulement avec le programme des suites)
+ [ZA2,C03,'Mobilier de salon de suite','ens.','SALON',[1,1,1],[['Canapé 3 places (salon de suite)',1],['Fauteuil de salon',2],['Table basse de salon',1],['Console / buffet bas',1],['Table d’appoint',2]]],
+ [ZA2,C03,'Coin repas de suite','ens.','SALON',[0.5,1,1],[['Table de repas 4–6 places',1],['Chaise de salle à manger',4]]],
+ [ZA2,C03,'Bureau de salon de suite','ens.','SALON',[0,0.5,1],[['Bureau / secrétaire de salon',1],['Chaise de bureau (salon)',1]]],
+ [ZA2,C08,'Téléviseur de salon','ens.','SALON',[1,1,1],[['Téléviseur Smart TV hôtelier 55–65" (salon)',1],['Support mural / meuble TV',1]]],
+ [ZA2,C08,'Barre de son / enceinte de salon','U','SALON',[0,0.5,1],[['Barre de son / enceinte connectée',1]]],
+ [ZA2,C10,'Luminaires de salon','U','SALON',[4,5,7],[['Lampadaire de salon',0.25],['Lampe de table',0.35],['Suspension décorative',0.15],['Downlight / spot LED',0.25]]],
+ [ZA2,C07,'Rideaux de salon','ens.','SALON',[2,2,3],[['Voilage confectionné (salon)',0.5],['Rideau occultant confectionné (salon)',0.5]]],
+ [ZA2,C07,'Tapis de salon','U','SALON',[1,1,1],[['Tapis de salon 200×300',1]]],
+ [ZA2,C07,'Décoration de salon de suite','U','SALON',[3,4,6],[['Tableau / œuvre encadrée',0.4],['Coussin décoratif',0.4],['Objet décoratif',0.2]]],
+ [ZA2,C13b,'Unités terminales CVC des salons','U','SALON',[1,1,1.2],[['Ventilo-convecteur / split de salon',1]]],
+ [ZA2,C10b,'Appareillage électrique des salons','U','SALON',[8,10,12],[['Prise de courant 16 A',0.6],['Interrupteur / va-et-vient',0.3],['Prise USB',0.1]],{pack:10}],
+ [ZA2,C12,'Prises réseau et TV des salons','U','SALON',[2,2,3],[['Prise RJ45',0.6],['Prise TV / IPTV',0.4]],{pack:10}],
+ [ZA2,C03,'Mobilier de boudoir','ens.','BOUD',[1,1,1],[['Coiffeuse / table de maquillage',1],['Tabouret de coiffeuse',1],['Fauteuil de boudoir',1],['Commode / meuble de rangement',1]]],
+ [ZA2,C08,'Miroirs et accessoires de boudoir','ens.','BOUD',[1,1,1],[['Miroir lumineux de coiffeuse',1],['Valet de chambre',1]]],
+ [ZA2,C10,'Luminaires de boudoir','U','BOUD',[2,3,4],[['Applique murale',0.5],['Lampe d’ambiance',0.5]]],
+ [ZA2,C07,'Rideaux de boudoir','ens.','BOUD',[1,1,2],[['Voilage confectionné (boudoir)',0.5],['Rideau occultant confectionné (boudoir)',0.5]]],
+ [ZA2,C04,'Mobilier d’entrée de suite','ens.','COMMS',[1,1,1],[['Console d’entrée',1],['Banc / porte-manteau',1],['Miroir d’entrée',1]]],
+ [ZA2,C08,'Office de suite','ens.','COMMS',[0,1,1],[['Réfrigérateur-bar',1],['Machine à café (office)',1],['Bouilloire (office)',1],['Lot de vaisselle et verrerie de suite',1]]],
+ [ZA2,C13c,'WC invités de suite','ens.','COMMS',[0.5,1,1],[['WC suspendu avec bâti-support (WC invités)',1],['Lave-mains + mitigeur',1]]],
+ [ZA2,C10,'Éclairage des espaces communs de suites','U','S_COMMS',[0.15,0.18,0.22],[['Downlight / spot LED',0.8],['Applique murale',0.2]]],
+ [ZA2,C17,'Portes intérieures de suites','U','SUITE_P',[2,3,4],[['Bloc-porte intérieur de suite (salon, boudoir, dégagement)',1]]],
+ // ---------- B. ESPACES COMMUNS, COULOIRS & RÉCEPTION (surfaces)
+ [ZB,C07,'Moquettes et tapis de couloirs','M²','S_COUL',[1.05,1.05,1.05],[['Moquette hôtelière en lés ou dalles (couloirs)',1]]],
+ [ZB,C07,'Tapis décoratifs lobby (2×3 m)','U','S_HALL',[0.015,0.02,0.03],[['Tapis décoratif 200×300 lobby / salons',1]]],
+ [ZB,C17,'Revêtement de sol hall et réception','M²','S_HALL',[1.05,1.05,1.05],[['Revêtement sol hall (marbre, pierre ou grès cérame grand format)',1]]],
+ [ZB,C17,'Peinture murs et plafonds (surfaces)','M²','S_COMM',[3.0,3.2,3.4],[['Surface à peindre murs + plafonds espaces communs',1]]],
+ [ZB,C17,'Peinture (quantité)','L','S_COMM',[0.75,0.8,0.85],[['Peinture acrylique murs (velours / satin)',0.6],['Peinture plafonds (mat)',0.25],['Sous-couche d’impression',0.15]],{pack:15}],
+ [ZB,C17,'Faux plafonds','M²','S_COMM',[1,1,1],[['Faux plafond plaque de plâtre / acoustique',1]]],
+ [ZB,C17,'Habillages muraux décoratifs','M²','S_HALL',[0.1,0.2,0.35],[['Habillage mural (bois, pierre, tissu tendu)',1]]],
+ [ZB,C10,'Éclairage couloirs','U','S_COUL',[0.25,0.3,0.35],[['Applique murale couloir',0.5],['Downlight LED encastré couloir',0.5]]],
+ [ZB,C10,'Éclairage hall et réception','U','S_HALL',[0.15,0.18,0.22],[['Downlight / spot LED orientable',0.75],['Suspension / lustre décoratif',0.1],['Ruban LED et profilés (ml)',0.15]]],
+ [ZB,C17,'Portes coupe-feu de recoupement','U','S_COUL',[1/60,1/55,1/50],[['Porte coupe-feu EI30 / EI60 à double vantail avec ferme-porte',1]],{min:2}],
+ [ZB,C17,'Portes de locaux (administration, services)','U','S_ADMTECH',[1/25,1/25,1/22],[['Bloc-porte intérieur de service',1]],{min:2}],
+ [ZB,C17,'Cloisons et séparations','M²','S_ADMTECH',[1.1,1.2,1.3],[['Cloison plaque de plâtre sur ossature (m²)',1]]],
+ [ZB,C17,'Cloisons vitrées hall','M²','S_HALL',[0.05,0.1,0.15],[['Cloison vitrée / verrière décorative',1]]],
+ [ZB,C07,'Décoration et œuvres d’art','U','S_COMM',[1/60,1/45,1/30],[['Œuvre / tableau encadré',0.6],['Objet décoratif / sculpture',0.4]],{min:1}],
+ [ZB,C07,'Plantes et jardinières','U','S_HALL',[1/40,1/30,1/20],[['Plante d’intérieur en jardinière',1]],{min:1}],
+ [ZB,C04,'Mobilier lobby et salons','U','S_HALL',[0.15,0.17,0.2],[['Fauteuil lounge',0.5],['Canapé 2–3 places',0.15],['Table basse',0.2],['Console / guéridon',0.15]]],
+ [ZB,C09,'Comptoir de réception','poste','CH',[0.02,0.025,0.03],[['Poste de réception / comptoir (par poste)',1]],{min:1}],
+ [ZB,C09,'Chariots bagagistes','U','CH',[0.02,0.03,0.05],[['Chariot bagagiste',1]],{min:1}],
+ [ZB,C09,'Chariots de ménage','U','CH',[0.05,0.06,0.07],[['Chariot de ménage d’étage',1]],{min:1}],
+ [ZB,C09,'Matériel de nettoyage','U','CH',[0.05,0.06,0.08],[['Aspirateur professionnel',0.7],['Autolaveuse / monobrosse',0.3]],{min:1}],
+ [ZB,C12,'Signalétique','U','CH',[1.1,1.2,1.3],[['Numéro de porte de chambre',0.8],['Signalétique directionnelle et d’étage',0.12],['Plan d’évacuation encadré',0.08]]],
+ [ZB,C05,'Postes de bureau (administration)','ens.','S_ADM',[0.1,0.1,0.1],[['Bureau de travail',1],['Fauteuil de bureau',1],['Caisson à tiroirs',1],['Ordinateur de bureau',1]],{min:2}],
+ // ---------- C. BARS & LOUNGES
+ [ZC,C04,'Sièges bar et lounge','U','PL_BAR',[1,1,1],[['Fauteuil / chaise lounge',0.8],['Tabouret de bar',0.2]]],
+ [ZC,C04,'Tables bar et lounge','U','PL_BAR',[0.3,0.3,0.3],[['Table basse / table bistrot',1]]],
+ [ZC,C04,'Comptoir de bar','ml','PL_BAR',[0.12,0.14,0.16],[['Comptoir de bar sur mesure (mètre linéaire)',1]],{min:3}],
+ [ZC,C02,'Verrerie de bar','U','PL_BAR',[8,10,14],[['Verre tumbler / old fashioned',0.18],['Verre highball',0.18],['Verre à vin',0.16],['Flûte à champagne',0.1],['Verre à cocktail / coupe',0.12],['Verre à eau',0.16],['Verre à shot',0.1]],{pack:12}],
+ [ZC,C02,'Petit matériel de bar','U','PL_BAR',[0.5,0.8,1.2],[['Shaker',0.15],['Doseur / jigger',0.15],['Passoire à cocktail',0.1],['Seau à glace',0.15],['Seau à champagne + pied',0.1],['Pince à glaçons',0.1],['Carafe / pichet',0.25]],{min:6}],
+ [ZC,C01,'Machines de bar','U','PL_BAR',[0.06,0.08,0.1],[['Machine à café expresso 2 groupes',0.25],['Machine à glaçons',0.25],['Blender professionnel',0.25],['Presse-agrumes professionnel',0.25]],{min:3}],
+ [ZC,C01,'Froid de bar','U','PL_BAR',[0.04,0.06,0.08],[['Arrière-bar réfrigéré',0.6],['Cave à vin de service',0.4]],{min:2}],
+ [ZC,C17,'Revêtement de sol bar et lounge','M²','S_BAR',[1.05,1.05,1.05],[['Revêtement sol bar / lounge (parquet, pierre ou carrelage)',1]]],
+ [ZC,C10,'Éclairage bar et lounge','U','S_BAR',[0.2,0.22,0.25],[['Spot / downlight LED',0.6],['Suspension décorative',0.25],['Lampe de table / lampadaire',0.15]]],
+ [ZC,C12,'Sonorisation bar et lounge','U','S_BAR',[1/30,1/25,1/20],[['Enceinte encastrée / murale',0.85],['Amplificateur + lecteur',0.15]],{min:4}],
+ [ZC,C07,'Décoration bar et lounge','U','S_BAR',[1/20,1/15,1/10],[['Objet / œuvre décorative',0.6],['Coussin décoratif',0.4]],{min:2}],
+ // ---------- D. CUISINE & PRODUCTION
+ [ZD,C01,'Fours mixtes','U','K100',[0.5,0.6,0.7],[['Four mixte 10 niveaux GN 1/1',1]],{min:1}],
+ [ZD,C01,'Fourneaux et plaques de cuisson','U','K100',[0.6,0.7,0.8],[['Fourneau 4 feux sur four',0.5],['Plaque à induction 2 zones',0.5]],{min:2}],
+ [ZD,C01,'Friteuses','U','K100',[0.4,0.45,0.5],[['Friteuse 2 cuves avec filtration',1]],{min:1}],
+ [ZD,C01,'Sauteuses et marmites','U','K100',[0.4,0.5,0.6],[['Sauteuse basculante 80 L',0.55],['Marmite 100 L',0.45]],{min:1}],
+ [ZD,C01,'Grills, planchas et salamandres','U','K100',[0.5,0.6,0.8],[['Plancha / grill',0.5],['Salamandre',0.5]],{min:2}],
+ [ZD,C01,'Batterie de cuisson','U','K100',[20,24,30],[['Casserole inox',0.3],['Sauteuse / poêle',0.3],['Marmite / faitout',0.15],['Plaque à rôtir',0.15],['Bain-marie de cuisine',0.1]],{pack:6}],
+ [ZD,C01,'Froid positif et négatif','U','K100',[1.6,2.0,2.4],[['Armoire réfrigérée positive 700 L',0.4],['Armoire congélateur 700 L',0.15],['Table réfrigérée 3 portes',0.3],['Cellule de refroidissement rapide',0.15]],{min:2}],
+ [ZD,C01,'Chambres froides','U','K100',[0.6,0.75,0.9],[['Chambre froide positive (panneaux + groupe)',0.6],['Chambre froide négative (panneaux + groupe)',0.4]],{min:2}],
+ [ZD,C01,'Préparation','U','K100',[1.5,2.0,2.5],[['Batteur-mélangeur 20 L',0.2],['Trancheuse',0.15],['Robot coupe / combiné',0.25],['Mixeur plongeant',0.2],['Balance de cuisine',0.2]],{min:4}],
+ [ZD,C01,'Laverie et plonge','U','K100',[0.6,0.7,0.8],[['Lave-vaisselle à capot',0.4],['Lave-batterie',0.2],['Plonge inox 2 bacs',0.4]],{min:2}],
+ [ZD,C01,'Paniers et égouttoirs de laverie','U','K100',[12,15,18],[['Panier lave-vaisselle 500×500',0.6],['Égouttoir / rehausse',0.4]],{pack:6}],
+ [ZD,C01,'Tables et étagères inox','U','S_CUI',[0.12,0.12,0.12],[['Table de travail inox adossée',0.55],['Étagère inox 4 niveaux',0.45]],{min:4}],
+ [ZD,C01,'Hottes et extraction','ml','S_CUI',[0.06,0.07,0.08],[['Hotte d’extraction inox avec filtres (mètre linéaire)',1]],{min:3}],
+ [ZD,C01,'Lave-mains et équipements d’hygiène','U','S_CUI',[1/25,1/22,1/20],[['Lave-mains à commande non manuelle',0.7],['Désinsectiseur électrique',0.3]],{min:2}],
+ [ZD,C01,'Stockage et conditionnement','U','S_CUI',[1.2,1.5,1.8],[['Bac gastronorme inox GN 1/1',0.4],['Bac gastronorme GN 1/2 et 1/3',0.35],['Conteneur alimentaire avec couvercle',0.25]],{pack:6}],
+ [ZD,C02,'Ustensiles de cuisine','U','K100',[60,75,90],[['Couteau de chef / office',0.12],['Spatule / maryse',0.12],['Louche / écumoire',0.1],['Fouet',0.06],['Planche à découper HACCP',0.1],['Cul-de-poule / bassine',0.12],['Passoire / chinois',0.08],['Pince de service',0.1],['Moule / cercle à pâtisserie',0.12],['Thermomètre sonde',0.03],['Poche et douilles',0.05]],{pack:6}],
+ [ZD,C06,'Linge et tenues de cuisine','U','K100',[6,8,10],[['Veste de cuisinier',0.3],['Tablier',0.3],['Torchon',0.4]],{pack:10}],
+ // ---------- E. SALLES CLIENTS
+ [ZE,C04,'Chaises de restaurant','U','PL_SALLE',[1,1,1],[['Chaise de restaurant',0.85],['Banquette (place assise)',0.1],['Chaise haute enfant',0.05]]],
+ [ZE,C04,'Tables de restaurant','U','PL_SALLE',[0.28,0.28,0.3],[['Table 2 personnes',0.45],['Table 4 personnes',0.45],['Table 6 personnes',0.1]]],
+ [ZE,C04,'Mobilier de service et buffet','U','S_RESTO',[1/30,1/25,1/20],[['Console de service / desserte',0.6],['Meuble buffet modulable',0.4]],{min:2}],
+ [ZE,C04,'Chaises de banquet','U','PL_BANQ',[1,1,1],[['Chaise de banquet empilable',1]]],
+ [ZE,C04,'Tables de banquet','U','PL_BANQ',[0.12,0.12,0.12],[['Table ronde Ø 180 (10 personnes)',0.7],['Table rectangulaire pliante',0.3]]],
+ [ZE,C02,'Assiettes','U','PL_FB',[9,12,15],[['Assiette plate Ø 27 cm',0.28],['Assiette creuse / pâtes',0.14],['Assiette à dessert Ø 21 cm',0.2],['Assiette à pain Ø 16 cm',0.16],['Assiette de présentation Ø 31 cm',0.1],['Bol / ramequin',0.12]],{pack:12}],
+ [ZE,C02,'Tasses et sous-tasses','U','PL_FB',[4,5,6],[['Tasse à café 9 cl',0.25],['Tasse à thé / cappuccino 20 cl',0.25],['Sous-tasse',0.5]],{pack:12}],
+ [ZE,C02,'Verres de table','U','PL_FB',[5,8,12],[['Verre à eau',0.35],['Verre à vin rouge',0.2],['Verre à vin blanc',0.15],['Verre à jus',0.15],['Flûte à champagne',0.1],['Verre à thé',0.05]],{pack:12}],
+ [ZE,C02,'Fourchettes','U','PL_FB',[6,8,10],[['Fourchette de table',0.45],['Fourchette à entremets / dessert',0.35],['Fourchette à poisson',0.2]],{pack:12}],
+ [ZE,C02,'Couteaux','U','PL_FB',[5,7,9],[['Couteau de table',0.45],['Couteau à steak',0.2],['Couteau à entremets / dessert',0.25],['Couteau à poisson',0.1]],{pack:12}],
+ [ZE,C02,'Cuillères','U','PL_FB',[6,9,12],[['Cuillère de table / soupe',0.3],['Cuillère à dessert',0.25],['Cuillère à café',0.35],['Cuillère à moka',0.1]],{pack:12}],
+ [ZE,C02,'Vaisselle et couverts de banquet','U','PL_BANQ',[10,13,16],[['Assiette plate banquet',0.2],['Assiette à dessert banquet',0.15],['Tasse + sous-tasse banquet',0.15],['Verre à eau banquet',0.12],['Fourchette banquet',0.14],['Couteau banquet',0.12],['Cuillère à café banquet',0.12]],{pack:12}],
+ [ZE,C02,'Plats, présentoirs et matériel de buffet','U','PL_SALLE',[0.6,0.9,1.3],[['Plat de service ovale / rectangulaire',0.4],['Présentoir / étagère de buffet',0.15],['Chafing dish',0.15],['Distributeur de jus / céréales',0.1],['Saladier / coupe de buffet',0.2]],{min:10}],
+ [ZE,C02,'Accessoires de table','U','PL_SALLE',[1.2,1.5,2],[['Salière / poivrière (paire)',0.3],['Huilier / vinaigrier',0.1],['Porte-menu / chevalet',0.2],['Sucrier / pot à lait',0.25],['Bougeoir / photophore',0.15]],{pack:6}],
+ [ZE,C02,'Matériel de room service','U','CH',[0,0.15,0.3],[['Plateau room service',0.6],['Cloche inox',0.3],['Chariot / table room service',0.1]]],
+ [ZE,C06,'Nappage et serviettes de table','U','PL_FB',[3,4,6],[['Nappe',0.25],['Serviette de table tissu',0.65],['Molleton',0.1]],{pack:10}],
+ [ZE,C10,'Éclairage des salles de restaurant','U','S_RESTO',[0.15,0.18,0.22],[['Downlight / spot LED',0.7],['Suspension décorative',0.3]]],
+ // ---------- F. SPORT, SPA, PISCINE, ANNEXES
+ [ZF,C15,'Appareils cardio','U','S_FIT',[0.05,0.05,0.05],[['Tapis de course',0.4],['Vélo d’exercice',0.3],['Vélo elliptique',0.2],['Rameur',0.1]],{min:2}],
+ [ZF,C15,'Musculation','U','S_FIT',[0.02,0.025,0.03],[['Station de musculation multifonction',0.5],['Rack / banc réglable',0.5]],{min:1}],
+ [ZF,C15,'Petit matériel de fitness','U','S_FIT',[0.3,0.4,0.5],[['Haltère (paire)',0.4],['Tapis de sol / yoga',0.3],['Ballon / élastique / kettlebell',0.3]]],
+ [ZF,C14,'Tables de soin','U','CAB',[1,1,1],[['Table de massage / soins électrique',1]]],
+ [ZF,C14,'Équipement de cabine','U','CAB',[3,3,4],[['Chariot de soins',0.3],['Chauffe-serviettes',0.3],['Tabouret de praticien',0.3],['Diffuseur / vapozone',0.1]]],
+ [ZF,C14,'Espaces humides (hammam, sauna, bain bouillonnant)','U','FORF',[0,2,3],[['Hammam (générateur + aménagement)',0.34],['Sauna',0.33],['Bain bouillonnant / jacuzzi',0.33]],{need:'spa'}],
+ [ZF,C14,'Mobilier de relaxation spa','U','S_SPA',[0,1/15,1/12],[['Lit / fauteuil de relaxation',1]]],
+ [ZF,C06,'Linge de spa','U','CABPAR',[0,25,35],[['Serviette spa',0.5],['Peignoir spa',0.2],['Drap de massage',0.2],['Kimono / tenue de praticien',0.1]],{pack:12}],
+ [ZF,C13,'Transats','U','TRANSAT',[1,1,1],[['Transat / bain de soleil',1]]],
+ [ZF,C13,'Parasols','U','TRANSAT',[0.5,0.5,0.5],[['Parasol avec pied lesté',1]]],
+ [ZF,C13,'Serviettes de piscine','U','TRANSAT',[2,2.4,3],[['Serviette de piscine 90×180',1]],{pack:12}],
+ [ZF,C13,'Équipements de traitement d’eau','U','FORF',[4,6,10],[['Pompe de filtration',0.3],['Filtre à sable',0.2],['Électrolyseur / régulation pH-chlore',0.2],['Robot nettoyeur',0.1],['Échelle / main courante',0.2]],{need:'pisc'}],
+ [ZF,C16,'Kids club et aires de jeux','U','FORF',[0,4,8],[['Module de jeux',0.5],['Mobilier enfant (table + chaises)',0.5]],{need:'kids'}],
+ [ZF,C16,'Matériel d’animation et d’événementiel','U','PL_BANQ',[0.02,0.04,0.06],[['Podium / scène modulable',0.4],['Pupitre',0.2],['Barrière / poteau à corde',0.4]],{min:2}],
+ [ZF,C12,'Audiovisuel salles de réunion','U','PL_BANQ',[0.02,0.03,0.04],[['Vidéoprojecteur ou écran LED',0.35],['Écran de projection',0.25],['Micro sans fil',0.25],['Système de sonorisation de salle',0.15]],{min:2}],
+ // ---------- G. CONSTRUCTION & ÉQUIPEMENT TECHNIQUE
+ [ZG,C17,'Revêtements de sol des chambres','M²','S_CHNET',[1.05,1.05,1.05],[['Revêtement sol chambre (parquet, SPC ou moquette)',1]]],
+ [ZG,C17,'Revêtements sols et murs des salles de bain','M²','S_SDB',[3.0,3.2,3.5],[['Carrelage / grès cérame salle de bain (sol + murs)',1]]],
+ [ZG,C17,'Revêtements des zones de service','M²','S_SERV',[1.05,1.05,1.05],[['Carrelage antidérapant zones de service',1]]],
+ [ZG,C17,'Peinture des chambres (surfaces)','M²','S_CH',[2.6,2.7,2.8],[['Surface à peindre murs + plafonds chambres',1]]],
+ [ZG,C17,'Peinture des chambres (quantité)','L','S_CH',[0.65,0.68,0.7],[['Peinture acrylique murs (velours)',0.6],['Peinture plafonds (mat)',0.25],['Sous-couche d’impression',0.15]],{pack:15}],
+ [ZG,C17,'Faux plafonds (chambres et services)','M²','S_CH',[0.4,0.5,0.6],[['Faux plafond plaque de plâtre',1]]],
+ [ZG,C17,'Cloisons de chambres (acoustiques)','M²','CH',[18,22,26],[['Cloison acoustique double peau sur ossature',1]]],
+ [ZG,C17,'Portes de chambres','U','CH',[1,1,1.1],[['Bloc-porte palière de chambre EI30 acoustique',1]]],
+ [ZG,C17,'Portes de salles de bain et communicantes','U','CH',[1.1,1.3,1.5],[['Bloc-porte intérieur (salle de bain)',0.85],['Bloc-porte communicante',0.15]]],
+ [ZG,C17,'Menuiseries extérieures','U','CH',[1,1.2,1.5],[['Baie / fenêtre aluminium double vitrage',1]]],
+ [ZG,C13c,'Appareils sanitaires des chambres','U','CH',[3,3.5,4.5],[['WC suspendu avec bâti-support',0.28],['Vasque / lavabo',0.32],['Receveur et paroi de douche',0.24],['Baignoire',0.08],['Bidet',0.08]]],
+ [ZG,C13c,'Robinetterie','U','CH',[2,2.5,3],[['Mitigeur lavabo',0.45],['Colonne / mitigeur de douche thermostatique',0.45],['Mitigeur bain-douche',0.1]]],
+ [ZG,C13c,'Sanitaires des zones publiques','U','S_PUB',[1/50,1/45,1/40],[['WC suspendu (zones publiques)',0.4],['Vasque + mitigeur (zones publiques)',0.4],['Urinoir',0.2]],{min:4}],
+ [ZG,C13c,'Tuyauteries (alimentation et évacuation)','M','S_TOT',[1.4,1.6,1.8],[['Tube multicouche / PPR alimentation',0.5],['Tube PVC évacuation',0.5]]],
+ [ZG,C13b,'Unités terminales CVC des chambres','U','CH',[1,1.05,1.15],[['Ventilo-convecteur gainable / split de chambre',1]]],
+ [ZG,C13b,'Unités terminales CVC des zones communes','U','S_NONCH',[1/45,1/40,1/35],[['Unité terminale zones communes (cassette / gainable)',1]],{min:2}],
+ [ZG,C13b,'Production chaud / froid','U','S_TOT',[1/3000,1/2500,1/2000],[['Groupe de production eau glacée / PAC',0.6],['Ballon / production d’eau chaude sanitaire',0.4]],{min:2}],
+ [ZG,C13b,'Réseaux aérauliques','M','S_TOT',[0.4,0.5,0.6],[['Gaine de ventilation (mètre linéaire)',1]]],
+ [ZG,C10b,'Appareillage électrique des chambres','U','CH',[12,16,20],[['Prise de courant 16 A',0.5],['Interrupteur / va-et-vient',0.3],['Prise USB',0.1],['Variateur',0.1]],{pack:10}],
+ [ZG,C10b,'Appareillage électrique des zones communes','U','S_NONCH',[1/8,1/7,1/6],[['Prise de courant 16 A',0.6],['Interrupteur / détecteur de présence',0.4]],{pack:10}],
+ [ZG,C10b,'Câbles électriques','M','S_TOT',[9,10,11],[['Câble U-1000 R2V / H07V-U (mètre)',1]]],
+ [ZG,C10b,'Chemins de câbles et conduits','M','S_TOT',[0.35,0.4,0.45],[['Chemin de câbles / goulotte (mètre)',1]]],
+ [ZG,C10b,'Tableaux et armoires électriques','U','S_TOT',[1/600,1/550,1/500],[['Tableau divisionnaire',0.85],['Armoire électrique générale (TGBT)',0.15]],{min:2}],
+ [ZG,C10b,'Groupe électrogène et onduleurs','U','S_TOT',[1/6000,1/4000,1/3000],[['Groupe électrogène de secours',0.5],['Onduleur',0.5]],{min:2}],
+ [ZG,C12,'Câblage courants faibles','M','S_TOT',[3.5,4,4.5],[['Câble réseau Cat 6A / coaxial (mètre)',1]]],
+ [ZG,C12,'Prises réseau et TV des chambres','U','CH',[2,3,4],[['Prise RJ45',0.6],['Prise TV / IPTV',0.4]],{pack:10}],
+ [ZG,C12,'Points d’accès Wi-Fi','U','S_TOT',[1/150,1/120,1/100],[['Point d’accès Wi-Fi',1]],{min:2}],
+ [ZG,C11,'Détection incendie','U','S_TOT',[1/35,1/32,1/30],[['Détecteur optique de fumée',0.85],['Déclencheur manuel',0.08],['Sirène / flash',0.07]],{min:5}],
+ [ZG,C11,'Sprinklers','U','S_TOT',[1/12,1/12,1/12],[['Tête sprinkler',1]],{pack:10}],
+ [ZG,C11,'Extincteurs et blocs de secours','U','S_TOT',[1/50,1/50,1/50],[['Extincteur eau pulvérisée 6 L',0.25],['Extincteur CO2 2 kg',0.1],['Bloc autonome d’éclairage de sécurité (BAES)',0.65]],{min:4}],
+ [ZG,C11,'Vidéosurveillance et contrôle d’accès','U','S_NONCH',[1/120,1/100,1/80],[['Caméra IP intérieure / extérieure',0.8],['Lecteur de contrôle d’accès',0.2]],{min:4}],
+ [ZG,C18,'Outillage de maintenance','U','CH',[0.5,0.8,1.2],[['Caisse à outils équipée',0.3],['Perceuse / visseuse',0.3],['Échelle / escabeau',0.2],['Multimètre / testeur',0.2]],{min:3}],
+ // ---------- H. ASCENSEURS, BLANCHISSERIE, SYSTÈMES, PERSONNEL, EXTÉRIEURS, OUVERTURE (v3.2)
+ [ZH,C13d,'Ascenseurs clients','U','ASC',[1,1,1],[['Ascenseur client 8 à 13 personnes (cabine 1,40 × 1,10 m au minimum)',1]],{need:'asc'}],
+ [ZH,C13d,'Ascenseurs de service','U','ASCS',[1,1,1],[['Ascenseur de service / monte-charge',1]],{need:'asc'}],
+ [ZH,C09,'Laveuses-essoreuses','U','KG100',[0.5,0.5,0.5],[['Laveuse-essoreuse professionnelle 25 kg',1]],{need:'blan',min:2}],
+ [ZH,C09,'Séchoirs rotatifs','U','KG100',[0.5,0.5,0.5],[['Séchoir rotatif professionnel 25 kg',1]],{need:'blan',min:2}],
+ [ZH,C09,'Calandre et repassage','U','KG100',[0.4,0.45,0.5],[['Sécheuse-repasseuse (calandre)',0.35],['Table à repasser professionnelle',0.4],['Presse à repasser',0.25]],{need:'blan',min:2}],
+ [ZH,C09,'Chariots et rayonnages de lingerie','U','KG100',[3,3,3],[['Chariot à linge',0.6],['Rayonnage de lingerie',0.4]],{need:'blan',min:4}],
+ [ZH,C12,'Logiciel hôtelier (PMS) et interfaces','ens.','FORF',[1,1,1],[['Logiciel hôtelier : licence, paramétrage et formation',1]],{need:'it'}],
+ [ZH,C12,'Caisses des restaurants et bars','U','PL_FB',[1/60,1/50,1/40],[['Caisse tactile avec imprimante',1]],{need:'it',min:1}],
+ [ZH,C12,'Serveurs, baies et commutateurs','U','S_TOT',[1/1500,1/1200,1/1000],[['Commutateur réseau 48 ports',0.6],['Baie de brassage équipée',0.25],['Serveur / pare-feu',0.15]],{need:'it',min:2}],
+ [ZH,C12,'Tête de réseau TV et téléphonie','ens.','FORF',[1,1,1],[['Tête de réseau IPTV',1],['Autocommutateur téléphonique IP',1]],{need:'it'}],
+ [ZH,C12,'Gestion technique du bâtiment','M²','S_NONCH',[0,1,1],[['Gestion technique centralisée (surface couverte)',1]],{need:'it'}],
+ [ZH,C06,'Tenues du personnel','ens.','EMP',[2,3,3],[['Tenue de travail complète',1]],{need:'pso'}],
+ [ZH,C05,'Casiers et bancs de vestiaire','U','EMP',[1.1,1.1,1.1],[['Casier vestiaire individuel',0.9],['Banc de vestiaire',0.1]],{need:'pso'}],
+ [ZH,C05,'Mobilier du réfectoire du personnel','ens.','EMP',[0.05,0.05,0.05],[['Table 4 places',1],['Chaise de réfectoire',4]],{need:'pso',min:1}],
+ [ZH,C11,'Extinction automatique de hottes','U','S_CUI',[1/60,1/60,1/60],[['Système d’extinction automatique de hotte',1]],{need:'sec',min:1}],
+ [ZH,C11,'Détection de gaz en cuisine','U','S_CUI',[1/80,1/80,1/80],[['Détecteur de gaz avec coupure d’urgence',1]],{need:'sec',min:1}],
+ [ZH,C10,'Éclairage extérieur','U','S_EXT',[1/25,1/22,1/20],[['Borne lumineuse extérieure',0.6],['Projecteur extérieur',0.4]],{need:'exterieur',min:4}],
+ [ZH,C04,'Mobilier extérieur et terrasses','U','S_EXT',[1/40,1/35,1/30],[['Fauteuil ou table d’extérieur',1]],{need:'exterieur'}],
+ [ZH,C12,'Enseigne, barrières et signalétique extérieure','U','FORF',[3,4,6],[['Enseigne lumineuse',0.25],['Barrière de parking',0.25],['Totem / panneau directionnel',0.5]],{need:'exterieur'}],
+ [ZH,C17,'Plantations et arrosage','M²','S_EXT',[0.5,0.6,0.7],[['Plantation avec arrosage automatique (m²)',1]],{need:'exterieur'}],
+ [ZH,C19,'Produits d’accueil','pièces','NUITS',[2,4,6],[['Produit d’accueil (savon, gel, shampoing…)',1]],{need:'stk',pack:100}],
+ [ZH,C19,'Papier et consommables sanitaires','pièces','NUITS',[1,1.2,1.5],[['Rouleau ou paquet de consommable sanitaire',1]],{need:'stk',pack:50}],
+ [ZH,C19,'Produits d’entretien et de lessive','L','NUITS',[0.15,0.2,0.25],[['Produit d’entretien ou de lessive (litre)',1]],{need:'stk',pack:20}],
+];
+// identifiant stable (zone + article) : une saisie enregistrée reste attachée à son article quand le référentiel évolue
+const cle = (z, a) => z.split('.')[0] + ':' + a;
+const ITEMS = R.map(r => ({ id: cle(r[0], r[2]), zone: r[0], cat: r[1], art: r[2], um: r[3], base: r[4], r: r[5], det: r[6] || [[r[2], 1]], opt: r[7] || {} }));
+// équipements « par pièce chambre » : comptés pour chaque chambre standard et chaque chambre de suite (les autres restent par clé)
+const PER_CHU = new Set(['Tables de chevet','Armoire / penderie','Fauteuils / chaises d’appoint','Tables basses / guéridons','Porte-bagages','Bancs bout de lit','Téléviseurs','Sèche-cheveux','Miroirs',
+ 'Corbeilles et poubelles','Cintres','Accessoires de salle de bain','Luminaires de chambre','Rideaux (ensembles)','Rails et tringles à rideaux','Tissus d’ameublement (têtes de lit, coussins)','Décoration et coussins',
+ 'Chaussons (stock initial)','Cloisons de chambres (acoustiques)','Portes de salles de bain et communicantes','Menuiseries extérieures','Appareils sanitaires des chambres','Robinetterie',
+ 'Unités terminales CVC des chambres','Appareillage électrique des chambres','Prises réseau et TV des chambres']);
+ITEMS.forEach(it => { if (it.base === 'CH' && PER_CHU.has(it.art)) it.base = 'CHU'; if (it.base === 'CHPAR') it.base = 'CHUPAR'; });
+BL.S_CHNET = 'm² de chambres et suites hors salles de bain';
+Object.assign(BL, { CHU: 'Pièces chambre (chambres + chambres de suites)', CHUPAR: 'Pièces chambre × par linge', SUITE_L: 'Suites (mode simplifié)', SUITE_P: 'Suites programmées',
+ SALON: 'Salons de suites', BOUD: 'Boudoirs de suites', COMMS: 'Espaces communs de suites', S_COMMS: 'm² espaces communs de suites' });
+const COUNT = ['U', 'ens.', 'paires', 'poste'];
+const ZONES = [...new Set(ITEMS.map(i => i.zone))];
+
+// ====================== PRIX UNITAIRES MOYENS (MAD HT, niveau 4★, par unité de la famille) et postes non essentiels (*)
+const PRICE = {
+ 'Ensemble lit (tête de lit + sommier + piètement)':6000,'Matelas':3500,'Tables de chevet':1500,'Armoire / penderie':7000,'Bureau et chaise':4500,'Fauteuils / chaises d’appoint':3000,
+ 'Tables basses / guéridons':1500,'Porte-bagages':900,'Bancs bout de lit':2200,'Salons de suite':30000,'Téléviseurs':4500,'Minibars':2200,'Coffres-forts':1200,'Plateaux de courtoisie':600,
+ 'Machines à café capsules':1200,'Sèche-cheveux':450,'Téléphones':450,'Fers et planches à repasser':700,'Miroirs':900,'Corbeilles et poubelles':150,'Cintres':25,'Accessoires de salle de bain':180,
+ 'Luminaires de chambre':900,'Rideaux (ensembles)':2200,'Rails et tringles à rideaux':800,'Tissus d’ameublement (têtes de lit, coussins)':180,'Décoration et coussins':400,'Serrures électroniques':2500,
+ 'Cartes clients RFID':8,'Modules de gestion de chambre':3500,'Oreillers':220,'Couettes':650,'Protège-matelas':200,'Draps':160,'Housses de couette':280,'Taies et protège-oreillers':50,
+ 'Serviettes éponge':70,'Tapis de bain':60,'Peignoirs':280,'Chaussons (stock initial)':15,
+ 'Moquettes et tapis de couloirs':350,'Tapis décoratifs lobby (2×3 m)':9000,'Revêtement de sol hall et réception':900,'Peinture murs et plafonds (surfaces)':0,'Peinture (quantité)':90,'Faux plafonds':220,
+ 'Habillages muraux décoratifs':1200,'Éclairage couloirs':700,'Éclairage hall et réception':1200,'Portes coupe-feu de recoupement':9000,'Portes de locaux (administration, services)':3500,'Cloisons et séparations':280,
+ 'Cloisons vitrées hall':2500,'Décoration et œuvres d’art':3000,'Plantes et jardinières':1500,'Mobilier lobby et salons':6000,'Comptoir de réception':45000,'Chariots bagagistes':6000,'Chariots de ménage':5000,
+ 'Matériel de nettoyage':6000,'Signalétique':250,'Postes de bureau (administration)':12000,
+ 'Sièges bar et lounge':3500,'Tables bar et lounge':3000,'Comptoir de bar':15000,'Verrerie de bar':45,'Petit matériel de bar':250,'Machines de bar':20000,'Froid de bar':18000,'Revêtement de sol bar et lounge':800,
+ 'Éclairage bar et lounge':1200,'Sonorisation bar et lounge':3500,'Décoration bar et lounge':1500,
+ 'Fours mixtes':140000,'Fourneaux et plaques de cuisson':35000,'Friteuses':25000,'Sauteuses et marmites':70000,'Grills, planchas et salamandres':30000,'Batterie de cuisson':600,'Froid positif et négatif':25000,
+ 'Chambres froides':90000,'Préparation':15000,'Laverie et plonge':45000,'Paniers et égouttoirs de laverie':250,'Tables et étagères inox':6000,'Hottes et extraction':12000,'Lave-mains et équipements d’hygiène':4000,
+ 'Stockage et conditionnement':250,'Ustensiles de cuisine':120,'Linge et tenues de cuisine':120,
+ 'Chaises de restaurant':1800,'Tables de restaurant':3500,'Mobilier de service et buffet':8000,'Chaises de banquet':900,'Tables de banquet':2500,'Assiettes':90,'Tasses et sous-tasses':60,'Verres de table':55,
+ 'Fourchettes':45,'Couteaux':55,'Cuillères':40,'Vaisselle et couverts de banquet':50,'Plats, présentoirs et matériel de buffet':600,'Accessoires de table':120,'Matériel de room service':700,
+ 'Nappage et serviettes de table':120,'Éclairage des salles de restaurant':1500,
+ 'Appareils cardio':45000,'Musculation':40000,'Petit matériel de fitness':400,'Tables de soin':25000,'Équipement de cabine':6000,'Espaces humides (hammam, sauna, bain bouillonnant)':120000,
+ 'Mobilier de relaxation spa':8000,'Linge de spa':120,'Transats':2500,'Parasols':2500,'Serviettes de piscine':100,'Équipements de traitement d’eau':35000,'Kids club et aires de jeux':15000,
+ 'Matériel d’animation et d’événementiel':8000,'Audiovisuel salles de réunion':15000,
+ 'Revêtements de sol des chambres':450,'Revêtements sols et murs des salles de bain':400,'Revêtements des zones de service':300,'Peinture des chambres (surfaces)':0,'Peinture des chambres (quantité)':90,
+ 'Faux plafonds (chambres et services)':220,'Cloisons de chambres (acoustiques)':350,'Portes de chambres':9000,'Portes de salles de bain et communicantes':3500,'Menuiseries extérieures':12000,
+ 'Appareils sanitaires des chambres':3500,'Robinetterie':2000,'Sanitaires des zones publiques':3500,'Tuyauteries (alimentation et évacuation)':60,'Unités terminales CVC des chambres':12000,
+ 'Unités terminales CVC des zones communes':18000,'Production chaud / froid':700000,'Réseaux aérauliques':250,'Appareillage électrique des chambres':60,'Appareillage électrique des zones communes':60,
+ 'Câbles électriques':18,'Chemins de câbles et conduits':120,'Tableaux et armoires électriques':25000,'Groupe électrogène et onduleurs':400000,'Câblage courants faibles':12,'Prises réseau et TV des chambres':120,
+ 'Points d’accès Wi-Fi':3500,'Détection incendie':450,'Sprinklers':250,'Extincteurs et blocs de secours':600,'Vidéosurveillance et contrôle d’accès':3500,'Outillage de maintenance':2500,
+ 'Ascenseurs clients':330000,'Ascenseurs de service':300000,'Laveuses-essoreuses':110000,'Séchoirs rotatifs':45000,'Calandre et repassage':90000,'Chariots et rayonnages de lingerie':3500,
+ 'Logiciel hôtelier (PMS) et interfaces':120000,'Caisses des restaurants et bars':18000,'Serveurs, baies et commutateurs':24000,'Tête de réseau TV et téléphonie':160000,'Gestion technique du bâtiment':55,
+ 'Tenues du personnel':450,'Casiers et bancs de vestiaire':675,'Mobilier du réfectoire du personnel':2800,'Extinction automatique de hottes':28000,'Détection de gaz en cuisine':6000,
+ 'Éclairage extérieur':1100,'Mobilier extérieur et terrasses':1800,'Enseigne, barrières et signalétique extérieure':20500,'Plantations et arrosage':120,
+ 'Produits d’accueil':3.5,'Papier et consommables sanitaires':4,'Produits d’entretien et de lessive':28
+};
+const DISC = new Set(['Mobilier extérieur et terrasses','Plantations et arrosage','Fauteuils / chaises d’appoint','Tables basses / guéridons','Bancs bout de lit','Machines à café capsules','Fers et planches à repasser','Miroirs','Décoration et coussins','Peignoirs',
+ 'Chaussons (stock initial)','Modules de gestion de chambre','Tapis décoratifs lobby (2×3 m)','Habillages muraux décoratifs','Cloisons vitrées hall','Décoration et œuvres d’art','Plantes et jardinières',
+ 'Mobilier lobby et salons','Petit matériel de bar','Décoration bar et lounge','Mobilier de service et buffet','Accessoires de table','Matériel de room service','Petit matériel de fitness',
+ 'Mobilier de relaxation spa','Kids club et aires de jeux','Bureau de salon de suite','Barre de son / enceinte de salon','Décoration de salon de suite','Matériel d’animation et d’événementiel','Plats, présentoirs et matériel de buffet','Tissus d’ameublement (têtes de lit, coussins)']);
+// coefficient de prix par standing selon la nature du poste
+const TECH = new Set([C10b, C11, C13, C13b, C13c, C13d, C17, C18]), EQUIP = new Set([C01, C09, C12, C14, C15, C16]);
+const PCOEF = c => TECH.has(c) ? [0.85, 1, 1.25] : EQUIP.has(c) ? [0.8, 1, 1.35] : [0.65, 1, 1.9];
+// prix unitaires par article (MAD HT, niveau 4★), alignés sur la liste détaillée de chaque famille.
+// Familles « réparties » : le prix de la famille devient la moyenne pondérée des articles. Familles « ensembles » (kits) : somme des composants.
+const APRICE = {
+ 'Bureau et chaise':[3200,1300],'Salons de suite':[14000,5000,4000,12000],'Téléviseurs':[4000,500],'Plateaux de courtoisie':[300,150,40,25],
+ 'Fers et planches à repasser':[450,350],'Miroirs':[900,1500,600],'Corbeilles et poubelles':[120,180],'Cintres':[25,35,20],
+ 'Accessoires de salle de bain':[250,90,120,250,150,150],'Luminaires de chambre':[900,700,300,600,1800],'Rideaux (ensembles)':[1400,3000],
+ 'Tissus d’ameublement (têtes de lit, coussins)':[400],'Décoration et coussins':[800,150],'Oreillers':[180,350],'Taies et protège-oreillers':[45,60],
+ 'Serviettes éponge':[120,60,30],'Éclairage couloirs':[900,450],'Éclairage hall et réception':[600,15000,400],'Décoration et œuvres d’art':[3500,2500],
+ 'Mobilier lobby et salons':[6000,14000,4000,5000],'Matériel de nettoyage':[3500,25000],'Signalétique':[150,900,400],'Postes de bureau (administration)':[4000,2500,1500,8000],
+ 'Sièges bar et lounge':[3800,2500],'Petit matériel de bar':[200,80,120,350,900,60,150],'Machines de bar':[55000,25000,6000,8000],'Froid de bar':[20000,15000],
+ 'Éclairage bar et lounge':[600,3500,1500],'Sonorisation bar et lounge':[1800,8000],'Décoration bar et lounge':[2200,150],
+ 'Fourneaux et plaques de cuisson':[45000,25000],'Sauteuses et marmites':[90000,50000],'Grills, planchas et salamandres':[30000,18000],
+ 'Batterie de cuisson':[600,500,900,400,500],'Froid positif et négatif':[22000,25000,20000,60000],'Chambres froides':[85000,110000],
+ 'Préparation':[35000,12000,18000,4000,1500],'Laverie et plonge':[60000,70000,12000],'Paniers et égouttoirs de laverie':[250,150],
+ 'Tables et étagères inox':[7000,4500],'Lave-mains et équipements d’hygiène':[4000,2500],'Stockage et conditionnement':[300,180,150],
+ 'Ustensiles de cuisine':[250,60,90,80,150,120,200,60,120,300,80],'Linge et tenues de cuisine':[250,90,30],
+ 'Chaises de restaurant':[1800,2500,1200],'Tables de restaurant':[2800,3800,5500],'Mobilier de service et buffet':[7000,12000],'Tables de banquet':[2800,1800],
+ 'Assiettes':[90,85,65,45,180,50],'Tasses et sous-tasses':[60,75,45],'Verres de table':[40,70,65,35,70,30],'Couteaux':[50,70,50,55],
+ 'Plats, présentoirs et matériel de buffet':[350,900,2500,2000,300],'Accessoires de table':[120,150,60,100,120],'Matériel de room service':[400,700,4500],
+ 'Nappage et serviettes de table':[250,50,300],'Éclairage des salles de restaurant':[600,4000],
+ 'Appareils cardio':[75000,30000,45000,25000],'Musculation':[55000,20000],'Petit matériel de fitness':[500,250,300],'Équipement de cabine':[4000,6000,1500,8000],
+ 'Espaces humides (hammam, sauna, bain bouillonnant)':[150000,110000,100000],'Linge de spa':[90,300,150,250],'Équipements de traitement d’eau':[25000,30000,45000,25000,8000],
+ 'Kids club et aires de jeux':[22000,6000],'Matériel d’animation et d’événementiel':[12000,6000,1200],'Audiovisuel salles de réunion':[30000,6000,4000,25000],
+ 'Appareils sanitaires des chambres':[3500,2500,5500,6500,2000],'Robinetterie':[1200,3500,2200],'Sanitaires des zones publiques':[4000,4500,2500],
+ 'Tuyauteries (alimentation et évacuation)':[70,50],'Production chaud / froid':[900000,120000],'Appareillage électrique des chambres':[60,70,150,250],
+ 'Appareillage électrique des zones communes':[60,250],'Tableaux et armoires électriques':[15000,300000],'Groupe électrogène et onduleurs':[700000,60000],
+ 'Prises réseau et TV des chambres':[120,150],'Détection incendie':[400,450,700],'Extincteurs et blocs de secours':[600,900,450],
+ 'Vidéosurveillance et contrôle d’accès':[3000,4500],'Outillage de maintenance':[3500,2000,1500,1200],
+ 'Mobilier de salon de suite':[14000,5000,4000,6000,1500],'Coin repas de suite':[6000,1500],'Bureau de salon de suite':[3500,1500],'Téléviseur de salon':[9000,900],
+ 'Barre de son / enceinte de salon':[4000],'Luminaires de salon':[2200,1200,4500,300],'Rideaux de salon':[1600,3500],'Tapis de salon':[7000],'Décoration de salon de suite':[1500,200,1200],
+ 'Unités terminales CVC des salons':[12000],'Appareillage électrique des salons':[60,70,150],'Prises réseau et TV des salons':[120,150],
+ 'Mobilier de boudoir':[6000,1500,4500,6000],'Miroirs et accessoires de boudoir':[3500,1200],'Luminaires de boudoir':[900,1200],'Rideaux de boudoir':[1400,3000],
+ 'Mobilier d’entrée de suite':[5000,3000,2500],'Office de suite':[4500,2500,300,1500],'WC invités de suite':[3500,3500],'Éclairage des espaces communs de suites':[300,900],
+ 'Portes intérieures de suites':[3500],
+ 'Calandre et repassage':[220000,12000,35000],'Chariots et rayonnages de lingerie':[3000,4300],'Serveurs, baies et commutateurs':[18000,15000,60000],'Tête de réseau TV et téléphonie':[90000,70000],
+ 'Casiers et bancs de vestiaire':[650,900],'Mobilier du réfectoire du personnel':[1200,400],'Éclairage extérieur':[900,1400],'Enseigne, barrières et signalétique extérieure':[45000,25000,6000]
+};
+ITEMS.forEach(it => {
+  it.disc = DISC.has(it.art); it.pc = PCOEF(it.cat);
+  const fam = PRICE[it.art] ?? 0, num = it.det.every(d => typeof d[1] === 'number'), sm = num ? it.det.reduce((a, d) => a + d[1], 0) : 1;
+  it.kit = num && Math.abs(sm - 1) >= 0.01; it.sm = sm;
+  const ap = APRICE[it.art];
+  if (ap && num && ap.length === it.det.length) {
+    it.ap = ap; it.p4 = it.kit ? it.det.reduce((a, d, i) => a + d[1] * ap[i], 0) : it.det.reduce((a, d, i) => a + d[1] * ap[i], 0) / sm;
+  } else { it.p4 = fam; it.ap = it.det.map(() => it.kit ? fam / sm : fam); }
+  it.p4 = it.p4 < 20 ? Math.round(it.p4 * 100) / 100 : Math.round(it.p4);
+});
+// ====================== LOTS (chaque article appartient à un seul lot)
+const LOTS = { FFE: 'Mobilier, décoration et équipement des chambres (FF&E)', OSE: 'Linge, vaisselle, petit matériel et consommables (OS&E)', PRO: 'Équipements professionnels (cuisine, blanchisserie, spa, piscine, sport)',
+ SO: 'Second œuvre (sols, cloisons, portes, peinture)', LT: 'Lots techniques (climatisation, électricité, plomberie, sécurité, réseaux, ascenseurs)' };
+const LOTCAT = { [C03]: 'FFE', [C04]: 'FFE', [C05]: 'FFE', [C07]: 'FFE', [C08]: 'FFE', [C10]: 'FFE', [C02]: 'OSE', [C06]: 'OSE', [C18]: 'OSE', [C19]: 'OSE',
+ [C01]: 'PRO', [C09]: 'PRO', [C13]: 'PRO', [C14]: 'PRO', [C15]: 'PRO', [C16]: 'PRO', [C17]: 'SO', [C10b]: 'LT', [C11]: 'LT', [C12]: 'LT', [C13b]: 'LT', [C13c]: 'LT', [C13d]: 'LT' };
+const LOTART = new Set(['Cintres','Plateaux de courtoisie','Fers et planches à repasser','Corbeilles et poubelles','Cartes clients RFID','Ustensiles de cuisine','Batterie de cuisson','Paniers et égouttoirs de laverie',
+ 'Stockage et conditionnement','Petit matériel de fitness','Serviettes de piscine','Chariots de ménage','Chariots bagagistes','Chariots et rayonnages de lingerie']);
+ITEMS.forEach(it => { it.lot = LOTART.has(it.art) ? 'OSE' : LOTCAT[it.cat]; });
+const priceRef = (it, st) => { const p = it.p4 * it.pc[+st - 3]; return p < 20 ? Math.round(p * 100) / 100 : Math.round(p); };
+const FX_REF = 9.80, FXE_REF = 10.80;
+// ====================== PARAMÈTRES D'IMPORTATION PAR CATÉGORIE (indicatifs, à valider)
+const ORIG = { NPF: 'Pays tiers', UE: 'UE / AELE (0 %)', ALE: 'Autre accord' };
+const CAT0 = {
+ [C01]:{sh:'8419 · 8418 · 8422 · 8438',imp:80,cur:'EUR',orig:'UE',di:2.5,fret:6,tr:3,pose:8},
+ [C02]:{sh:'6911 · 7013 · 8215',imp:80,cur:'EUR',orig:'NPF',di:40,fret:8,tr:3,pose:0},
+ [C03]:{sh:'9403 · 9401 · 9404',imp:40,cur:'EUR',orig:'NPF',di:40,fret:8,tr:3,pose:6},
+ [C04]:{sh:'9401 · 9403',imp:50,cur:'EUR',orig:'NPF',di:40,fret:8,tr:3,pose:5},
+ [C05]:{sh:'9403 · 8471',imp:50,cur:'USD',orig:'NPF',di:17.5,fret:6,tr:3,pose:3},
+ [C06]:{sh:'6302 · 9404',imp:30,cur:'EUR',orig:'NPF',di:40,fret:6,tr:3,pose:0},
+ [C07]:{sh:'6303 · 5703 · 9701',imp:30,cur:'EUR',orig:'NPF',di:40,fret:6,tr:3,pose:8},
+ [C08]:{sh:'8528 · 8418 · 8516',imp:90,cur:'USD',orig:'NPF',di:17.5,fret:6,tr:3,pose:4},
+ [C09]:{sh:'8716 · 8508',imp:70,cur:'EUR',orig:'NPF',di:17.5,fret:6,tr:3,pose:2},
+ [C10]:{sh:'9405',imp:70,cur:'USD',orig:'NPF',di:40,fret:6,tr:3,pose:12},
+ [C10b]:{sh:'8544 · 8537 · 8502',imp:50,cur:'EUR',orig:'NPF',di:17.5,fret:5,tr:3,pose:25},
+ [C11]:{sh:'8531 · 8424',imp:70,cur:'EUR',orig:'NPF',di:17.5,fret:5,tr:3,pose:25},
+ [C12]:{sh:'8517 · 8525 · 8518',imp:90,cur:'USD',orig:'NPF',di:2.5,fret:5,tr:3,pose:15},
+ [C13]:{sh:'8421 · 9403',imp:70,cur:'EUR',orig:'NPF',di:17.5,fret:6,tr:3,pose:10},
+ [C13b]:{sh:'8415 · 8418 · 7306',imp:90,cur:'EUR',orig:'NPF',di:2.5,fret:5,tr:3,pose:25},
+ [C13c]:{sh:'6910 · 8481 · 3917',imp:60,cur:'EUR',orig:'NPF',di:40,fret:6,tr:3,pose:20},
+ [C14]:{sh:'9402 · 8419',imp:80,cur:'EUR',orig:'NPF',di:17.5,fret:6,tr:3,pose:10},
+ [C15]:{sh:'9506',imp:95,cur:'USD',orig:'NPF',di:40,fret:6,tr:3,pose:3},
+ [C16]:{sh:'9506 · 9403',imp:70,cur:'USD',orig:'NPF',di:40,fret:6,tr:3,pose:5},
+ [C17]:{sh:'6907 · 6810 · 4418 · 7610',imp:20,cur:'EUR',orig:'NPF',di:40,fret:8,tr:3,pose:35},
+ [C18]:{sh:'8467 · 8205',imp:70,cur:'USD',orig:'NPF',di:17.5,fret:6,tr:3,pose:0},
+ [C13d]:{sh:'8428',imp:90,cur:'EUR',orig:'NPF',di:17.5,fret:5,tr:3,pose:20},
+ [C19]:{sh:'3401 · 3402 · 4818',imp:20,cur:'EUR',orig:'NPF',di:40,fret:6,tr:3,pose:0}
+};
+const TVA_IMP = 0.20;
+let CATP = JSON.parse(JSON.stringify(CAT0));
+function landed(I) { // facteurs par catégorie appliqués au prix fournisseur
+  const L = {};
+  Object.keys(CAT0).forEach(c => { const k = Object.assign({}, CAT0[c], CATP[c] || {});
+    const imp = Math.min(1, Math.max(0, +k.imp / 100)), fxF = k.cur === 'EUR' ? I.fxe / FXE_REF : k.cur === 'USD' ? I.fx / FX_REF : 1;
+    const fret = I.impOn ? +k.fret / 100 : 0, tr = I.impOn ? +k.tr / 100 : 0, di = (I.impOn && !I.exo && k.orig !== 'UE') ? +k.di / 100 : 0;
+    const pose = I.poseOn ? +k.pose / 100 : 0, hon = I.hon;
+    const u = { four: (1 - imp) + imp * fxF, chg: imp * (fxF - 1), fret: imp * fxF * fret, di: imp * fxF * (1 + fret) * di, tr: imp * fxF * (1 + fret) * tr };
+    const sub = u.four + u.fret + u.di + u.tr; u.pose = sub * pose; u.hon = (sub + u.pose) * hon; u.f = sub + u.pose + u.hon;
+    u.tva = imp * fxF * (1 + fret) * (1 + di) * TVA_IMP; u.impv = imp * fxF; L[c] = u; });
+  return L;
+}
+
+// ====================== ÉTAT
+const $ = id => document.getElementById(id);
+const H = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = (v, d = 0) => Number(v).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const rf = v => { v = +v; if (!v) return '0'; if (Math.abs(v) >= 10) return nf(v, Number.isInteger(v) ? 0 : 1); if (Math.abs(v) >= 1) return nf(v, Number.isInteger(v) ? 0 : 2); return nf(v, v < 0.01 ? 4 : 3); };
+let ST = DEMO.st, ZONE = ZONES[0];
+const OV = { surf: {}, cap: {}, ratio: {}, price: {} };
+
+const SURF = [
+ ['S_CH', 'Chambres et suites (salles de bain incluses)'], ['S_COUL', 'Couloirs et circulations d’étage'], ['S_HALL', 'Hall, réception et lobby'],
+ ['S_BAR', 'Bars et lounges'], ['S_RESTO', 'Salles de restaurant'], ['S_CUI', 'Cuisine et réserves'], ['S_BANQ', 'Banquet et salles de réunion'],
+ ['S_FIT', 'Fitness'], ['S_SPA', 'Spa'], ['S_ADM', 'Administration et locaux du personnel'], ['S_TECH', 'Services et locaux techniques (lingerie, stockage, locaux techniques)'],
+ ['S_TOT', 'Surface totale construite'], ['S_PISC', 'Plage de piscine (extérieur)'], ['S_EXT', 'Aménagements extérieurs (hors piscine)']];
+const CAPS = [['PERS_OCC', 'Clients présents (jour de calcul)', 0], ['REPAS', 'Repas servis par jour', 0], ['PL_SALLE', 'Places restaurants (tous points de vente)', 0], ['PL_BAR', 'Places bars et lounges', 0],
+ ['PL_BANQ', 'Places banquet et réunions', 0], ['CAB', 'Cabines de soin', 0], ['TRANSAT', 'Transats', 0]];
+
+// ====================== PROGRAMME DES SUITES
+const SP_STD = { 3: { m2ch: 22, sdb: 5, salon: 22, boud: 6, comm: 8 }, 4: { m2ch: 28, sdb: 7, salon: 30, boud: 8, comm: 10 }, 5: { m2ch: 38, sdb: 11, salon: 45, boud: 12, comm: 15 } };
+const spRow = (st, name = 'Suite 2 chambres', n = 0) => Object.assign({ name, n, nch: 2, lits: 1.5, pers: 4 }, SP_STD[st]);
+let SPROG = { on: false, rows: [spRow(DEMO.st)] };
+const SPF = ['n', 'nch', 'lits', 'pers', 'm2ch', 'sdb', 'salon', 'boud', 'comm'];
+function spCalc(ch) { // agrégats du programme (bornés au nombre de clés)
+  const rows = SPROG.on ? SPROG.rows.map(r => { const o = { name: r.name }; SPF.forEach(f => o[f] = Math.max(0, +r[f] || 0)); o.n = Math.round(o.n); o.nch = Math.max(1, Math.round(o.nch || 1)); o.lits = Math.min(2, Math.max(1, o.lits || 1)); o.sdb = Math.min(o.sdb, o.m2ch); return o; }).filter(r => r.n > 0) : [];
+  const req = rows.reduce((a, r) => a + r.n, 0), k = req > ch ? ch / req : 1, A = { rows, req, Ns: 0, sb: 0, dbl: 0, sgl: 0, pers: 0, sCh: 0, sSdb: 0, salons: 0, bouds: 0, comms: 0, sComm: 0, sSuite: 0 };
+  rows.forEach(r => { const n = r.n * k, t = r.lits - 1; A.Ns += n; A.sb += n * r.nch; A.dbl += n * r.nch * (1 - t); A.sgl += n * r.nch * 2 * t; A.pers += n * r.pers;
+    A.sCh += n * r.nch * r.m2ch; A.sSdb += n * r.nch * r.sdb; if (r.salon > 0) A.salons += n; if (r.boud > 0) A.bouds += n; if (r.comm > 0) A.comms += n; A.sComm += n * r.comm;
+    A.sSuite += n * (r.nch * r.m2ch + r.salon + r.boud + r.comm); });
+  return A;
+}
+const FIELDS = ['ch', 'pers', 'occ', 'par', 'lits', 'banq', 'suites', 'budget', 'fx', 'fxe', 'hon', 'mode', 'niv', 'emp', 'jst', 'occp', 'cext', 'evtp'];
+const COMPL = ['asc', 'blan', 'it', 'pso', 'sec', 'exterieur', 'stk'], LOTK = Object.keys(LOTS).map(k => 'lot' + k);
+const CHK = ['pisc', 'spa', 'kids', 'provIn', 'impOn', 'poseOn', 'exo', 'pk', 'norm'].concat(COMPL, LOTK);
+// valeur d'une option absente d'un scénario enregistré avant la v3.2 : le calcul d'origine est conservé
+const CHK0 = Object.assign({ pisc: true, spa: true, kids: true, provIn: true, impOn: true, poseOn: true, exo: false, pk: false, norm: false },
+  Object.fromEntries(COMPL.map(k => [k, false])), Object.fromEntries(LOTK.map(k => [k, true])));
+function formVals() { const v = {}; FIELDS.forEach(f => v[f] = $(f).value); CHK.forEach(c => v[c] = $(c).checked); return v; }
+function inpFrom(v) {
+  const b = k => v[k] === undefined ? CHK0[k] : !!v[k];
+  return { ch: Math.max(1, Math.round(+v.ch || 1)), pers: +v.pers || 2, occ: (+v.occ || 70) / 100, par: Math.round(+v.par || 3),
+    lits: +v.lits || 1, banq: +v.banq || 0, suites: (+v.suites || 0) / 100, piscine: b('pisc'), spa: b('spa'), kids: b('kids'),
+    fx: +v.fx || 9.8, fxe: +v.fxe || 10.8, hon: (+(v.hon ?? 3) || 0) / 100, impOn: b('impOn'), poseOn: b('poseOn'), exo: b('exo'),
+    budget: +v.budget || 0, mode: v.mode || 'mixte', provIn: b('provIn'),
+    pk: b('pk'), norm: b('norm'), niv: Math.max(0, Math.round(+(v.niv ?? 3) || 0)), emp: Math.max(0, +v.emp || 0), jst: Math.max(0, +v.jst || 0),
+    occp: Math.min(1, Math.max(0, (+v.occp || 95) / 100)), cext: Math.max(0, +v.cext || 0), evtp: Math.min(1, Math.max(0, (+(v.evtp ?? 50) || 0) / 100)),
+    need: Object.fromEntries(COMPL.map(k => [k, b(k)])), lots: Object.fromEntries(Object.keys(LOTS).map(k => [k, b('lot' + k)])) };
+}
+function inp() { return inpFrom(formVals()); }
+const ov = (grp, k, auto) => (OV[grp][k] !== undefined && OV[grp][k] !== '' && !isNaN(OV[grp][k])) ? +OV[grp][k] : auto;
+
+function bases(I, st, useOv = true) {
+  const p = STD[st], o = (g, k, a) => useOv ? ov(g, k, a) : a;
+  const ch = I.ch, t = Math.min(1, Math.max(0, I.lits - 1)), SPa = spCalc(ch), prog = SPa.Ns > 0;
+  const nStd = ch - SPa.Ns, dbl = nStd * (1 - t) + SPa.dbl, sgl = nStd * 2 * t + SPa.sgl, LIT = dbl + sgl;
+  const B = { CH: ch, CHU: nStd + SPa.sb, LIT, SUITE: prog ? SPa.Ns : ch * I.suites, SUITE_L: prog ? 0 : ch * I.suites, SUITE_P: SPa.Ns, FORF: 1, D: dbl / LIT, S: sgl / LIT,
+    SALON: SPa.salons, BOUD: SPa.bouds, COMMS: SPa.comms, S_COMMS: SPa.sComm, NSTD: nStd, SP: SPa };
+  const P = nStd * I.pers + SPa.pers;
+  const A = {}, N = NORMES[st], occS = I.pk ? I.occp : I.occ; // A : valeurs calculées (auto)
+  const mini = (v, m) => { return I.norm ? Math.max(v, m) : v; };
+  A.PERS_OCC = P * occS; B.PERS_OCC = o('cap', 'PERS_OCC', A.PERS_OCC);
+  // surfaces
+  A.S_CH = prog ? nStd * p.surf_ch + SPa.sSuite : ch * p.surf_ch + B.SUITE * p.surf_ch; B.S_CH = o('surf', 'S_CH', A.S_CH);
+  const sdb0 = prog ? nStd * p.surf_sdb + SPa.sSdb : (ch + B.SUITE) * p.surf_sdb;
+  B.S_SDB = Math.min(B.S_CH * 0.45, sdb0 * (A.S_CH > 0 ? B.S_CH / A.S_CH : 1)); B.S_CHNET = B.S_CH - B.S_SDB;
+  A.S_COUL = ch * p.couloir; B.S_COUL = o('surf', 'S_COUL', A.S_COUL);
+  B.MIN = { S_HALL: N.hall, S_RESTO: N.rest[0] * P * N.rest[1], S_BANQ: I.banq > 0 && N.polyO ? N.poly : 0 };
+  A.S_HALL = mini(ch * p.hall, B.MIN.S_HALL); B.S_HALL = o('surf', 'S_HALL', A.S_HALL);
+  A.S_BAR = ch * p.bar * p.m2_bar; B.S_BAR = o('surf', 'S_BAR', A.S_BAR);
+  A.PL_BAR = B.S_BAR / p.m2_bar; B.PL_BAR = o('cap', 'PL_BAR', A.PL_BAR);
+  const pl0 = Math.max(0.4 * ch, B.PERS_OCC * p.capt / p.rot, I.pk ? (B.PERS_OCC * Math.max(p.dej, p.din) + I.cext / 2) / p.rot : 0) + ch * p.spec + (I.piscine ? ch * p.pisc : 0);
+  A.S_RESTO = mini(pl0 * p.m2_resto, B.MIN.S_RESTO); B.S_RESTO = o('surf', 'S_RESTO', A.S_RESTO);
+  A.PL_SALLE = B.S_RESTO / p.m2_resto; B.PL_SALLE = o('cap', 'PL_SALLE', A.PL_SALLE);
+  A.S_BANQ = mini(ch * I.banq * 1.4, B.MIN.S_BANQ); B.S_BANQ = o('surf', 'S_BANQ', A.S_BANQ);
+  A.PL_BANQ = B.S_BANQ / 1.4; B.PL_BANQ = o('cap', 'PL_BANQ', A.PL_BANQ);
+  A.REPAS = B.PERS_OCC * (p.capt + p.dej + p.din) + (I.pk ? I.cext + I.evtp * B.PL_BANQ : 0); B.REPAS = o('cap', 'REPAS', A.REPAS);
+  B.MIN.S_CUI = B.S_RESTO * 0.5; A.S_CUI = mini(B.PL_SALLE * 0.5 + B.PL_BANQ * 0.25 + B.PL_BAR * 0.1, B.MIN.S_CUI); B.S_CUI = o('surf', 'S_CUI', A.S_CUI);
+  A.S_FIT = Math.max(p.fit_min, ch * p.fit_r); B.S_FIT = o('surf', 'S_FIT', A.S_FIT);
+  A.CAB = (I.spa && p.spa_c > 0) ? Math.ceil(B.PERS_OCC * p.spa_c / 6) : 0; B.CAB = o('cap', 'CAB', A.CAB);
+  A.S_SPA = (I.spa && p.spa_c > 0) ? B.CAB * 22 + p.wet : 0; B.S_SPA = o('surf', 'S_SPA', A.S_SPA);
+  A.S_ADM = ch * p.adm; B.S_ADM = o('surf', 'S_ADM', A.S_ADM);
+  A.S_TECH = ch * p.tech; B.S_TECH = o('surf', 'S_TECH', A.S_TECH);
+  const sumInt = B.S_CH + B.S_COUL + B.S_HALL + B.S_BAR + B.S_RESTO + B.S_CUI + B.S_BANQ + B.S_FIT + B.S_SPA + B.S_ADM + B.S_TECH;
+  B.SUM_INT = sumInt; A.S_TOT = sumInt * 1.18; B.S_TOT = o('surf', 'S_TOT', A.S_TOT);
+  A.S_PISC = I.piscine ? ch * p.transat * 4 : 0; B.S_PISC = o('surf', 'S_PISC', A.S_PISC);
+  A.TRANSAT = B.S_PISC / 4; B.TRANSAT = o('cap', 'TRANSAT', A.TRANSAT);
+  B.S_COMM = B.S_HALL + B.S_COUL; B.S_ADMTECH = B.S_ADM + B.S_TECH; B.S_SERV = B.S_CUI + B.S_TECH;
+  B.S_PUB = B.S_HALL + B.S_RESTO + B.S_BANQ + B.S_BAR; B.S_NONCH = Math.max(0, B.S_TOT - B.S_CH);
+  B.PL_FB = B.PL_SALLE + B.PL_BAR; B.K100 = B.REPAS / 100;
+  B.PERSPAR = P * I.par; B.LITPAR = B.LIT * I.par; B.CHPAR = ch * I.par; B.CHUPAR = B.CHU * I.par; B.CABPAR = B.CAB * I.par;
+  B.PERS = P;
+  A.S_EXT = I.need.exterieur ? ch * p.extm : 0; B.S_EXT = o('surf', 'S_EXT', A.S_EXT);
+  B.EMP = ch * I.emp; B.NUITS = ch * I.occ * I.jst; B.KG100 = ch * occS * p.kgl / 100;
+  B.ASC = I.niv >= N.asc ? Math.ceil(ch / [90, 75, 60][+st - 3]) : 0; B.ASCS = I.niv >= 1 && (N.service || (B.ASC > 0 && ch >= 80)) ? Math.ceil(ch / 150) : 0;
+  return { B, A };
+}
+function ratioOf(it, st, useOv = true) { const d = it.r[+st - 3]; return useOv ? ov('ratio', it.id, d) : d; }
+function qty(it, B, r) {
+  let q = r * (B[it.base] || 0);
+  if (q > 0 && it.opt.min) q = Math.max(it.opt.min, q);
+  return q > 0 ? Math.ceil(q - 1e-9) : 0;
+}
+function compute(I, st, useOv = true) {
+  const { B, A } = bases(I, st, useOv);
+  const need = it => { const n = it.opt.need; return I.lots[it.lot] && (!n || n in I.need && I.need[n] || (n === 'spa' ? I.spa && STD[st].spa_c > 0 : n === 'pisc' ? I.piscine : n === 'kids' ? I.kids : false)); };
+  const rows = ITEMS.map(it => { const r = ratioOf(it, st, useOv); return { it, r, q: need(it) ? qty(it, B, r) : 0 }; });
+  return { B, A, rows };
+}
+function shareVal(m, B) { return typeof m === 'number' ? m : m === 'D' ? B.D : m === 'S' ? B.S : m === '0.5*D' ? B.D / 2 : B.S / 2; }
+function spec(s) { return s.replace('{LD}', STD[ST].LD).replace('{CD}', STD[ST].CD); }
+
+// ====================== RENDU
+function syncPairs() {
+  [['pers', 1], ['occ', 0], ['par', 0], ['lits', 2], ['banq', 2], ['suites', 0]].forEach(([k]) => { $(k + '_r').value = $(k).value; });
+}
+function setInputs(v) { ['pers', 'occ', 'par', 'lits', 'banq', 'suites'].forEach(k => { if (v[k] !== undefined) $(k).value = v[k]; }); syncPairs(); }
+function renderDet(res, I) {
+  const { B, A } = res;
+  const tot = B.S_TOT;
+  $('tSurf').querySelector('tbody').innerHTML = SURF.map(([k, l]) => {
+    const auto = A[k], has = OV.surf[k] !== undefined && OV.surf[k] !== '';
+    const pct = (k === 'S_TOT' || k === 'S_PISC' || k === 'S_EXT') ? '' : nf(100 * B[k] / tot, 1) + ' %';
+    const cls = k === 'S_TOT' ? ' class="tot"' : '';
+    return `<tr${cls}><td>${l}</td><td class="n">${nf(auto)}</td><td class="in"><input type="number" min="0" step="1" aria-label="${l}, saisie en m²" data-g="surf" data-k="${k}" value="${has ? OV.surf[k] : ''}" placeholder="${nf(auto)}" class="${has ? 'mod' : ''}"></td><td class="n q">${nf(B[k])}</td><td class="n">${pct}</td></tr>`;
+  }).join('');
+  const gap = tot - B.SUM_INT;
+  $('surfMsg').innerHTML = gap < 0 ? `<div class="warn">La surface totale saisie (${nf(tot)} m²) est inférieure à la somme des espaces (${nf(B.SUM_INT)} m²).</div>`
+    : `<div class="warn ok">Circulations verticales, gaines et murs : ${nf(gap)} m² (${nf(100 * gap / tot, 1)} % de la surface totale).</div>`;
+  $('tCap').querySelector('tbody').innerHTML = CAPS.map(([k, l]) => {
+    const auto = A[k], has = OV.cap[k] !== undefined && OV.cap[k] !== '';
+    return `<tr><td>${l}</td><td class="n">${nf(auto)}</td><td class="in"><input type="number" min="0" step="1" aria-label="${l}, saisie" data-g="cap" data-k="${k}" value="${has ? OV.cap[k] : ''}" placeholder="${nf(auto)}" class="${has ? 'mod' : ''}"></td><td class="n q">${nf(B[k])}</td></tr>`;
+  }).join('') + `<tr><td>Chambres standard / suites (clés)</td><td class="n">${nf(B.NSTD)} / ${nf(B.SUITE)}</td><td class="in"></td><td class="n q">${nf(B.NSTD)} / ${nf(B.SUITE)}</td></tr>` +
+    `<tr><td>Pièces chambre (dont chambres de suites)</td><td class="n">${nf(B.CHU)}</td><td class="in"></td><td class="n q">${nf(B.CHU)} (${nf(B.CHU - B.NSTD)})</td></tr>` +
+    `<tr><td>Lits (doubles / simples)</td><td class="n">${nf(B.LIT)}</td><td class="in"></td><td class="n q">${nf(B.LIT * B.D)} / ${nf(B.LIT * B.S)}</td></tr>` +
+    `<tr><td>Capacité d’hébergement (personnes)</td><td class="n">${nf(B.PERS)}</td><td class="in"></td><td class="n q">${nf(B.PERS)}</td></tr>`;
+  document.querySelectorAll('#tSurf input,#tCap input').forEach(e => e.onchange = ev => { const t = ev.target; OV[t.dataset.g][t.dataset.k] = t.value === '' ? undefined : +t.value; render(); });
+}
+// ====================== COÛTS
+const priceOf = (it, st, useOv) => useOv ? ov('price', it.id, priceRef(it, st)) : priceRef(it, st);
+const COMP = ['four', 'chg', 'fret', 'di', 'tr', 'pose', 'hon', 'tva', 'impv'];
+function costs(I, st, o = {}) {
+  const useOv = o.useOv !== false, pf = o.pf ?? 1, qf = o.qf ?? 1, df = o.df ?? 1;
+  const res = compute(I, st, useOv); const L = landed(I);
+  let tot = 0, ess = 0, dis = 0; const comp = {}; COMP.forEach(k => comp[k] = 0);
+  res.rows.forEach(x => {
+    const b = priceOf(x.it, st, useOv) * pf, u = L[x.it.cat];
+    x.pb = b; x.p = b * u.f;
+    x.qa = x.q ? Math.ceil(x.q * qf * (x.it.disc ? df : 1) - 1e-9) : 0;
+    x.c = x.qa * x.p; tot += x.c; if (x.it.disc) dis += x.c; else ess += x.c;
+    x.comp = {}; COMP.forEach(k => { x.comp[k] = x.qa * b * u[k]; comp[k] += x.comp[k]; });
+  });
+  return Object.assign(res, { tot, ess, dis, pf, df, comp, L });
+}
+// ====================== RISQUES
+const PMAP = [0.1, 0.25, 0.5, 0.7, 0.9];
+const SCOPES = { TOT: 'Ensemble du projet', IMP: 'Équipements importés', FB: 'Restauration (cuisine + salles)', OSE: 'Arts de la table et linge', AB: 'Chambres et espaces communs', G: 'Construction et technique (zone G)' };
+const RISK0 = [
+ ['Variation du change (USD / EUR)', 'IMP', 3, 8, 'Couvrir le change à la commande, facturer en MAD quand c’est possible, échelonner les achats importés.'],
+ ['Hausse des prix fournisseurs', 'TOT', 3, 5, 'Mise en concurrence (3 offres minimum), prix fermes et non révisables, commandes groupées.'],
+ ['Retards d’importation et de dédouanement', 'IMP', 3, 3, 'Planifier les commandes 16 à 20 semaines avant l’ouverture, préparer les dossiers douaniers et les listes d’investissement en amont.'],
+ ['Droits et taxes non prévus (exonération, classement tarifaire)', 'IMP', 2, 10, 'Faire valider l’éligibilité aux avantages fiscaux et les positions tarifaires avant les commandes ; garder la traçabilité des listes visées.'],
+ ['Sous-dimensionnement de la restauration', 'FB', 2, 15, 'Confirmer le programme des points de vente et la clientèle cible (familles, groupes) ; prévoir une réserve de vaisselle.'],
+ ['Casse, pertes et vols d’OS&E à l’ouverture', 'OSE', 4, 5, 'Stock de réserve de 5 %, inventaires mensuels, procédures de réception et de contrôle.'],
+ ['Non-conformité aux normes de classement', 'TOT', 2, 4, 'Vérifier la grille de la catégorie visée avant le gel des listes ; audit à blanc avant la visite de classement.'],
+ ['Modifications tardives du programme ou du design', 'AB', 3, 6, 'Geler les plans et la chambre témoin avant les commandes ; procédure de validation des avenants.'],
+ ['Défaillance ou retard d’un fournisseur', 'TOT', 2, 3, 'Fournisseurs de repli identifiés, pénalités de retard, suivi d’avancement hebdomadaire.'],
+];
+let RISKS = RISK0.map(r => ({ l: r[0], s: r[1], p: r[2], i: r[3], m: r[4] }));
+function scopeCost(cr, s, I) {
+  const R = cr.rows; const sum = f => R.filter(f).reduce((a, x) => a + x.c, 0);
+  if (s === 'TOT') return cr.tot; if (s === 'IMP') return cr.comp.impv + cr.comp.fret + cr.comp.di + cr.comp.tr;
+  if (s === 'FB') return sum(x => x.it.zone === ZD || x.it.zone === ZE); if (s === 'OSE') return sum(x => x.it.cat === C02 || x.it.cat === C06);
+  if (s === 'AB') return sum(x => x.it.zone === ZA || x.it.zone === ZA2 || x.it.zone === ZB); if (s === 'G') return sum(x => x.it.zone === ZG); return 0;
+}
+function riskEval(cr, I) {
+  return RISKS.map(r => { const base = scopeCost(cr, r.s, I), expo = base * r.i / 100, prov = expo * PMAP[r.p - 1];
+    const g = expo / Math.max(cr.tot, 1); const grav = g < 0.005 ? 1 : g < 0.01 ? 2 : g < 0.02 ? 3 : g < 0.04 ? 4 : 5;
+    return Object.assign({}, r, { base, expo, prov, grav }); });
+}
+// ====================== AJUSTEMENT AU BUDGET
+function plan(I, st, o = {}) {
+  const ref = costs(I, st, { useOv: false, pf: o.pf, qf: o.qf });
+  const prj = costs(I, st, { pf: o.pf, qf: o.qf });
+  const risks = riskEval(prj, I); const prov = risks.reduce((a, r) => a + r.prov, 0);
+  const budget = I.budget; let adj = prj, info = null;
+  if (budget > 0) {
+    const avail = budget - (I.provIn ? prov : 0);
+    if (avail <= 0) return { ref, prj, adj: prj, risks, prov, budget, info: { avail, g: NaN, df: 1, deficit: prj.tot, rest: 0, neg: true } };
+    let g = 1, df = 1, deficit = 0;
+    if (I.mode === 'gamme') g = avail / prj.tot;
+    else {
+      if (I.mode === 'mixte') g = Math.min(1.6, Math.max(0.6, 1 + (avail / prj.tot - 1) / 2));
+      const E = prj.ess * g, Dv = prj.dis * g;
+      if (avail <= E) { df = 0; if (I.mode === 'qte') deficit = E - avail; else { g = avail / prj.ess; } }
+      else df = Dv > 0 ? Math.min(2, (avail - E) / Dv) : 1;
+    }
+    adj = costs(I, st, { pf: (o.pf ?? 1) * g, qf: o.qf, df });
+    info = { avail, g, df, deficit, rest: Math.max(0, avail - adj.tot) };
+  }
+  return { ref, prj, adj, risks, prov, budget, info };
+}
+// ====================== RENDU ZONE
+function renderZone(P, I) {
+  const res = P.prj;
+  $('tabs').innerHTML = ZONES.map(z => `<button class="${z === ZONE ? 'on' : ''}" data-z="${z}">${z}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { ZONE = b.dataset.z; render(); });
+  const rows = res.rows.filter(x => x.it.zone === ZONE);
+  const nCnt = rows.filter(x => COUNT.includes(x.it.um)).reduce((a, x) => a + x.q, 0), cz = rows.reduce((a, x) => a + x.c, 0);
+  $('zoneInfo').textContent = `${rows.length} familles · ${nf(nCnt)} articles (unités) · ${nf(nCnt / I.ch, 1)} par chambre · coût projet ${nf(cz)} MAD (${nf(cz / I.ch)} MAD par chambre)`;
+  let html = '', cur = '';
+  rows.forEach(x => { const it = x.it;
+    if (it.cat !== cur) { cur = it.cat; html += `<tr class="grp"><td colspan="11">${cur}</td></tr>`; }
+    const d = it.r[+ST - 3], has = OV.ratio[it.id] !== undefined, pr = priceRef(it, ST), hp = OV.price[it.id] !== undefined;
+    html += `<tr><td>${it.art}${it.disc ? ' <span class="small">(non essentiel)</span>' : ''}</td><td>${it.um}</td><td class="small">${BL[it.base] || it.base}</td><td class="n">${nf(res.B[it.base] || 0, (res.B[it.base] || 0) < 10 ? 1 : 0)}</td><td class="n">${rf(d)}</td>` +
+      `<td class="in"><input type="number" step="any" min="0" data-k="ratio" data-id="${H(it.id)}" aria-label="${H(it.art)}" value="${has ? OV.ratio[it.id] : ''}" placeholder="${rf(d)}" class="${has ? 'mod' : ''}"></td>` +
+      `<td class="n">${rf(x.q / I.ch)}</td><td class="n q">${nf(x.q)}</td><td class="n">${nf(pr)}</td>` +
+      `<td class="in"><input type="number" step="any" min="0" data-k="price" data-id="${H(it.id)}" aria-label="${H(it.art)}" value="${hp ? OV.price[it.id] : ''}" placeholder="${nf(pr)}" class="${hp ? 'mod' : ''}"></td><td class="n">${nf(x.c)}</td></tr>`;
+  });
+  html += `<tr class="tot"><td colspan="6">Total de la zone</td><td class="n">${nf(nCnt / I.ch, 1)}</td><td class="n">${nf(nCnt)}</td><td colspan="2"></td><td class="n">${nf(cz)}</td></tr>`;
+  $('tbl').querySelector('tbody').innerHTML = html;
+  $('tbl').querySelectorAll('input').forEach(e => e.onchange = ev => { const t = ev.target, id = t.dataset.id; if (t.value === '') delete OV[t.dataset.k][id]; else OV[t.dataset.k][id] = +t.value; render(); });
+}
+// ====================== LISTE D'ACHATS
+function purchase(res) {
+  const out = [];
+  res.rows.forEach(x => { const it = x.it, q = x.qa; if (!q || !x.pb) return; // sans prix : simple repère de surface, déjà acheté sous une autre ligne
+    const sh = it.det.map(([, m]) => shareVal(m, res.B)), sm = sh.reduce((a, v) => a + v, 0) || 1;
+    let ns;
+    if (Math.abs(sm - 1) < 0.01) { // répartition : la somme des articles égale la quantité de la famille (plus fort reste)
+      const raw = sh.map(v => q * v / sm); ns = raw.map(Math.floor); let rest = q - ns.reduce((a, v) => a + v, 0);
+      raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0) { ns[i]++; rest--; } });
+    } else ns = sh.map(v => Math.ceil(q * v - 1e-9)); // ensemble composé (kit)
+    it.det.forEach(([lbl], i) => { const n = ns[i];
+      const pu = it.p4 > 0 ? it.ap[i] * x.p / it.p4 : 0;
+      if (n > 0) out.push({ cat: it.cat, zone: it.zone, fam: it.art, art: spec(lbl), um: it.um, q: n, pack: it.opt.pack || 1, pu, sh: (CATP[it.cat] || CAT0[it.cat]).sh }); });
+  });
+  return out;
+}
+function aggBuy(list) { const agg = {}; list.forEach(x => { const k = x.cat + '|' + x.art + '|' + x.um + '|' + x.zone; if (!agg[k]) agg[k] = Object.assign({}, x, { q: 0, mt: 0 }); agg[k].q += x.q; agg[k].mt += x.q * x.pu; });
+  return Object.values(agg).map(a => Object.assign(a, { pu: a.q ? a.mt / a.q : 0 })); }
+function renderBuy(P) {
+  const res = P.adj; const list = aggBuy(purchase(res)); window._buy = list;
+  const sel = $('fCat'), cats = [...new Set(ITEMS.map(i => i.cat))].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+  if (sel.options.length === 1) cats.forEach(c => sel.add(new Option(c, c)));
+  const fc = sel.value, ft = $('fTxt').value.trim().toLowerCase(), pk = $('fPack').checked;
+  const byCat = {};
+  list.forEach(x => { if (fc && x.cat !== fc) return; if (ft && !(x.art + ' ' + x.fam).toLowerCase().includes(ft)) return; (byCat[x.cat] = byCat[x.cat] || []).push(x); });
+  let html = '', n = 0, gt = 0;
+  Object.keys(byCat).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).forEach(c => {
+    const items = byCat[c].sort((a, b) => a.zone.localeCompare(b.zone) || a.fam.localeCompare(b.fam, 'fr'));
+    let ct = 0; let body = '';
+    items.forEach(x => { n++; const cmd = pk ? Math.ceil(x.q / x.pack) * x.pack : x.q, mt = cmd * x.pu; ct += mt;
+      body += `<tr><td class="n">${n}</td><td>${x.art}<div class="small">${x.fam}</div></td><td class="small">${x.zone.replace(/^[A-H]\d?\. /, '')}</td><td class="small">${H(x.sh)}</td><td>${x.um}</td><td class="n">${nf(x.q)}</td><td class="n">${x.pack > 1 ? x.pack : '–'}</td><td class="n q">${nf(cmd)}</td><td class="n">${nf(x.pu, x.pu < 100 ? 2 : 0)}</td><td class="n">${nf(mt)}</td></tr>`; });
+    gt += ct;
+    html += `<tr class="grp"><td colspan="9">${c} — ${items.length} articles</td><td class="n">${nf(ct)}</td></tr>` + body;
+  });
+  html += `<tr class="tot"><td colspan="9">Total de la liste${fc || ft ? ' filtrée' : ''}</td><td class="n">${nf(gt)}</td></tr>`;
+  $('tBuy').querySelector('tbody').innerHTML = n ? html : '<tr><td colspan="10">Aucun article ne correspond aux filtres.</td></tr>';
+  $('buyInfo').textContent = `${n} articles à acheter${fc ? ' dans la catégorie sélectionnée' : ''} — ${nf(res.B.CH)} chambres, ${ST} étoiles — ${P.budget > 0 ? 'quantités et prix ajustés au budget alloué' : 'quantités et prix du projet (aucun budget saisi)'}.`;
+}
+// ====================== BUDGET
+let BVIEW = 'lot';
+function renderBudget(P, I) {
+  const { ref, prj, adj, prov, budget, info } = P; const ch = I.ch;
+  const k = [[nf(ref.tot / 1e6, 2) + ' M', 'coût référentiel moyen (MAD)', ''], [nf(prj.tot / 1e6, 2) + ' M', 'coût projet — valeurs saisies (MAD)', ''],
+    [nf(prj.tot / ch), 'coût projet par chambre (MAD)', ''], [nf(prov / 1e6, 2) + ' M', 'provision pour aléas (MAD)', 'blue']];
+  if (budget > 0) { const gap = budget - prj.tot - (I.provIn ? prov : 0);
+    k.push([nf(budget / 1e6, 2) + ' M', 'budget alloué (MAD)', 'gold'], [nf(budget / ch), 'budget par chambre (MAD)', 'gold'],
+      [(gap >= 0 ? '+' : '') + nf(gap / 1e6, 2) + ' M', gap >= 0 ? 'marge disponible avant ajustement' : 'dépassement avant ajustement', gap >= 0 ? '' : 'red'],
+      [nf(adj.tot / 1e6, 2) + ' M', 'prévision ajustée au budget (MAD)', '']); }
+  $('bk').innerHTML = k.map(([v, l, c]) => `<div class="kpi ${c}" style="${c === 'gold' ? 'grid-column:auto' : ''}"><div class="v" style="font-size:20px">${v}</div><div class="l">${l}</div></div>`).join('');
+  $('bk').classList.toggle('sansbudget', !(budget > 0)); $('bmsg').classList.toggle('sansbudget', !(budget > 0));
+  let msg = '';
+  if (!(budget > 0)) msg = '<div class="warn">Saisissez le budget alloué aux équipements dans le panneau de gauche pour calculer la prévision ajustée.</div>';
+  else if (info.neg) msg = `<div class="warn" style="background:#fbe3e1;color:#8c1d18"><b>Budget insuffisant :</b> le budget alloué (${nf(budget)} MAD) ne couvre même pas la provision pour aléas (${nf(prov)} MAD). Aucun ajustement n’est possible ; la prévision affichée est celle du projet. Augmentez le budget, réduisez le registre des risques ou décochez « Réserver la provision ».</div>`;
+  else { const g = info.g, df = info.df;
+    const lv = g < 0.75 ? 'gamme nettement inférieure au standard visé' : g < 0.95 ? 'gamme légèrement inférieure' : g <= 1.05 ? 'gamme conforme au standard' : g <= 1.3 ? 'montée en gamme' : 'montée en gamme importante';
+    msg = `<div class="warn ${info.deficit > 0 || g < 0.75 ? '' : 'ok'}">Budget disponible pour les équipements : <b>${nf(info.avail)} MAD</b>${I.provIn ? ` (après provision pour aléas de ${nf(prov)} MAD)` : ''}. ` +
+      `Coefficient de prix appliqué : <b>${nf(g, 2)}</b> (${lv}) · postes non essentiels : <b>${nf(df * 100)} %</b> des quantités.` +
+      (info.deficit > 0 ? ` <b>Budget insuffisant pour les postes essentiels : il manque ${nf(info.deficit)} MAD.</b>` : '') +
+      (info.rest > adj.tot * 0.01 ? ` Budget non affecté : <b>${nf(info.rest)} MAD</b> (plafond d’ajustement atteint) — à réserver ou à réaffecter en saisissant des prix ajustés.` : '') + `</div>`; }
+  $('bmsg').innerHTML = msg;
+  const grp = BVIEW === 'lot' ? Object.values(LOTS).filter((l, i) => I.lots[Object.keys(LOTS)[i]]) : BVIEW === 'zone' ? ZONES : [...new Set(ITEMS.map(i => i.cat))].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+  const key = x => BVIEW === 'lot' ? LOTS[x.it.lot] : BVIEW === 'zone' ? x.it.zone : x.it.cat;
+  const s = (cr, g) => cr.rows.filter(x => key(x) === g).reduce((a, x) => a + x.c, 0);
+  const T = budget > 0 ? adj.tot : prj.tot;
+  let html = grp.map(g => { const a = s(ref, g), b = s(prj, g), c = budget > 0 ? s(adj, g) : b;
+    return `<tr><td>${g}</td><td class="n">${nf(a)}</td><td class="n">${nf(b)}</td><td class="n q">${budget > 0 ? nf(c) : '–'}</td><td class="n">${nf(c / ch)}</td><td class="n">${nf(100 * c / Math.max(T, 1), 1)} %</td></tr>`; }).join('');
+  html += `<tr class="tot"><td>Total équipements</td><td class="n">${nf(ref.tot)}</td><td class="n">${nf(prj.tot)}</td><td class="n">${budget > 0 ? nf(adj.tot) : '–'}</td><td class="n">${nf(T / ch)}</td><td class="n">100 %</td></tr>`;
+  html += `<tr><td>Provision pour aléas (registre des risques)</td><td class="n">–</td><td class="n">${nf(prov)}</td><td class="n">${budget > 0 && I.provIn ? nf(prov) : '–'}</td><td class="n">${nf(prov / ch)}</td><td></td></tr>`;
+  html += `<tr class="tot"><td>Total avec provision</td><td class="n">–</td><td class="n">${nf(prj.tot + prov)}</td><td class="n">${budget > 0 ? nf(adj.tot + (I.provIn ? prov : 0)) : '–'}</td><td class="n">${nf((T + prov) / ch)}</td><td></td></tr>`;
+  $('tBud').querySelector('tbody').innerHTML = html;
+  window._bud = { grp, ref, prj, adj, key, budget };
+}
+// ====================== SCÉNARIOS & RISQUES
+function renderQuick(I) {
+  const S = [{ pf: 0.9, fx: 0.95, qf: 1 }, { pf: 1, fx: 1, qf: 1 }, { pf: 1.15, fx: 1.10, qf: 1.05 }];
+  const R = S.map(s => { const J = Object.assign({}, I, { fx: I.fx * s.fx, fxe: I.fxe * s.fx }); const p = plan(J, ST, { pf: s.pf, qf: s.qf }); return { s, p, J }; });
+  const row = (l, f, cls = '') => `<tr class="${cls}"><td>${l}</td>${R.map(f).map(v => `<td class="n">${v}</td>`).join('')}</tr>`;
+  let h = row('Prix unitaires', r => (r.s.pf >= 1 ? '+' : '') + nf((r.s.pf - 1) * 100) + ' %') + row('Cours USD / EUR → MAD', r => nf(r.J.fx, 2) + ' / ' + nf(r.J.fxe, 2)) + row('Pertes et casse (quantités)', r => '+' + nf((r.s.qf - 1) * 100) + ' %');
+  h += row('Coût des équipements (MAD)', r => nf(r.p.prj.tot), 'tot') + row('Coût par chambre (MAD)', r => nf(r.p.prj.tot / I.ch)) + row('Provision pour aléas (MAD)', r => nf(r.p.prov)) + row('Total avec provision (MAD)', r => nf(r.p.prj.tot + r.p.prov), 'tot');
+  if (I.budget > 0) { h += row('Budget alloué (MAD)', () => nf(I.budget));
+    h += row('Écart au budget (MAD)', r => { const g = I.budget - r.p.prj.tot - (I.provIn ? r.p.prov : 0); return `<span class="${g >= 0 ? 'pos' : 'neg'}">${g >= 0 ? '+' : ''}${nf(g)}</span>`; });
+    h += row('Coefficient de gamme requis', r => r.p.info.neg ? '<span class="neg">budget &lt; provision</span>' : nf(r.p.info.g, 2)); }
+  $('tQ').querySelector('tbody').innerHTML = h;
+}
+function renderTornado(I, base) {
+  const V = [['Prix unitaires ±10 %', J => [J, { pf: 0.9 }], J => [J, { pf: 1.1 }]],
+    ['Cours de change ±10 %', J => [Object.assign({}, J, { fx: J.fx * 0.9, fxe: J.fxe * 0.9 }), {}], J => [Object.assign({}, J, { fx: J.fx * 1.1, fxe: J.fxe * 1.1 }), {}]],
+    ['Nombre de chambres ±10 %', J => [Object.assign({}, J, { ch: Math.round(J.ch * 0.9) }), {}], J => [Object.assign({}, J, { ch: Math.round(J.ch * 1.1) }), {}]],
+    ['Personnes par chambre ±0,5', J => [Object.assign({}, J, { pers: Math.max(1, J.pers - 0.5) }), {}], J => [Object.assign({}, J, { pers: J.pers + 0.5 }), {}]],
+    ['Occupation ±10 points', J => [Object.assign({}, J, { occ: Math.max(0.3, J.occ - 0.1), occp: Math.max(0.3, J.occp - 0.1) }), {}], J => [Object.assign({}, J, { occ: Math.min(1, J.occ + 0.1), occp: Math.min(1, J.occp + 0.1) }), {}]],
+    ['Niveau de par du linge ±1', J => [Object.assign({}, J, { par: Math.max(2, J.par - 1) }), {}], J => [Object.assign({}, J, { par: J.par + 1 }), {}]],
+    ['Pertes et casse +5 %', J => [J, {}], J => [J, { qf: 1.05 }]]];
+  const out = V.map(([l, lo, hi]) => { const a = lo(I), b = hi(I); const ca = costs(a[0], ST, a[1]).tot - base, cb = costs(b[0], ST, b[1]).tot - base; return { l, d1: Math.min(ca, cb), d2: Math.max(ca, cb) }; })
+    .sort((x, y) => (y.d2 - y.d1) - (x.d2 - x.d1));
+  const mx = Math.max(...out.map(o => Math.max(Math.abs(o.d1), Math.abs(o.d2))), 1);
+  $('tor').innerHTML = out.map(o => `<div class="row"><div>${o.l}</div><div class="l"><div class="bl" style="width:${100 * Math.max(0, -o.d1) / mx}%" title="${nf(o.d1)} MAD"></div></div><div class="mid"><div class="br" style="width:${100 * Math.max(0, o.d2) / mx}%" title="+${nf(o.d2)} MAD"></div></div><div class="val small" style="text-align:right">${nf(o.d1 / 1e6, 2)} / +${nf(o.d2 / 1e6, 2)} M</div></div>`).join('');
+}
+function renderRisks(P, I) {
+  const ev = P.risks;
+  $('tR').querySelector('tbody').innerHTML = ev.map((r, i) => `<tr><td><b>${i + 1}.</b> <input style="width:calc(100% - 26px)" type="text" data-i="${i}" data-f="l" value="${H(r.l)}"></td>` +
+    `<td><select data-i="${i}" data-f="s">${Object.entries(SCOPES).map(([k, v]) => `<option value="${k}" ${k === r.s ? 'selected' : ''}>${v}</option>`).join('')}</select></td>` +
+    `<td class="in"><select data-i="${i}" data-f="p">${[1, 2, 3, 4, 5].map(v => `<option ${v === r.p ? 'selected' : ''}>${v}</option>`).join('')}</select></td>` +
+    `<td class="in"><input type="number" min="0" max="100" step="0.5" data-i="${i}" data-f="i" value="${r.i}"></td><td class="n">${nf(r.prov)}</td></tr>`).join('') +
+    `<tr class="tot"><td colspan="4">Provision totale pour aléas (${nf(100 * P.prov / Math.max(P.prj.tot, 1), 1)} % du coût projet)</td><td class="n">${nf(P.prov)}</td></tr>`;
+  $('tR').querySelectorAll('input,select').forEach(e => e.onchange = ev2 => { const t = ev2.target, r = RISKS[+t.dataset.i], f = t.dataset.f; r[f] = (f === 'p' || f === 'i') ? +t.value : t.value; render(); });
+  const col = (p, g) => { const s = p * g; return s >= 15 ? '#e8a39d' : s >= 8 ? '#f3c98b' : s >= 4 ? '#f5e7a6' : '#cfe8d3'; };
+  let h = ''; for (let p = 5; p >= 1; p--) { h += `<div class="ax">${p}</div>`; for (let g = 1; g <= 5; g++) { const ids = ev.map((r, i) => (r.p === p && r.grav === g) ? i + 1 : null).filter(Boolean); h += `<div style="background:${col(p, g)}" title="Probabilité ${p}, gravité ${g}">${ids.join(', ')}</div>`; } }
+  h += '<div class="ax"></div>' + [1, 2, 3, 4, 5].map(g => `<div class="ax">${g}</div>`).join('');
+  $('heat').innerHTML = h;
+  const top = ev.map((r, i) => Object.assign({ n: i + 1 }, r)).sort((a, b) => b.p * b.grav - a.p * a.grav).slice(0, 3);
+  $('rSum').innerHTML = `<div class="small">Lignes : probabilité (1 rare – 5 quasi certaine) · colonnes : gravité selon l’exposition rapportée au coût total. Les numéros renvoient aux lignes du registre.</div>` +
+    `<div class="warn" style="margin-top:8px">Risques prioritaires : ${top.map(t => `<b>${t.n}.</b> ${H(t.l)} (score ${t.p * t.grav})`).join(' · ')}</div>`;
+  $('tRm').querySelector('tbody').innerHTML = ev.map((r, i) => `<tr><td style="width:32%"><b>${i + 1}.</b> ${H(r.l)}</td><td><textarea data-i="${i}" data-f="m" rows="3" style="width:100%;font-family:inherit;font-size:12px;border:1px solid #CBD2DF;border-radius:5px;padding:5px;resize:vertical">${H(r.m)}</textarea></td></tr>`).join('');
+  $('tRm').querySelectorAll('textarea').forEach(e => e.onchange = ev2 => { RISKS[+ev2.target.dataset.i].m = ev2.target.value; });
+}
+// scénarios enregistrés
+let SCEN = []; try { SCEN = JSON.parse(localStorage.getItem('simHotelScenarios') || '[]'); SCEN = Array.isArray(SCEN) ? SCEN : []; } catch (e) { SCEN = []; }
+const persist = () => { try { localStorage.setItem('simHotelScenarios', JSON.stringify(SCEN)); } catch (e) { } };
+const clone = o => JSON.parse(JSON.stringify(o));
+function snapshot(name) { return { name, date: new Date().toLocaleString('fr-FR'), ver: '3.2', st: ST, v: formVals(), ov: clone(OV), risks: clone(RISKS), catp: clone(CATP), sprog: clone(SPROG) }; }
+// Un fichier de scénarios peut venir d'un tiers : seuls les champs connus, au bon format, sont gardés.
+function cleanSnap(s) {
+  if (!validSnap(s)) return null;
+  const num = x => x === '' || x === null || x === undefined || !isFinite(+x) ? undefined : +x, txt = (x, n) => String(x ?? '').slice(0, n), v = {};
+  FIELDS.forEach(f => { if (s.v[f] === undefined) return; if (f === 'mode') v.mode = ['mixte', 'gamme', 'qte'].includes(s.v.mode) ? s.v.mode : 'mixte'; else v[f] = num(s.v[f]) ?? ''; });
+  CHK.forEach(c => { if (s.v[c] !== undefined) v[c] = !!s.v[c]; });
+  const o = s.ov || {}, ov = {};
+  // avant la v3.2, ratios et prix étaient repérés par leur rang dans la liste ; la v3 n'avait pas la zone A2
+  const rang = ITEMS.filter(i => i.zone !== ZH && (s.sprog || i.zone !== ZA2)), connus = new Set(ITEMS.map(i => i.id));
+  ['surf', 'cap', 'ratio', 'price'].forEach(g => { ov[g] = {}; Object.entries(o[g] || {}).forEach(([k, x]) => { const n = num(x); if (n === undefined) return;
+    if (g === 'surf' || g === 'cap') { if (/^[A-Z_]{2,12}$/.test(k)) ov[g][k] = n; return; }
+    const id = /^\d+$/.test(k) ? (rang[+k] || {}).id : k; if (connus.has(id)) ov[g][id] = n; }); });
+  // la famille « tissus » ne compte plus les rideaux : un ancien ratio ne s'y applique plus
+  if (!s.ver) delete ov.ratio[cle(ZA, 'Tissus d’ameublement (têtes de lit, coussins)')];
+  const risks = (Array.isArray(s.risks) ? s.risks : []).slice(0, 60).filter(r => r && SCOPES[r.s]).map(r => ({ l: txt(r.l, 200), s: r.s, p: Math.min(5, Math.max(1, Math.round(+r.p || 1))), i: Math.max(0, +r.i || 0), m: txt(r.m, 1000) }));
+  const catp = clone(CAT0); Object.keys(CAT0).forEach(c => { const k = (s.catp || {})[c]; if (!k) return; ['imp', 'di', 'fret', 'tr', 'pose'].forEach(f => { const n = num(k[f]); if (n !== undefined) catp[c][f] = Math.max(0, n); });
+    if (['EUR', 'USD', 'MAD'].includes(k.cur)) catp[c].cur = k.cur; if (ORIG[k.orig]) catp[c].orig = k.orig; if (k.sh !== undefined) catp[c].sh = txt(k.sh, 80); });
+  const out = { name: txt(s.name, 80), date: txt(s.date, 40), ver: '3.2', st: String(s.st), v, ov, risks, catp };
+  out.sprog = s.sprog && Array.isArray(s.sprog.rows) && s.sprog.rows.length ? { on: !!s.sprog.on, rows: s.sprog.rows.slice(0, 30).map(r => { const q = { name: txt(r && r.name, 80) }; SPF.forEach(f => q[f] = Math.max(0, +(r || {})[f] || 0)); return q; }) } : { on: false, rows: [spRow(String(s.st))] };
+  return out;
+}
+const validSnap = s => s && typeof s === 'object' && s.v && typeof s.v === 'object' && ['3', '4', '5'].includes(String(s.st));
+function setGlobals(s) { ST = String(s.st); const o = clone(s.ov || {}); OV.surf = o.surf || {}; OV.cap = o.cap || {}; OV.ratio = o.ratio || {}; OV.price = o.price || {};
+  RISKS = Array.isArray(s.risks) && s.risks.length ? clone(s.risks) : RISK0.map(r => ({ l: r[0], s: r[1], p: r[2], i: r[3], m: r[4] }));
+  CATP = clone(s.catp || CAT0); SPROG = s.sprog && Array.isArray(s.sprog.rows) ? clone(s.sprog) : { on: false, rows: [spRow(ST)] }; }
+function applySnap(s) { s = cleanSnap(s); if (!s) return;
+  setGlobals(s); FIELDS.forEach(f => { if (s.v[f] !== undefined) $(f).value = s.v[f]; }); CHK.forEach(c => $(c).checked = s.v[c] === undefined ? CHK0[c] : !!s.v[c]);
+  document.querySelectorAll('#st button').forEach(b => b.classList.toggle('on', b.dataset.v === ST)); syncPairs(); render(); }
+// évaluation d'un scénario sans toucher au formulaire (pas de réécriture des champs pendant la saisie)
+function evalSnap(s) {
+  const keep = { st: ST, ov: OV.surf ? { surf: OV.surf, cap: OV.cap, ratio: OV.ratio, price: OV.price } : {}, risks: RISKS, catp: CATP, sprog: SPROG };
+  setGlobals(s); const I = inpFrom(s.v), P = plan(I, ST), tot = P.prj.rows.filter(x => COUNT.includes(x.it.um)).reduce((a, x) => a + x.q, 0);
+  const r = { st: ST, ch: I.ch, pers: I.pers, occ: I.occ, pl: P.prj.B.PL_SALLE, rep: P.prj.B.REPAS, art: tot, cost: P.prj.tot, di: P.prj.comp.di, prov: P.prov, budget: I.budget, provIn: I.provIn, adj: P.adj.tot };
+  ST = keep.st; Object.assign(OV, keep.ov); RISKS = keep.risks; CATP = keep.catp; SPROG = keep.sprog; return r; }
+function renderScen(P, I) {
+  const cur = { st: ST, ch: I.ch, pers: I.pers, occ: I.occ, pl: P.prj.B.PL_SALLE, rep: P.prj.B.REPAS, art: P.prj.rows.filter(x => COUNT.includes(x.it.um)).reduce((a, x) => a + x.q, 0), cost: P.prj.tot, di: P.prj.comp.di, prov: P.prov, budget: I.budget, provIn: I.provIn, adj: P.adj.tot };
+  const cols = [{ name: 'Courant', cur: true }].concat(SCEN.map((s, i) => Object.assign({ i }, s)));
+  const vals = cols.map(c => c.cur ? cur : (validSnap(c) ? evalSnap(c) : null));
+  const gap = v => v.budget - v.cost - (v.provIn ? v.prov : 0);
+  const L = [['Standing', v => v.st + ' ★'], ['Chambres', v => nf(v.ch)], ['Personnes par chambre', v => nf(v.pers, 1)], ['Occupation', v => nf(v.occ * 100) + ' %'], ['Places restaurants', v => nf(v.pl)],
+    ['Repas par jour', v => nf(v.rep)], ['Articles (unités)', v => nf(v.art)], ['Coût rendu (MAD)', v => nf(v.cost)], ['dont droits d’importation (MAD)', v => nf(v.di)], ['Coût par chambre (MAD)', v => nf(v.cost / v.ch)], ['Provision pour aléas (MAD)', v => nf(v.prov)],
+    ['Budget alloué (MAD)', v => v.budget > 0 ? nf(v.budget) : '–'], ['Écart au budget (MAD)', v => v.budget > 0 ? `<span class="${gap(v) >= 0 ? 'pos' : 'neg'}">${nf(gap(v))}</span>` : '–']];
+  $('tS').querySelector('thead').innerHTML = `<tr><th>Indicateur</th>${cols.map(c => `<th class="n">${c.cur ? 'Scénario courant' : H(c.name)}</th>`).join('')}</tr>`;
+  $('tS').querySelector('tbody').innerHTML = L.map(([l, f]) => `<tr><td>${l}</td>${vals.map(v => `<td class="n">${v ? f(v) : 'invalide'}</td>`).join('')}</tr>`).join('') +
+    `<tr><td></td>${cols.map(c => c.cur ? '<td></td>' : `<td class="n"><button class="btn ghost" data-load="${c.i}">Charger</button> <button class="btn ghost" data-del="${c.i}">Supprimer</button></td>`).join('')}</tr>`;
+  $('tS').querySelectorAll('[data-load]').forEach(b => b.onclick = () => applySnap(SCEN[+b.dataset.load]));
+  $('tS').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { SCEN.splice(+b.dataset.del, 1); persist(); render(); });
+  $('scInfo').textContent = SCEN.length ? `${SCEN.length} scénario(s) enregistré(s) dans ce navigateur. Exportez-les en JSON pour les conserver ou les partager.` : 'Aucun scénario enregistré : réglez les paramètres puis cliquez sur « Enregistrer le scénario courant ».';
+}
+// ====================== PROGRAMME DES SUITES (rendu)
+function renderSuites(P, I) {
+  const B = P.prj.B, A = B.SP, on = SPROG.on;
+  $('spOn').checked = on; $('tSp').classList.toggle('off', !on);
+  ['suites', 'suites_r'].forEach(id => { $(id).disabled = on; }); $('suites').title = on ? 'Remplacé par le programme des suites' : '';
+  const cell = (i, f, step, w) => `<td class="in"><input type="number" min="0" step="${step}" data-i="${i}" data-f="${f}" value="${SPROG.rows[i][f]}" ${on ? '' : 'disabled'}></td>`;
+  $('tSp').querySelector('tbody').innerHTML = SPROG.rows.map((r, i) => { const m2 = (+r.nch || 0) * (+r.m2ch || 0) + (+r.salon || 0) + (+r.boud || 0) + (+r.comm || 0);
+    return `<tr><td><input type="text" data-i="${i}" data-f="name" value="${H(r.name)}" ${on ? '' : 'disabled'}></td>${cell(i, 'n', 1)}${cell(i, 'nch', 1)}${cell(i, 'lits', 0.5)}${cell(i, 'pers', 1)}${cell(i, 'm2ch', 1)}${cell(i, 'sdb', 1)}${cell(i, 'salon', 1)}${cell(i, 'boud', 1)}${cell(i, 'comm', 1)}` +
+      `<td class="n">${nf(m2)}</td><td class="n q">${nf(m2 * (+r.n || 0))}</td><td>${SPROG.rows.length > 1 && on ? `<button class="btn ghost" data-del="${i}" title="Supprimer ce type">×</button>` : ''}</td></tr>`; }).join('') +
+    (on ? `<tr class="tot"><td>Total programme</td><td class="n">${nf(A.req)}</td><td colspan="2" class="n">${nf(A.sb)} chambres</td><td class="n">${nf(A.pers)}</td><td colspan="5"></td><td></td><td class="n">${nf(A.sSuite)}</td><td></td></tr>` : '');
+  $('tSp').querySelectorAll('input').forEach(e => e.onchange = ev => { const t = ev.target, r = SPROG.rows[+t.dataset.i], f = t.dataset.f; r[f] = f === 'name' ? t.value : Math.max(0, +t.value || 0); render(); });
+  $('tSp').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { SPROG.rows.splice(+b.dataset.del, 1); render(); });
+  let m;
+  if (!on) m = `<div class="warn">Programme désactivé : mode simplifié, avec la part de suites du panneau (${nf(I.suites * 100)} % des clés, soit ${nf(B.SUITE, 1)} suites d’une chambre avec un salon). Activez le programme pour décrire des suites composées (2 chambres, salon, boudoir, espace commun…).</div>`;
+  else if (A.req === 0) m = '<div class="warn">Programme activé mais aucune suite saisie : saisissez le nombre de suites de chaque type.</div>';
+  else m = `<div class="warn ${A.req > I.ch ? '' : 'ok'}">${A.req > I.ch ? `<b>Le programme compte ${nf(A.req)} suites pour ${nf(I.ch)} clés : les suites ont été ramenées au nombre de clés.</b> ` : ''}` +
+    `${nf(B.SUITE)} suites (${nf(100 * B.SUITE / I.ch, 1)} % des clés) et ${nf(B.NSTD)} chambres standard · ${nf(B.CHU)} pièces chambre équipées, dont ${nf(A.sb)} dans les suites · ` +
+    `${nf(A.salons)} salons, ${nf(A.bouds)} boudoirs, ${nf(A.comms)} espaces communs · capacité des suites ${nf(A.pers)} personnes · ${nf(A.sSuite)} m² de suites (${nf(100 * A.sSuite / Math.max(B.S_CH, 1), 1)} % de la surface des chambres).</div>`;
+  $('spMsg').innerHTML = m;
+}
+// ====================== IMPORTATION & COÛT RENDU
+function renderImport(P, I) {
+  const cr = P.prj, c = cr.comp, ch = I.ch;
+  const k = [[nf(c.four / 1e6, 2) + ' M', 'fourniture (MAD)'], [(c.chg >= 0 ? '+' : '') + nf(c.chg / 1e6, 2) + ' M', 'dont effet de change'], [nf((c.fret + c.tr) / 1e6, 2) + ' M', 'fret, assurance et transit'],
+    [nf(c.di / 1e6, 2) + ' M', 'droits d’importation' + (I.exo ? ' (exonérés)' : '')], [nf(c.pose / 1e6, 2) + ' M', 'pose et installation'], [nf(c.hon / 1e6, 2) + ' M', 'honoraires d’achat'],
+    [nf(cr.tot / 1e6, 2) + ' M', 'coût rendu HT (MAD)'], [nf(c.tva / 1e6, 2) + ' M', 'TVA à l’import (trésorerie)']];
+  $('ik').innerHTML = k.map(([v, l], i) => `<div class="kpi ${i === 6 ? '' : i === 7 ? 'blue' : ''}"><div class="v" style="font-size:19px">${v}</div><div class="l">${l}</div></div>`).join('');
+  const cats = Object.keys(CAT0).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+  const sum = (cat, f) => cr.rows.filter(x => x.it.cat === cat).reduce((a, x) => a + f(x), 0);
+  const inN = (cat, f, step) => `<td class="in"><input type="number" min="0" step="${step}" data-c="${cat}" data-f="${f}" value="${CATP[cat][f]}" class="${CATP[cat][f] != CAT0[cat][f] ? 'mod' : ''}"></td>`;
+  const sel = (cat, f, opts) => `<td><select data-c="${cat}" data-f="${f}">${Object.entries(opts).map(([kk, vv]) => `<option value="${kk}" ${CATP[cat][f] === kk ? 'selected' : ''}>${vv}</option>`).join('')}</select></td>`;
+  let tt = 0, td = 0, tv = 0;
+  $('tImp').querySelector('tbody').innerHTML = cats.map(cat => { const t = sum(cat, x => x.c), d = sum(cat, x => x.comp.di), v = sum(cat, x => x.comp.tva); tt += t; td += d; tv += v;
+    return `<tr><td>${cat}</td><td><input type="text" data-c="${cat}" data-f="sh" value="${H(CATP[cat].sh)}"></td>${inN(cat, 'imp', 5)}${sel(cat, 'cur', { EUR: 'EUR', USD: 'USD', MAD: 'MAD' })}${sel(cat, 'orig', ORIG)}${inN(cat, 'di', 0.5)}${inN(cat, 'fret', 0.5)}${inN(cat, 'tr', 0.5)}${inN(cat, 'pose', 1)}<td class="n">${nf(t)}</td><td class="n">${nf(d)}</td><td class="n">${nf(v)}</td></tr>`; }).join('') +
+    `<tr class="tot"><td colspan="9">Total (${nf(tt / ch)} MAD par chambre)</td><td class="n">${nf(tt)}</td><td class="n">${nf(td)}</td><td class="n">${nf(tv)}</td></tr>`;
+  $('tImp').querySelectorAll('input,select').forEach(e => e.onchange = ev => { const t = ev.target, cat = t.dataset.c, f = t.dataset.f;
+    CATP[cat][f] = (f === 'sh' || f === 'cur' || f === 'orig') ? t.value : Math.max(0, +t.value || 0); render(); });
+  window._imp = { cats, cr };
+}
+// ====================== TOTAUX & COMPARAISON
+function renderBars(P, I) {
+  const res = P.prj;
+  const cats = {}; res.rows.filter(x => COUNT.includes(x.it.um)).forEach(x => cats[x.it.cat] = (cats[x.it.cat] || 0) + x.q);
+  const ce = Object.entries(cats).sort((a, b) => a[0].localeCompare(b[0], 'fr', { numeric: true })); const mx = Math.max(...ce.map(e => e[1]), 1);
+  $('bars').innerHTML = ce.map(([c, v]) => `<div class="row" title="${c} : ${nf(v)} articles (${nf(v / I.ch, 1)} par chambre)"><div>${c}</div><div class="track"><div class="fill" style="width:${100 * v / mx}%"></div></div><div class="val">${nf(v)}</div></div>`).join('');
+}
+// ====================== CONTRÔLE : minimums réglementaires et vraisemblance
+function controles(P, I) {
+  const { B, A } = P.prj, N = NORMES[ST], p = STD[ST], ech = B.S_CH / Math.max(A.S_CH, 1), m2 = v => nf(v, v < 100 && v % 1 ? 1 : 0) + ' m²';
+  const L = [], add = (l, min, val, txtMin, txtVal, pts) => L.push({ l, pts: !!pts, ok: val >= min - 1e-6, min: txtMin || m2(min), val: txtVal || m2(val), gap: min - val, m2: !txtMin });
+  add('Nombre de chambres', 11, I.ch, '11', nf(I.ch));
+  add('Chambre standard, salle de bain comprise', N.unit, p.surf_ch * ech);
+  add('Salle de bain', N.sdb, p.surf_sdb * ech);
+  add('Accueil', N.hall, B.S_HALL);
+  add('Restaurant principal', B.MIN.S_RESTO, B.S_RESTO);
+  add('Cuisine (moitié des restaurants)', B.MIN.S_CUI, B.S_CUI);
+  add('Vestiaires du personnel et lingerie', B.EMP + N.ling, B.S_ADMTECH);
+  const exige = I.niv >= N.asc; add('Ascenseur client (' + nf(I.niv) + ' étage' + (I.niv > 1 ? 's' : '') + ')', exige ? 1 : 0, I.need.asc ? B.ASC : 0, exige ? 'exigé' : 'non exigé', I.need.asc ? nf(B.ASC) : 'non chiffré');
+  if (I.banq > 0) add('Salles de réunion et de banquet', N.poly, B.S_BANQ, 0, 0, !N.polyO);
+  if (N.rest2) add('Deuxième restaurant', N.rest2[0] * B.PERS * N.rest2[1], Math.max(0, B.S_RESTO - B.MIN.S_RESTO), 0, 0, true);
+  add('Espaces servant des boissons', N.bar[0] * B.PERS * N.bar[1], B.S_BAR, 0, 0, true);
+  add('Salle de sport', N.fit, B.S_FIT, 0, 0, true);
+  if (I.ch > 30) L.push({ l: 'Places de parking', info: true, min: nf(Math.ceil(I.ch / 30)), val: 'à prévoir' });
+  return L;
+}
+function renderNorm(P, I) {
+  const L = controles(P, I), B = P.prj.B;
+  $('tNorm').querySelector('tbody').innerHTML = L.map(c => `<tr><td>${c.l}${c.pts ? ' <span class="small">(norme à points)</span>' : ''}</td><td class="n">${c.min}</td><td class="n q">${c.val}</td><td>${c.info ? '<span class="small">non chiffré ici</span>' : !c.ok && c.pts ? `<span class="st-pt">À arbitrer : + ${nf(Math.ceil(c.gap))} m² pour les points</span>` : c.ok ? '<span class="st-ok">Atteint</span>' : `<span class="st-ko">Insuffisant${c.m2 ? ' : + ' + nf(Math.ceil(c.gap)) + ' m²' : ''}</span>`}</td></tr>`).join('');
+  const sum = l => P.prj.rows.filter(x => x.it.lot === l).reduce((a, x) => a + x.c, 0), r = STD[ST].ffe, m = B.S_TOT / I.ch, M = M2CLE[ST];
+  let h = `<div class="warn ${m >= M[0] && m <= M[1] * 1.15 ? 'ok' : ''}">Surface construite : <b>${nf(m)} m² par chambre</b>. Repère publié : ${M[0]} à ${M[1]} m², ${M[2]} (Avison Young, Royaume-Uni, 2018).</div>`;
+  if (I.lots.FFE) { const u = sum('FFE') / I.ch / I.fx, ok = u >= r[0] && u <= r[1] * 1.15;
+    h += `<div class="warn ${ok ? 'ok' : ''}">Mobilier et équipement (FF&E) : <b>${nf(Math.round(u / 100) * 100)} USD par chambre</b>. Repère interne du simulateur : ${nf(r[0])} à ${nf(r[1])} USD${ok ? '' : u < r[0] ? '. Le projet est en dessous : vérifiez les prix ou les quantités' : '. Le projet est au-dessus : vérifiez les prix saisis et le niveau de gamme'}.</div>`; }
+  $('ffeMsg').innerHTML = h;
+}
+// Résumé joint au formulaire de contact (sessionStorage « si_simu », lu par lib/demande-form.js)
+function resume(P, I) {
+  const t = P.prj.tot, L = Object.keys(LOTS).filter(k => I.lots[k]).map(k => '- ' + LOTS[k].replace(/ \(.*/, '') + ' : ' + nf(P.prj.rows.filter(x => x.it.lot === k).reduce((a, x) => a + x.c, 0) / 1e6, 1) + ' M MAD');
+  const ko = controles(P, I).filter(c => !c.info && !c.ok && !c.pts).map(c => c.l);
+  const x = ['Hôtel ' + ST + ' étoiles, ' + nf(I.ch) + ' chambres, ' + nf(I.niv) + ' étage(s), ' + nf(P.prj.B.S_TOT) + ' m² construits', 'Équipements : ' + nf(t / 1e6, 1) + ' M MAD HT, soit ' + nf(t / I.ch) + ' MAD par chambre'].concat(L, ['Provision pour aléas : ' + nf(P.prov / 1e6, 1) + ' M MAD']);
+  if (I.budget > 0) x.push('Budget prévu : ' + nf(I.budget / 1e6, 1) + ' M MAD');
+  if (ko.length) x.push('Sous le minimum réglementaire : ' + ko.join(', '));
+  return x.join('\n').replace(/[\u202f\u00a0]/g, ' ');
+}
+function render() {
+  const I = inp(); const P = plan(I, ST); window._P = P; window._res = P.prj;
+  const B = P.prj.B;
+  const tot = P.prj.rows.filter(x => COUNT.includes(x.it.um)).reduce((a, x) => a + x.q, 0);
+  $('hdrbadge').textContent = `${nf(I.ch)} chambres · ${ST} étoiles · ${nf(B.PERS)} personnes · ${nf(B.S_TOT)} m²`;
+  const k = [[nf(B.PERS_OCC), I.pk ? 'clients un jour de pointe' : 'clients présents par jour'], [nf(B.PL_SALLE), 'places restaurants'], [nf(B.PL_BAR), 'places bars et lounges'], [nf(B.REPAS), I.pk ? 'repas un jour de pointe' : 'repas servis par jour'],
+    [nf(B.PL_BANQ), 'places banquet / réunion'], [nf(B.S_TOT), 'm² construits'], [nf(tot), 'articles au total'], [nf(tot / I.ch), 'articles par chambre']];
+  const cBud = I.budget > 0 ? `Votre budget : ${nf(I.budget / 1e6, 1)} millions MAD` : 'Ajoutez votre budget pour voir l’écart';
+  const bas = plan(Object.assign({}, I, { fx: I.fx * 0.95, fxe: I.fxe * 0.95 }), ST, { pf: 0.9 }).prj.tot, haut = plan(Object.assign({}, I, { fx: I.fx * 1.1, fxe: I.fxe * 1.1 }), ST, { pf: 1.15, qf: 1.05 }).prj.tot;
+  const gold = Object.values(I.lots).some(Boolean) ? `<div class="kpi gold"><div class="v">${nf(P.prj.tot / 1e6, 1)} millions MAD · ${nf(Math.round(P.prj.tot / I.ch / 1000) * 1000)} MAD par chambre</div><div class="l">Fourchette : ${nf(bas / 1e6, 1)} à ${nf(haut / 1e6, 1)} millions MAD HT${I.impOn ? ', importation' : ''}${I.poseOn ? (I.impOn ? ' et pose comprises' : ', pose comprise') : I.impOn ? ' comprise' : ''}. Provision pour aléas en plus : ${nf(P.prov / 1e6, 1)} millions MAD. ${cBud}.</div></div>` : '<div class="kpi gold"><div class="v">Aucun lot coché</div><div class="l">Cochez au moins un lot à chiffrer.</div></div>';
+  $('kpis').innerHTML = k.map(([v, l], i) => `<div class="kpi${[0, 1, 3, 5].includes(i) ? '' : ' adv'}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('') +
+    ''; $('kpis').insertAdjacentHTML('afterbegin', gold);
+  renderNorm(P, I); renderDet(P.prj, I); renderBudget(P, I); renderZone(P, I); renderBuy(P); renderBars(P, I);
+  renderSuites(P, I); renderImport(P, I); renderQuick(I); renderTornado(I, P.prj.tot); renderRisks(P, I); renderScen(P, I);
+  autosave();
+}
+let _asT = null;
+function autosave() { clearTimeout(_asT); _asT = setTimeout(() => { try { localStorage.setItem('simHotelCurrent', JSON.stringify(snapshot('auto')));
+  $('saveInfo').textContent = 'Projet enregistré automatiquement dans ce navigateur (' + new Date().toLocaleTimeString('fr-FR') + ').'; } catch (e) { $('saveInfo').textContent = 'Enregistrement automatique indisponible dans ce navigateur.'; } }, 400); }
+// ====================== ÉVÉNEMENTS
+let VUE = 'simple'; try { VUE = localStorage.getItem('simHotelVue') === 'detail' ? 'detail' : 'simple'; } catch (e) { }
+function setVue(v) { VUE = v; document.body.classList.toggle('simple', v === 'simple'); $('vue').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); }); try { localStorage.setItem('simHotelVue', v); } catch (e) { } }
+$('vue').querySelectorAll('button').forEach(b => b.onclick = () => setVue(b.dataset.v)); setVue(VUE);
+$('lots').innerHTML = Object.entries(LOTS).map(([k, l]) => `<div class="tog"><input type="checkbox" id="lot${k}" checked><label for="lot${k}">${H(l)}</label></div>`).join('');
+$('demander').addEventListener('click', () => { const I = inp(), P = window._P; try { sessionStorage.setItem('si_simu', JSON.stringify({ titre: 'Simulation d’équipement hôtelier', secteur: 'Tourisme', resume: resume(P, I) })); } catch (e) { } });
+['pers', 'occ', 'par', 'lits', 'banq', 'suites'].forEach(k => {
+  $(k + '_r').addEventListener('input', () => { $(k).value = $(k + '_r').value; render(); });
+  $(k).addEventListener('input', () => { $(k + '_r').value = $(k).value; render(); });
+});
+['ch', 'fx', 'fxe', 'hon', 'pisc', 'spa', 'kids', 'budget', 'mode', 'provIn', 'impOn', 'poseOn', 'exo', 'pk', 'norm', 'niv', 'emp', 'jst', 'occp', 'cext', 'evtp'].concat(COMPL, LOTK).forEach(id => $(id).addEventListener('input', render));
+$('resetCat').onclick = () => { CATP = clone(CAT0); render(); };
+$('spOn').onchange = e => { SPROG.on = e.target.checked; if (SPROG.on && !SPROG.rows.some(r => +r.n > 0)) { const I = inp(); SPROG.rows[0].n = Math.max(1, Math.round(I.ch * I.suites)); } render(); };
+$('spAdd').onclick = () => { SPROG.on = true; SPROG.rows.push(spRow(ST, `Suite type ${SPROG.rows.length + 1}`, 0)); render(); };
+$('spStd').onclick = () => { SPROG.rows.forEach(r => Object.assign(r, SP_STD[ST])); render(); };
+$('newProj').onclick = () => { if (!confirm('Revenir aux valeurs de démonstration ? Les saisies non enregistrées en scénario seront perdues.')) return; try { localStorage.removeItem('simHotelCurrent'); } catch (e) { } location.reload(); };
+$('st').querySelectorAll('button').forEach(b => b.onclick = () => { $('st').querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  // les réglages restés aux valeurs types suivent le standing ; ceux que l'utilisateur a changés sont gardés
+  const de = STD[ST], vers = STD[b.dataset.v]; ['occ', 'par', 'lits', 'banq', 'suites', 'emp'].forEach(k => { if (+$(k).value === de[k]) $(k).value = vers[k]; }); syncPairs();
+  ST = b.dataset.v; render(); });
+$('stdDefaults').onclick = () => { const p = STD[ST]; setInputs({ occ: p.occ, par: p.par, lits: p.lits, banq: p.banq, suites: p.suites }); $('emp').value = p.emp; render(); };
+$('resetDet').onclick = () => { OV.surf = {}; OV.cap = {}; render(); };
+$('resetRatios').onclick = () => { ITEMS.filter(i => i.zone === ZONE).forEach(i => { delete OV.ratio[i.id]; delete OV.price[i.id]; }); render(); };
+['fCat', 'fTxt', 'fPack'].forEach(id => $(id).addEventListener('input', () => renderBuy(window._P)));
+$('bview').querySelectorAll('button').forEach(b => b.onclick = () => { $('bview').querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); BVIEW = b.dataset.v; render(); });
+$('rtabs').querySelectorAll('button').forEach(b => b.onclick = () => { $('rtabs').querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); document.querySelectorAll('#riskCard .pane').forEach(p => p.classList.toggle('on', p.id === b.dataset.p)); });
+$('rAdd').onclick = () => { RISKS.push({ l: 'Nouveau risque', s: 'TOT', p: 2, i: 2, m: '' }); render(); };
+$('rReset').onclick = () => { RISKS = RISK0.map(r => ({ l: r[0], s: r[1], p: r[2], i: r[3], m: r[4] })); render(); };
+$('scSave').onclick = () => { SCEN.push(snapshot($('scName').value.trim() || `Scénario ${SCEN.length + 1}`)); $('scName').value = ''; persist(); render(); };
+const dl = (name, lines, type = 'text/csv;charset=utf-8', bom = true) => { const blob = new Blob([(bom ? '﻿' : '') + lines.join('\n')], { type }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); };
+const esc = v => `"${String(v).replace(/^([=+@\t\r])/, "'$1").replace(/"/g, '""')}"`;
+const nc = (v, d = 2) => { const k = 10 ** d; return String(Math.round((+v || 0) * k) / k).replace('.', ','); }; // nombre brut pour Excel (virgule décimale, sans séparateur de milliers)
+$('scExport').onclick = () => dl('scenarios_simulateur.json', [JSON.stringify(SCEN, null, 1)], 'application/json', false);
+$('scImport').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const a = JSON.parse(t); const ok = Array.isArray(a) ? a.map(cleanSnap).filter(Boolean) : []; if (!ok.length) { alert('Aucun scénario valide dans ce fichier.'); return; } SCEN = SCEN.concat(ok); persist(); render(); if (ok.length < a.length) alert(`${a.length - ok.length} scénario(s) ignoré(s) car incomplet(s).`); } catch (err) { alert('Fichier JSON non valide.'); } e.target.value = ''; }); };
+$('csvBuy').onclick = () => { const pk = $('fPack').checked;
+  const L = [['Catégorie', 'Zone', 'Famille', 'Article à acheter', 'Code SH indicatif', 'Unité', 'Besoin', 'Conditionnement', 'À commander', 'Prix unitaire rendu (MAD HT)', 'Montant (MAD HT)'].map(esc).join(';')];
+  window._buy.slice().sort((a, b) => a.cat.localeCompare(b.cat, 'fr', { numeric: true }) || a.zone.localeCompare(b.zone)).forEach(x => { const c = pk ? Math.ceil(x.q / x.pack) * x.pack : x.q;
+    L.push([x.cat, x.zone, x.fam, x.art, x.sh, x.um, x.q, x.pack, c, nc(x.pu, 2), nc(c * x.pu, 0)].map(esc).join(';')); });
+  dl(`liste_achats_${inp().ch}ch_${ST}etoiles.csv`, L); };
+$('csvZone').onclick = () => { const r = window._P.prj; const L = [['Zone', 'Catégorie', 'Article / famille', 'Unité', 'Base de calcul', 'Valeur de la base', 'Ratio retenu', 'Par chambre', 'Total projet', 'Prix unitaire (MAD)', 'Coût (MAD)'].map(esc).join(';')];
+  r.rows.filter(x => x.it.zone === ZONE).forEach(x => L.push([x.it.zone, x.it.cat, x.it.art, x.it.um, BL[x.it.base], nc(r.B[x.it.base], 1), nc(x.r, 4), nc(x.q / r.B.CH, 3), x.q, nc(x.p, 0), nc(x.c, 0)].map(esc).join(';')));
+  dl(`besoins_${ZONE.split('.')[0]}_${ST}etoiles.csv`, L); };
+$('csvBud').onclick = () => { const b = window._bud; const s = (cr, g) => cr.rows.filter(x => b.key(x) === g).reduce((a, x) => a + x.c, 0);
+  const L = [['Poste', 'Référentiel moyen (MAD)', 'Projet (MAD)', 'Selon budget (MAD)'].map(esc).join(';')];
+  b.grp.forEach(g => L.push([g, nc(s(b.ref, g), 0), nc(s(b.prj, g), 0), b.budget > 0 ? nc(s(b.adj, g), 0) : ''].map(esc).join(';'))); dl(`budget_${ST}etoiles.csv`, L); };
+$('print').onclick = () => window.print();
+$('csvImp').onclick = () => { const { cats, cr } = window._imp; const sum = (cat, f) => cr.rows.filter(x => x.it.cat === cat).reduce((a, x) => a + f(x), 0);
+  const L = [['Catégorie', 'Codes SH indicatifs', 'Part importée (%)', 'Devise', 'Origine', 'Droit (%)', 'Fret + assurance (%)', 'Transit (%)', 'Pose (%)', 'Fourniture (MAD)', 'Fret et transit (MAD)', 'Droits (MAD)', 'Pose (MAD)', 'Honoraires (MAD)', 'Coût rendu (MAD)', 'TVA import (MAD)'].map(esc).join(';')];
+  cats.forEach(c => { const k = CATP[c]; L.push([c, k.sh, nc(k.imp, 1), k.cur, ORIG[k.orig], nc(k.di, 1), nc(k.fret, 1), nc(k.tr, 1), nc(k.pose, 1), nc(sum(c, x => x.comp.four), 0), nc(sum(c, x => x.comp.fret + x.comp.tr), 0), nc(sum(c, x => x.comp.di), 0), nc(sum(c, x => x.comp.pose), 0), nc(sum(c, x => x.comp.hon), 0), nc(sum(c, x => x.c), 0), nc(sum(c, x => x.comp.tva), 0)].map(esc).join(';')); });
+  dl(`cout_rendu_import_${ST}etoiles.csv`, L); };
+// démo
+$('ch').value = DEMO.ch; setInputs(DEMO);
+document.querySelectorAll('#st button').forEach(b => b.classList.toggle('on', b.dataset.v === ST));
+let _saved = null; try { _saved = JSON.parse(localStorage.getItem('simHotelCurrent') || 'null'); } catch (e) { _saved = null; }
+if (validSnap(_saved)) { applySnap(_saved); $('saveInfo').textContent = 'Projet précédent restauré depuis ce navigateur.'; } else render();
+</script>
+<script src="lib/site-shell.js" data-mode="outil"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
