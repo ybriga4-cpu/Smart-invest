@@ -6,48 +6,48 @@
 <title>Zones Économiques : Benchmark Afrique &amp; Monde</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script>if(window.Chart&&Chart.defaults){Chart.defaults.color="#9DB0A8";Chart.defaults.borderColor="rgba(255,255,255,.08)";}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><script>if(window.Chart&&Chart.defaults){Chart.defaults.color="#566075";Chart.defaults.borderColor="rgba(11,16,32,0.12)";}</script>
 <style>
 :root{
-  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-h:#DBB861;--gold-h-xbg:#775E22;--gold-h-xfg:#DBB861;--gold-h-xbd:#D5AB44;--gold-pale:#0F1916;--gold-pale-xbg:#0F1916;--gold-pale-xfg:#FBF5E6;--gold-pale-xbd:#2A3B36;--gold-bd:rgba(226,169,59,0.33);--gold-bd-xbg:rgba(226,169,59,0.33);--gold-bd-xfg:rgba(226,169,59,0.33);--gold-bd-xbd:rgba(226,169,59,0.33);--gold-dim:rgba(226,169,59,0.13);--gold-dim-xbg:rgba(226,169,59,0.13);--gold-dim-xfg:rgba(226,169,59,0.13);--gold-dim-xbd:rgba(226,169,59,0.13);
-  --ink:#EAF0EC;--ink-xbg:#0D1915;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--mid:#B7C6BF;--mid-xbg:#24332F;--mid-xfg:#B7C6BF;--mid-xbd:#2A3B36;--muted:#9DB0A8;--muted-xbg:#24332F;--muted-xfg:#9DB0A8;--muted-xbd:#2A3B36;
-  --bg:#0D1613;--bg-xbg:#0D1613;--bg-xfg:#F9F8F4;--bg-xbd:#2A3B36;--bg2:#0F1A17;--bg2-xbg:#0F1A17;--bg2-xfg:#F2F0EA;--bg2-xbd:#2A3B36;--surface:#16231F;--surface-xbg:#16231F;--surface-xfg:#FFFFFF;--surface-xbd:#2A3B36;
-  --border:#13201C;--border-xbg:#13201C;--border-xfg:#E4E2DA;--border-xbd:#2A3B36;--border-mid:#D0CEC4;--border-mid-xbg:#555244;--border-mid-xfg:#D0CEC4;--border-mid-xbd:#BAAB5E;
-  --green:#7CDFAB;--green-xbg:#1E7A4A;--green-xfg:#7CDFAB;--green-xbd:#47D289;--green-bg:#0F1816;--green-bg-xbg:#0F1816;--green-bg-xfg:#EBF7EE;--green-bg-xbd:#2A3B36;--green-bd:#B0DDB8;--green-bd-xbg:#2E6B39;--green-bd-xfg:#B0DDB8;--green-bd-xbd:#5EBA6F;
-  --red:#E18079;--red-xbg:#86241E;--red-xfg:#E18079;--red-xbd:#D54D43;--red-bg:#0D1614;--red-bg-xbg:#0D1614;--red-bg-xfg:#FEF0EE;--red-bg-xbd:#2A3B36;--red-bd:#F0B0A8;--red-bd-xbg:#3A1B18;--red-bd-xfg:#F0B0A8;--red-bd-xbd:#DD4E3C;
-  --amber:#E7AE55;--amber-xbg:#8A5A10;--amber-xfg:#E7AE55;--amber-xbd:#DD9D3C;--amber-bg:#3A2E18;--amber-bg-xbg:#3A2E18;--amber-bg-xfg:#FEF5E4;--amber-bg-xbd:#DDA53C;--amber-bd:#F0D080;--amber-bd-xbg:#775F22;--amber-bd-xfg:#F0D080;--amber-bd-xbd:#DDAF3C;
-  --blue:#7390E7;--blue-xbg:#18358B;--blue-xfg:#7390E7;--blue-xbd:#3C64DD;--blue-bg:#0D1614;--blue-bg-xbg:#0D1614;--blue-bg-xfg:#EEF4FE;--blue-bg-xbd:#2A3B36;--blue-bd:#18233A;--blue-bd-xbg:#18233A;--blue-bd-xfg:#B0C8F8;--blue-bd-xbd:#3C71DD;
-  --purple:#A57EDD;--purple-xbg:#492281;--purple-xfg:#A57EDD;--purple-xbd:#8049CF;--purple-bg:#0D1614;--purple-bg-xbg:#0D1614;--purple-bg-xfg:#F3EEFE;--purple-bg-xbd:#2A3B36;--purple-bd:#C8A8F8;--purple-bd-xbg:#25183A;--purple-bd-xfg:#C8A8F8;--purple-bd-xbd:#7C3CDD;
-  --sh:0 1px 4px rgba(255,255,255,0.08);--sh-md:0 4px 20px rgba(255,255,255,0.13);
+  --gold:#2455F4;--gold-xbg:#2455F4;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.45);--gold-h:#2455F4;--gold-h-xbg:#E3EAFF;--gold-h-xfg:#1E3FBF;--gold-h-xbd:rgba(36,85,244,0.45);--gold-pale:#FFFFFF;--gold-pale-xbg:#FFFFFF;--gold-pale-xfg:#0B1020;--gold-pale-xbd:#D9DEE8;--gold-bd:#1E3FBF;--gold-bd-xbg:rgba(36,85,244,0.12);--gold-bd-xfg:#1E3FBF;--gold-bd-xbd:rgba(36,85,244,0.33);--gold-dim:#1E3FBF;--gold-dim-xbg:rgba(36,85,244,0.12);--gold-dim-xfg:#1E3FBF;--gold-dim-xbd:rgba(36,85,244,0.3);
+  --ink:#0B1020;--ink-xbg:#FFFFFF;--ink-xfg:#0B1020;--ink-xbd:#D9DEE8;--mid:#566075;--mid-xbg:#F1F3F8;--mid-xfg:#566075;--mid-xbd:#D9DEE8;--muted:#566075;--muted-xbg:#F1F3F8;--muted-xfg:#566075;--muted-xbd:#D9DEE8;
+  --bg:#FFFFFF;--bg-xbg:#FFFFFF;--bg-xfg:#0B1020;--bg-xbd:#D9DEE8;--bg2:#FFFFFF;--bg2-xbg:#FFFFFF;--bg2-xfg:#0B1020;--bg2-xbd:#D9DEE8;--surface:#FFFFFF;--surface-xbg:#FFFFFF;--surface-xfg:#0B1020;--surface-xbd:#D9DEE8;
+  --border:#D9DEE8;--border-xbg:#FFFFFF;--border-xfg:#0B1020;--border-xbd:#D9DEE8;--border-mid:#D0CEC4;--border-mid-xbg:#F1F3F8;--border-mid-xfg:#0B1020;--border-mid-xbd:rgba(36,85,244,0.45);
+  --green:#1A6B40;--green-xbg:#1E7A4A;--green-xfg:#1A6B40;--green-xbd:#47D289;--green-bg:#FFFFFF;--green-bg-xbg:#FFFFFF;--green-bg-xfg:#0B1020;--green-bg-xbd:#D9DEE8;--green-bd:#2E6A39;--green-bd-xbg:#EBF7ED;--green-bd-xfg:#2E6A39;--green-bd-xbd:#5EBA6F;
+  --red:#AE3027;--red-xbg:#FAE9E8;--red-xfg:#AE3027;--red-xbd:#D54D43;--red-bg:#FFFFFF;--red-bg-xbg:#FFFFFF;--red-bg-xfg:#0B1020;--red-bg-xbd:#D9DEE8;--red-bd:#B22F1F;--red-bd-xbg:#FFFFFF;--red-bd-xfg:#B22F1F;--red-bd-xbd:#DD4E3C;
+  --amber:#2455F4;--amber-xbg:#E3EAFF;--amber-xfg:#1E3FBF;--amber-xbd:rgba(36,85,244,0.45);--amber-bg:#FFFFFF;--amber-bg-xbg:#FFFFFF;--amber-bg-xfg:#0B1020;--amber-bg-xbd:rgba(36,85,244,0.45);--amber-bd:#2455F4;--amber-bd-xbg:#E3EAFF;--amber-bd-xfg:#1E3FBF;--amber-bd-xbd:rgba(36,85,244,0.45);
+  --blue:#2552D9;--blue-xbg:#E7ECFB;--blue-xfg:#2552D9;--blue-xbd:#3C64DD;--blue-bg:#FFFFFF;--blue-bg-xbg:#FFFFFF;--blue-bg-xfg:#0B1020;--blue-bg-xbd:#D9DEE8;--blue-bd:#FFFFFF;--blue-bd-xbg:#FFFFFF;--blue-bd-xfg:#1D58CE;--blue-bd-xbd:#3C71DD;
+  --purple:#783DCC;--purple-xbg:#F0E9F9;--purple-xfg:#783DCC;--purple-xbd:#8049CF;--purple-bg:#FFFFFF;--purple-bg-xbg:#FFFFFF;--purple-bg-xfg:#0B1020;--purple-bg-xbd:#D9DEE8;--purple-bd:#7730E1;--purple-bd-xbg:#FFFFFF;--purple-bd-xfg:#7730E1;--purple-bd-xbd:#7C3CDD;
+  --sh:0 1px 4px rgba(16,24,40,0.08);--sh-md:0 4px 20px rgba(16,24,40,0.13);
   --r:8px;--r-lg:12px;--r-xl:16px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.hdr{background:rgba(22,35,31,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-xbd);padding:10px 2rem;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
+.hdr{background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-xbd);padding:10px 2rem;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
 #section-carte.active{top:112px!important}
 .hdr-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:16px;height:auto;min-height:56px;flex-wrap:wrap}
 .logo-area{display:flex;align-items:center;gap:12px;padding:2px 20px 2px 0;border-right:1px solid var(--border-xbd);margin-right:2px;flex-shrink:0}
-.logo-mark{width:30px;height:30px;background:var(--gold-xbg);border-radius:6px;display:flex;align-items:center;justify-content:center}
-.logo-mark svg{fill:#16231F}
+.logo-mark{width:30px;height:30px;background:var(--gold-xbg);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.logo-mark svg{fill:#FFFFFF}
 .logo-txt{font-family:'Bricolage Grotesque',serif;font-size:15px;color:var(--ink-xfg);line-height:1.1}
 .logo-txt span{display:block;font-size:9px;font-family:"JetBrains Mono",monospace;color:var(--muted-xfg);letter-spacing:.1em;text-transform:uppercase}
 .hdr-nav{display:flex;flex-direction:column;flex:1;gap:8px;min-height:56px}
 .hdr-nav-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px}
 .hdr-nav-row2{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px;border-top:none;background:transparent;padding-top:0}
 .nav-btn{padding:0 15px;height:38px;border:none;cursor:pointer;border-bottom:none;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:9px}
-.nav-btn:hover{filter:brightness(.88);color:#FFFFFF!important;transform:translateY(-1px)}
-.nav-btn.active{filter:brightness(.8);color:#FFFFFF!important;border-bottom:none;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
-.nb-ref{background:#27557C;color:#cde2f5}
-.nb-carte{background:#1A6B4A;color:#c2edda}
-.nb-sim{background:#583073;color:#e5d5f8}
-.nb-incit{background:#8A5A10;color:#f8e8c8}
-.nb-check{background:#1A4A7A;color:#c8dcf5}
-.nb-bench{background:#6A2A20;color:#f5cec8}
-.nb-lex{background:#2A6A5A;color:#c5eae0}
-.nb-poles{background:#43356F;color:#ddd2f5}
-.nb-tanger{background:#2A4A6A;color:#ccddf5}
-.nb-proc{background:#5A4A10;color:#f2e8c5}
+.nav-btn:hover{filter:brightness(.88);color:#0B1020!important;transform:translateY(-1px)}
+.nav-btn.active{filter:brightness(.8);color:#0B1020!important;border-bottom:none;box-shadow:0 2px 8px rgba(16,24,40,0.16)}
+.nb-ref{background:#EAF2F8;color:#20629E}
+.nb-carte{background:#E8FAF3;color:#206C4B}
+.nb-sim{background:#F2EBF7;color:#0B1020}
+.nb-incit{background:#E3EAFF;color:#1E3FBF}
+.nb-check{background:#E8F1FA;color:#205FAE}
+.nb-bench{background:#F8EBE9;color:#AE3320}
+.nb-lex{background:#EBF7F4;color:#276B58}
+.nb-poles{background:#EEECF6;color:#6F40D5}
+.nb-tanger{background:#EBF1F7;color:#235FB3}
+.nb-proc{background:#E3EAFF;color:#1E3FBF}
 .hdr-badges{display:flex;align-items:center;gap:6px;margin-left:auto;padding-left:14px;flex-shrink:0}
 .hb{font-family:"JetBrains Mono",monospace;font-size:9px;padding:3px 10px;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;border:1px solid}
 .hb-gold{background:var(--gold-dim-xbg);border-color:var(--gold-bd-xbd);color:var(--gold-xfg)}
@@ -151,8 +151,8 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .sim-field label{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted-xfg);letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
 .sim-field input,.sim-field select{width:100%;padding:9px 12px;border-radius:var(--r);border:1.5px solid var(--border-xbd);font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--ink-xfg);background:var(--bg-xbg);transition:border-color .2s;outline:none}
 .sim-field input:focus,.sim-field select:focus{border-color:var(--gold-xbd)}
-.sim-btn{background:var(--gold-xbg);color:var(--ink-xfg);border:none;padding:11px 28px;border-radius:var(--r-lg);font-size:14px;font-weight:700;font-family:'IBM Plex Sans',sans-serif;cursor:pointer;transition:all .18s}
-.sim-btn:hover{background:var(--gold-h-xbg);transform:translateY(-1px)}
+.sim-btn{background:var(--gold-xbg);color:#FFFFFF;border:none;padding:11px 28px;border-radius:var(--r-lg);font-size:14px;font-weight:700;font-family:'IBM Plex Sans',sans-serif;cursor:pointer;transition:all .18s}
+.sim-btn:hover{background:#1E3FBF;transform:translateY(-1px);color:#FFFFFF}
 .trans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
 .trans-chk{display:flex;align-items:flex-start;gap:8px;background:var(--bg2-xbg);border:1.5px solid var(--border-xbd);border-radius:var(--r);padding:9px 11px;cursor:pointer;transition:all .18s}
 .trans-chk:hover{border-color:var(--gold-xbd)}
@@ -164,7 +164,7 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .hub-alert-sim.visible{display:block}
 .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
 .res-card{background:var(--bg2-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:14px 16px}
-.res-card.hl{background:linear-gradient(135deg,rgba(226,169,59,0.16),rgba(226,169,59,0.07));border-color:var(--gold-bd-xbd)}
+.res-card.hl{background:linear-gradient(135deg,rgba(36,85,244,0.12),rgba(36,85,244,0.07));border-color:var(--gold-bd-xbd)}
 .res-val{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;color:var(--gold-xfg)}
 .res-lbl{font-size:11.5px;color:var(--mid-xfg);margin-top:3px}
 .rank-item{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:var(--r);margin-bottom:7px;border:1px solid var(--border-xbd);background:var(--bg-xbg);cursor:pointer;transition:all .18s}
@@ -174,7 +174,7 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .rank-name{flex:1;font-weight:600;font-size:13px}
 .rank-score{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--green-xfg);font-weight:700}
 .score-bar-wrap{height:5px;background:var(--border-xbg);border-radius:3px;margin-top:5px}
-.score-bar{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold-xbg),var(--gold-h-xbg));transition:width .6s ease}
+.score-bar{height:5px;border-radius:3px;background:#2455F4;transition:width .6s ease;color:#FFFFFF}
 .chart-box{position:relative;height:260px;margin-top:14px}
 /* ── BENCHMARK ── */
 .bm-table-wrap{overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border-xbd);margin-bottom:20px}
@@ -184,7 +184,7 @@ table.bm-table td{padding:10px 14px;border-bottom:1px solid var(--border-xbd);co
 table.bm-table tr.maroc td{background:var(--gold-pale-xbg);font-weight:600;color:var(--ink-xfg)}
 table.bm-table tr:hover td{background:var(--bg2-xbg)}
 .stars{color:var(--gold-xfg);letter-spacing:-2px;font-size:12px}
-.badge-1st{background:var(--gold-xbg);color:var(--ink-xfg);font-size:8.5px;font-family:"JetBrains Mono",monospace;padding:2px 6px;border-radius:3px;font-weight:700;vertical-align:middle;margin-left:4px}
+.badge-1st{background:var(--gold-xbg);color:#FFFFFF;font-size:8.5px;font-family:"JetBrains Mono",monospace;padding:2px 6px;border-radius:3px;font-weight:700;vertical-align:middle;margin-left:4px}
 .bm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
 .bm-card{background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:15px 18px}
 .bm-card.maroc{border-color:var(--gold-bd-xbd);background:var(--gold-pale-xbg)}
@@ -195,10 +195,10 @@ table.bm-table tr:hover td{background:var(--bg2-xbg)}
 .bm-stat strong{font-family:"JetBrains Mono",monospace;color:var(--ink-xfg);font-size:12px}
 .mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .mat-card{border-radius:var(--r-lg);padding:13px 15px;border:1.5px solid var(--border-xbd)}
-.mat-card.green{background:rgba(124,223,171,0.07);border-color:rgba(124,223,171,0.33)}
-.mat-card.blue{background:rgba(115,144,231,0.07);border-color:rgba(115,144,231,0.33)}
+.mat-card.green{background:rgba(124,223,171,0.07);border-color:rgba(124,223,171,0.35)}
+.mat-card.blue{background:rgba(115,144,231,0.07);border-color:rgba(115,144,231,0.35)}
 .mat-card.gold{background:var(--gold-pale-xbg);border-color:var(--gold-bd-xbd)}
-.mat-card.purple{background:rgba(165,126,221,0.07);border-color:rgba(165,126,221,0.33)}
+.mat-card.purple{background:rgba(165,126,221,0.07);border-color:rgba(165,126,221,0.35)}
 .mat-card h4{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:9px}
 .mat-item{font-size:12px;color:var(--mid-xfg);padding:2.5px 0;display:flex;gap:5px}
 .mat-item::before{content:'→';opacity:.5;flex-shrink:0}
@@ -254,13 +254,12 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
-<style data-si-map>#carte-map-el{height:100%;width:100%;background:radial-gradient(ellipse at 30% 40%,#0F2428 0%,#0A171A 70%)!important}.carte-ville span{position:absolute;left:6px;top:-8px;white-space:nowrap;font:500 11px/1 "IBM Plex Sans",sans-serif;color:#D3DDD8;text-shadow:0 0 3px #0E1716,0 0 3px #0E1716}.carte-z-petit .carte-ville span{display:none}.carte-lbl-mer span,.carte-lbl-pays span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase}.carte-lbl-mer span{color:rgba(79,179,169,.45);font-style:italic;letter-spacing:.12em;text-transform:none;font-size:12px}.carte-lbl-pays span{color:rgba(157,176,168,.4)}.leaflet-container .leaflet-control-attribution{background:rgba(14,23,22,.8);color:#9DB0A8}.leaflet-container .leaflet-control-attribution a{color:#4FB3A9}</style>
+<style data-si-map>#carte-map-el{height:100%;width:100%;background:radial-gradient(ellipse at 30% 40%,#FFFFFF 0%,#FFFFFF 70%)!important}.carte-ville span{position:absolute;left:6px;top:-8px;white-space:nowrap;font:500 11px/1 "IBM Plex Sans",sans-serif;color:#0B1020;text-shadow:0 0 3px rgba(16,24,40,.12),0 0 3px rgba(16,24,40,.12)}.carte-z-petit .carte-ville span{display:none}.carte-lbl-mer span,.carte-lbl-pays span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase}.carte-lbl-mer span{color:#2E6963;font-style:italic;letter-spacing:.12em;text-transform:none;font-size:12px}.carte-lbl-pays span{color:rgba(11,16,32,0.78)}.leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,0.8);color:#566075}.leaflet-container .leaflet-control-attribution a{color:#2E6963}</style>
 <style data-si-nwm>
 .carte-nouveau{animation:nwmPulse 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes nwmPulse{0%,100%{stroke-opacity:.9}50%{stroke-opacity:.25}}
-.carte-tag-nouveau span{position:absolute;left:18px;top:-30px;white-space:nowrap;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#0E1716;background:#B97309;padding:4px 7px;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.port-card .nwm-badge{display:inline-block;margin-left:6px;font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#0E1716;background:#B97309;padding:3px 6px;border-radius:4px;vertical-align:middle}
+.carte-tag-nouveau span{position:absolute;left:18px;top:-30px;white-space:nowrap;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.06em;color:#0E1716;background:#E3EAFF;padding:4px 7px;border-radius:5px;box-shadow:0 2px 8px rgba(16,24,40,0.16)}
+.port-card .nwm-badge{display:inline-block;margin-left:6px;font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:#0E1716;background:#E3EAFF;padding:3px 6px;border-radius:4px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.carte-nouveau{animation:none}}
 </style>
 <link rel="stylesheet" href="theme-cobalt.css">
@@ -551,7 +550,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   <div style="background:var(--surface-xbg);border:1px solid var(--border-xbd);border-radius:var(--r-lg);padding:16px 20px;box-shadow:var(--sh);margin-top:4px">
     <div style="font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:10px">Progression globale</div>
     <div style="display:flex;align-items:center;gap:12px">
-      <div style="flex:1;height:8px;background:var(--border-xbg);border-radius:4px;overflow:hidden"><div id="global-progress-bar" style="height:100%;background:var(--gold-xbg);border-radius:4px;transition:width .3s;width:0%"></div></div>
+      <div style="flex:1;height:8px;background:var(--border-xbg);border-radius:4px;overflow:hidden"><div id="global-progress-bar" style="height:100%;background:var(--gold-xbg);border-radius:4px;transition:width .3s;width:0%;color:#FFFFFF"></div></div>
       <div id="global-progress-txt" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;color:var(--gold-xfg);min-width:60px;text-align:right">0 / 0</div>
     </div>
     <div style="margin-top:10px;display:flex;gap:8px">
@@ -903,7 +902,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
         <div style="font-size:11.5px;color:var(--muted-xfg);margin-bottom:12px">Basé sur secteur, CAPEX, export et éligibilité primes</div>
         <div id="s-ranking"></div>
       </div>
-      <div class="sim-card" style="background:linear-gradient(135deg,rgba(226,169,59,0.09),rgba(226,169,59,0.03));border-color:var(--gold-bd-xbd)">
+      <div class="sim-card" style="background:linear-gradient(135deg,rgba(36,85,244,0.09),rgba(36,85,244,0.03));border-color:var(--gold-bd-xbd)">
         <div class="card-title" style="color:var(--gold-xfg)">Charte 03-22 — Primes directes estimées</div>
         <div id="s-charte-results"></div>
       </div>
@@ -1046,12 +1045,12 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
   </div>
   <div class="lex-cat-btns" id="lex-cat-btns">
     <button onclick="filterLexCat('all',this)" class="filt-btn filt-active">Tous (100)</button>
-    <button onclick="filterLexCat('fiscal',this)" class="filt-btn filt-off" style="border-color:#3C64DD;color:#7390E7">Fiscal &amp; Régimes</button>
-    <button onclick="filterLexCat('investissement',this)" class="filt-btn filt-off" style="border-color:#B97309;color:#B97309">Investissement &amp; Charte</button>
-    <button onclick="filterLexCat('douane',this)" class="filt-btn filt-off" style="border-color:#47D289;color:#7CDFAB">Douane &amp; Commerce</button>
-    <button onclick="filterLexCat('logistique',this)" class="filt-btn filt-off" style="border-color:#8049CF;color:#A57EDD">Logistique &amp; Infra</button>
-    <button onclick="filterLexCat('juridique',this)" class="filt-btn filt-off" style="border-color:#DD9D3C;color:#E7AE55">Juridique &amp; Instit.</button>
-    <button onclick="filterLexCat('finance',this)" class="filt-btn filt-off" style="border-color:#D54D43;color:#E18079">Finance &amp; Change</button>
+    <button onclick="filterLexCat('fiscal',this)" class="filt-btn filt-off" style="border-color:#3C64DD;color:#2552D9">Fiscal &amp; Régimes</button>
+    <button onclick="filterLexCat('investissement',this)" class="filt-btn filt-off" style="border-color:rgba(36,85,244,0.45);color:#1E3FBF">Investissement &amp; Charte</button>
+    <button onclick="filterLexCat('douane',this)" class="filt-btn filt-off" style="border-color:#47D289;color:#1A6B40">Douane &amp; Commerce</button>
+    <button onclick="filterLexCat('logistique',this)" class="filt-btn filt-off" style="border-color:#8049CF;color:#783DCC">Logistique &amp; Infra</button>
+    <button onclick="filterLexCat('juridique',this)" class="filt-btn filt-off" style="border-color:rgba(36,85,244,0.45);color:#1E3FBF">Juridique &amp; Instit.</button>
+    <button onclick="filterLexCat('finance',this)" class="filt-btn filt-off" style="border-color:#D54D43;color:#AE3027">Finance &amp; Change</button>
   </div>
 
   <div style="display:flex;gap:8px;margin-bottom:12px">
@@ -1081,7 +1080,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     .carte-lyr.off{opacity:.32}
     .carte-sb-list{flex:1;overflow-y:auto;padding:6px 0}
     .carte-grp-hdr{padding:5px 14px 4px;font-family:"JetBrains Mono",monospace;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-xfg);border-bottom:1px solid var(--border-xbd)}
-    .carte-item{padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .12s;border-bottom:1px solid #2A3B36}
+    .carte-item{padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .12s;border-bottom:1px solid #D9DEE8}
     .carte-item:hover{background:var(--gold-pale-xbg)}
     .carte-item.hl{background:var(--gold-pale-xbg);border-left:3px solid var(--gold-xbd)}
     .carte-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;border:2px solid}
@@ -1099,7 +1098,7 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
     .lf-pname{font-family:'Bricolage Grotesque',serif;font-size:14px;color:var(--ink-xfg);margin-bottom:3px}
     .lf-pbadge{font-family:"JetBrains Mono",monospace;font-size:9px;padding:2px 7px;border-radius:100px;border:1px solid;display:inline-block;margin-bottom:7px;font-weight:700}
     .lf-pitems{font-size:11.5px;color:var(--mid-xfg);line-height:1.7}
-    .lf-pitems li{list-style:none;padding:2px 0;border-bottom:1px solid #2A3B36}
+    .lf-pitems li{list-style:none;padding:2px 0;border-bottom:1px solid #D9DEE8}
   </style>
   <div class="carte-layout">
     <aside class="carte-sidebar">
@@ -1123,10 +1122,10 @@ footer{border-top:1px solid var(--border-xbd);padding:16px 2rem;text-align:cente
       <div id="carte-map-el"></div>
       <div class="carte-legend">
         <h4>Légende</h4>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(79,179,169,0.26);border-color:#4FB3A9"></div><span class="lg-txt">ZAI — IS 0%→15%</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(92,203,146,0.26);border-color:#5CCB92"></div><span class="lg-txt">Zone Franche — IS 15% perm.</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(226,169,59,0.33);border-color:#B97309"></div><span class="lg-txt">CFC — IS 0%→20%</span></div>
-        <div class="lg-row"><div class="lg-dot" style="background:rgba(165,126,221,0.2);border-color:#8049CF"></div><span class="lg-txt">Pôle régional prioritaire</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(79,179,169,0.16);border-color:#4FB3A9"></div><span class="lg-txt">ZAI — IS 0%→15%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(92,203,146,0.16);border-color:#5CCB92"></div><span class="lg-txt">Zone Franche — IS 15% perm.</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(36,85,244,0.12);border-color:rgba(36,85,244,0.45)"></div><span class="lg-txt">CFC — IS 0%→20%</span></div>
+        <div class="lg-row"><div class="lg-dot" style="background:rgba(165,126,221,0.16);border-color:#8049CF"></div><span class="lg-txt">Pôle régional prioritaire</span></div>
         <div class="lg-row"><div class="lg-dot" style="background:var(--bg2-xbg);border-color:var(--border-mid-xbd);border-style:dashed"></div><span class="lg-txt">CRI — Guichet unique</span></div>
         <div style="margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--muted-xfg)">Charte 03-22 · CGI 2024 · AMDIE</div>
       </div>
@@ -1343,25 +1342,25 @@ const CARTE_LOCS = [
 ];
 
 const CARTE_STYLES = {
-  ZAI:  {fill:'rgba(79,179,169,0.75)',   stroke:'#4FB3A9', r:10, dash:null},
-  ZF:   {fill:'rgba(92,203,146,0.75)',   stroke:'#5CCB92', r:10, dash:null},
-  CFC:  {fill:'rgba(226,169,59,0.8)', stroke:'#B97309', r:13, dash:null},
-  POLE: {fill:'rgba(165,126,221,0.7)',  stroke:'#A57EDD', r:12, dash:null},
-  CRI:  {fill:'rgba(183,198,191,0.55)',    stroke:'#B7C6BF', r:7,  dash:'3 2'},
+  ZAI:  {fill:'#2E6963',   stroke:'#347871', r:10, dash:null},
+  ZF:   {fill:'#226C46',   stroke:'#277B50', r:10, dash:null},
+  CFC:  {fill:'#1E3FBF', stroke:'#2455F4', r:13, dash:null},
+  POLE: {fill:'#783DCC',  stroke:'#834ED0', r:12, dash:null},
+  CRI:  {fill:'rgba(11,16,32,0.85)',    stroke:'#566075', r:7,  dash:'3 2'},
 };
 const CARTE_BADGE = {
-  ZAI:  {bg:'rgba(79,179,169,0.13)',  bd:'rgba(79,179,169,0.4)',  col:'#4FB3A9', txt:'ZAI'},
-  ZF:   {bg:'rgba(92,203,146,0.13)',  bd:'rgba(92,203,146,0.4)',  col:'#5CCB92', txt:'Zone Franche'},
-  CFC:  {bg:'rgba(226,169,59,0.13)',bd:'rgba(226,169,59,0.4)', col:'#B97309', txt:'CFC'},
-  POLE: {bg:'rgba(165,126,221,0.13)', bd:'rgba(165,126,221,0.4)',  col:'#A57EDD', txt:'Pôle Régional'},
-  CRI:  {bg:'rgba(255,255,255,0.1)', bd:'rgba(255,255,255,0.39)',   col:'#B7C6BF', txt:'CRI'},
+  ZAI:  {bg:'rgba(79,179,169,0.13)',  bd:'rgba(79,179,169,0.4)',  col:'#347871', txt:'ZAI'},
+  ZF:   {bg:'rgba(92,203,146,0.13)',  bd:'rgba(92,203,146,0.4)',  col:'#277B50', txt:'Zone Franche'},
+  CFC:  {bg:'rgba(36,85,244,0.12)',bd:'rgba(36,85,244,0.4)', col:'#2455F4', txt:'CFC'},
+  POLE: {bg:'rgba(165,126,221,0.13)', bd:'rgba(165,126,221,0.4)',  col:'#834ED0', txt:'Pôle Régional'},
+  CRI:  {bg:'rgba(11,16,32,0.06)', bd:'rgba(11,16,32,0.39)',   col:'#566075', txt:'CRI'},
 };
 const CARTE_SB_GROUPS = [
-  {key:'ZAI',  label:"Zones d'Accélération Industrielle", dot:'#4FB3A9', bg:'rgba(79,179,169,0.09)'},
-  {key:'ZF',   label:'Zones Franches',                    dot:'#5CCB92', bg:'rgba(92,203,146,0.09)'},
-  {key:'CFC',  label:'Casablanca Finance City',           dot:'#B97309', bg:'rgba(226,169,59,0.09)'},
-  {key:'POLE', label:'Pôles Régionaux Prioritaires',      dot:'#A57EDD', bg:'rgba(165,126,221,0.09)'},
-  {key:'CRI',  label:"Centres Régionaux d'Investissement",dot:'#B7C6BF', bg:'rgba(255,255,255,0.07)'},
+  {key:'ZAI',  label:"Zones d'Accélération Industrielle", dot:'#347871', bg:'rgba(79,179,169,0.09)'},
+  {key:'ZF',   label:'Zones Franches',                    dot:'#277B50', bg:'rgba(92,203,146,0.09)'},
+  {key:'CFC',  label:'Casablanca Finance City',           dot:'#2455F4', bg:'rgba(36,85,244,0.09)'},
+  {key:'POLE', label:'Pôles Régionaux Prioritaires',      dot:'#834ED0', bg:'rgba(165,126,221,0.09)'},
+  {key:'CRI',  label:"Centres Régionaux d'Investissement",dot:'#566075', bg:'rgba(11,16,32,0.06)'},
 ];
 
 let carteMap = null;
@@ -1398,14 +1397,14 @@ function carteFondVectoriel(map) {
   map.attributionControl.setPrefix('');
   map.attributionControl.addAttribution('Fond de carte : Natural Earth (domaine public)');
   // Pays voisins (atténués)
-  L.geoJSON(CARTE_GEO.voisins, { interactive:false, style:{ color:'#2A3B36', weight:0.8, fillColor:'#15211E', fillOpacity:1 } }).addTo(map);
+  L.geoJSON(CARTE_GEO.voisins, { interactive:false, style:{ color:'#2A3B36', weight:0.8, fillColor:'#FFFFFF', fillOpacity:1 } }).addTo(map);
   // Maroc : halo + contour
-  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#4FB3A9', weight:6, opacity:0.10, fill:false } }).addTo(map);
-  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#4FB3A9', weight:1.4, opacity:0.9, fillColor:'#1E312C', fillOpacity:1 } }).addTo(map);
+  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#2E6963', weight:6, opacity:0.10, fill:false } }).addTo(map);
+  L.geoJSON(CARTE_GEO.maroc, { interactive:false, style:{ color:'#2E6963', weight:1.4, opacity:0.9, fillColor:'#FFFFFF', fillOpacity:1 } }).addTo(map);
   // Villes
   var villes = L.layerGroup().addTo(map);
   CARTE_VILLES.forEach(function (v) {
-    L.circleMarker(v.c, { radius: v.cap ? 3.5 : 2.5, color:'#EAF0EC', weight:1, fillColor: v.cap ? '#B97309' : '#B7C6BF', fillOpacity:1, interactive:false }).addTo(villes);
+    L.circleMarker(v.c, { radius: v.cap ? 3.5 : 2.5, color:'#0B1020', weight:1, fillColor: v.cap ? '#2455F4' : '#566075', fillOpacity:1, interactive:false }).addTo(villes);
     L.marker(v.c, { interactive:false, keyboard:false, icon: L.divIcon({ className:'carte-ville', html:'<span>'+v.n+'</span>', iconSize:[0,0] }) }).addTo(villes);
   });
   // Étiquettes de mer et de pays voisins
@@ -1437,7 +1436,7 @@ function initCarte() {
     m.bindPopup('<div class="lf-pname">'+loc.name+'</div><span class="lf-pbadge" style="background:'+b.bg+';border-color:'+b.bd+';color:'+b.col+'">'+b.txt+'</span><ul class="lf-pitems">'+loc.items.map(i=>'<li>→ '+i+'</li>').join('')+'</ul>', {maxWidth:300});
     m.on('click', () => carteHl(loc.id));
     if (loc.nouveau) {
-      const halo = L.circleMarker([loc.lat, loc.lng], { radius:s.r + 9, color:'#B97309', weight:2, opacity:.9, fill:false, className:'carte-nouveau', interactive:false });
+      const halo = L.circleMarker([loc.lat, loc.lng], { radius:s.r + 9, color:'#1E3FBF', weight:2, opacity:.9, fill:false, className:'carte-nouveau', interactive:false });
       carteLayers[loc.type].push(halo);
       const tag = L.marker([loc.lat, loc.lng], { interactive:false, keyboard:false, icon:L.divIcon({ className:'carte-tag-nouveau', html:'<span>NOUVEAU · Nador West Med</span>', iconSize:[0,0] }) });
       carteLayers[loc.type].push(tag);
@@ -1600,10 +1599,10 @@ function runSimulation(){
         datasets:[
           {label:'Droit Commun (20%)',data:[20,20,20,20,20,20,20,20,20,20],borderColor:'#3C64DD',backgroundColor:'transparent',borderDash:[6,3],borderWidth:2,tension:.1,pointRadius:3},
           {label:'ZAI (0%→15%) — CGI 2024',data:[0,0,0,0,0,15,15,15,15,15],borderColor:'#47D289',backgroundColor:'rgba(124,223,171,0.13)',fill:true,stepped:true,borderWidth:2.5,tension:0,pointRadius:4,pointBackgroundColor:'#1E7A4A'},
-          {label:'Provinces du Sud — Dakhla (0% perm.)',data:[0,0,0,0,0,0,0,0,0,0],borderColor:'#B97309',backgroundColor:'rgba(226,169,59,0.09)',fill:true,borderDash:[3,2],borderWidth:2,tension:0,pointRadius:2}
+          {label:'Provinces du Sud — Dakhla (0% perm.)',data:[0,0,0,0,0,0,0,0,0,0],borderColor:'rgba(36,85,244,0.45)',backgroundColor:'rgba(36,85,244,0.09)',fill:true,borderDash:[3,2],borderWidth:2,tension:0,pointRadius:2}
         ]
       },
-      options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:25,ticks:{callback:v=>v+'%'},grid:{color:'rgba(234,240,236,0.55)'}},x:{grid:{color:'rgba(234,240,236,0.55)'}}},plugins:{legend:{position:'top',labels:{font:{family:'IBM Plex Sans',size:11},padding:14,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
+      options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:25,ticks:{callback:v=>v+'%'},grid:{color:'rgba(11,16,32,0.85)'}},x:{grid:{color:'rgba(11,16,32,0.85)'}}},plugins:{legend:{position:'top',labels:{font:{family:'IBM Plex Sans',size:11},padding:14,usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}}}
     });
   }
 }
@@ -1724,7 +1723,7 @@ const LEX_DATA = [
 ];
 
 let lexCatActive = 'all';
-const CAT_COLORS = {fiscal:'#7390E7',investissement:'#B97309',douane:'#7CDFAB',logistique:'#A57EDD',juridique:'#E7AE55',finance:'#E18079'};
+const CAT_COLORS = {fiscal:'#3A63DD',investissement:'#2455F4',douane:'#1E7B4A',logistique:'#834ED0',juridique:'#2455F4',finance:'#C7372D'};
 const CAT_BG    = {fiscal:'var(--blue-bg)',investissement:'var(--gold-dim)',douane:'var(--green-bg)',logistique:'var(--purple-bg)',juridique:'var(--amber-bg)',finance:'var(--red-bg)'};
 const CAT_LABEL = {fiscal:'Fiscal',investissement:'Investissement',douane:'Douane',logistique:'Logistique',juridique:'Juridique',finance:'Finance'};
 
@@ -1759,7 +1758,7 @@ function renderLex(){
         '<div class="lex-tile-header">' +
           '<span class="lex-tile-num">'+n+'</span>' +
           '<span class="lex-tile-term">'+t.fr+'</span>' +
-          '<span class="lex-tile-cat" style="background:'+bg+';border-color:'+col+';color:'+col+'">'+lbl+'</span>' +
+          '<span class="lex-tile-cat" style="background:#FFFFFF;border-color:'+col+';color:'+col+'">'+lbl+'</span>' +
           '<span class="lex-tile-en">'+t.en+'</span>' +
           '<span class="lex-tile-chevron">▼</span>' +
         '</div>' +

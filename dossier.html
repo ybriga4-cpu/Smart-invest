@@ -16,7 +16,7 @@
   --bg:#FAFAFC;--bg2:#F1F3F8;--surface:#FFFFFF;--text:#0B1020;--muted:#566075;
   --line:#E2E6EE;--line2:#CBD2DF;--hover:rgba(11,16,32,.05);--grid:rgba(36,85,244,.07);
   --accent:#2455F4;--on-accent:#FFFFFF;--tint:rgba(36,85,244,.08);--lp:'/ ';
-  --tick-bg:#0B1020;--tick-text:#9AA6BF;--tick-strong:#FFFFFF;
+  --tick-bg:#EDF1FE;--tick-text:#566075;--tick-strong:#0B1020;
   --c-free:#0E8F63;--c-ai:#2455F4;--c-premium:#B97309;--c-alerte:#D9480F;--c-cgi:#6D4AE0;--c-admin:#566075;
   --b-free-bg:#DDF5EA;--b-free:#0A6B4A;--b-ai-bg:#E3EAFF;--b-ai:#1E3FBF;--b-prem-bg:#FFF0CC;--b-prem:#7A4A00;
   --sh:0 1px 2px rgba(16,24,40,.05);--sh-hover:0 14px 34px -14px rgba(36,85,244,.35);--sh-lg:0 30px 70px -30px rgba(16,24,40,.28);
@@ -41,7 +41,7 @@ a{text-decoration:none;color:inherit}
 @keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .ticker-item{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--font-mono);color:var(--tick-text)}
 .ticker-item strong{color:var(--tick-strong);font-weight:500}
-.ticker-item .up{color:#4ADE80}.ticker-item .down{color:#F87171}
+.ticker-item .up{color:#0A6B4A}.ticker-item .down{color:#B3261E}
 .ticker-item .tag{border:1px solid var(--tick-text);color:var(--tick-strong);padding:0 6px;border-radius:4px;font-size:10px;letter-spacing:.08em;opacity:.85}
 
 /* HEADER */
@@ -365,9 +365,9 @@ a{text-decoration:none;color:inherit}
 .pole-legend{margin-top:24px;font-size:12px;color:var(--muted);max-width:720px}
 @media (max-width:980px){.poles-section{padding:36px 24px 64px}.pole-tabs{grid-template-columns:1fr}.pole-tab{border-right:0;border-bottom:1px solid var(--line)}.pole-tab:last-child{border-bottom:0}.pole-layout{grid-template-columns:1fr}.pole-detail{padding:24px 20px}.d-meta{grid-template-columns:1fr}.embed iframe{height:520px}}
 
-/* ═══ Smart-Invest·agency — correctif : hero sombre à texte blanc + en-tête clair ═══
+/* ═══ Smart-Invest·agency — en-tête clair ═══
    À coller en DERNIER dans le <style> de landing.html (ou dans un fichier CSS chargé en dernier). */
-:root{ --hdr:#FFFFFF; /* en-tête : #FFFFFF = blanc · #FAF7F0 = beige clair */ --on-dark:#FFFFFF; --accent-on-dark:#8FAEFF; }
+:root{ --hdr:#FFFFFF; /* en-tête : #FFFFFF = blanc · #FAF7F0 = beige clair */ }
 
 /* 1 · En-tête (là où sont les tuiles de navigation) : fond clair, texte sombre */
 .header{background:var(--hdr)!important;border-bottom:1px solid #E2E6EE!important;box-shadow:0 1px 0 rgba(11,16,32,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -376,27 +376,10 @@ a{text-decoration:none;color:inherit}
 .header .nav-item:hover{background:rgba(11,16,32,.06)!important}
 .header .logo span{color:var(--accent)!important}
 
-/* 2 · Hero : fond sombre, titre et texte en blanc */
-.hero{background:#0B1020!important;background-image:radial-gradient(900px 420px at 18% 0%,rgba(36,85,244,.28),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important;background-size:auto,56px 56px,56px 56px!important;border-bottom:0!important}
-.hero-title,.hero-title *:not(.gold){color:var(--on-dark)!important}
-.hero-title .gold{color:var(--accent-on-dark)!important}
-.hero-sub{color:var(--on-dark)!important;opacity:.9}
-.hero-badge{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.24)!important;color:var(--on-dark)!important}
-.hero .btn-secondary{color:var(--on-dark)!important;border-color:rgba(255,255,255,.45)!important}
-.hero .btn-secondary:hover{background:rgba(255,255,255,.1)!important;border-color:#fff!important}
-.hero-stats{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important}
-.stat-item{border-color:rgba(255,255,255,.18)!important}
-.stat-num{color:var(--on-dark)!important}.stat-num b{color:var(--accent-on-dark)!important}
-.stat-label{color:rgba(255,255,255,.75)!important}
-
-/* 3 · Bandeau « Commencez votre projet en moins de 5 minutes » : fond sombre, texte blanc */
-.cta-section{background:#0B1020!important;border-bottom:0!important}
-.cta-section .section-title{color:var(--on-dark)!important}
-.cta-section .section-sub{color:var(--on-dark)!important;opacity:.88}
-.cta-section .section-label{color:var(--accent-on-dark)!important}
-.cta-section .btn-secondary{color:var(--on-dark)!important;border-color:rgba(255,255,255,.45)!important}
-.cta-section .btn-secondary:hover{background:rgba(255,255,255,.1)!important;border-color:#fff!important}
-
+/* 2 · Hero et bandeau d'appel : fonds clairs, texte foncé */
+.hero{background:linear-gradient(rgba(36,85,244,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(36,85,244,.05) 1px,transparent 1px),linear-gradient(180deg,#EAF0FF 0%,#FAFAFC 100%)!important;background-size:56px 56px,56px 56px,auto!important}
+.cta-section{background:#EDF1FE!important}
+.zone-avantage,.chat-live{color:#0A6B4A!important}
 
 /* ═══ Tuiles en gris clair (navigation, fonctionnalités, profils, zones) ═══ */
 :root{--tile:#EEF0F4;--tile-hover:#E3E6EC;--tile-line:#DADFE8}
