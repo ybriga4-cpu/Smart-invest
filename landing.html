@@ -269,7 +269,7 @@ a{text-decoration:none;color:inherit}
 }
 /* ═══ Smart-Invest·agency — en-tête clair ═══
    À coller en DERNIER dans le <style> de landing.html (ou dans un fichier CSS chargé en dernier). */
-:root{ --hdr:#FFFFFF; /* en-tête : #FFFFFF = blanc · #FAF7F0 = beige clair */ }
+:root{ --hdr:#FFFFFF; /* en-tête : #FFFFFF = blanc · #FAF7F0 = beige clair */ --on-dark:#FFFFFF; --accent-on-dark:#8FAEFF; }
 
 /* 1 · En-tête (là où sont les tuiles de navigation) : fond clair, texte sombre */
 .header{background:var(--hdr)!important;border-bottom:1px solid #E2E6EE!important;box-shadow:0 1px 0 rgba(11,16,32,.04)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -278,8 +278,20 @@ a{text-decoration:none;color:inherit}
 .header .nav-item:hover{background:rgba(11,16,32,.06)!important}
 .header .logo span{color:var(--accent)!important}
 
-/* 2 · Hero et bandeau d'appel : fonds clairs, texte foncé */
-.hero{background:linear-gradient(rgba(36,85,244,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(36,85,244,.05) 1px,transparent 1px),linear-gradient(180deg,#EAF0FF 0%,#FAFAFC 100%)!important;background-size:56px 56px,56px 56px,auto!important}
+/* 2 · Hero : fond sombre, titre et texte en blanc */
+.hero{background:#0B1020!important;background-image:radial-gradient(900px 420px at 18% 0%,rgba(36,85,244,.28),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important;background-size:auto,56px 56px,56px 56px!important;border-bottom:0!important}
+.hero-title,.hero-title *:not(.gold){color:var(--on-dark)!important}
+.hero-title .gold{color:var(--accent-on-dark)!important}
+.hero-sub{color:var(--on-dark)!important;opacity:.9}
+.hero-badge{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.24)!important;color:var(--on-dark)!important}
+.hero .btn-secondary{color:var(--on-dark)!important;border-color:rgba(255,255,255,.45)!important}
+.hero .btn-secondary:hover{background:rgba(255,255,255,.1)!important;border-color:#fff!important}
+.hero-stats{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important}
+.stat-item{border-color:rgba(255,255,255,.18)!important}
+.stat-num{color:var(--on-dark)!important}.stat-num b{color:var(--accent-on-dark)!important}
+.stat-label{color:rgba(255,255,255,.75)!important}
+
+/* 3 · Bandeau d'appel : fond clair, texte foncé */
 .cta-section{background:#EDF1FE!important}
 .zone-avantage,.chat-live{color:#0A6B4A!important}
 
