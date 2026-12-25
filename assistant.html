@@ -7,19 +7,19 @@
 <style>
 /* -- DESIGN SYSTEM ------------------------------- */
 :root {
-  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;
-  --gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;
-  --gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
-  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;
-  --ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;
-  --ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;
-  --smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
-  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;
-  --bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;
-  --white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;
-  --accent:#4FB3A9;--accent-xbg:#2455F4;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;
-  --success:#5CCB92;--success-xbg:#0E8F63;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
-  --error:#E57676;--error-xbg:#891A1A;--error-xfg:#E57676;--error-xbd:#DB3E3E;
+  --gold:#2455F4;--gold-xbg:#2455F4;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.45);
+  --gold-light:#2455F4;--gold-light-xbg:#2455F4;--gold-light-xfg:#1E3FBF;--gold-light-xbd:rgba(36,85,244,0.45);
+  --gold-pale:#FFFFFF;--gold-pale-xbg:#FFFFFF;--gold-pale-xfg:#1E3FBF;--gold-pale-xbd:#D9DEE8;
+  --ink:#0B1020;--ink-xbg:#F1F3F8;--ink-xfg:#0B1020;--ink-xbd:#D9DEE8;
+  --ink-mid:#0B1020;--ink-mid-xbg:#FFFFFF;--ink-mid-xfg:#0B1020;--ink-mid-xbd:#D9DEE8;
+  --ink-soft:#0B1020;--ink-soft-xbg:#F1F3F8;--ink-soft-xfg:#0B1020;--ink-soft-xbd:#D9DEE8;
+  --smoke:#566075;--smoke-xbg:#F1F3F8;--smoke-xfg:#566075;--smoke-xbd:#D9DEE8;
+  --bg:#FFFFFF;--bg-xbg:#FFFFFF;--bg-xfg:#0B1020;--bg-xbd:#D9DEE8;
+  --bg2:#FFFFFF;--bg2-xbg:#FFFFFF;--bg2-xfg:#0B1020;--bg2-xbd:#D9DEE8;
+  --white:#FFFFFF;--white-xbg:#FFFFFF;--white-xfg:#0B1020;--white-xbd:#D9DEE8;
+  --accent:#2E6963;--accent-xbg:#2455F4;--accent-xfg:#2E6963;--accent-xbd:#4FB3A9;
+  --success:#226C46;--success-xbg:#0B7A54;--success-xfg:#226C46;--success-xbd:#5CCB92;
+  --error:#B82323;--error-xbg:#FBE7E7;--error-xfg:#B82323;--error-xbd:#DB3E3E;
   --sidebar-w: 280px;
   --header-h: 52px;
 }
@@ -60,7 +60,7 @@ body {
 
 .header-badge {
   background: var(--gold-xbg);
-  color: var(--ink-xfg);
+  color:#FFFFFF;
   font-size: 10px;
   font-weight: 600;
   font-family: 'JetBrains Mono';
@@ -127,11 +127,11 @@ body {
 }
 
 .profil-btn {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(11,16,32,0.04);
+  border: 1px solid rgba(11,16,32,0.12);
   border-radius: 6px;
   padding: 8px 12px;
-  color: rgba(255,255,255,0.6);
+  color: rgba(11,16,32,0.87);
   font-family: 'IBM Plex Sans';
   font-size: 13px;
   cursor: pointer;
@@ -141,9 +141,9 @@ body {
   align-items: center;
   gap: 8px;
 }
-.profil-btn:hover { background: rgba(255,255,255,0.08); color: var(--white-xfg); }
+.profil-btn:hover { background: rgba(11,16,32,0.06); color: var(--white-xfg); }
 .profil-btn.active {
-  background: rgba(226,169,59,0.26);
+  background: rgba(36,85,244,0.12);
   border-color: var(--gold-xbd);
   color: var(--gold-light-xfg);
 }
@@ -157,11 +157,11 @@ body {
 }
 .lang-btn {
   flex: 1;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(11,16,32,0.04);
+  border: 1px solid rgba(11,16,32,0.12);
   border-radius: 5px;
   padding: 5px 0;
-  color: rgba(255,255,255,0.5);
+  color: rgba(11,16,32,0.82);
   font-size: 11px;
   font-family: 'JetBrains Mono';
   cursor: pointer;
@@ -169,9 +169,9 @@ body {
   transition: all 0.15s;
 }
 .lang-btn.active {
-  background: rgba(36,85,244,0.4);
+  background: rgba(36,85,244,0.16);
   border-color: var(--accent-xbd);
-  color: #7BB8D8;
+  color: #286788;
 }
 
 /* Questions sugg�r�es */
@@ -183,11 +183,11 @@ body {
 }
 
 .sugg-btn {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(11,16,32,0.03);
+  border: 1px solid rgba(11,16,32,0.12);
   border-radius: 6px;
   padding: 7px 10px;
-  color: rgba(255,255,255,0.5);
+  color: rgba(11,16,32,0.82);
   font-size: 11.5px;
   font-family: 'IBM Plex Sans';
   line-height: 1.4;
@@ -196,14 +196,14 @@ body {
   transition: all 0.15s;
 }
 .sugg-btn:hover {
-  background: rgba(255,255,255,0.07);
-  color: rgba(255,255,255,0.85);
-  border-color: rgba(255,255,255,0.15);
+  background: rgba(11,16,32,0.06);
+  color: rgba(11,16,32,0.95);
+  border-color: rgba(11,16,32,0.15);
 }
 
 .sidebar-divider {
   height: 1px;
-  background: rgba(255,255,255,0.06);
+  background: rgba(11,16,32,0.06);
   margin: 8px 16px;
 }
 
@@ -225,19 +225,19 @@ body {
   text-overflow: ellipsis;
   transition: background 0.15s;
 }
-.hist-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); }
+.hist-item:hover { background: rgba(11,16,32,0.05); color: rgba(11,16,32,0.92); }
 
 /* API Key area */
 .api-section {
   margin-top: auto;
   padding: 12px 16px;
-  border-top: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid rgba(11,16,32,0.12);
 }
 .api-input-wrap { position: relative; }
 .api-input {
   width: 100%;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(11,16,32,0.05);
+  border: 1px solid rgba(11,16,32,0.12);
   border-radius: 6px;
   padding: 7px 10px;
   color: var(--white-xfg);
@@ -245,7 +245,7 @@ body {
   font-family: 'JetBrains Mono';
   outline: none;
 }
-.api-input::placeholder { color: rgba(255,255,255,0.25); }
+.api-input::placeholder { color: rgba(11,16,32,0.71); }
 .api-input:focus { border-color: var(--gold-xbd); }
 .api-note { font-size: 10px; color: var(--smoke-xfg); margin-top: 5px; line-height: 1.4; }
 
@@ -261,7 +261,7 @@ body {
 .chat-header {
   padding: 12px 20px;
   background: var(--white-xbg);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(11,16,32,0.12);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -282,15 +282,14 @@ body {
   font-weight: 500;
   padding: 2px 8px;
   border-radius: 3px;
-  border: 1px solid rgba(226,169,59,0.39);
+  border: 1px solid rgba(36,85,244,0.39);
 }
 .chat-status {
   margin-left: auto;
   width: 8px; height: 8px;
   border-radius: 50%;
-  background: var(--success-xbg);
-}
-.chat-status.loading { background: var(--gold-xbg); animation: pulse 1s infinite; }
+  background: var(--success-xbg);color:#FFFFFF}
+.chat-status.loading { background: var(--gold-xbg); animation: pulse 1s infinite;color:#FFFFFF}
 .chat-status.error { background: var(--error-xbg); }
 
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
@@ -346,7 +345,7 @@ body {
 }
 .welcome-ex {
   background: var(--white-xbg);
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid rgba(11,16,32,0.12);
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 13px;
@@ -387,7 +386,7 @@ body {
 }
 .msg.user .msg-avatar {
   background: var(--accent-xbg);
-  color: var(--white-xfg);
+  color:#FFFFFF;
   font-size: 11px;
 }
 
@@ -401,7 +400,7 @@ body {
 }
 .msg.assistant .msg-bubble {
   background: var(--white-xbg);
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid rgba(11,16,32,0.12);
   border-radius: 12px 12px 12px 3px;
   color: var(--ink-xfg);
 }
@@ -416,7 +415,7 @@ body {
   display: inline-flex;
   align-items: center;
   background: var(--gold-pale-xbg);
-  border: 1px solid rgba(226,169,59,0.39);
+  border: 1px solid rgba(36,85,244,0.39);
   color: var(--gold-xfg);
   font-size: 10px;
   font-family: 'JetBrains Mono';
@@ -442,11 +441,11 @@ body {
   text-align: left;
   font-weight: 600;
   font-size: 12px;
-  border-bottom: 1px solid rgba(255,255,255,0.09);
+  border-bottom: 1px solid rgba(11,16,32,0.12);
 }
 .msg-bubble td {
   padding: 5px 10px;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(11,16,32,0.12);
 }
 .msg-bubble tr:last-child td { border-bottom: none; }
 
@@ -479,7 +478,7 @@ body {
 }
 .followup-btn {
   background: var(--bg-xbg);
-  border: 1px solid rgba(255,255,255,0.07);
+  border: 1px solid rgba(11,16,32,0.12);
   border-radius: 6px;
   padding: 6px 10px;
   font-size: 12px;
@@ -539,7 +538,7 @@ body {
 .input-zone {
   padding: 14px 20px;
   background: var(--white-xbg);
-  border-top: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid rgba(11,16,32,0.12);
   flex-shrink: 0;
 }
 
@@ -548,7 +547,7 @@ body {
   gap: 10px;
   align-items: flex-end;
   background: var(--bg-xbg);
-  border: 1.5px solid rgba(255,255,255,0.09);
+  border: 1.5px solid rgba(11,16,32,0.12);
   border-radius: 12px;
   padding: 10px 12px;
   transition: border-color 0.2s;
@@ -582,7 +581,7 @@ body {
   transition: background 0.15s, transform 0.1s;
   flex-shrink: 0;
 }
-.send-btn:hover { background: var(--gold-xbg); }
+.send-btn:hover { background: var(--gold-xbg);color:#FFFFFF}
 .send-btn:active { transform: scale(0.95); }
 .send-btn:disabled { background: var(--bg2-xbg); cursor: not-allowed; }
 
@@ -609,9 +608,9 @@ body {
   gap: 8px;
   max-width: 540px;
 }
-.sys-msg.error { background: rgba(229,118,118,0.1); border: 1px solid rgba(229,118,118,0.26); color: var(--error-xfg); }
-.sys-msg.warning { background: var(--gold-pale-xbg); border: 1px solid rgba(226,169,59,0.39); color: var(--gold-xfg); }
-.sys-msg.info { background: rgba(79,179,169,0.1); border: 1px solid rgba(79,179,169,0.26); color: var(--accent-xfg); }
+.sys-msg.error { background: rgba(229,118,118,0.1); border: 1px solid rgba(229,118,118,0.35); color: var(--error-xfg); }
+.sys-msg.warning { background: var(--gold-pale-xbg); border: 1px solid rgba(36,85,244,0.39); color: var(--gold-xfg); }
+.sys-msg.info { background: rgba(79,179,169,0.1); border: 1px solid rgba(79,179,169,0.35); color: var(--accent-xfg); }
 
 /* -- RESPONSIVE ---------------------------------- */
 @media (max-width: 768px) {
@@ -631,12 +630,11 @@ body {
 /* -- SCROLLBAR ----------------------------------- */
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.11); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: rgba(11,16,32,0.06); border-radius: 3px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
@@ -757,8 +755,8 @@ body {
           <!-- Bandeau premier lancement -->
           <div id="llm-first-launch-notice" style="
             display:none;
-            background:rgba(226,169,59,0.1);
-            border:1px solid rgba(226,169,59,0.33);
+            background:rgba(36,85,244,0.1);
+            border:1px solid rgba(36,85,244,0.33);
             border-radius:8px;
             padding:12px 16px;
             margin-bottom:14px;
@@ -784,15 +782,14 @@ body {
           <div style="background:var(--bg2-xbg);border-radius:4px;height:7px;overflow:hidden;position:relative;">
             <div id="llm-progress-bar" style="
               height:100%;
-              background:linear-gradient(90deg,var(--gold-xbg) 0%,var(--gold-light-xbg) 100%);
+              background:#2455F4;
               width:0%;
               transition:width 0.4s ease;
-              border-radius:4px;
-            "></div>
+              border-radius:4px;color:#FFFFFF"></div>
             <!-- Shimmer anim� pendant le chargement -->
             <div id="llm-shimmer" style="
               position:absolute;top:0;left:-100%;width:60%;height:100%;
-              background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
+              background:linear-gradient(90deg,transparent,rgba(11,16,32,0.06),transparent);
               animation:shimmer 1.4s infinite;
             "></div>
           </div>
@@ -951,7 +948,7 @@ function onLLMStatus(s) {
   const sendBtn  = document.getElementById('send-btn');
   const modelBdg = document.getElementById('model-badge');
 
-  const info = window.LocalLLM ? window.LocalLLM.getStatusLabel() : { label: '�', color: '#9DB0A8' };
+  const info = window.LocalLLM ? window.LocalLLM.getStatusLabel() : { label: '�', color: '#566075' };
   badge.textContent = info.label;
   badge.style.color = info.color;
 

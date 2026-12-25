@@ -6,12 +6,12 @@
 <title>ESG / RSE — Smart-Invest·agency</title>
 <style>
 :root{
-  --gold:#B97309;--gold-xbg:#1D6A64;--gold-xfg:#B97309;--gold-xbd:#B97309;--gold-light:#B97309;--gold-light-xbg:#1D6A64;--gold-light-xfg:#B97309;--gold-light-xbd:#B97309;--gold-pale:#1D332E;--gold-pale-xbg:#1D332E;--gold-pale-xfg:#B97309;--gold-pale-xbd:#2F4A43;
-  --ink:#EAF0EC;--ink-xbg:#08100F;--ink-xfg:#EAF0EC;--ink-xbd:#3E544D;--ink-mid:#EAF0EC;--ink-mid-xbg:#101E1A;--ink-mid-xfg:#EAF0EC;--ink-mid-xbd:#3E544D;--ink-soft:#D3DDD8;--ink-soft-xbg:#24332F;--ink-soft-xfg:#D3DDD8;--ink-soft-xbd:#3E544D;--smoke:#9DB0A8;--smoke-xbg:#24332F;--smoke-xfg:#9DB0A8;--smoke-xbd:#2A3B36;
-  --bg:#0E1714;--bg-xbg:#0E1714;--bg-xfg:#F7F6F1;--bg-xbd:#2A3B36;--bg2:#101B18;--bg2-xbg:#101B18;--bg2-xfg:#EFEDE6;--bg2-xbd:#2A3B36;--white:#16231F;--white-xbg:#16231F;--white-xfg:#FFFFFF;--white-xbd:#2A3B36;--accent:#4FB3A9;--accent-xbg:#2455F4;--accent-xfg:#4FB3A9;--accent-xbd:#4FB3A9;--success:#5CCB92;--success-xbg:#0E8F63;--success-xfg:#5CCB92;--success-xbd:#5CCB92;
-  --border:rgba(255,255,255,0.08);--border-xbg:rgba(255,255,255,0.08);--border-xfg:rgba(234,240,236,0.55);--border-xbd:rgba(255,255,255,0.08);
+  --gold:#2455F4;--gold-xbg:#2455F4;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.45);--gold-light:#2455F4;--gold-light-xbg:#2455F4;--gold-light-xfg:#1E3FBF;--gold-light-xbd:rgba(36,85,244,0.45);--gold-pale:#FFFFFF;--gold-pale-xbg:#FFFFFF;--gold-pale-xfg:#1E3FBF;--gold-pale-xbd:#D9DEE8;
+  --ink:#0B1020;--ink-xbg:#F1F3F8;--ink-xfg:#0B1020;--ink-xbd:#D9DEE8;--ink-mid:#0B1020;--ink-mid-xbg:#FFFFFF;--ink-mid-xfg:#0B1020;--ink-mid-xbd:#D9DEE8;--ink-soft:#0B1020;--ink-soft-xbg:#F1F3F8;--ink-soft-xfg:#0B1020;--ink-soft-xbd:#D9DEE8;--smoke:#566075;--smoke-xbg:#F1F3F8;--smoke-xfg:#566075;--smoke-xbd:#D9DEE8;
+  --bg:#FFFFFF;--bg-xbg:#FFFFFF;--bg-xfg:#0B1020;--bg-xbd:#D9DEE8;--bg2:#FFFFFF;--bg2-xbg:#FFFFFF;--bg2-xfg:#0B1020;--bg2-xbd:#D9DEE8;--white:#FFFFFF;--white-xbg:#FFFFFF;--white-xfg:#0B1020;--white-xbd:#D9DEE8;--accent:#2E6963;--accent-xbg:#2455F4;--accent-xfg:#2E6963;--accent-xbd:#4FB3A9;--success:#226C46;--success-xbg:#0B7A54;--success-xfg:#226C46;--success-xbd:#5CCB92;
+  --border:rgba(11,16,32,0.12);--border-xbg:rgba(11,16,32,0.06);--border-xfg:rgba(11,16,32,0.85);--border-xbd:rgba(11,16,32,0.12);
   --font-title:'Bricolage Grotesque',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
-  --esg-e:#5CCB92;--esg-e-xbg:#0E8F63;--esg-e-xfg:#5CCB92;--esg-e-xbd:#5CCB92;--esg-s:#4FB3A9;--esg-s-xbg:#2455F4;--esg-s-xfg:#4FB3A9;--esg-s-xbd:#4FB3A9;--esg-g:#E7B455;--esg-g-xbg:#7A5510;--esg-g-xfg:#E7B455;--esg-g-xbd:#DDA43C;
+  --esg-e:#226C46;--esg-e-xbg:#0B7A54;--esg-e-xfg:#226C46;--esg-e-xbd:#5CCB92;--esg-s:#2E6963;--esg-s-xbg:#2455F4;--esg-s-xfg:#2E6963;--esg-s-xbd:#4FB3A9;--esg-g:#2455F4;--esg-g-xbg:#E3EAFF;--esg-g-xfg:#1E3FBF;--esg-g-xbd:rgba(36,85,244,0.45);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -19,16 +19,16 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 
 /* HEADER */
 .header{
-  position:sticky;top:0;z-index:50;height:56px;background:rgba(8,16,15,0.97);backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:50;height:56px;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);
   display:flex;align-items:center;justify-content:space-between;padding:0 32px;
-  border-bottom:1px solid rgba(226,169,59,0.26);
+  border-bottom:1px solid rgba(36,85,244,0.3);
 }
 .header-left{display:flex;align-items:center;gap:16px}
-.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(11,16,32,0.78);text-decoration:none;transition:color 0.2s}
 .back-btn:hover{color:var(--gold-light-xfg)}
 .logo{font-family:var(--font-title);font-size:16px;font-weight:800;color:var(--white-xfg)}
 .logo span{color:var(--gold-light-xfg)}
-.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light-xfg);background:rgba(226,169,59,0.16);border:1px solid rgba(226,169,59,0.33);padding:4px 10px;border-radius:100px}
+.module-badge{font-family:var(--font-mono);font-size:10px;color:var(--gold-light-xfg);background:rgba(36,85,244,0.12);border:1px solid rgba(36,85,244,0.33);padding:4px 10px;border-radius:100px}
 
 /* PAGE */
 .page{max-width:1100px;margin:0 auto;padding:36px 32px 80px}
@@ -44,10 +44,10 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
   border:none;background:none;color:var(--smoke-xfg);transition:all .2s;font-family:var(--font-body);
   display:flex;align-items:center;gap:8px;
 }
-.step-btn.active{background:var(--white-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.step-btn.active{background:var(--white-xbg);color:var(--ink-xfg);box-shadow:0 1px 4px rgba(16,24,40,0.08)}
 .step-dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;transition:all .2s}
-.step-btn.active .step-dot{background:var(--gold-xbg);color:var(--ink-xfg)}
-.step-btn .step-dot{background:rgba(255,255,255,0.07);color:var(--smoke-xfg)}
+.step-btn.active .step-dot{background:var(--gold-xbg);color:#FFFFFF}
+.step-btn .step-dot{background:rgba(11,16,32,0.06);color:var(--smoke-xfg)}
 .step-btn.done .step-dot{background:var(--success-xbg);color:#FFFFFF}
 
 /* LAYOUT */
@@ -64,9 +64,9 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
   display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;
   padding:3px 10px;border-radius:100px;letter-spacing:.06em;
 }
-.pilier-e{background:rgba(92,203,146,0.16);color:var(--esg-e-xfg);border:1px solid rgba(92,203,146,0.33)}
-.pilier-s{background:rgba(79,179,169,0.16);color:var(--esg-s-xfg);border:1px solid rgba(79,179,169,0.33)}
-.pilier-g{background:rgba(231,180,85,0.16);color:var(--esg-g-xfg);border:1px solid rgba(231,180,85,0.33)}
+.pilier-e{background:rgba(92,203,146,0.16);color:var(--esg-e-xfg);border:1px solid rgba(92,203,146,0.35)}
+.pilier-s{background:rgba(79,179,169,0.16);color:var(--esg-s-xfg);border:1px solid rgba(79,179,169,0.35)}
+.pilier-g{background:rgba(36,85,244,0.12);color:var(--esg-g-xfg);border:1px solid rgba(36,85,244,0.33)}
 
 /* QUESTION BLOCK */
 .q-block{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border-xbd)}
@@ -100,28 +100,28 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 
 .score-pilier{margin-bottom:12px}
 .score-pilier-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.score-pilier-name{font-size:12px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:6px}
+.score-pilier-name{font-size:12px;color:rgba(11,16,32,0.87);display:flex;align-items:center;gap:6px}
 .score-pilier-val{font-family:var(--font-mono);font-size:12px;font-weight:500}
-.bar-track{height:6px;border-radius:3px;background:rgba(255,255,255,0.1);overflow:hidden}
+.bar-track{height:6px;border-radius:3px;background:rgba(11,16,32,0.06);overflow:hidden}
 .bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
-.bar-e{background:linear-gradient(90deg,#0E8F63,#227746)}
-.bar-s{background:linear-gradient(90deg,#2455F4,#225677)}
-.bar-g{background:linear-gradient(90deg,#7A5510,#1D6A64)}
+.bar-e{background:#0B7A54;color:#FFFFFF}
+.bar-s{background:#2455F4;color:#FFFFFF}
+.bar-g{background:#2455F4;color:#FFFFFF}
 
-.score-reco{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08)}
-.reco-label{font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:.1em;margin-bottom:12px;text-transform:uppercase}
+.score-reco{margin-top:20px;padding-top:20px;border-top:1px solid rgba(11,16,32,0.12)}
+.reco-label{font-family:var(--font-mono);font-size:10px;color:rgba(11,16,32,0.73);letter-spacing:.1em;margin-bottom:12px;text-transform:uppercase}
 .reco-item{
   display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;
-  font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5
+  font-size:12px;color:rgba(11,16,32,0.85);line-height:1.5
 }
 .reco-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
 
 .btn-gen{
   width:100%;padding:12px;border-radius:10px;background:var(--gold-xbg);border:none;
-  font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--ink-xfg);
+  font-family:var(--font-body);font-size:14px;font-weight:600;color:#FFFFFF;
   cursor:pointer;margin-top:20px;transition:all .2s;
 }
-.btn-gen:hover{background:var(--gold-light-xbg);transform:translateY(-1px)}
+.btn-gen:hover{background:var(--gold-light-xbg);transform:translateY(-1px);color:#FFFFFF}
 .btn-gen:disabled{opacity:.4;cursor:not-allowed;transform:none}
 
 /* PANEL DISPLAY */
@@ -131,7 +131,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 /* RESULT PAGE */
 .result-hero{text-align:center;padding:40px;background:var(--ink-xbg);border-radius:20px;color:var(--white-xfg);margin-bottom:24px}
 .result-grade{font-family:var(--font-title);font-size:72px;font-weight:800;margin-bottom:8px}
-.result-label-score{font-family:var(--font-mono);font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:.1em}
+.result-label-score{font-family:var(--font-mono);font-size:12px;color:rgba(11,16,32,0.78);letter-spacing:.1em}
 
 .criteria-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
 @media(max-width:700px){.criteria-grid{grid-template-columns:1fr}}
@@ -152,12 +152,12 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 .reco-content .reco-title{font-size:14px;font-weight:600;margin-bottom:4px}
 .reco-content .reco-text{font-size:13px;color:var(--smoke-xfg);line-height:1.55}
 .reco-prio{font-family:var(--font-mono);font-size:10px;padding:2px 8px;border-radius:4px;display:inline-block;margin-top:6px}
-.prio-high{background:rgba(235,112,112,0.13);color:#EB7070}
-.prio-med{background:rgba(226,169,59,0.16);color:var(--gold-xfg)}
+.prio-high{background:rgba(235,112,112,0.13);color:#BC1B1B}
+.prio-med{background:rgba(36,85,244,0.12);color:var(--gold-xfg)}
 .prio-low{background:rgba(92,203,146,0.13);color:var(--success-xfg)}
 
 .source-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.source-badge{font-family:var(--font-mono);font-size:10px;background:rgba(226,169,59,0.13);border:1px solid rgba(226,169,59,0.26);color:var(--gold-light-xfg);padding:3px 9px;border-radius:4px;display:inline-block;color:var(--gold-xfg)}
+.source-badge{font-family:var(--font-mono);font-size:10px;background:rgba(36,85,244,0.12);border:1px solid rgba(36,85,244,0.3);color:var(--gold-light-xfg);padding:3px 9px;border-radius:4px;display:inline-block;color:var(--gold-xfg)}
 
 .btn-restart{padding:11px 24px;border-radius:10px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--ink-xfg);cursor:pointer;transition:all .2s}
 .btn-restart:hover{background:var(--bg-xbg);border-color:var(--gold-xbd)}
@@ -169,7 +169,6 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-dark.css" data-theme="smart-invest-dark">
 <link rel="stylesheet" href="theme-cobalt.css">
 </head>
 <body>
@@ -180,7 +179,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
     <div class="logo">Smart-<span>Invest</span>·agency</div>
     <span class="module-badge">MODULE 19 · ESG / RSE</span>
   </div>
-  <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.25)">Taxonomie UE · TNFD · GRI Standards</span>
+  <span style="font-family:var(--font-mono);font-size:10px;color:rgba(11,16,32,0.71)">Taxonomie UE · TNFD · GRI Standards</span>
 </header>
 
 <div class="page">
@@ -339,7 +338,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
           </div>
 
           <div style="margin-top:24px;display:flex;justify-content:flex-end">
-            <button onclick="goStep(1)" style="padding:11px 28px;border-radius:10px;background:var(--gold-xbg);border:none;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--ink-xfg);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--gold-light-xbg)'" onmouseout="this.style.background='var(--gold-xbg)'">
+            <button onclick="goStep(1)" style="padding:11px 28px;border-radius:10px;background:var(--gold-xbg);border:none;font-family:var(--font-body);font-size:14px;font-weight:600;color:#FFFFFF;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--gold-light-xbg)'" onmouseout="this.style.background='var(--gold-xbg)'">
               Social → <span style="font-size:12px">7 critères</span>
             </button>
           </div>
@@ -445,7 +444,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 
           <div style="margin-top:24px;display:flex;justify-content:space-between">
             <button onclick="goStep(0)" style="padding:11px 24px;border-radius:10px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--ink-xfg);cursor:pointer">← Environnement</button>
-            <button onclick="goStep(2)" style="padding:11px 28px;border-radius:10px;background:var(--gold-xbg);border:none;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--ink-xfg);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--gold-light-xbg)'" onmouseout="this.style.background='var(--gold-xbg)'">Gouvernance → 7 critères</button>
+            <button onclick="goStep(2)" style="padding:11px 28px;border-radius:10px;background:var(--gold-xbg);border:none;font-family:var(--font-body);font-size:14px;font-weight:600;color:#FFFFFF;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--gold-light-xbg)'" onmouseout="this.style.background='var(--gold-xbg)'">Gouvernance → 7 critères</button>
           </div>
         </div>
       </div>
@@ -547,7 +546,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 
           <div style="margin-top:24px;display:flex;justify-content:space-between">
             <button onclick="goStep(1)" style="padding:11px 24px;border-radius:10px;background:var(--bg2-xbg);border:1px solid var(--border-xbd);font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--ink-xfg);cursor:pointer">← Social</button>
-            <button onclick="calcAndShow()" style="padding:11px 28px;border-radius:10px;background:var(--gold-xbg);border:none;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--ink-xfg);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--gold-light-xbg)'" onmouseout="this.style.background='var(--gold-xbg)'">🔍 Générer mon score ESG</button>
+            <button onclick="calcAndShow()" style="padding:11px 28px;border-radius:10px;background:var(--gold-xbg);border:none;font-family:var(--font-body);font-size:14px;font-weight:600;color:#FFFFFF;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--gold-light-xbg)'" onmouseout="this.style.background='var(--gold-xbg)'">🔍 Générer mon score ESG</button>
           </div>
         </div>
       </div>
@@ -555,10 +554,10 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
       <!-- ═══ PANEL R (Résultats) ═══ -->
       <div class="esg-panel" id="panelR">
         <div class="result-hero" id="resultHero">
-          <div style="font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:.1em;margin-bottom:16px">SCORE GLOBAL ESG</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:rgba(11,16,32,0.76);letter-spacing:.1em;margin-bottom:16px">SCORE GLOBAL ESG</div>
           <div class="result-grade" id="resultGrade">—</div>
           <div style="font-family:var(--font-title);font-size:20px;font-weight:700;margin-bottom:8px" id="resultLabel">Calcul en cours...</div>
-          <div style="font-family:var(--font-mono);font-size:12px;color:rgba(255,255,255,0.4)" id="resultScore">— / 100</div>
+          <div style="font-family:var(--font-mono);font-size:12px;color:rgba(11,16,32,0.78)" id="resultScore">— / 100</div>
         </div>
 
         <div class="criteria-grid">
@@ -566,13 +565,13 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
             <div class="crit-pilier" style="color:var(--esg-e-xfg)">🌿 ENVIRONNEMENT</div>
             <div class="crit-score" id="scoreE" style="color:var(--esg-e-xfg)">—</div>
             <div class="crit-name">Score / 100</div>
-            <div class="crit-bar"><div class="crit-bar-fill" id="barE" style="height:100%;border-radius:3px;background:var(--esg-e-xbg);transition:width .6s;width:0%"></div></div>
+            <div class="crit-bar"><div class="crit-bar-fill" id="barE" style="height:100%;border-radius:3px;background:var(--esg-e-xbg);transition:width .6s;width:0%;color:#FFFFFF"></div></div>
           </div>
           <div class="crit-card">
             <div class="crit-pilier" style="color:var(--esg-s-xfg)">👥 SOCIAL</div>
             <div class="crit-score" id="scoreS" style="color:var(--esg-s-xfg)">—</div>
             <div class="crit-name">Score / 100</div>
-            <div class="crit-bar"><div class="crit-bar-fill" id="barS" style="height:100%;border-radius:3px;background:var(--esg-s-xbg);transition:width .6s;width:0%"></div></div>
+            <div class="crit-bar"><div class="crit-bar-fill" id="barS" style="height:100%;border-radius:3px;background:var(--esg-s-xbg);transition:width .6s;width:0%;color:#FFFFFF"></div></div>
           </div>
           <div class="crit-card">
             <div class="crit-pilier" style="color:var(--esg-g-xfg)">🏛️ GOUVERNANCE</div>
@@ -587,7 +586,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <button class="btn-restart" onclick="restart()">↺ Refaire l'évaluation</button>
           <button onclick="window.print()" style="padding:11px 24px;border-radius:10px;background:var(--ink-xbg);border:none;font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--white-xfg);cursor:pointer">🖨️ Exporter PDF</button>
-          <a href="simulateur_fiscal.html" style="padding:11px 24px;border-radius:10px;background:var(--gold-pale-xbg);border:1px solid rgba(226,169,59,0.39);font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--gold-xfg);cursor:pointer;text-decoration:none;display:flex;align-items:center">→ Simulateur Fiscal</a>
+          <a href="simulateur_fiscal.html" style="padding:11px 24px;border-radius:10px;background:var(--gold-pale-xbg);border:1px solid rgba(36,85,244,0.39);font-family:var(--font-body);font-size:14px;font-weight:500;color:var(--gold-xfg);cursor:pointer;text-decoration:none;display:flex;align-items:center">→ Simulateur Fiscal</a>
         </div>
       </div>
 
@@ -601,7 +600,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
         <div class="score-global">
           <div class="score-ring">
             <svg width="120" height="120" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(11,16,32,0.1)" stroke-width="8"/>
               <circle id="ringCircle" cx="60" cy="60" r="50" fill="none" stroke="var(--gold-light)" stroke-width="8" stroke-linecap="round"
                 stroke-dasharray="314" stroke-dashoffset="314" style="transition:stroke-dashoffset .6s ease"/>
             </svg>
@@ -613,14 +612,14 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
         <div class="score-pilier">
           <div class="score-pilier-header">
             <span class="score-pilier-name">🌿 Environnement</span>
-            <span class="score-pilier-val" id="livE" style="color:#7AE1A6">0/100</span>
+            <span class="score-pilier-val" id="livE" style="color:#186C3C">0/100</span>
           </div>
           <div class="bar-track"><div class="bar-fill bar-e" id="lBarE" style="width:0%"></div></div>
         </div>
         <div class="score-pilier">
           <div class="score-pilier-header">
             <span class="score-pilier-name">👥 Social</span>
-            <span class="score-pilier-val" id="livS" style="color:#75BBE6">0/100</span>
+            <span class="score-pilier-val" id="livS" style="color:#1B6593">0/100</span>
           </div>
           <div class="bar-track"><div class="bar-fill bar-s" id="lBarS" style="width:0%"></div></div>
         </div>
@@ -634,20 +633,20 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 
         <div class="score-reco">
           <div class="reco-label">Progression</div>
-          <div id="progressText" style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:8px">
+          <div id="progressText" style="font-size:12px;color:rgba(11,16,32,0.82);margin-bottom:8px">
             0 / 21 critères complétés
           </div>
-          <div id="progressBar" style="height:4px;border-radius:2px;background:rgba(255,255,255,0.08)">
-            <div id="progressFill" style="height:100%;border-radius:2px;background:var(--gold-xbg);transition:width .4s;width:0%"></div>
+          <div id="progressBar" style="height:4px;border-radius:2px;background:rgba(11,16,32,0.06)">
+            <div id="progressFill" style="height:100%;border-radius:2px;background:var(--gold-xbg);transition:width .4s;width:0%;color:#FFFFFF"></div>
           </div>
         </div>
 
         <div class="score-reco">
           <div class="reco-label">Éligibilité fonds verts</div>
-          <div class="reco-item"><span class="reco-dot" style="background:#227746"></span><span>Fonds Vert Maroc — seuil : 50+</span></div>
-          <div class="reco-item"><span class="reco-dot" style="background:#225677"></span><span>Financement BEI/AFD — seuil : 60+</span></div>
-          <div class="reco-item"><span class="reco-dot" style="background:var(--gold-light-xbg)"></span><span>EBRD Green Economy — seuil : 70+</span></div>
-          <div class="reco-item"><span class="reco-dot" style="background:#4C2277"></span><span>Taxonomie UE verte — seuil : 80+</span></div>
+          <div class="reco-item"><span class="reco-dot" style="background:#E9F9F0"></span><span>Fonds Vert Maroc — seuil : 50+</span></div>
+          <div class="reco-item"><span class="reco-dot" style="background:#E9F3F9"></span><span>Financement BEI/AFD — seuil : 60+</span></div>
+          <div class="reco-item"><span class="reco-dot" style="background:var(--gold-light-xbg);color:#FFFFFF"></span><span>EBRD Green Economy — seuil : 70+</span></div>
+          <div class="reco-item"><span class="reco-dot" style="background:#F1E9F9"></span><span>Taxonomie UE verte — seuil : 80+</span></div>
         </div>
 
         <button class="btn-gen" id="btnGen" onclick="calcAndShow()" disabled>
@@ -716,11 +715,11 @@ function updateLive() {
 }
 
 function getGrade(score) {
-  if (score >= 80) return { label:'EXCELLENCE ESG · A+', color:'#7AE1A6', grade:'A+', name:'Excellence ESG' };
-  if (score >= 65) return { label:'AVANCÉ · A', color:'#75BBE6', grade:'A', name:'Niveau Avancé' };
+  if (score >= 80) return { label:'EXCELLENCE ESG · A+', color:'#186C3C', grade:'A+', name:'Excellence ESG' };
+  if (score >= 65) return { label:'AVANCÉ · A', color:'#1B6593', grade:'A', name:'Niveau Avancé' };
   if (score >= 50) return { label:'INTERMÉDIAIRE · B+', color:'var(--gold-light-xfg)', grade:'B+', name:'Niveau Intermédiaire' };
-  if (score >= 35) return { label:'EN TRANSITION · B', color:'#EBB870', grade:'B', name:'En Transition ESG' };
-  return { label:'DÉBUTANT · C', color:'#E87372', grade:'C', name:'Débutant ESG' };
+  if (score >= 35) return { label:'EN TRANSITION · B', color:'#1E3FBF', grade:'B', name:'En Transition ESG' };
+  return { label:'DÉBUTANT · C', color:'#BC201F', grade:'C', name:'Débutant ESG' };
 }
 
 function goStep(n) {
