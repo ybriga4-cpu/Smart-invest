@@ -369,25 +369,25 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <div class="tab-panel" id="tp-avantages">
     <div class="card">
       <div class="card-title">🎁 Avantages Charte Investissement — Loi 03-22 (2023-2026)</div>
-      <div class="alert alert-ok">✓ La Charte d'Investissement 2022 est la plus généreuse du Maghreb — primes pouvant atteindre 30% du coût d'investissement.</div>
+      <div class="alert alert-ok">✓ Les primes de la Charte peuvent atteindre 30 % du montant retenu par l’administration.</div>
       <div class="grid3" style="margin-bottom:16px">
         <div class="avantage-card">
           <div class="av-icon">💰</div>
-          <div class="av-title">Prime commune (MIP)</div>
-          <div class="av-desc">Pour tout investissement ≥ 50M MAD avec au moins 50 emplois. Prime sur le foncier, infrastructure et formation.</div>
-          <div class="av-val">Jusqu'à 15% du coût d'investissement</div>
+          <div class="av-title">Prime à l’emploi</div>
+          <div class="av-desc">Selon le nombre d’emplois stables par million investi. Ouverte dès 1 million MAD avec le dispositif TPME.</div>
+          <div class="av-val">5 à 10 % du montant retenu</div>
         </div>
         <div class="avantage-card">
           <div class="av-icon">📍</div>
-          <div class="av-title">Prime régionale</div>
-          <div class="av-desc">Bonus pour les régions moins développées (Béni Mellal, Drâa-Tafilalet, Oriental, Souss-Massa).</div>
-          <div class="av-val">+10% supplémentaires (total 25%)</div>
+          <div class="av-title">Prime territoriale</div>
+          <div class="av-desc">Selon la province : 36 provinces à 10 %, 24 à 15 %. Les grandes métropoles n’y ouvrent pas droit.</div>
+          <div class="av-val">10 ou 15 % du montant retenu</div>
         </div>
         <div class="avantage-card">
           <div class="av-icon">🏭</div>
           <div class="av-title">Prime sectorielle</div>
-          <div class="av-desc">Industries à forte valeur ajoutée : automobile, aéro, pharma, énergies renouvelables, numériques.</div>
-          <div class="av-val">+5% supplémentaires (total 30%)</div>
+          <div class="av-desc">Pour les activités déclarées prioritaires : 10 % avec le dispositif TPME, 5 % avec le dispositif principal.</div>
+          <div class="av-val">5 ou 10 %, total plafonné à 30 %</div>
         </div>
         <div class="avantage-card">
           <div class="av-icon">🌍</div>
@@ -411,17 +411,15 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     </div>
 
     <div class="card">
-      <div class="card-title">📊 Seuils d'éligibilité — Charte 03-22</div>
+      <div class="card-title">📊 Primes de la Charte de l’investissement</div>
       <table class="std-table">
-        <thead><tr><th>Dispositif</th><th>Montant min.</th><th>Emplois min.</th><th>Prime max.</th><th>Délai traitement</th></tr></thead>
+        <thead><tr><th>Dispositif</th><th>Montant du projet</th><th>Emplois stables</th><th>Primes possibles</th></tr></thead>
         <tbody>
-          <tr><td><strong>Prime commune</strong></td><td>50 millions MAD</td><td>50 emplois directs</td><td>15% coût inv.</td><td>3-6 mois</td></tr>
-          <tr><td><strong>Prime régionale</strong></td><td>50 millions MAD</td><td>50 emplois</td><td>+10% (25% total)</td><td>Avec prime commune</td></tr>
-          <tr><td><strong>Prime sectorielle</strong></td><td>50 millions MAD</td><td>50 emplois</td><td>+5% (30% total)</td><td>Avec prime commune</td></tr>
-          <tr><td><strong>Grands projets structurants</strong></td><td>250 millions MAD</td><td>500 emplois</td><td>Jusqu'à 30%</td><td>Commission des Inv.</td></tr>
-          <tr><td><strong>PME / Petits investissements</strong></td><td>&lt; 50M MAD</td><td>Variable</td><td>CRI (taux réduits)</td><td>30 jours CRI</td></tr>
+          <tr><td><strong>TPME</strong></td><td>De 1 à moins de 50 millions MAD</td><td>1,5 par million investi (1 dans le tourisme)</td><td>Emploi : 5 à 10 % · Territoire : 10 ou 15 % · Activité prioritaire : 10 %</td></tr>
+          <tr><td><strong>Dispositif principal</strong></td><td>50 millions MAD et plus, ou tout montant à partir de 150 emplois</td><td>50, ou 150 sans condition de montant</td><td>Emploi : 5 à 10 % · Territoire : 10 ou 15 % · Activité prioritaire : 5 %</td></tr>
         </tbody>
       </table>
+      <p style="margin-top:12px">Le total est plafonné à 30 % du montant retenu, et certaines provinces n’ouvrent pas droit à la prime territoriale. <a href="eligibilite.html">Testez votre projet</a> ou lisez <a href="primes-tpme.html">les conditions détaillées</a>.</p>
     </div>
   </div>
 
@@ -501,6 +499,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   </div>
 </div>
 
+<script src="lib/charte.js"></script>
 <script src='lib/auth.js'></script>
 <script>
 function showTab(id, el) {
@@ -531,27 +530,21 @@ function calcEligibilite() {
   const secteur = document.getElementById('secteur_cible').value;
   const loc = document.getElementById('localisation').value;
 
-  const isGrandProjet = montant >= 250000000 && emplois >= 500;
-  const isConvention  = montant >= 50000000  && emplois >= 50;
-  const isPrime       = isConvention;
-
-  let prime = 0;
-  if (isPrime) prime += 15;
-  if (isPrime && ['agro','energie','sante'].includes(secteur)) prime += 5;
-  if (isPrime && loc === 'region') prime += 10;
-  if (loc === 'zai') prime = Math.max(prime, 5);
-
+  // Règles et taux : lib/charte.js (source unique du site). Société créée pour le projet, fonds propres de 10 % au moins.
+  const r = SICharte.evaluer({ montant, emplois, apport: 10, ca: 'nouvelle', tourisme: secteur === 'tourisme', territoire: 'inconnu', prioritaire: 'inconnu' });
+  const go = r.verdict === 'go', mad = v => Math.round(v).toLocaleString('fr-FR') + ' MAD';
+  const dispositif = r.regime === 'tpme' ? 'TPME (1 à 50 millions MAD)' : r.regime === 'principal' ? 'Dispositif principal' : 'Aucun à ce stade';
   const rows = [
-    { label:'Montant', val: montant.toLocaleString('fr-MA') + ' MAD', ok: montant > 0 },
-    { label:'Emplois prévus', val: emplois, ok: emplois > 0 },
-    { label:'Éligible prime commune (≥ 50M MAD)', val: isPrime ? '✓ OUI' : '✗ NON (en dessous du seuil)', ok: isPrime },
-    { label:'Éligible convention ', val: isConvention ? '✓ OUI' : '✗ NON', ok: isConvention },
-    { label:'Grand projet structurant', val: isGrandProjet ? '✓ OUI (≥ 250M & 500 emp.)' : 'NON', ok: isGrandProjet },
-    { label:'Prime estimée (max)', val: prime > 0 ? prime + '% du coût' : '< 50M MAD — CRI uniquement', ok: prime > 0 },
-    { label:'Localisation recommandée', val: loc === 'zai' ? '✓ ZAI — exonération IS 5 ans' : loc === 'zfe' ? '✓ ZFE — 0% IS permanent' : loc === 'cfc' ? '✓ CFC — régime fiscal privilégié' : 'Droit commun', ok: ['zai','zfe','cfc'].includes(loc) },
+    { label:'Montant', val: mad(montant), ok: montant > 0 },
+    { label:'Emplois stables prévus', val: emplois, ok: emplois > 0 },
+    { label:'Dispositif de primes', val: dispositif, ok: !!r.regime },
+    { label:'Conditions de base', val: go ? '✓ Remplies' : (r.manques[0] || r.motifs[0] || 'À compléter'), ok: go },
+    { label:'Primes possibles', val: r.regime ? (r.totalMin === r.totalMax ? r.totalMax : r.totalMin + ' à ' + r.totalMax) + ' % du montant retenu' : '–', ok: go },
+    { label:'Soit', val: r.regime ? (r.montantMin ? mad(r.montantMin) + ' à ' : 'jusqu’à ') + mad(r.montantMax) : '–', ok: go },
+    { label:'Impôt sur les sociétés', val: ['zai','zfe'].includes(loc) ? '0 % pendant 5 ans, puis 20 %' : loc === 'cfc' ? 'Régime CFC, à vérifier' : 'Droit commun', ok: ['zai','zfe'].includes(loc) }
   ];
 
-  document.getElementById('er_title').textContent = isPrime ? '✅ Éligible aux primes ' : '📋 Résultat d\'éligibilité';
+  document.getElementById('er_title').textContent = go ? '✅ Primes à étudier' : '📋 Résultat à compléter';
   document.getElementById('er_rows').innerHTML = rows.map(r => `
     <div class="rb-row">
       <span class="rb-label">${r.label}</span>
