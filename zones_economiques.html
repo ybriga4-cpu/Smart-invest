@@ -64,7 +64,16 @@ body{background:var(--bg-xbg);color:var(--ink-xfg);font-family:'IBM Plex Sans',s
 .card-title{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-xfg);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-xbd);display:flex;align-items:center;gap:7px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  /* téléphone : les tableaux défilent dans leur cadre, la page ne glisse plus sur le côté */
+  .info-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  /* en-tête compact : les onglets tiennent sur une ligne à faire défiler (la carte commence à 112 px) */
+  .hdr{padding:8px 1rem}.hdr-inner{gap:8px}.logo-area{border-right:0;padding:0}.hdr-badges{display:none}
+  .hdr-nav{flex:1 1 100%;min-width:0;min-height:0;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.hdr-nav::-webkit-scrollbar{display:none}
+  .hdr-nav-row,.hdr-nav-row2{flex-wrap:nowrap;flex:none}
+  .wrap{padding-left:1rem;padding-right:1rem}
+  .mat-grid{grid-template-columns:minmax(0,1fr)!important}
+}
 .flow{display:flex;flex-direction:column;gap:0}
 .flow-step{display:flex;gap:14px;position:relative;padding-bottom:0}
 .flow-step:not(:last-child){padding-bottom:20px}
