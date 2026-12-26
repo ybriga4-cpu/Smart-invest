@@ -393,18 +393,22 @@ a{text-decoration:none;color:inherit}
     <li><button type="button" data-n="6"><b>6</b>Comptes en douane et logistique</button></li>
   </ol>
 </section>
-<!-- ÉTUDE HÔTELIÈRE : bandeau d'appel, juste sous le hero -->
+<!-- ÉTUDES SUR COMMANDE : hôtel, puis unité industrielle, juste sous le hero -->
 <style>
 .bande-hotel{background:#fff;border-bottom:1px solid var(--line);padding:36px 60px}
 .bande-hotel>div{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;background:#EDF1FE;border:1px solid #C9D5FB;border-radius:16px;padding:28px 32px}
+.bande-hotel>div+div{margin-top:16px}
 .bande-hotel h2{font:600 clamp(24px,2.6vw,32px)/1.15 var(--font-title);letter-spacing:-.03em;color:#0B1020;margin:0 0 8px}
 .bande-hotel p{margin:0;color:#4C566B;font-size:17px;line-height:1.5;max-width:62ch}.bande-hotel .txt{flex:1 1 420px;min-width:0}
-.bande-hotel a{flex:none;display:inline-flex;align-items:center;min-height:52px;padding:14px 24px;border-radius:10px;background:#2455F4;color:#fff;font-weight:600;font-size:16px;text-decoration:none}.bande-hotel a:hover{background:#1B41C4}
+.bande-hotel a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:228px;min-height:52px;padding:14px 24px;border-radius:10px;background:#2455F4;color:#fff;font-weight:600;font-size:16px;text-decoration:none}.bande-hotel a:hover{background:#1B41C4}
 @media(max-width:900px){.bande-hotel{padding:24px 20px}.bande-hotel>div{padding:24px 22px}.bande-hotel .txt{flex-basis:100%}.bande-hotel a{width:100%;justify-content:center;text-align:center}}
 </style>
-<section class="bande-hotel" id="etude-hotel" aria-labelledby="bhT"><div>
-  <div class="txt"><h2 id="bhT">Vous ouvrez ou rénovez un hôtel ?</h2><p>Commandez l’étude de son équipement : mobilier, cuisine, linge et installations techniques. Vous décrivez le projet, un conseiller prépare l’étude.</p></div>
+<section class="bande-hotel" aria-label="Études sur commande"><div id="etude-hotel">
+  <div class="txt"><h2>Vous ouvrez ou rénovez un hôtel ?</h2><p>Commandez l’étude de son équipement : mobilier, cuisine, linge et installations techniques. Vous décrivez le projet, un conseiller prépare l’étude.</p></div>
   <a href="etude-equipement-hotelier.html">Commander mon étude</a>
+</div><div id="etude-industrie">
+  <div class="txt"><h2>Vous installez une unité industrielle ?</h2><p>Décrivez votre projet et demandez une étude : terrain, bâtiment, machines, énergie et autorisations. Un conseiller la prépare pour vous.</p></div>
+  <a href="etude-unite-industrielle.html">Demander une étude</a>
 </div></section>
 
 <!-- DIAGNOSTIC : scanner de maturité d'investissement -->
