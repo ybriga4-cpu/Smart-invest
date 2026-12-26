@@ -1753,19 +1753,7 @@ setTimeout(fetchRates, 500);
 })();
 </script>
 
-<script>
-const TICKER_ITEMS = [
-  { label: 'MASI', value: '13 842 pts', delta: '+0.34%', dir: 'up' },
-  { label: 'MAD/EUR', value: '10.82', delta: '+0.12%', dir: 'up' },
-  { label: 'MAD/USD', value: '9.97', delta: '-0.08%', dir: 'down' },
-  { label: 'Taux directeur BAM', value: '2.25%', tag: 'INCHANGÉ' },
-  { label: 'CGI 2026', value: 'IS PME 20% jusqu\'à 1M MAD', tag: 'À JOUR' },
-  { label: 'Charte Investissement', value: 'Prime cumulée jusqu\'à 30%', tag: 'RAPPEL' },
-];
-(function(){var t=document.getElementById('tickerTrack');if(!t)return;
-var h=TICKER_ITEMS.map(function(i){return '<span class="ticker-item">'+(i.tag?'<span class="tag">'+i.tag+'</span>':'')+i.label+' <strong>'+i.value+'</strong>'+(i.delta?'<span class="'+i.dir+'">'+i.delta+'</span>':'')+'</span>';}).join('');
-t.innerHTML=h+h;})();
-</script>
+<script src="lib/bandeau.js"></script>
 <script src='lib/config.js'></script>
 <script src='lib/auth.js'></script>
 <script src='lib/notifications.js'></script>

@@ -330,7 +330,7 @@ a{text-decoration:none;color:inherit}
 ══════════════════════════════════════════ -->
 <div class="ticker-bar" id="tickerBar">
   <div class="ticker-track" id="tickerTrack">
-    <!-- dupliqué 2x en JS pour un défilement continu sans coupure -->
+    <!-- rempli par lib/bandeau.js -->
   </div>
 </div>
 
@@ -930,30 +930,6 @@ const kpiObserver = new IntersectionObserver((entries) => {
 const statsSection = document.querySelector('.stats-section');
 if (statsSection) kpiObserver.observe(statsSection);
 
-// ── Bandeau live (données statiques de démo — à brancher sur une source réelle) ──
-const TICKER_ITEMS = [
-  { label: 'MASI', value: '13 842 pts', delta: '+0.34%', dir: 'up' },
-  { label: 'MAD/EUR', value: '10.82', delta: '+0.12%', dir: 'up' },
-  { label: 'MAD/USD', value: '9.97', delta: '-0.08%', dir: 'down' },
-  { label: 'Taux directeur BAM', value: '2.25%', tag: 'INCHANGÉ' },
-  { label: 'CGI 2026', value: 'IS PME 20% jusqu\'à 1M MAD', tag: 'À JOUR' },
-  { label: 'Charte Investissement', value: 'Prime cumulée jusqu\'à 30%', tag: 'RAPPEL' },
-];
-function renderTicker() {
-  const track = document.getElementById('tickerTrack');
-  if (!track) return;
-  const html = TICKER_ITEMS.map(item => `
-    <span class="ticker-item">
-      ${item.tag ? `<span class="tag">${item.tag}</span>` : ''}
-      ${item.label} <strong>${item.value}</strong>
-      ${item.delta ? `<span class="${item.dir}">${item.delta}</span>` : ''}
-    </span>
-  `).join('');
-  // dupliqué pour un défilement continu sans trou visuel
-  track.innerHTML = html + html;
-}
-renderTicker();
-
 // ── Mini-scanner : Score de Maturité d'Investissement ──
 const scannerAnswers = {};
 const scannerQuestionMeta = {
@@ -1278,6 +1254,7 @@ console.log('[Smart-Invest·agency] ✓ Scénario 3 : PME marocaine → voir Imt
   window.resetScanner = function () { _reset(); syncBar(); };
 })();
 </script>
+<script src="lib/bandeau.js"></script>
 <script src="lib/carte-services.js"></script>
 <script>
 (function () {
