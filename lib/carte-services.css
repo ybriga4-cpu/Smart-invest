@@ -1,0 +1,14 @@
+/* Carte des services (lib/carte-services.js) */
+.si-carte{font-family:var(--sans,var(--font-body,sans-serif))}
+.si-carte .st{cursor:pointer;outline:none}.si-carte .st .dessin{transition:filter .5s,opacity .5s}.si-carte .st:not(.on) .dessin{filter:saturate(.12) brightness(1.06);opacity:.62}
+.si-carte .st .rond{fill:#fff;stroke:#0B1020;stroke-width:2.5;transition:fill .3s}.si-carte .st .num{font-weight:700;font-size:21px;fill:#0B1020;text-anchor:middle}.si-carte .st .nom{font-weight:650;font-size:19px;fill:#0B1020;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.si-carte .st.on .rond{fill:#0B1020}.si-carte .st.on .num{fill:#fff}.si-carte .st.ici .rond{fill:var(--accent);stroke:var(--accent)}.si-carte .st:focus-visible .rond{stroke:var(--accent);stroke-width:7}.si-carte .st:hover .rond{stroke:var(--accent)}
+.si-carte .route{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 1.1s ease-in-out}
+.si-carte .ph{opacity:0;transform:translateY(-16px);transition:opacity .5s,transform .6s;pointer-events:none}.si-carte .ph.vu{opacity:1;transform:none}
+.si-carte .navire{transition:transform 1.5s ease-out}.si-carte .barriere{transition:transform .8s}
+.si-carte.nuit .rond{fill:#16203B;stroke:#8FAEFF}.si-carte.nuit .num{fill:#C9D8FD}.si-carte.nuit .nom{fill:#fff;stroke:#0B1020}
+.si-carte.nuit .on .rond{fill:#fff;stroke:#0B1020}.si-carte.nuit .on .num{fill:#0B1020}
+.si-carte.nuit .ici .rond{fill:var(--accent);stroke:#fff}.si-carte.nuit .ici .num{fill:#fff}
+.si-carte.nuit .st:focus-visible .rond,.si-carte.nuit .st:hover .rond{stroke:#8FAEFF;stroke-width:6}
+.si-carte.nuit .st:not(.on) .dessin{filter:saturate(.18) brightness(.72);opacity:.8}
+@media(prefers-reduced-motion:reduce){.si-carte *{transition:none!important}}
