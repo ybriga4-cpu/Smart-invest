@@ -117,9 +117,9 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <div class="hl">
     <a href="landing.html" class="back">← Accueil</a>
     <div class="logo">Smart-<span>Invest</span>·agency</div>
-    <span class="badge">CNSS & Paie · Barèmes 2024-2025</span>
+    <span class="badge">CNSS & Paie · Barèmes 2026 et 2027</span>
   </div>
-  <div class="disc">⚖️ Barèmes CNSS 2024 · IR salarial CGI 2024 · SMIG 2025</div>
+  <div class="disc">⚖️ CNSS et SMIG 2026 · Impôt sur le revenu 2026 et 2027</div>
 </header>
 
 <div class="page">
@@ -129,7 +129,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <div class="tabs">
     <button class="tab active" onclick="showTab('bulletin',this)">Bulletin de paie</button>
     <button class="tab" onclick="showTab('masse',this)">Masse salariale</button>
-    <button class="tab" onclick="showTab('baremes',this)">Barèmes CNSS 2024</button>
+    <button class="tab" onclick="showTab('baremes',this)">Barèmes CNSS 2026</button>
     <button class="tab" onclick="showTab('smig',this)">SMIG & Plafonds</button>
   </div>
 
@@ -147,15 +147,11 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           <div class="fg-row">
             <div class="fg"><label>Matricule</label><input type="text" id="sal_mat" value="EMP-001"></div>
             <div class="fg"><label>Mois de paie</label>
-              <select id="sal_mois" onchange="genBulletin()">
-                <option>Janvier 2025</option><option>Février 2025</option><option>Mars 2025</option>
-                <option>Avril 2025</option><option selected>Mai 2025</option><option>Juin 2025</option>
-                <option>Juillet 2025</option><option>Août 2025</option><option>Septembre 2025</option>
-                <option>Octobre 2025</option><option>Novembre 2025</option><option>Décembre 2025</option>
-              </select>
+              <select id="sal_mois" onchange="genBulletin()"></select>
             </div>
           </div>
           <div class="fg"><label>Poste / Fonction</label><input type="text" id="sal_poste" value="Responsable Commercial" oninput="genBulletin()"></div>
+          <div class="fg"><label>Personnes à charge (conjoint, enfants)</label><input type="number" id="sal_famille" value="0" min="0" max="6" oninput="genBulletin()"><div class="hint" id="hint_famille"></div></div>
           <div class="fg"><label>Catégorie</label>
             <select id="sal_cat" onchange="genBulletin()">
               <option value="cadre">Cadre (CIMR obligatoire)</option>
@@ -169,7 +165,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           <div class="fg">
             <label>Salaire de base brut (MAD)</label>
             <input type="number" id="sal_base" value="8000" min="0" oninput="genBulletin()">
-            <div class="hint">SMIG 2025 : 3 111,39 MAD/mois · SMAG : 102,48 MAD/jour</div>
+            <div class="hint">SMIG 2026 : 17,92 MAD/heure, soit 3 422,72 MAD pour 191 heures · SMAG : 97,44 MAD/jour</div>
           </div>
           <div class="fg-row">
             <div class="fg"><label>Indemnité de transport (MAD)</label>
@@ -269,23 +265,30 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <!-- ══ ONGLET 3 : BARÈMES CNSS ══ -->
   <div class="tab-panel" id="tp-baremes">
     <div class="card">
-      <div class="card-title">🏥 Cotisations CNSS — Barèmes 2024</div>
+      <div class="card-title">🏥 Cotisations CNSS et AMO — 2026</div>
       <table class="cotis-table">
         <thead><tr><th>Branche</th><th>Part salarié</th><th>Part patronal</th><th>Assiette</th><th>Plafond</th></tr></thead>
         <tbody>
           <tr>
-            <td><strong>Prestations Sociales Courtes (PSC)</strong><br><small style="color:var(--sm-xfg)">Maladie AT, Maternité, Décès</small></td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--er-xfg)">4,29%</td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">8,98%</td>
+            <td><strong>Prestations à court terme</strong><br><small style="color:var(--sm-xfg)">Maladie, maternité, décès, perte d’emploi</small></td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--er-xfg)">0,52%</td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">1,05%</td>
             <td>Salaire brut plafonné</td>
             <td style="font-family:var(--fm)">6 000 MAD/mois</td>
           </tr>
           <tr>
-            <td><strong>Prestations Sociales Longues (PSL)</strong><br><small style="color:var(--sm-xfg)">Retraite, Invalidité, Survivants</small></td>
+            <td><strong>Prestations à long terme</strong><br><small style="color:var(--sm-xfg)">Retraite, invalidité, survivants</small></td>
             <td style="font-family:var(--fm);font-weight:600;color:var(--er-xfg)">3,96%</td>
             <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">7,93%</td>
             <td>Salaire brut plafonné</td>
             <td style="font-family:var(--fm)">6 000 MAD/mois</td>
+          </tr>
+          <tr>
+            <td><strong>Allocations familiales</strong><br><small style="color:var(--sm-xfg)">À la charge de l’employeur</small></td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--er-xfg)">0%</td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">6,40%</td>
+            <td>Salaire brut total</td>
+            <td style="font-family:var(--fm)">Aucun plafond</td>
           </tr>
           <tr>
             <td><strong>AMO (Assurance Maladie Obligatoire)</strong><br><small style="color:var(--sm-xfg)">Non plafonné</small></td>
@@ -295,7 +298,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
             <td style="font-family:var(--fm)">Aucun plafond</td>
           </tr>
           <tr>
-            <td><strong>CNSS Accidents du Travail</strong></td>
+            <td><strong>Accidents du travail</strong><br><small style="color:var(--sm-xfg)">Contrat avec un assureur, taux indicatif</small></td>
             <td style="font-family:var(--fm);color:var(--sm-xfg)">0%</td>
             <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">0,26% à 4%</td>
             <td>Salaire brut</td>
@@ -304,75 +307,65 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           <tr>
             <td><strong>Taxe de Formation Professionnelle (TFP)</strong></td>
             <td style="font-family:var(--fm);color:var(--sm-xfg)">0%</td>
-            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">1,6% ou 1%</td>
+            <td style="font-family:var(--fm);font-weight:600;color:var(--gold-xfg)">1,6%</td>
             <td>Masse salariale brute</td>
-            <td style="font-family:var(--fm)">1,6% industrie · 1% autres</td>
+            <td style="font-family:var(--fm)">Aucun plafond</td>
           </tr>
           <tr class="tfoot">
-            <td><strong>TOTAL CNSS + AMO</strong></td>
-            <td style="font-family:var(--fm);color:var(--er-xfg)">≈ 6,5% - 10,51%</td>
-            <td style="font-family:var(--fm);color:var(--gold-xfg)">≈ 21,28% - 25%</td>
-            <td colspan="2">Selon plafond et secteur</td>
+            <td><strong>TOTAL</strong>, sans l’assurance accidents du travail</td>
+            <td style="font-family:var(--fm);color:var(--er-xfg)">6,74%</td>
+            <td style="font-family:var(--fm);color:var(--gold-xfg)">21,09%</td>
+            <td colspan="2">Moins au-dessus de 6 000 MAD, car une partie est plafonnée</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="card">
-      <div class="card-title">💰 Barème IR Salarial — CGI 2024</div>
+      <div class="card-title">💰 Barème de l’impôt sur le revenu — <span id="bar_annee"></span></div>
       <table class="cotis-table">
-        <thead><tr><th>Revenu net imposable annuel</th><th>Taux marginal</th><th>Application</th></tr></thead>
-        <tbody>
-          <tr><td>0 à 30 000 MAD</td><td style="color:var(--ok-xfg);font-family:var(--fm);font-weight:600">0%</td><td>Exonéré</td></tr>
-          <tr><td>30 001 à 50 000 MAD</td><td style="color:var(--gold-xfg);font-family:var(--fm);font-weight:600">10%</td><td>Cotisation = (RNI × 10%) - 3 000</td></tr>
-          <tr><td>50 001 à 60 000 MAD</td><td style="color:var(--wn-xfg);font-family:var(--fm);font-weight:600">20%</td><td>Cotisation = (RNI × 20%) - 8 000</td></tr>
-          <tr><td>60 001 à 80 000 MAD</td><td style="color:var(--wn-xfg);font-family:var(--fm);font-weight:600">30%</td><td>Cotisation = (RNI × 30%) - 14 000</td></tr>
-          <tr><td>80 001 à 180 000 MAD</td><td style="color:var(--er-xfg);font-family:var(--fm);font-weight:600">34%</td><td>Cotisation = (RNI × 34%) - 17 200</td></tr>
-          <tr><td>Au-delà de 180 000 MAD</td><td style="color:var(--er-xfg);font-family:var(--fm);font-weight:600">38%</td><td>Cotisation = (RNI × 38%) - 24 400</td></tr>
-        </tbody>
+        <thead><tr><th>Revenu net imposable annuel</th><th>Taux</th><th>Calcul rapide</th></tr></thead>
+        <tbody id="bar_lignes"></tbody>
       </table>
-      <div style="font-size:12px;color:var(--sm-xfg);margin-top:12px;line-height:1.7;font-family:var(--fm)">
-        * Abattement forfaitaire pour frais professionnels : 20% (plafonné à 30 000 MAD/an)<br>
-        * Déduction charges de famille : 360 MAD/personne/an (max 2 160 MAD/an pour 6 personnes)<br>
-        * Crédit d'impôt logement : 500 MAD/mois pour prêt immobilier résidence principale
-      </div>
+      <div style="font-size:12px;color:var(--sm-xfg);margin-top:12px;line-height:1.7;font-family:var(--fm)" id="bar_notes"></div>
     </div>
   </div>
 
   <!-- ══ ONGLET 4 : SMIG & PLAFONDS ══ -->
   <div class="tab-panel" id="tp-smig">
     <div class="card">
-      <div class="card-title">💵 SMIG & SMAG — Valeurs 2025</div>
+      <div class="card-title">💵 SMIG et SMAG — Valeurs 2026</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
         <div style="padding:20px;background:var(--b2-xbg);border-radius:12px;text-align:center">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMIG MENSUEL 2025</div>
-          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--gold-xfg)">3 111,39</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMIG MENSUEL 2026</div>
+          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--gold-xfg)">3 422,72</div>
           <div style="font-size:12px;color:var(--sm-xfg)">MAD / mois · 191 h</div>
-          <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Horaire : 16,29 MAD</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Horaire : 17,92 MAD</div>
         </div>
         <div style="padding:20px;background:var(--b2-xbg);border-radius:12px;text-align:center">
-          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMAG JOURNALIER 2025</div>
-          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--ac-xfg)">102,48</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--sm-xfg);margin-bottom:6px">SMAG JOURNALIER 2026</div>
+          <div style="font-family:var(--ft);font-size:32px;font-weight:800;color:var(--ac-xfg)">97,44</div>
           <div style="font-size:12px;color:var(--sm-xfg)">MAD / jour (secteur agricole)</div>
-          <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Annuel : ~26 645 MAD</div>
+          <div style="font-family:var(--fm);font-size:10px;color:var(--ok-xfg);margin-top:6px">Depuis avril 2026 · environ 2 533 MAD pour 26 jours</div>
         </div>
       </div>
 
-      <div class="card-title" style="font-size:13px;margin-top:8px">Plafonds CNSS 2024</div>
+      <div class="card-title" style="font-size:13px;margin-top:8px">Plafonds 2026</div>
       <table class="cotis-table">
         <thead><tr><th>Plafond</th><th>Valeur mensuelle</th><th>Valeur annuelle</th><th>Application</th></tr></thead>
         <tbody>
-          <tr><td>Plafond PSC (Courtes)</td><td style="font-family:var(--fm);font-weight:600">6 000 MAD</td><td style="font-family:var(--fm)">72 000 MAD</td><td>Cotisations PSC salarié+patronal</td></tr>
-          <tr><td>Plafond PSL (Longues)</td><td style="font-family:var(--fm);font-weight:600">6 000 MAD</td><td style="font-family:var(--fm)">72 000 MAD</td><td>Cotisations retraite salarié+patronal</td></tr>
+          <tr><td>Prestations à court terme</td><td style="font-family:var(--fm);font-weight:600">6 000 MAD</td><td style="font-family:var(--fm)">72 000 MAD</td><td>Cotisations salarié et employeur</td></tr>
+          <tr><td>Prestations à long terme</td><td style="font-family:var(--fm);font-weight:600">6 000 MAD</td><td style="font-family:var(--fm)">72 000 MAD</td><td>Cotisations retraite salarié+patronal</td></tr>
           <tr><td>AMO — Pas de plafond</td><td style="color:var(--sm-xfg)">—</td><td style="color:var(--sm-xfg)">—</td><td>Calculée sur la totalité du salaire brut</td></tr>
           <tr><td>Exonération IR — Indemnités de transport</td><td style="font-family:var(--fm);font-weight:600">1 500 MAD</td><td style="font-family:var(--fm)">18 000 MAD</td><td>Transport domicile-travail</td></tr>
           <tr><td>Exonération IR — Indemnités de repas</td><td style="font-family:var(--fm);font-weight:600">1 440 MAD</td><td style="font-family:var(--fm)">17 280 MAD</td><td>Panier-repas</td></tr>
-          <tr><td>Abattement frais professionnels IR</td><td style="font-family:var(--fm)">20%</td><td style="font-family:var(--fm)">Max 30 000 MAD</td><td>Sur revenu brut imposable</td></tr>
+          <tr><td>Frais professionnels, salaires 2026</td><td style="font-family:var(--fm)">35% ou 25%</td><td style="font-family:var(--fm)">Max 35 000 MAD</td><td>35% jusqu’à 78 000 MAD de brut annuel, 25% au-delà</td></tr>
+          <tr><td>Frais professionnels, salaires 2027</td><td style="font-family:var(--fm)">45%</td><td style="font-family:var(--fm)">Max 35 000 MAD</td><td>Même taux pour tous les salaires</td></tr>
         </tbody>
       </table>
     </div>
     <div class="card">
-      <div class="card-title">📅 Délais de versement CNSS 2025</div>
+      <div class="card-title">📅 Délais de versement CNSS</div>
       <div style="font-size:13.5px;color:var(--is-xfg);line-height:2">
         <div style="padding:6px 0;border-bottom:1px solid var(--bd-xbd)">🗓 <strong>Déclaration mensuelle CNSS :</strong> avant le 30 du mois suivant (en ligne via DAMANCOM)</div>
         <div style="padding:6px 0;border-bottom:1px solid var(--bd-xbd)">🗓 <strong>Déclaration trimestrielle :</strong> option pour entreprises &lt; 3 salariés — avant le 30 du mois suivant le trimestre</div>
@@ -385,30 +378,29 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 </div>
 
 <script src='lib/auth.js'></script>
+<script src="lib/fiscal-ma.js"></script>
 <script>
 // ── BARÈMES CNSS & IR ─────────────────────────────────────────
-const CNSS = {
-  psc_sal: 0.0429, psc_pat: 0.0898,
-  psl_sal: 0.0396, psl_pat: 0.0793,
-  amo_sal: 0.0226, amo_pat: 0.0411,
-  plafond: 6000,
-  at_pat: 0.01,  // 1% moyen
-  tfp_pat: 0.016 // industrie
-};
+// Taux, plafonds et barèmes : lib/fiscal-ma.js
+const AT_PAT = 0.01; // assurance accidents du travail : ordre de grandeur, selon l'assureur et le métier
 
-const IR_BAREME = [
-  { min: 0,      max: 30000,  taux: 0,    deduction: 0 },
-  { min: 30001,  max: 50000,  taux: 0.10, deduction: 3000 },
-  { min: 50001,  max: 60000,  taux: 0.20, deduction: 8000 },
-  { min: 60001,  max: 80000,  taux: 0.30, deduction: 14000 },
-  { min: 80001,  max: 180000, taux: 0.34, deduction: 17200 },
-  { min: 180001, max: Infinity,taux: 0.38, deduction: 24400 },
-];
-
-function calcIR_annuel(rni_annuel) {
-  const tr = IR_BAREME.find(t => rni_annuel <= t.max);
-  if (!tr || tr.taux === 0) return 0;
-  return Math.max(0, rni_annuel * tr.taux - tr.deduction);
+// Un mois de paie. nets d'arrondi ; brut = salaire imposable du mois
+function calcPaie(brut, annee, famille, cimrPct) {
+  const c = FiscalMA.cnss(brut), cimr = brut * (cimrPct || 0);
+  const frais = FiscalMA.fraisPro(brut * 12, annee) / 12;
+  const rni = Math.max(0, brut - frais - c.salarie.total - cimr);
+  const irBrut = FiscalMA.ir(rni * 12, annee).total / 12;
+  const irNet = FiscalMA.irDu(rni * 12, famille, annee) / 12;
+  const at = brut * AT_PAT, patronal = c.patronal.total + at + cimr;
+  return { c, cimr, frais, tauxFrais: FiscalMA.tauxFrais(brut * 12, annee), rni, irBrut, irNet, famille: irBrut - irNet, at, patronal };
+}
+function anneePaie() { return parseInt((document.getElementById('sal_mois').value.match(/\d{4}/) || [])[0]) || FiscalMA.anneeValide(); }
+function remplirBareme(annee) {
+  const r = FiscalMA.IR[annee], n = x => x.toLocaleString('fr-FR');
+  document.getElementById('bar_annee').textContent = 'salaires ' + annee;
+  document.getElementById('bar_lignes').innerHTML = FiscalMA.tranches(annee).map(t => `<tr><td>${t.lbl}</td><td style="font-family:var(--fm);font-weight:600">${t.taux}%</td><td>${t.taux ? `Revenu × ${t.taux}% − ${n(t.deduire)}` : 'Exonéré'}</td></tr>`).join('');
+  document.getElementById('bar_notes').innerHTML = `* Frais professionnels : ${annee >= 2027 ? '45% du brut' : '35% du brut annuel jusqu’à 78 000 MAD, 25% au-delà'}, au plus 35 000 MAD par an<br>* Charges de famille : ${n(r.famille)} MAD par personne et par an, au plus ${n(r.plafondFamille)} MAD, à retirer de l’impôt<br>* Source : ${r.ref}. Changez le mois du bulletin pour voir l’autre année.`;
+  document.getElementById('hint_famille').textContent = `${n(r.famille)} MAD d’impôt en moins par personne et par an, 6 au plus`;
 }
 
 function fmt(n, dec = 2) {
@@ -445,37 +437,19 @@ function genBulletin() {
   const brutTotal   = base + prime + montantHS + nature;
   const brutImposable = base + prime + montantHS + nature; // hors transport/repas exonérés
 
-  // CNSS — assiette plafonnée
-  const assietteCNSS = Math.min(brutTotal, CNSS.plafond);
-  const cnss_sal_psc = assietteCNSS * CNSS.psc_sal;
-  const cnss_sal_psl = assietteCNSS * CNSS.psl_sal;
-  const amo_sal      = brutTotal * CNSS.amo_sal;
-  const totalCNSS_sal = cnss_sal_psc + cnss_sal_psl + amo_sal;
-
-  // CIMR salarié (si cadre)
-  const cimr_sal = isCadre ? brutTotal * cimrPct : 0;
-
-  // Revenu Net Imposable
-  const abattement = Math.min(brutImposable * 0.20, 2500); // plafond mensuel
-  const rni_mensuel = Math.max(0, brutImposable - totalCNSS_sal - cimr_sal - abattement);
-  const rni_annuel  = rni_mensuel * 12;
-
-  // IR mensuel
-  const ir_annuel  = calcIR_annuel(rni_annuel);
-  const ir_mensuel = ir_annuel / 12;
+  const annee   = anneePaie();
+  const famille = parseInt(document.getElementById('sal_famille').value) || 0;
+  const p       = calcPaie(brutImposable, annee, famille, isCadre ? cimrPct : 0);
+  const { c }   = p, assietteCNSS = c.assiette;
+  const totalCNSS_sal = c.salarie.total, cimr_sal = p.cimr, cimr_pat = p.cimr;
+  const abattement = p.frais, rni_mensuel = p.rni, rni_annuel = p.rni * 12, ir_mensuel = p.irNet;
+  remplirBareme(annee);
 
   // Net à payer
   const netAPayer = base + prime + montantHS + nature + transport + repas - totalCNSS_sal - cimr_sal - ir_mensuel;
 
   // ── COÛT EMPLOYEUR ─────────────────────────────────────────
-  const cnss_pat_psc = assietteCNSS * CNSS.psc_pat;
-  const cnss_pat_psl = assietteCNSS * CNSS.psl_pat;
-  const amo_pat      = brutTotal * CNSS.amo_pat;
-  const at_pat       = brutTotal * CNSS.at_pat;
-  const tfp_pat      = brutTotal * CNSS.tfp_pat;
-  const cimr_pat     = isCadre ? brutTotal * cimrPct : 0;
-  const totalChargesPat = cnss_pat_psc + cnss_pat_psl + amo_pat + at_pat + tfp_pat + cimr_pat;
-  const coutEmployeur = brutTotal + transport + repas + totalChargesPat;
+  const coutEmployeur = brutTotal + transport + repas + p.patronal;
 
   // ── BULLETIN HTML ──────────────────────────────────────────
   document.getElementById('b_infos').innerHTML = `
@@ -505,9 +479,9 @@ function genBulletin() {
     <!-- COTISATIONS SALARIALES -->
     <div class="bul-section">
       <div class="bul-section-title">Cotisations salariales (déductions)</div>
-      <div class="bul-row negative"><span class="br-label">CNSS — PSC (4,29%)</span><span class="br-base">Base : ${fmt(assietteCNSS)} MAD</span><span class="br-montant">-${fmt(cnss_sal_psc)} MAD</span></div>
-      <div class="bul-row negative"><span class="br-label">CNSS — PSL (3,96%)</span><span class="br-base">Base : ${fmt(assietteCNSS)} MAD</span><span class="br-montant">-${fmt(cnss_sal_psl)} MAD</span></div>
-      <div class="bul-row negative"><span class="br-label">AMO (2,26%)</span><span class="br-base">Base : ${fmt(brutTotal)} MAD</span><span class="br-montant">-${fmt(amo_sal)} MAD</span></div>
+      <div class="bul-row negative"><span class="br-label">CNSS — long terme (3,96%)</span><span class="br-base">Base : ${fmt(assietteCNSS)} MAD</span><span class="br-montant">-${fmt(c.salarie.long)} MAD</span></div>
+      <div class="bul-row negative"><span class="br-label">CNSS — court terme (0,52%)</span><span class="br-base">Base : ${fmt(assietteCNSS)} MAD</span><span class="br-montant">-${fmt(c.salarie.court)} MAD</span></div>
+      <div class="bul-row negative"><span class="br-label">AMO (2,26%)</span><span class="br-base">Base : ${fmt(brutTotal)} MAD</span><span class="br-montant">-${fmt(c.salarie.amo)} MAD</span></div>
       ${cimr_sal > 0 ? `<div class="bul-row negative"><span class="br-label">CIMR Salarié (${(cimrPct*100).toFixed(1)}%)</span><span class="br-base">Déductible IR</span><span class="br-montant">-${fmt(cimr_sal)} MAD</span></div>` : ''}
       <div class="bul-row subtotal"><span class="br-label">Total cotisations salariales</span><span class="br-base"></span><span class="br-montant">-${fmt(totalCNSS_sal + cimr_sal)} MAD</span></div>
     </div>
@@ -515,16 +489,18 @@ function genBulletin() {
     <!-- IR -->
     <div class="bul-section">
       <div class="bul-section-title">Impôt sur le revenu (IR) salarial</div>
-      <div class="bul-row"><span class="br-label">Abattement frais professionnels (20%)</span><span class="br-base">Max 2 500 MAD/mois</span><span class="br-montant" style="color:var(--ok-xfg)">-${fmt(abattement)} MAD</span></div>
+      <div class="bul-row"><span class="br-label">Frais professionnels (${Math.round(p.tauxFrais * 100)}%)</span><span class="br-base">Max 2 916,67 MAD/mois</span><span class="br-montant" style="color:var(--ok-xfg)">-${fmt(abattement)} MAD</span></div>
       <div class="bul-row"><span class="br-label">Revenu Net Imposable mensuel</span><span class="br-base">Base IR</span><span class="br-montant">${fmt(rni_mensuel)} MAD</span></div>
-      <div class="bul-row negative"><span class="br-label">IR salarial (barème progressif)</span><span class="br-base">RNI annuel : ${fmt(rni_annuel)} MAD</span><span class="br-montant">-${fmt(ir_mensuel)} MAD</span></div>
+      ${p.famille > 0 ? `<div class="bul-row"><span class="br-label">Réduction pour charges de famille</span><span class="br-base">${famille} personne${famille > 1 ? 's' : ''}</span><span class="br-montant" style="color:var(--ok-xfg)">${fmt(p.famille)} MAD d’impôt en moins</span></div>` : ''}
+      <div class="bul-row negative"><span class="br-label">IR salarial (barème ${annee})</span><span class="br-base">RNI annuel : ${fmt(rni_annuel)} MAD</span><span class="br-montant">-${fmt(ir_mensuel)} MAD</span></div>
     </div>
 
     <!-- COÛT EMPLOYEUR INFO -->
     <div class="bul-section" style="background:rgba(36,85,244,0.04)">
       <div class="bul-section-title">Charges patronales (info employeur)</div>
-      <div class="bul-row"><span class="br-label">CNSS patronal total</span><span class="br-base">PSC + PSL + AMO + AT</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(cnss_pat_psc + cnss_pat_psl + amo_pat + at_pat)} MAD</span></div>
-      <div class="bul-row"><span class="br-label">TFP (1,6%)</span><span class="br-base">Formation professionnelle</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(tfp_pat)} MAD</span></div>
+      <div class="bul-row"><span class="br-label">CNSS, allocations familiales et AMO</span><span class="br-base">8,98% plafonné + 10,51%</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(c.patronal.total - c.patronal.tfp)} MAD</span></div>
+      <div class="bul-row"><span class="br-label">TFP (1,6%)</span><span class="br-base">Formation professionnelle</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(c.patronal.tfp)} MAD</span></div>
+      <div class="bul-row"><span class="br-label">Accidents du travail (environ 1%)</span><span class="br-base">Selon l’assureur</span><span class="br-montant" style="color:var(--wn-xfg)">${fmt(p.at)} MAD</span></div>
       ${cimr_pat > 0 ? `<div class="bul-row"><span class="br-label">CIMR Patronal</span><span class="br-base">${(cimrPct*100).toFixed(1)}%</span><span class="br-montant" style="color:var(--wn-xfg);">${fmt(cimr_pat)} MAD</span></div>` : ''}
       <div class="bul-row subtotal"><span class="br-label">Coût total employeur</span><span class="br-base"></span><span class="br-montant" style="color:var(--wn-xfg);">${fmt(coutEmployeur)} MAD</span></div>
     </div>`;
@@ -553,7 +529,7 @@ function renderMasseSalaries() {
 }
 
 function addSalarie() {
-  salaries.push({ poste: 'Nouveau poste', nb: 1, brut: CNSS.plafond, cat: 'ouvrier' });
+  salaries.push({ poste: 'Nouveau poste', nb: 1, brut: 6000, cat: 'ouvrier' });
   renderMasseSalaries();
 }
 
@@ -576,13 +552,9 @@ function calcMasse() {
   let totalBrut = 0, totalCNSS_pat = 0, totalIR = 0, totalNet = 0, totalCout = 0;
   const lignes = salaries.map(s => {
     const b = s.brut;
-    const assiette = Math.min(b, CNSS.plafond);
-    const cnss_p = assiette * (CNSS.psc_pat + CNSS.psl_pat) + b * (CNSS.amo_pat + CNSS.at_pat + CNSS.tfp_pat);
-    const cnss_s = assiette * (CNSS.psc_sal + CNSS.psl_sal) + b * CNSS.amo_sal;
-    const abi = Math.min(b * 0.20, 2500);
-    const rni_m = Math.max(0, b - cnss_s - abi);
-    const ir_m  = calcIR_annuel(rni_m * 12) / 12;
-    const net   = b - cnss_s - ir_m;
+    const p = calcPaie(b, anneePaie(), 0, 0); // sans charges de famille ni CIMR
+    const cnss_p = p.patronal, ir_m = p.irNet;
+    const net   = b - p.c.salarie.total - ir_m;
     const cout  = b + cnss_p;
     totalBrut    += b * s.nb;
     totalCNSS_pat+= cnss_p * s.nb;
@@ -608,6 +580,9 @@ function exportBulletin() { window.print(); }
 
 // Init
 document.addEventListener('DOMContentLoaded', () => {
+  // Mois proposés : les années dont le barème est connu ; le mois en cours est choisi
+  const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'], auj = new Date();
+  document.getElementById('sal_mois').innerHTML = [2026, 2027].map(a => MOIS.map((m, i) => `<option${a === auj.getFullYear() && i === auj.getMonth() ? ' selected' : ''}>${m} ${a}</option>`).join('')).join('');
   genBulletin();
   renderMasseSalaries();
 });

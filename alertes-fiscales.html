@@ -10,6 +10,7 @@
      BACKEND ENGINE — toute la logique métier est ici.
      Cette page ne contient aucune formule de calcul.
      ═══════════════════════════════════════════════════════ -->
+<script src="lib/fiscal-ma.js"></script>
 <script src="fiscal-engine.js"></script>
 
 <style>
@@ -296,7 +297,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 .bt-cm { background:rgba(218,160,128,0.1); color:#924F2A; border-color:rgba(218,160,128,0.35) }
 .bt-cm.act,.bt-cm:hover { background:#F9EFE9; color:#0B1020; border-color:#D67842 }
 .bareme-panel { display:none }
-.bareme-panel.act { display:block }
+.bareme-panel.act { display:block; overflow-x:auto }
 .bareme-table { width:100%; border-collapse:collapse; font-size:13px }
 .bareme-table th { background:var(--s2-xbg); font-family:var(--fm); font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--tx3-xfg); padding:8px 10px; text-align:left; border-bottom:2px solid var(--bd2-xbd) }
 .bareme-table td { padding:8px 10px; border-bottom:1px solid var(--bd1); color:var(--tx2-xfg) }
@@ -403,47 +404,49 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 <div class="hn-section" id="sec-veille">
   <div class="hn-section-title">
     📡 Veille fiscale — Sources officielles
-    <span class="hn-source">CGI 2026 · LF 50-25</span>
+    <span class="hn-source">CGI 2026 · LF 2027 n° 60-26</span>
   </div>
-  <div class="hn-section-sub">Mesures en vigueur issues du CGI 2026 (Loi de Finances n° 50-25 pour 2026). Sources vérifiées — aucune extrapolation.</div>
+  <div class="hn-section-sub">Mesures issues du CGI 2026 et de la loi de finances n° 60-26 pour 2027 (Bulletin officiel n° 7568 bis du 11 décembre 2026).</div>
 
   <div class="veille-grid">
     <div class="veille-card">
       <div class="veille-card-title">
-        <span class="veille-badge vb-lf">LF 2026 · Art. 7 LF n°50-25</span>
+        <span class="veille-badge vb-lf">Art. 19 CGI · LF 2027</span>
       </div>
-      <div class="veille-card-title">IS — Taux définitifs 2026</div>
+      <div class="veille-card-title">IS : taux en vigueur</div>
       <ul class="veille-list">
         <li>Taux général : <strong>20%</strong> (bénéfice net &lt; 100M MAD)</li>
         <li>Taux majoré : <strong>35%</strong> (bénéfice net ≥ 100M MAD, hors ZAI/CFC/investisseurs ≥1,5Mds)</li>
         <li>Banques & assurances : <strong>40%</strong></li>
+        <li>Ciment (importation ou fabrication), et hydrocarbures dès 100M MAD de bénéfice : <strong>40%</strong>, exercices ouverts dès le 01/01/2027</li>
         <li>ZAI & CFC (après exonération 5 ans) : <strong>20%</strong> (convergence finale Art. 247-XXXVII-A)</li>
       </ul>
     </div>
     <div class="veille-card">
       <div class="veille-card-title">
-        <span class="veille-badge vb-cgi">Art. 73-I CGI 2026</span>
+        <span class="veille-badge vb-cgi">Art. 247-XXXXVII CGI · LF 2027</span>
       </div>
-      <div class="veille-card-title">IR — Barème révisé (LF 2025)</div>
+      <div class="veille-card-title">IR : barème des revenus 2027</div>
       <ul class="veille-list">
-        <li>≤ 40 000 MAD/an : <strong>Exonéré</strong></li>
-        <li>40 001 – 60 000 : <strong>10%</strong></li>
-        <li>60 001 – 80 000 : <strong>20%</strong></li>
-        <li>80 001 – 100 000 : <strong>30%</strong></li>
+        <li>Jusqu’à 60 000 MAD/an : <strong>exonéré</strong></li>
+        <li>60 001 – 80 000 : <strong>10%</strong></li>
+        <li>80 001 – 100 000 : <strong>20%</strong></li>
         <li>100 001 – 180 000 : <strong>34%</strong></li>
         <li>&gt; 180 000 : <strong>37%</strong></li>
+        <li>Le barème change encore en 2028, 2029, 2030 et 2031.</li>
       </ul>
     </div>
     <div class="veille-card">
       <div class="veille-card-title">
-        <span class="veille-badge vb-lf">Art. 7 LF n°50-25 · 2026</span>
+        <span class="veille-badge vb-lf">LF 2027 n° 60-26</span>
       </div>
-      <div class="veille-card-title">Nouvelles mesures LF 2026</div>
+      <div class="veille-card-title">Autres mesures de la loi de finances 2027</div>
       <ul class="veille-list">
-        <li>Revenus de capitaux mobiliers étrangers : nouveau taux 15% IR (Art. 73-II-C-2°)</li>
-        <li>Location à des personnes IS : RAS 5% (Art. 73-II-A)</li>
-        <li>Pâtes alimentaires : passage de TVA exonérée à 10% (Art. 7)</li>
-        <li>Institutions de microfinance SA : exclusion taux 40% pendant 5 ans (Art. 7)</li>
+        <li>Retenue de 30% ramenée à <strong>28% en 2027</strong>, puis 20% dès 2031 (art. 247-XXXXVIII)</li>
+        <li>Auto-entrepreneurs : <strong>100 000 MAD</strong> de services par client, surplus retenu à 20% (art. 42 bis)</li>
+        <li>Attestation fiscale de moins de <strong>90 jours</strong> pour éviter la retenue de TVA (art. 117-IV)</li>
+        <li>Prix de transfert : déclaration annuelle, amende de <strong>50 000 MAD</strong> (art. 154 quinquies et 197)</li>
+        <li>Ventes d’immeubles exonérées jusqu’à <strong>200 000 MAD</strong> par an (art. 63)</li>
       </ul>
     </div>
     <div class="veille-card">
@@ -453,22 +456,22 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
       <div class="veille-card-title">ZAI — Régime fiscal en vigueur</div>
       <ul class="veille-list">
         <li>IS : <strong>exonération totale 5 premiers exercices</strong> à compter du début d'exploitation</li>
-        <li>Après exonération : taux de droit commun (20% en 2026)</li>
+        <li>Après exonération : taux de 20%, quel que soit le bénéfice</li>
         <li>Exclusions : chantiers construction/montage, banques, assurances</li>
         <li>Applicable aux exercices ouverts à compter du 01/01/2023</li>
       </ul>
     </div>
   </div>
-  <div class="sim-note" style="margin-top:14px">⚠️ Informations non incluses faute de données CGI suffisantes : circulaires DGI postérieures à mars 2026, notes de service, jurisprudence fiscale. Pour la veille réglementaire en temps réel, consulter le <a href="https://www.tax.gov.ma" target="_blank" style="color:#2451DB">portail DGI tax.gov.ma</a> et le Bulletin Officiel.</div>
+  <div class="sim-note" style="margin-top:14px">⚠️ Informations non incluses faute de données CGI suffisantes : circulaire DGI sur la loi de finances 2027, notes de service, jurisprudence fiscale. Pour la veille réglementaire en temps réel, consulter le <a href="https://www.tax.gov.ma" target="_blank" style="color:#2451DB">portail DGI tax.gov.ma</a> et le Bulletin Officiel.</div>
 </div>
 
 <!-- BARÈME FISCAL -->
 <div class="hn-section" id="sec-bareme">
   <div class="hn-section-title">
-    📊 Barème fiscal officiel 2026
-    <span class="hn-source">CGI 2026 — Art. 19, 73, 99, 144</span>
+    📊 Barème fiscal 2026 à 2031
+    <span class="hn-source">CGI et LF 2027 — Art. 19, 73, 99, 144</span>
   </div>
-  <div class="hn-section-sub">Données extraites du Code Général des Impôts 2026. Seules les données expressément mentionnées dans le CGI sont incluses.</div>
+  <div class="hn-section-sub">Données du Code général des impôts 2026 et de la loi de finances n° 60-26 pour 2027.</div>
 
   <div class="bareme-tabs">
     <button class="bareme-tab bt-is act" onclick="switchBareme('is',this)">IS — Impôt sur les sociétés</button>
@@ -480,13 +483,15 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
   <!-- IS -->
   <div class="bareme-panel act" id="bp-is">
     <table class="bareme-table">
-      <thead><tr><th>Situation / Profil</th><th>Taux IS 2026</th><th>Référence</th></tr></thead>
+      <thead><tr><th>Situation / Profil</th><th>Taux IS</th><th>Référence</th></tr></thead>
       <tbody>
         <tr class="highlight"><td>Taux général (bénéfice net &lt; 100M MAD)</td><td class="rate">20%</td><td>Art. 19-I-A + Art. 247-XXXVII-A</td></tr>
         <tr><td>Bénéfice net ≥ 100 000 000 MAD (hors exclusions)</td><td class="rate">35%</td><td>Art. 19-I-B</td></tr>
         <tr><td>Banques, organismes de crédit, BAM, CDG, assurances</td><td class="rate">40%</td><td>Art. 19-I-C</td></tr>
+        <tr><td>Ciment : importation, fabrication, broyage (exercices ouverts dès 2027)</td><td class="rate">40%</td><td>Art. 19-I-C (LF 2027)</td></tr>
+        <tr><td>Hydrocarbures : importation, distribution, bénéfice ≥ 100M MAD (exercices ouverts dès 2027)</td><td class="rate">40%</td><td>Art. 19-I-C (LF 2027)</td></tr>
         <tr class="highlight"><td>ZAI — 5 premiers exercices (début d'exploitation)</td><td class="rate">0% (exonération totale)</td><td>Art. 6-II-B-8°</td></tr>
-        <tr><td>ZAI & CFC — après exonération (2026)</td><td class="rate">20%</td><td>Art. 247-XXXVII-A-2</td></tr>
+        <tr><td>ZAI & CFC — après exonération</td><td class="rate">20%</td><td>Art. 247-XXXVII-A-2</td></tr>
         <tr><td>Casablanca Finance City (services) — après exonération</td><td class="rate">20%</td><td>Art. 247-XXXVII-A-2</td></tr>
         <tr><td>Marchés travaux/construction (sociétés non résidentes, option forfait)</td><td class="rate">8% (forfaitaire)</td><td>Art. 19-III-A</td></tr>
         <tr><td>RAS — Produits bruts non-résidents (Art. 15)</td><td class="rate">10%</td><td>Art. 19-IV-B</td></tr>
@@ -497,20 +502,25 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
         <tr><td>Introduction en bourse (cession actions existantes) — réduction 3 ans</td><td class="rate">-25% de l'IS</td><td>Art. 6-III</td></tr>
       </tbody>
     </table>
-    <div class="bareme-art">📘 Art. 19 CGI 2026 — Taux définitifs 2026 issus de la convergence transitoire Art. 247-XXXVII-A (LF n°50-22 → LF n°50-25)</div>
+    <div class="bareme-art">📘 Art. 19 CGI, modifié par la loi de finances 2027 (n° 60-26)</div>
   </div>
 
   <!-- IR -->
   <div class="bareme-panel" id="bp-ir">
     <table class="bareme-table">
-      <thead><tr><th>Tranche de revenu annuel (MAD)</th><th>Taux IR</th><th>Référence</th></tr></thead>
-      <tbody>
-        <tr class="highlight"><td>Jusqu'à 40 000</td><td class="rate">0% — Exonéré</td><td>Art. 73-I</td></tr>
-        <tr><td>40 001 — 60 000</td><td class="rate">10%</td><td>Art. 73-I</td></tr>
-        <tr><td>60 001 — 80 000</td><td class="rate">20%</td><td>Art. 73-I</td></tr>
-        <tr><td>80 001 — 100 000</td><td class="rate">30%</td><td>Art. 73-I</td></tr>
-        <tr><td>100 001 — 180 000</td><td class="rate">34%</td><td>Art. 73-I</td></tr>
-        <tr class="highlight"><td>Supérieur à 180 000</td><td class="rate">37%</td><td>Art. 73-I</td></tr>
+      <thead><tr><th>Revenu annuel (MAD)</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+      <tbody id="bareme-ir">
+        <tr><td>Jusqu’à 40 000</td><td class="rate">0%</td><td class="rate">0%</td><td class="rate">0%</td><td class="rate">0%</td><td class="rate">0%</td><td class="rate">0%</td></tr>
+        <tr><td>40 001 à 60 000</td><td class="rate">10%</td><td class="rate">0%</td><td class="rate">0%</td><td class="rate">0%</td><td class="rate">0%</td><td class="rate">0%</td></tr>
+        <tr><td>60 001 à 80 000</td><td class="rate">20%</td><td class="rate">10%</td><td class="rate">10%</td><td class="rate">10%</td><td class="rate">10%</td><td class="rate">10%</td></tr>
+        <tr><td>80 001 à 100 000</td><td class="rate">30%</td><td class="rate">20%</td><td class="rate">10%</td><td class="rate">10%</td><td class="rate">10%</td><td class="rate">10%</td></tr>
+        <tr><td>100 001 à 130 000</td><td class="rate">34%</td><td class="rate">34%</td><td class="rate">25%</td><td class="rate">10%</td><td class="rate">10%</td><td class="rate">10%</td></tr>
+        <tr><td>130 001 à 150 000</td><td class="rate">34%</td><td class="rate">34%</td><td class="rate">25%</td><td class="rate">20%</td><td class="rate">10%</td><td class="rate">10%</td></tr>
+        <tr><td>150 001 à 180 000</td><td class="rate">34%</td><td class="rate">34%</td><td class="rate">25%</td><td class="rate">20%</td><td class="rate">20%</td><td class="rate">20%</td></tr>
+        <tr><td>180 001 à 200 000</td><td class="rate">37%</td><td class="rate">37%</td><td class="rate">25%</td><td class="rate">20%</td><td class="rate">20%</td><td class="rate">20%</td></tr>
+        <tr><td>200 001 à 500 000</td><td class="rate">37%</td><td class="rate">37%</td><td class="rate">37%</td><td class="rate">35%</td><td class="rate">30%</td><td class="rate">20%</td></tr>
+        <tr><td>Au-delà de 500 000</td><td class="rate">37%</td><td class="rate">37%</td><td class="rate">37%</td><td class="rate">35%</td><td class="rate">30%</td><td class="rate">30%</td></tr>
+        <tr><td colspan="7" style="font-size:12px">2026 : art. 73-I du CGI. 2027 à 2030 : art. 247-XXXXVII. 2031 et après : art. 73-I. Loi de finances n° 60-26.</td></tr>
       </tbody>
     </table>
     <div style="margin-top:14px">
@@ -524,11 +534,13 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
           <tr><td>Revenus bruts de capitaux mobiliers étrangers</td><td class="rate">15%</td><td>Art. 73-II-C-2° (LF 2026)</td></tr>
           <tr><td>Dividendes / produits participations (Art. 13)</td><td class="rate">10%</td><td>Art. 73-II-B-7°</td></tr>
           <tr><td>Location (personnes physiques, régime RNR/RNS)</td><td class="rate">5% RAS</td><td>Art. 73-II-A (LF 2026)</td></tr>
+          <tr><td>Rémunérations hors personnel permanent, cachets d’artistes, placements à revenu fixe</td><td class="rate">2026 : 30% · 2027 : 28% · 2031 : 20%</td><td>Art. 73-II et 247-XXXXVIII (LF 2027)</td></tr>
+          <tr><td>Auto-entrepreneur et CPU : services au-delà de 100 000 MAD par client</td><td class="rate">20% dès 2027</td><td>Art. 73-II-F-17° (LF 2027)</td></tr>
           <tr><td>CPU (contribution professionnelle unique)</td><td class="rate">10% + droits complémentaires</td><td>Art. 73-II-B-6°</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="bareme-art">📘 Art. 73 CGI 2026 — Barème modifié par LF n°60-24 (2025) et LF n°50-25 (2026)</div>
+    <div class="bareme-art">📘 Art. 73 et 247 CGI, modifiés par la loi de finances 2027 (n° 60-26)</div>
   </div>
 
   <!-- TVA -->
@@ -543,7 +555,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
       </tbody>
     </table>
     <div class="sim-note" style="margin-top:10px">ℹ️ Le taux 14% existait dans les versions antérieures du CGI. <strong>Dans le CGI 2026 consulté, l'article 100 est abrogé</strong> (mention explicite : "(abrogé)"). Seuls les taux 20%, 10% et les exonérations Art. 91 sont confirmés. Le taux 7% apparaît dans un tableau de RAS pour la pêche — à vérifier selon l'activité.</div>
-    <div class="bareme-art">📘 Art. 99 CGI 2026 — Modifié par LF n°55-23 (2024) et LF n°50-25 (2026)</div>
+    <div class="bareme-art">📘 Art. 99 CGI. La loi de finances 2027 ne change pas les taux</div>
   </div>
 
   <!-- Cotisation minimale -->
@@ -566,7 +578,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 <div class="page">
 
   <!-- HERO -->
-  <div class="hero-eyebrow">DGI Maroc · CGI 2026 · Référentiel mis à jour le <span id="date-today"></span></div>
+  <div class="hero-eyebrow">DGI Maroc · Code général des impôts et loi de finances 2027 · Taux vérifiés le 26 décembre 2026</div>
   <h1>Alertes fiscales :<br><em>Bien gérer</em> vos impôts.</h1>
   <p class="hero-sub">Suivez vos obligations légales, anticipez les pénalités et restez en conformité avec le Code Général des Impôts marocain. Choisissez votre profil pour afficher les échéances qui vous concernent.</p>
 
@@ -611,13 +623,14 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
   <div class="conf-band">
     <i class="ti ti-shield-check"></i>
     <div>
-      <div class="conf-title">Nouveautés réglementaires · LF 2025 &amp; LF 2026</div>
+      <div class="conf-title">Loi de finances 2027 : ce qui change au 1er janvier</div>
       <div class="conf-text">
-        LF 2025 : seuil exonération IR → 40 000 DH · RAS dividendes 11,25 % (→ 10 % en 2027) · CSS reconduite jusqu'en 2028 ·
-        autoliquidation TVA hors champ (Art. 88) · TVA services numériques non-résidents.
-        LF 2026 : extension RAS aux prestations de services grandes entreprises · Loi 69-21 (délais paiement CA ≥ 2 M DH).
+        Impôt sur le revenu : exonération jusqu’à 60 000 DH, frais professionnels des salariés à 45 %, 700 DH par personne à charge.
+        Impôt sur les sociétés : 40 % pour le ciment, et pour les hydrocarbures dès 100 millions DH de bénéfice.
+        Importateurs : avance de 3 % en douane dès le 1er juillet 2027. Loyers : pas de retenue à la source jusqu’à 60 000 DH par an et par propriétaire.
+        <a href="code_des_impots.html" style="color:inherit;text-decoration:underline">Lire les articles modifiés</a>.
       </div>
-      <span class="conf-tag">Source : DGI · tax.gov.ma · Bulletin Officiel</span>
+      <span class="conf-tag">Source : loi n° 60-26, Bulletin officiel n° 7568 bis du 11 décembre 2026</span>
     </div>
   </div>
 
@@ -667,7 +680,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
               <span class="v" id="sim-montant-lbl">50 000</span>
             </div>
             <input type="range" min="5000" max="500000" value="50000" step="5000"
-              id="sim-montant" oninput="onSimChange()">
+              id="mini-montant" oninput="onSimChange()">
           </div>
           <div class="sim-input-row">
             <div class="sim-lbl-row">
@@ -675,7 +688,11 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
               <span class="v" id="sim-mois-lbl">3 mois</span>
             </div>
             <input type="range" min="1" max="24" value="3" step="1"
-              id="sim-mois" oninput="onSimChange()">
+              id="mini-mois" oninput="onSimChange()">
+          </div>
+          <div class="sim-result-row">
+            <span class="sim-key">Pénalité de base (10 %)</span>
+            <span class="sim-val" id="sim-base">—</span>
           </div>
           <div class="sim-result-row">
             <span class="sim-key">Majoration initiale (5 %)</span>
@@ -701,7 +718,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 
       <!-- MINI-CAL -->
       <div class="widget">
-        <div class="wh"><i class="ti ti-calendar"></i> Mai 2026</div>
+        <div class="wh"><i class="ti ti-calendar"></i> <span id="cal-mois"></span></div>
         <div class="wb">
           <div class="mini-cal" id="mini-cal"></div>
           <div class="cal-legend">
@@ -714,7 +731,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 
       <!-- BARÈME — données issues de FiscalEngine.TAUX -->
       <div class="widget">
-        <div class="wh"><i class="ti ti-receipt-tax"></i> Taux clés 2026</div>
+        <div class="wh"><i class="ti ti-receipt-tax"></i> Taux clés</div>
         <div class="wb" id="bareme-list"></div>
       </div>
 
@@ -743,8 +760,8 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
   'use strict';
 
   /* ─── STATE ─── */
-  const TODAY    = new Date(2026, 4, 8);
-  const ANNEE    = 2026;
+  const TODAY    = new Date();
+  const ANNEE    = TODAY.getFullYear();
   let activeProfile = 'all';
   let activeTab     = 'toutes';
   const traitees    = new Set();
@@ -770,7 +787,7 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
   }
 
   function catIco(cat) {
-    const m = { IS: 'ti-building-bank', TVA: 'ti-receipt-tax', IR: 'ti-user-dollar', TP: 'ti-map-pin', CSS: 'ti-shield-dollar' };
+    const m = { IS: 'ti-building-bank', TVA: 'ti-receipt-tax', IR: 'ti-user-dollar', TP: 'ti-map-pin', CSS: 'ti-shield-dollar', Autre: 'ti-file' };
     return m[cat] || 'ti-file';
   }
 
@@ -937,14 +954,15 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
 
   /* ─── SIMULATEUR — délègue à FiscalEngine.calculerPenaliteRetard() ─── */
   function onSimChange() {
-    const montant = parseInt(document.getElementById('sim-montant').value);
-    const mois    = parseInt(document.getElementById('sim-mois').value);
+    const montant = parseInt(document.getElementById('mini-montant').value);
+    const mois    = parseInt(document.getElementById('mini-mois').value);
     /* Seul appel de calcul — le moteur fait le reste */
     const r = FiscalEngine.calculerPenaliteRetard(montant, mois);
     document.getElementById('sim-montant-lbl').textContent = montant.toLocaleString('fr-FR') + ' DH';
     document.getElementById('sim-mois-lbl').textContent    = mois + ' mois';
+    document.getElementById('sim-base').textContent  = fmtDH(r.penaliteBase);
     document.getElementById('sim-maj').textContent   = fmtDH(r.majorationInitiale);
-    document.getElementById('sim-pen').textContent   = fmtDH(r.penaliteMensuelle);
+    document.getElementById('sim-pen').textContent   = fmtDH(r.majorationsMensuelles);
     document.getElementById('sim-total').textContent = fmtDH(r.totalDu);
     document.getElementById('sim-pct').textContent   = '+' + r.surCoutPct.toFixed(1) + ' %';
   }
@@ -954,21 +972,23 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
     const evts = {};
     ECHEANCES.forEach(e => {
       if (!e.dueDate) return;
-      if (e.dueDate.getMonth() !== 4 || e.dueDate.getFullYear() !== 2026) return;
+      if (e.dueDate.getMonth() !== TODAY.getMonth() || e.dueDate.getFullYear() !== ANNEE) return;
       const d = e.dueDate.getDate();
       const j = e.joursRestants;
       if (j <= 14) evts[d] = 'ev-r';
       else if (j <= 30) evts[d] = evts[d] || 'ev-a';
       else evts[d] = evts[d] || 'ev-b';
     });
-    const firstDay = new Date(2026, 4, 1).getDay();
+    const firstDay = new Date(ANNEE, TODAY.getMonth(), 1).getDay(), nbJours = new Date(ANNEE, TODAY.getMonth() + 1, 0).getDate();
+    const mois = TODAY.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    document.getElementById('cal-mois').textContent = mois.charAt(0).toUpperCase() + mois.slice(1);
     const offset = (firstDay + 6) % 7;
     const g = document.getElementById('mini-cal');
     let h = ['L','M','M','J','V','S','D'].map(d => `<div class="mc-h">${d}</div>`).join('');
     for (let i = 0; i < offset; i++) h += '<div></div>';
-    for (let d = 1; d <= 31; d++) {
+    for (let d = 1; d <= nbJours; d++) {
       let cls = 'mc-d';
-      if (d === 8) cls += ' today';
+      if (d === TODAY.getDate()) cls += ' today';
       else if (evts[d]) cls += ' ' + evts[d];
       h += `<div class="${cls}">${d}</div>`;
     }
@@ -979,13 +999,12 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
   function buildBareme() {
     const t = FiscalEngine.TAUX;
     const rows = [
-      { imp: 'IS', desc: 'Bénéfice &lt; 300 000 DH', taux: '10 %' },
-      { imp: 'IS', desc: '300 001 – 1 000 000 DH', taux: '20 %' },
-      { imp: 'IS', desc: '&gt; 1 000 000 DH', taux: '35 %' },
+      { imp: 'IS', desc: 'Bénéfice &lt; 100 millions DH', taux: '20 %' },
+      { imp: 'IS', desc: 'Bénéfice ≥ 100 millions DH', taux: '35 %' },
       { imp: 'TVA', desc: 'Taux normal', taux: (t.TVA.normal * 100) + ' %' },
-      { imp: 'TVA', desc: 'Hôtellerie, restauration', taux: (t.TVA.hotellerie * 100) + ' %' },
-      { imp: 'IR', desc: 'Exonération (seuil LF 2025)', taux: '≤ ' + t.IR.seuilExoneration.toLocaleString('fr-FR') + ' DH' },
-      { imp: 'RAS', desc: 'Dividendes distribués 2026', taux: (t.RAS.dividendes2026 * 100) + ' %' },
+      { imp: 'TVA', desc: 'Hôtellerie, restauration', taux: (t.TVA.reduit * 100) + ' %' },
+      { imp: 'IR', desc: 'Exonération ' + t.IR.annee, taux: '≤ ' + t.IR.seuilExoneration.toLocaleString('fr-FR') + ' DH' },
+      { imp: 'RAS', desc: 'Dividendes distribués', taux: (t.RAS.dividendes2026 * 100) + ' %' },
       { imp: 'CM', desc: 'Cotisation minimale IS', taux: t.IS.cotisationMinimale.plancher.toLocaleString('fr-FR') + ' DH min.' },
     ];
     document.getElementById('bareme-list').innerHTML = rows
@@ -1042,8 +1061,6 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
   window.onSimChange = onSimChange;
 
   /* ─── INIT ─── */
-  document.getElementById('date-today').textContent =
-    TODAY.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
   buildTicker();
   buildCal();

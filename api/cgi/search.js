@@ -157,7 +157,8 @@ module.exports = async function handler(req, res) {
         ts_rank(c.fts, plainto_tsquery('french', $2)) AS fts_score
       FROM chunks_juridiques c
       JOIN sources_juridiques s ON s.id = c.source_id
-      WHERE ($3::text IS NULL OR $3 = ANY(c.tags))
+      WHERE c.embedding IS NOT NULL
+        AND ($3::text IS NULL OR $3 = ANY(c.tags))
       ORDER BY
         (0.65 * (1 - (c.embedding <=> $1::vector))
          + 0.35 * COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0)) DESC

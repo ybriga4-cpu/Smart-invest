@@ -602,7 +602,7 @@ body{padding-top:96px}
     <div class="card-body">
       <div class="row3">
         <div class="fg"><label>IS An 1–5 (%)</label><input type="number" id="is1" value="0" step="1" oninput="markMod()"></div>
-        <div class="fg"><label>IS An 6+ (%)</label><input type="number" id="is2" value="17.5" step=".5" oninput="markMod()"></div>
+        <div class="fg"><label>IS An 6+ (%)</label><input type="number" id="is2" value="20" step=".5" oninput="markMod()"></div>
         <div class="fg"><label>Durée de projection</label>
           <select id="duree" onchange="markMod()"><option value="5">5 ans</option><option value="7" selected>7 ans</option><option value="10">10 ans</option></select>
         </div>
@@ -1503,7 +1503,7 @@ function doLoad(evt){
         document.getElementById('growth').value=d.exploitation.croissance||14;
         document.getElementById('opex').value=d.exploitation.opex||'';
         document.getElementById('is1').value=d.exploitation.is1||0;
-        document.getElementById('is2').value=d.exploitation.is2||17.5;
+        document.getElementById('is2').value=d.exploitation.is2||20;
         document.getElementById('wacc').value=d.exploitation.wacc||10;
         document.getElementById('fx-inv').value=d.exploitation.fx_inv||11.02;
       }
