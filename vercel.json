@@ -3,10 +3,17 @@
     {
       "path": "/api/cron-article",
       "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron-vecteurs",
+      "schedule": "30 4 * * *"
     }
   ],
   "functions": {
     "api/cron-article.js": {
+      "maxDuration": 60
+    },
+    "api/cron-vecteurs.js": {
       "maxDuration": 60
     }
   },

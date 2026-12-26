@@ -2,6 +2,8 @@
 
    Vérifier sans rien écrire :   node scripts/import-loi-finances.mjs
    Importer :                    DATABASE_URL=… OPENAI_API_KEY=… node scripts/import-loi-finances.mjs --ecrire
+   Fichier pour l'éditeur SQL :  node scripts/import-loi-finances.mjs --sql > lf2027_supabase.sql
+                                 (vecteurs provisoires, remplacés ensuite par api/cron-vecteurs.js)
 
    Les deux clés sont celles des variables d'environnement Vercel. Ne jamais les écrire dans ce dépôt, qui est public.
    Les vecteurs sont calculés AVANT toute écriture, puis tout passe en une seule transaction : en cas d'erreur, rien n'est enregistré.
@@ -21,6 +23,33 @@ for (const c of chunks) {
   if (h !== c.hash_contenu) throw new Error('Texte modifié depuis la préparation : ' + c.sous_rubrique)
   if (vus.has(h)) throw new Error('Doublon : ' + c.sous_rubrique)
   vus.add(h)
+}
+if (process.argv.includes('--sql')) {
+  const lignes = chunks.map((c) => JSON.stringify({ c: c.chapitre, r: c.sous_rubrique, p: c.page_pdf, g: c.tags, h: c.hash_contenu, t: c.contenu })).join(',\n')
+  if (lignes.includes('$lf$')) throw new Error('Délimiteur présent dans le texte.')
+  process.stdout.write(`-- ${source.titre} : ${chunks.length} extraits pour Supabase.
+-- Supabase > SQL Editor > New query : coller TOUT ce fichier, puis Run. Le relancer ne crée pas de doublon.
+with donnees as materialized (select $lf$[
+${lignes}
+]$lf$::jsonb as j),
+lignes as materialized (select x->>'c' c, x->>'r' r, (x->>'p')::int p, array(select jsonb_array_elements_text(x->'g')) g, x->>'h' h, x->>'t' t from donnees, jsonb_array_elements(j) x),
+-- Contrôle : chaque texte doit être arrivé intact, accents compris
+controle as materialized (select count(*) = ${chunks.length} and bool_and(encode(sha256(convert_to(t, 'UTF8')), 'hex') = h) as ok from lignes),
+src as (
+  insert into public.sources_juridiques (titre, editeur, type_document, domaine, date_publication, langue, version, statut, nb_pages, hash_fichier, metadata)
+  select m->>'titre', m->>'editeur', m->>'type_document', array(select jsonb_array_elements_text(m->'domaine')), (m->>'date_publication')::date, m->>'langue', m->>'version', m->>'statut', (m->>'nb_pages')::int, m->>'hash_fichier', m->'metadata'
+  from (select $lf$${JSON.stringify(source)}$lf$::jsonb m) q, controle where controle.ok
+  on conflict (titre, editeur, date_publication) do update set metadata = excluded.metadata
+  returning id, titre, editeur, type_document, date_publication, langue),
+ajout as (
+  insert into public.chunks_juridiques (source_id, source_document, source_editeur, source_type, date_publication, langue, chapitre, sous_rubrique, page_pdf, contenu, nb_caracteres, nb_mots, hash_contenu, tags, embedding)
+  select src.id, src.titre, src.editeur, src.type_document, src.date_publication, src.langue, l.c, l.r, l.p, l.t, length(l.t), array_length(regexp_split_to_array(btrim(l.t), '\\s+'), 1), l.h, l.g, ('[1' || repeat(',0', ${DIM - 1}) || ']')::vector
+  from src, lignes l
+  on conflict (source_id, hash_contenu) do nothing
+  returning 1)
+select case when (select ok from controle) then 'Import réussi' else 'RIEN IMPORTÉ : texte incomplet ou accents abîmés pendant le collage' end as resultat, (select count(*) from ajout) as extraits_ajoutes;
+`)
+  process.exit(0)
 }
 console.log(`${source.titre} : ${chunks.length} extraits, contrôle réussi.`)
 if (!ecrire) { console.log('Rien n’a été écrit. Ajouter --ecrire pour importer.'); process.exit(0) }

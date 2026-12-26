@@ -33,3 +33,8 @@ assert.strictEqual(g.FiscalEngine.calculerIS(200e6).isCalcule, 70e6);
 // Un extrait sans vecteur ne doit jamais remonter dans la recherche
 ['api/assistant.js', 'api/cgi/search.js'].forEach(f => assert.ok(lire(f).includes('c.embedding IS NOT NULL')));
 console.log('lf2027 : OK,', chunks.length, 'extraits,', liste.length, 'articles du CGI');
+
+// Fichier SQL pour l'éditeur de Supabase, et fonction qui complète les vecteurs
+const sql = require('child_process').execFileSync('node', [path.join(R, 'scripts/import-loi-finances.mjs'), '--sql'], { encoding: 'utf8', maxBuffer: 1e7 });
+assert.strictEqual((sql.match(/^\{"c":/gm) || []).length, chunks.length); assert.ok(sql.startsWith('-- ') && !/\b(delete|drop|truncate)\b/i.test(sql.replace(/\$lf\$[\s\S]*?\$lf\$/g, '')));
+const cv = lire('api/cron-vecteurs.js'); assert.ok(cv.includes("status(401)") && JSON.parse(lire('vercel.json')).crons.some(c => c.path === '/api/cron-vecteurs'));
