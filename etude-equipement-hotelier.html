@@ -17,93 +17,173 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-.page-head{padding:40px 0 24px}.page-head h1{font-size:clamp(2rem,4.4vw,3rem);max-width:20ch}.page-head .lead{margin-top:14px}
-.cmd{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:80px}
-.cmd fieldset{border:0;padding:0;margin:0 0 34px;min-width:0}.cmd legend{font-size:1.25rem;font-weight:650;letter-spacing:-.015em;padding:0;margin-bottom:16px}
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cases label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;background:#fff;border:1px solid #8B95A9;border-radius:9px;font-weight:400;font-size:1rem;line-height:1.3;margin:0;cursor:pointer}
+.page-head{padding:36px 0 22px}.page-head h1{font-size:clamp(2rem,4.4vw,3rem);max-width:20ch}.page-head .lead{margin-top:14px}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,3.4vw,44px);align-items:start;padding-bottom:80px}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0;margin:0 0 26px}.etapes li{margin:0}
+.etapes button{width:100%;min-height:48px;text-align:left;background:none;border:0;border-top:4px solid var(--line2);padding:10px 2px 0;font:600 .95rem/1.3 var(--sans);color:var(--muted);cursor:pointer}
+.etapes button.fait{border-color:#9DB4FA}.etapes button[aria-current]{border-color:var(--accent);color:var(--text)}
+.etape-f h2{font-size:1.45rem;outline:none;margin-bottom:6px}.etape-f>.lead{font-size:1.02rem;margin:0 0 22px}.etape-f h3{margin:30px 0 4px}.aide{color:var(--muted);margin:0 0 14px;font-size:.97rem}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cases label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;background:#fff;border:1px solid #8B95A9;border-radius:9px;font-weight:400;font-size:1rem;line-height:1.35;margin:0;cursor:pointer}
+.cases.haut label{align-items:flex-start}.cases.haut input{margin-top:1px}.cases b{display:block;font-weight:600}.cases small{display:block;color:var(--muted);font-size:.88rem}
 .cases input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}.cases label:has(input:checked){border-color:var(--accent);background:var(--tint)}
-.etoiles{grid-template-columns:repeat(4,1fr)}.cmd .aide{margin:-8px 0 14px;color:var(--muted)}
-.cote{position:sticky;top:92px}.cote h2{font-size:1.15rem;letter-spacing:-.015em}.cote ol{margin:14px 0 0}.cote li{margin:0 0 12px;color:var(--muted)}.cote li b{color:var(--text)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #8B95A9;border-radius:9px;overflow:hidden;background:#fff}.seg label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;margin:0;font-weight:600;font-size:1rem;cursor:pointer}
+.seg label+label{border-left:1px solid var(--line2)}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.seg label:has(input:checked){background:var(--accent);color:#fff}.seg label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:-5px;box-shadow:inset 0 0 0 3px #fff}.bad .seg{border-color:var(--stop)}
+.curseur{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px;align-items:center}.curseur input[type=range]{width:100%;height:32px;accent-color:var(--accent)}
+.suite{border:1px solid var(--line2);border-radius:12px;padding:16px 18px;margin:0 0 12px;background:var(--bg)}.suite .form{grid-template-columns:2fr 1fr 1fr 1fr}.suite .cases{grid-template-columns:repeat(3,1fr);margin-top:14px}.suite .oter{margin-top:12px;background:none;border:0;padding:8px 0;min-height:44px;color:var(--stop);font:600 .95rem var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.plus{border:1px solid var(--line2);border-radius:12px;padding:4px 18px;margin-top:28px;background:var(--bg)}.plus[open]{padding-bottom:20px}.plus .aide{margin-top:0}.plus h4{margin:18px 0 10px;font-size:1rem}.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.nav-e{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}.nav-e .small{margin:0;flex:1 1 100%}
+.recap{position:sticky;top:92px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.recap h2{font-size:1.15rem;letter-spacing:-.015em}.recap dl{margin:12px 0 0;font-size:.95rem;line-height:1.4}.recap dt{color:var(--muted);font-size:.87rem}.recap dd{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}.recap .vide{color:var(--muted);margin:12px 0 0;font-size:.95rem}
+.suite-p{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line2);font-size:.93rem;color:var(--muted)}.suite-p ol{margin:8px 0 0}
 .fin{max-width:640px}.fin h2{outline:none}
-@media(max-width:940px){.cmd{grid-template-columns:minmax(0,1fr)}.cote{position:static;order:2}}
-@media(max-width:620px){.cases{grid-template-columns:1fr}.etoiles{grid-template-columns:1fr 1fr}.cmd .panel .btn{width:100%}}
+@media(max-width:980px){.cmd{grid-template-columns:minmax(0,1fr)}.recap{position:static}}
+@media(max-width:620px){.cases,.suite .cases,.mini{grid-template-columns:1fr}.suite .form{grid-template-columns:1fr 1fr}.suite .form .f:first-child{grid-column:1/-1}.etapes button{font-size:.8rem}.etapes{gap:6px}.nav-e .btn{width:100%}.seg label{font-size:.92rem}}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header id="siteHead"></header>
 <main id="contenu">
-<div class="page-head"><div class="wrap"><h1>Commandez l’étude d’équipement de votre hôtel</h1><p class="lead">Décrivez votre projet. Un conseiller chiffre le mobilier, la cuisine, le linge et les installations techniques, puis vous remet l’étude.</p></div></div>
+<div class="page-head"><div class="wrap"><h1>Commandez l’étude d’équipement de votre hôtel</h1><p class="lead">Décrivez votre projet en quatre étapes. Un conseiller prépare l’étude et vous la remet. Vous recevez d’abord un devis.</p></div></div>
 <div class="wrap cmd" id="zone">
 <form class="panel" id="cmd" novalidate>
-  <fieldset><legend>1. Votre hôtel</legend><div class="form">
-    <div class="f"><label for="type">Type de projet</label><select id="type"><option value="">Choisissez</option><option>Construction d’un nouvel hôtel</option><option>Rénovation d’un hôtel existant</option><option>Extension d’un hôtel existant</option><option>Transformation d’un autre bâtiment en hôtel</option></select></div>
-    <div class="f"><label for="ville">Ville ou province</label><input type="text" id="ville" autocomplete="address-level2"></div>
-    <div class="f" data-f="chambres"><label for="chambres">Nombre de chambres</label><input type="number" id="chambres" min="1" max="3000" step="1" inputmode="numeric"><p class="err">Indiquez le nombre de chambres, même approximatif.</p></div>
-    <div class="f"><label for="suites">Dont suites <span class="opt">(facultatif)</span></label><input type="number" id="suites" min="0" max="3000" step="1" inputmode="numeric"></div>
-    <div class="f full" data-f="etoiles" role="radiogroup" aria-labelledby="lEt"><span class="lbl" id="lEt">Classement visé</span><div class="cases etoiles"><label><input type="radio" name="etoiles" value="3 étoiles">3 étoiles</label><label><input type="radio" name="etoiles" value="4 étoiles">4 étoiles</label><label><input type="radio" name="etoiles" value="5 étoiles">5 étoiles</label><label><input type="radio" name="etoiles" value="À définir">À définir</label></div><p class="err">Choisissez un classement ou « À définir ».</p></div>
-    <div class="f"><label for="etages">Nombre d’étages <span class="opt">(facultatif)</span></label><input type="number" id="etages" min="0" max="60" step="1" inputmode="numeric"></div>
-    <div class="f"><label for="surface">Surface construite en m² <span class="opt">(facultatif)</span></label><input type="number" id="surface" min="0" step="1" inputmode="numeric"></div>
-    <div class="f"><label for="etat">Où en est le projet ?</label><select id="etat"><option value="">Choisissez</option><option>Idée ou recherche de terrain</option><option>Terrain ou bâtiment trouvé</option><option>Plans en cours</option><option>Permis obtenu</option><option>Travaux en cours</option><option>Hôtel déjà ouvert</option></select></div>
-    <div class="f"><label for="ouverture">Ouverture prévue <span class="opt">(facultatif)</span></label><input type="text" id="ouverture" placeholder="Exemple : été 2028"></div>
-  </div></fieldset>
-  <fieldset><legend>2. Les espaces prévus</legend><p class="aide">Cochez tout ce que l’hôtel proposera.</p><div class="cases" id="espaces">
-    <label><input type="checkbox" value="Restaurant">Restaurant</label><label><input type="checkbox" value="Bar ou salon">Bar ou salon</label><label><input type="checkbox" value="Salles de réunion ou de banquet">Salles de réunion ou de banquet</label><label><input type="checkbox" value="Piscine">Piscine</label><label><input type="checkbox" value="Spa ou hammam">Spa ou hammam</label><label><input type="checkbox" value="Salle de sport">Salle de sport</label><label><input type="checkbox" value="Espace enfants">Espace enfants</label><label><input type="checkbox" value="Blanchisserie dans l’hôtel">Blanchisserie dans l’hôtel</label></div></fieldset>
-  <fieldset><legend>3. Ce que l’étude doit couvrir</legend><p class="aide">Décochez ce dont vous n’avez pas besoin.</p><div class="cases" id="lots">
-    <label><input type="checkbox" checked value="Mobilier et décoration">Mobilier et décoration</label><label><input type="checkbox" checked value="Linge, vaisselle et petit matériel">Linge, vaisselle et petit matériel</label><label><input type="checkbox" checked value="Cuisine et équipements professionnels">Cuisine et équipements professionnels</label><label><input type="checkbox" checked value="Sols, cloisons, portes et peinture">Sols, cloisons, portes et peinture</label><label><input type="checkbox" checked value="Installations techniques et ascenseurs">Installations techniques et ascenseurs</label></div>
-    <div class="form" style="margin-top:18px">
-    <div class="f"><label for="budget">Budget prévu pour l’équipement <span class="opt">(facultatif)</span></label><select id="budget"><option value="">Je ne sais pas encore</option><option>Moins de 5 millions MAD</option><option>5 à 20 millions MAD</option><option>20 à 50 millions MAD</option><option>50 à 100 millions MAD</option><option>Plus de 100 millions MAD</option></select></div>
-    <div class="f"><label for="plans">Avez-vous des plans ?</label><select id="plans"><option value="">Choisissez</option><option>Oui, je peux les envoyer</option><option>En cours de réalisation</option><option>Non</option></select></div>
-    <div class="f full"><label for="precisions">Précisions <span class="opt">(facultatif)</span></label><textarea id="precisions" maxlength="2500" placeholder="Style souhaité, clientèle, équipements à garder, date à respecter…"></textarea></div></div></fieldset>
-  <fieldset style="margin-bottom:22px"><legend>4. Vos coordonnées</legend><div class="form">
-    <div class="f" data-f="nom"><label for="nom">Votre nom</label><input type="text" id="nom" autocomplete="name"><p class="err">Indiquez votre nom.</p></div>
-    <div class="f"><label for="societe">Société <span class="opt">(facultatif)</span></label><input type="text" id="societe" autocomplete="organization"></div>
-    <div class="f" data-f="email"><label for="email">Votre e-mail</label><input type="email" id="email" autocomplete="email"><p class="err">Cet e-mail semble incomplet.</p></div>
-    <div class="f"><label for="telephone">Téléphone ou WhatsApp <span class="opt">(facultatif)</span></label><input type="tel" id="telephone" autocomplete="tel"></div>
-    <div class="hp" aria-hidden="true"><label>Site web<input type="text" tabindex="-1" autocomplete="off" id="website"></label></div>
-    <div class="f full" data-f="consentement"><label class="consent"><input type="checkbox" id="consentement"><span>J’accepte que mes informations servent à répondre à ma demande, selon la <a href="conditions-generales.html#confidentialite">politique de confidentialité</a>.</span></label><p class="err">Votre accord est nécessaire pour vous répondre.</p></div>
-  </div></fieldset>
-  <button class="btn" type="submit">Commander mon étude</button><p class="small" style="margin:12px 0 0">Vous ne payez rien maintenant : vous recevez d’abord un devis.</p>
-  <div class="msg" role="status" aria-live="polite"></div>
+<ol class="etapes" id="etapes"><li><button type="button">1. L’hôtel</button></li><li><button type="button">2. Les espaces</button></li><li><button type="button">3. L’étude</button></li><li><button type="button">4. Vous</button></li></ol>
+<section class="etape-f"><h2 tabindex="-1">Votre hôtel</h2><p class="lead">Une estimation suffit. Vous pourrez tout préciser avec le conseiller.</p><div class="form">
+  <div class="f" data-f="ch"><label for="ch">Nombre de chambres, suites comprises</label><input type="number" id="ch" min="1" max="3000" step="1" inputmode="numeric"><p class="err">Indiquez le nombre de chambres, même approximatif.</p></div>
+  <div class="f"><label for="ville">Ville ou province</label><input type="text" id="ville" maxlength="80" autocomplete="address-level2"></div>
+  <div class="f full" data-f="st" role="radiogroup" aria-labelledby="lSt"><span class="lbl" id="lSt">Classement visé</span><div class="seg"><label><input type="radio" name="st" value="3">3 ★</label><label><input type="radio" name="st" value="4">4 ★</label><label><input type="radio" name="st" value="5">5 ★</label><label><input type="radio" name="st" value="?">À définir</label></div><p class="err">Choisissez un classement ou « À définir ».</p></div>
+  <div class="f"><label for="type">Type de projet</label><select id="type"><option value="">Choisissez</option><option>Construction d’un nouvel hôtel</option><option>Rénovation d’un hôtel existant</option><option>Extension d’un hôtel existant</option><option>Transformation d’un autre bâtiment</option></select></div>
+  <div class="f"><label for="etat">Où en est le projet ?</label><select id="etat"><option value="">Choisissez</option><option>Idée ou recherche de terrain</option><option>Terrain ou bâtiment trouvé</option><option>Plans en cours</option><option>Permis obtenu</option><option>Travaux en cours</option><option>Hôtel déjà ouvert</option></select></div>
+  <div class="f"><label for="pers">Personnes par chambre, en moyenne</label><div class="curseur"><input type="range" id="pers_r" min="1" max="4" step="0.5" value="2" aria-label="Personnes par chambre, curseur"><input type="number" id="pers" min="1" max="4" step="0.5" value="2"></div></div>
+  <div class="f"><label for="lits">Type de lits</label><select id="lits"><option value="">À conseiller</option><option value="doubles">Surtout des lits doubles</option><option value="melange">Un mélange des deux</option><option value="simples">Surtout deux lits simples</option></select></div>
+  <div class="f"><label for="niv">Étages, sans le rez-de-chaussée <span class="opt">(facultatif)</span></label><input type="number" id="niv" min="0" max="60" step="1" inputmode="numeric"></div>
+  <div class="f"><label for="ouverture">Ouverture prévue <span class="opt">(facultatif)</span></label><input type="text" id="ouverture" maxlength="60" placeholder="Exemple : été 2028"></div>
+</div><div class="nav-e"><button type="button" class="btn" data-va="1">Continuer : les espaces</button></div></section>
+<section class="etape-f" hidden><h2 tabindex="-1">Les espaces</h2><p class="lead">Cochez tout ce que l’hôtel proposera à ses clients.</p><div class="cases" id="espaces"><label><input type="checkbox" data-k="restaurant" value="Restaurant"><span>Restaurant</span></label><label><input type="checkbox" data-k="bar" value="Bar ou salon"><span>Bar ou salon</span></label><label><input type="checkbox" data-k="banquet" value="Salles de réunion ou de banquet"><span>Salles de réunion ou de banquet</span></label><label><input type="checkbox" data-k="piscine" value="Piscine et snack-bar"><span>Piscine et snack-bar</span></label><label><input type="checkbox" data-k="spa" value="Spa ou hammam"><span>Spa ou hammam</span></label><label><input type="checkbox" data-k="sport" value="Salle de sport"><span>Salle de sport</span></label><label><input type="checkbox" data-k="kids" value="Kids club ou aire de jeux"><span>Kids club ou aire de jeux</span></label><label><input type="checkbox" data-k="blanchisserie" value="Blanchisserie dans l’hôtel"><span>Blanchisserie dans l’hôtel</span></label></div>
+  <h3>Les suites</h3><p class="aide">Ajoutez un bloc par type de suite. Rien à ajouter si l’hôtel n’en a pas.</p><div id="suites"></div><button type="button" class="btn alt" id="plusSuite">Ajouter un type de suite</button>
+  <details class="plus" id="plans"><summary>J’ai déjà des plans : indiquer les surfaces et les places</summary><p class="aide">Remplissez seulement ce que vous connaissez.</p><h4>Surfaces en m²</h4><div class="mini" id="surf"><div class="f"><label for="S_TOT">Surface totale construite</label><input type="number" id="S_TOT" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_CH">Chambres, salles de bain comprises</label><input type="number" id="S_CH" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_COUL">Couloirs</label><input type="number" id="S_COUL" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_HALL">Hall et réception</label><input type="number" id="S_HALL" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_RESTO">Restaurants</label><input type="number" id="S_RESTO" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_BAR">Bars et salons</label><input type="number" id="S_BAR" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_CUI">Cuisine et réserves</label><input type="number" id="S_CUI" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_BANQ">Réunions et banquets</label><input type="number" id="S_BANQ" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_FIT">Salle de sport</label><input type="number" id="S_FIT" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_SPA">Spa</label><input type="number" id="S_SPA" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_ADM">Bureaux et personnel</label><input type="number" id="S_ADM" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_TECH">Locaux techniques</label><input type="number" id="S_TECH" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="S_PISC">Plage de la piscine</label><input type="number" id="S_PISC" min="0" step="1" inputmode="numeric"></div></div><h4>Capacités</h4><div class="mini" id="cap"><div class="f"><label for="PL_SALLE">Places de restaurant</label><input type="number" id="PL_SALLE" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="PL_BAR">Places de bar et salon</label><input type="number" id="PL_BAR" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="PL_BANQ">Places de réunion ou banquet</label><input type="number" id="PL_BANQ" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="CAB">Cabines de soin</label><input type="number" id="CAB" min="0" step="1" inputmode="numeric"></div><div class="f"><label for="TRANSAT">Transats</label><input type="number" id="TRANSAT" min="0" step="1" inputmode="numeric"></div></div></details>
+  <div class="nav-e"><button type="button" class="btn" data-va="2">Continuer : l’étude</button><button type="button" class="btn alt" data-va="0">Retour</button></div></section>
+<section class="etape-f" hidden><h2 tabindex="-1">Votre étude</h2><p class="lead">Tout est coché. Décochez ce dont vous n’avez pas besoin.</p>
+  <h3 style="margin-top:0">Espaces à équiper</h3><p class="aide">Ce que nous devons chiffrer.</p><div class="cases haut" id="perimetre"><label><input type="checkbox" checked value="Chambres et suites"><span><b>Chambres et suites</b><small>Lits, literie, linge, meubles, télévision, rideaux, accessoires</small></span></label><label><input type="checkbox" checked value="Accueil, couloirs et espaces communs"><span><b>Accueil, couloirs et espaces communs</b><small>Réception, salons, signalétique, revêtements, décoration</small></span></label><label><input type="checkbox" checked value="Bars et salons"><span><b>Bars et salons</b><small>Comptoir, sièges, verrerie, machines, sonorisation</small></span></label><label><input type="checkbox" checked value="Cuisine professionnelle"><span><b>Cuisine professionnelle</b><small>Cuisson, froid, préparation, laverie, ustensiles</small></span></label><label><input type="checkbox" checked value="Salles de restaurant et de banquet"><span><b>Salles de restaurant et de banquet</b><small>Tables, chaises, vaisselle, buffet, nappage</small></span></label><label><input type="checkbox" checked value="Sport, spa, piscine et loisirs"><span><b>Sport, spa, piscine et loisirs</b><small>Appareils, cabines de soin, transats, traitement de l’eau</small></span></label><label><input type="checkbox" checked value="Construction et installations techniques"><span><b>Construction et installations techniques</b><small>Climatisation, électricité, plomberie, réseaux, sécurité incendie</small></span></label></div>
+  <h3>Contenu du document</h3><p class="aide">Ce que vous voulez y trouver.</p><div class="cases haut" id="parties"><label><input type="checkbox" checked value="Budget détaillé"><span><b>Budget détaillé</b><small>Par espace et par type d’équipement</small></span></label><label><input type="checkbox" checked value="Liste d’achats complète"><span><b>Liste d’achats complète</b><small>Article par article, avec les quantités</small></span></label><label><input type="checkbox" checked value="Coût d’importation"><span><b>Coût d’importation</b><small>Transport, douane, transit et pose</small></span></label><label><input type="checkbox" checked value="Trois scénarios"><span><b>Trois scénarios</b><small>Bas, central et haut</small></span></label><label><input type="checkbox" checked value="Risques du projet"><span><b>Risques du projet</b><small>Provision à prévoir et mesures à prendre</small></span></label></div>
+  <h3>Budget et achats</h3><p class="aide">Ces réponses orientent nos choix. Laissez vide si vous ne savez pas.</p><div class="form">
+  <div class="f"><label for="budget">Budget prévu pour l’équipement, en MAD hors taxes <span class="opt">(facultatif)</span></label><input type="number" id="budget" min="0" step="100000" inputmode="numeric"></div>
+  <div class="f"><label for="mode">Si le budget ne suffit pas</label><select id="mode"><option value="">Conseillez-moi</option><option value="gamme">Choisir une gamme moins chère</option><option value="qte">Réduire les équipements non essentiels</option><option value="mixte">Un peu des deux</option></select></div>
+  <div class="f"><label for="origine">Origine des équipements</label><select id="origine"><option value="">Conseillez-moi</option><option>Fabrication marocaine en priorité</option><option>Europe en priorité</option><option>Le meilleur prix, quelle que soit l’origine</option></select></div>
+  <div class="f"><label for="exo">Convention d’investissement avec l’État</label><select id="exo"><option value="">Je ne sais pas</option><option value="oui">Oui, signée</option><option value="cours">En cours de demande</option><option value="non">Non</option></select></div>
+  <div class="f full"><div class="cases" style="grid-template-columns:1fr"><label><input id="pose" type="checkbox" checked value="Inclure la pose et l’installation"><span>Inclure la pose et l’installation</span></label></div></div>
+  <div class="f full"><label for="precisions">Précisions <span class="opt">(facultatif)</span></label><textarea id="precisions" maxlength="1200" placeholder="Style souhaité, clientèle, équipements à garder, date à respecter…"></textarea></div></div>
+  <div class="nav-e"><button type="button" class="btn" data-va="3">Continuer : vos coordonnées</button><button type="button" class="btn alt" data-va="1">Retour</button></div></section>
+<section class="etape-f" hidden><h2 tabindex="-1">Vos coordonnées</h2><p class="lead">Pour vous envoyer le devis, puis l’étude.</p><div class="form">
+  <div class="f" data-f="nom"><label for="nom">Votre nom</label><input type="text" id="nom" autocomplete="name"><p class="err">Indiquez votre nom.</p></div>
+  <div class="f"><label for="societe">Société <span class="opt">(facultatif)</span></label><input type="text" id="societe" autocomplete="organization"></div>
+  <div class="f" data-f="email"><label for="email">Votre e-mail</label><input type="email" id="email" autocomplete="email"><p class="err">Cet e-mail semble incomplet.</p></div>
+  <div class="f"><label for="telephone">Téléphone ou WhatsApp <span class="opt">(facultatif)</span></label><input type="tel" id="telephone" autocomplete="tel"></div>
+  <div class="hp" aria-hidden="true"><label>Site web<input type="text" tabindex="-1" autocomplete="off" id="website"></label></div>
+  <div class="f full" data-f="consentement"><label class="consent"><input type="checkbox" id="consentement"><span>J’accepte que mes informations servent à répondre à ma demande, selon la <a href="conditions-generales.html#confidentialite">politique de confidentialité</a>.</span></label><p class="err">Votre accord est nécessaire pour vous répondre.</p></div></div>
+  <div class="nav-e"><button class="btn" type="submit">Commander mon étude</button><button type="button" class="btn alt" data-va="2">Retour</button><p class="small">Vous ne payez rien maintenant : vous recevez d’abord un devis.</p></div>
+  <div class="msg" role="status" aria-live="polite"></div></section>
 </form>
-<aside class="cote"><h2>Après votre commande</h2><ol><li><b>Un conseiller vous répond</b> sous 48 h ouvrées pour préciser le besoin.</li><li><b>Vous recevez un devis.</b> Rien n’est dû avant votre accord.</li><li><b>Nous préparons l’étude</b> et vous la remettons.</li></ol></aside>
+<aside class="recap" aria-label="Votre commande"><h2>Votre commande</h2><p class="vide" id="rVide">Vos réponses s’affichent ici au fur et à mesure.</p><dl id="rListe"></dl><div class="suite-p"><b>Après l’envoi</b><ol><li>Un conseiller vous répond sous 48 h ouvrées.</li><li>Vous recevez un devis, sans engagement.</li><li>Nous préparons l’étude après votre accord.</li></ol></div></aside>
 </div>
 </main>
 <footer id="siteFoot"></footer>
 <script src="lib/site-shell.js"></script>
 <script>
-// Formulaire de commande : aucun calcul ni résultat ici, les réponses partent à l'équipe par /api/contact.
+// Formulaire de commande : aucun calcul ni résultat ici. Les réponses partent à l'équipe par /api/contact.
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, v = function (i) { return $(i).value.trim(); };
-  var form = $('cmd'), btn = form.querySelector('button[type=submit]'), msg = form.querySelector('.msg'), OBJET = 'Commande : étude d’équipement hôtelier';
-  var coches = function (id) { return [].map.call($(id).querySelectorAll('input:checked'), function (c) { return c.value; }).join(', '); };
-  var etoiles = function () { var r = form.querySelector('[name=etoiles]:checked'); return r ? r.value : ''; };
+  var $ = function (i) { return document.getElementById(i); }, v = function (i) { return $(i).value.trim(); }, tous = function (s, p) { return [].slice.call((p || document).querySelectorAll(s)); };
+  var form = $('cmd'), btn = form.querySelector('button[type=submit]'), msg = form.querySelector('.msg'), OBJET = 'Commande : étude d’équipement hôtelier', CLE = 'si_etude_hotel', pos = 0;
+  var pans = tous('.etape-f', form), onglets = tous('#etapes button');
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  form.addEventListener('input', function (e) { var f = e.target.closest('.f'); if (f) f.classList.remove('bad'); });
+  var texte = function (i) { var e = $(i); return e.value ? e.options[e.selectedIndex].text : ''; };
+  var coches = function (id) { return tous('input:checked', $(id)).map(function (c) { return c.value; }); }, oublies = function (id) { return tous('input:not(:checked)', $(id)).map(function (c) { return c.value; }); };
+  var st = function () { var r = form.querySelector('[name=st]:checked'); return r ? r.value : ''; }, a = function (k) { return $('espaces').querySelector('[data-k=' + k + ']').checked; };
+  var nb = function (n) { return Number(n).toLocaleString('fr-FR'); };
+
+  // ---- types de suites
+  var nS = 0;
+  function ajouterSuite(d) {
+    d = d || {}; var k = ++nS, el = document.createElement('div'); el.className = 'suite';
+    var champ = function (c, l, t, val, min, max) { return '<div class="f"><label for="s' + k + c + '">' + l + '</label><input type="' + t + '" id="s' + k + c + '" data-s="' + c + '" value="' + esc(val) + '"' + (t === 'number' ? ' min="' + min + '" max="' + max + '" step="1" inputmode="numeric"' : ' maxlength="50"') + '></div>'; };
+    var cas = function (c, l) { return '<label><input type="checkbox" data-s="' + c + '"' + (d[c] ? ' checked' : '') + '><span>' + l + '</span></label>'; };
+    el.innerHTML = '<div class="form">' + champ('name', 'Nom de la suite', 'text', d.name || 'Suite type ' + ($('suites').children.length + 1)) + champ('n', 'Nombre', 'number', d.n || 1, 1, 3000) + champ('nch', 'Chambres', 'number', d.nch || 1, 1, 8) + champ('pers', 'Personnes', 'number', d.pers || 2, 1, 20) + '</div>' +
+      '<div class="cases">' + cas('salon', 'Salon') + cas('boud', 'Boudoir') + cas('comm', 'Entrée ou office') + '</div><button type="button" class="oter">Retirer cette suite</button>';
+    el.querySelector('.oter').addEventListener('click', function () { el.remove(); suivre(); $('plusSuite').focus(); });
+    $('suites').appendChild(el); return el;
+  }
+  function lireSuites() { return tous('.suite').map(function (el) { var o = {}; tous('[data-s]', el).forEach(function (i) { o[i.dataset.s] = i.type === 'checkbox' ? i.checked : i.value.trim(); }); return o; }); }
+  $('plusSuite').addEventListener('click', function () { ajouterSuite({ salon: true }).querySelector('input').focus(); suivre(); });
+  function mini(id) { var o = {}; tous('input', $(id)).forEach(function (i) { if (+i.value > 0) o[i.id] = +i.value; }); return o; }
+  function miniTexte(id) { return tous('input', $(id)).filter(function (i) { return +i.value > 0; }).map(function (i) { return form.querySelector('label[for=' + i.id + ']').textContent + ' ' + nb(i.value); }).join(', '); }
+  function suitesTexte() { return lireSuites().map(function (s) { var p = [s.salon && 'salon', s.boud && 'boudoir', s.comm && 'entrée ou office'].filter(Boolean); return s.n + ' × ' + (s.name || 'Suite') + ' (' + s.nch + ' ch., ' + s.pers + ' pers.' + (p.length ? ', ' + p.join(', ') : '') + ')'; }).join(' ; '); }
+
+  // ---- récapitulatif : seulement ce que le client a saisi
+  function classement() { return st() === '?' ? 'À définir' : st() ? st() + ' étoiles' : ''; }
+  function recap() {
+    var non = oublies('perimetre').length, L = [['Hôtel', [v('ch') && nb(v('ch')) + ' chambres', classement(), v('ville')].filter(Boolean).join(' · ')], ['Projet', [texte('type'), texte('etat')].filter(Boolean).join(' · ')], ['Espaces', coches('espaces').join(', ')], ['Suites', suitesTexte()],
+      ['Budget', v('budget') && nb(v('budget')) + ' MAD'], ['Étude', pos >= 2 ? (non ? coches('perimetre').length + ' espaces à équiper sur 7' : 'Tout l’hôtel à équiper') : '']].filter(function (x) { return x[1]; });
+    $('rVide').hidden = L.length > 0; $('rListe').innerHTML = L.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('');
+  }
+
+  // ---- brouillon gardé dans ce navigateur, sans les coordonnées
+  var IDS = ['ch', 'ville', 'type', 'etat', 'pers', 'lits', 'niv', 'ouverture', 'budget', 'mode', 'origine', 'exo', 'precisions'];
+  function suivre() {
+    recap();
+    try { var d = { c: {}, st: st(), s: lireSuites(), m: Object.assign(mini('surf'), mini('cap')), pose: $('pose').checked }; IDS.forEach(function (i) { d.c[i] = $(i).value; }); ['espaces', 'perimetre', 'parties'].forEach(function (g) { d[g] = coches(g); }); localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {}
+  }
+  (function () {
+    var d; try { d = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (e) {} if (!d || !d.c) return;
+    try {
+      IDS.forEach(function (i) { if (d.c[i] !== undefined) $(i).value = d.c[i]; }); $('pers_r').value = $('pers').value; $('pose').checked = d.pose !== false;
+      tous('[name=st]').forEach(function (r) { r.checked = r.value === d.st; });
+      ['espaces', 'perimetre', 'parties'].forEach(function (g) { if (Array.isArray(d[g])) tous('input', $(g)).forEach(function (c) { c.checked = d[g].indexOf(c.value) >= 0; }); });
+      (Array.isArray(d.s) ? d.s : []).slice(0, 12).forEach(ajouterSuite); Object.keys(d.m || {}).forEach(function (k) { if (/^[A-Z_]+$/.test(k) && $(k)) { $(k).value = d.m[k]; $('plans').open = true; } });
+    } catch (e) {}
+  })();
+
+  // ---- étapes
+  var REGLES = [{ ch: function () { return !(+v('ch') >= 1); }, st: function () { return !st(); } }, {}, {}, { nom: function () { return v('nom').length < 2; }, email: function () { return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')); }, consentement: function () { return !$('consentement').checked; } }];
+  function verifier(n) { var premier = null; Object.keys(REGLES[n]).forEach(function (k) { var ko = REGLES[n][k](), f = form.querySelector('[data-f=' + k + ']'); f.classList.toggle('bad', ko); if (ko && !premier) premier = f.querySelector('input'); }); if (premier) premier.focus(); return !premier; }
+  function aller(n, focus) {
+    pos = n; pans.forEach(function (p, i) { p.hidden = i !== n; });
+    onglets.forEach(function (b, i) { b.classList.toggle('fait', i < n); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    recap(); if (focus) { pans[n].querySelector('h2').focus({ preventScroll: true }); form.scrollIntoView({ block: 'start', behavior: 'auto' }); }
+  }
+  function demander(n) { if (n > pos && pos === 0 && !verifier(0)) return; if (n > 0 && REGLES[0].ch()) { aller(0); verifier(0); return; } aller(n, true); }
+  tous('[data-va]').forEach(function (b) { b.addEventListener('click', function () { demander(+b.dataset.va); }); });
+  onglets.forEach(function (b, i) { b.addEventListener('click', function () { demander(i); }); });
+  $('pers_r').addEventListener('input', function () { $('pers').value = $('pers_r').value; }); $('pers').addEventListener('input', function () { if ($('pers').value) $('pers_r').value = $('pers').value; });
+  form.addEventListener('input', function (e) { var f = e.target.closest('.f'); if (f) f.classList.remove('bad'); suivre(); });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && pos < 3 && e.target.tagName === 'INPUT') { e.preventDefault(); demander(pos + 1); } });
+  aller(0);
+
+  // ---- envoi
   function message() {
-    return [['Type de projet', v('type')], ['Ville ou province', v('ville')], ['Chambres', v('chambres')], ['Dont suites', v('suites')], ['Classement visé', etoiles()], ['Étages', v('etages')],
-      ['Surface construite', v('surface') && v('surface') + ' m²'], ['Avancement', v('etat')], ['Ouverture prévue', v('ouverture')], ['Espaces prévus', coches('espaces')], ['À étudier', coches('lots')],
-      ['Budget équipement', v('budget')], ['Plans', v('plans')], ['Précisions', v('precisions')]].map(function (x) { return x[0] + ' : ' + (x[1] || 'non précisé'); }).join('\n');
+    return [['Classement visé', classement()], ['Chambres', v('ch')], ['Ville ou province', v('ville')], ['Type de projet', texte('type')], ['Avancement', texte('etat')], ['Ouverture prévue', v('ouverture')], ['Personnes par chambre', v('pers')], ['Type de lits', texte('lits') || 'À conseiller'], ['Étages', v('niv')],
+      ['Espaces prévus', coches('espaces').join(', ')], ['Suites', suitesTexte()], ['Surfaces (m²)', miniTexte('surf')], ['Capacités', miniTexte('cap')], ['À équiper', coches('perimetre').join(', ')], ['À exclure', oublies('perimetre').join(', ') || 'rien'], ['Contenu demandé', coches('parties').join(', ')],
+      ['Budget équipement', v('budget') && nb(v('budget')) + ' MAD HT'], ['Si le budget ne suffit pas', texte('mode') || 'À conseiller'], ['Origine des équipements', texte('origine') || 'À conseiller'], ['Convention d’investissement', texte('exo') || 'Ne sait pas'], ['Pose et installation', $('pose').checked ? 'comprises' : 'non comprises'], ['Précisions', v('precisions')]]
+      .map(function (x) { return x[0] + ' : ' + (x[1] || 'non précisé'); }).join('\n').replace(/[\u202f\u00a0]/g, ' ');
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); msg.className = 'msg'; msg.textContent = '';
-    var ko = { chambres: !(+v('chambres') >= 1), etoiles: !etoiles(), nom: v('nom').length < 2, email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')), consentement: !$('consentement').checked }, premier = null;
-    Object.keys(ko).forEach(function (n) { var f = form.querySelector('[data-f="' + n + '"]'); f.classList.toggle('bad', ko[n]); if (ko[n] && !premier) premier = f.querySelector('input'); });
-    if (premier) { premier.focus(); return; }
-    var corps = { nom: v('nom'), email: v('email'), telephone: v('telephone'), societe: v('societe'), objet: OBJET, message: message(), montant: v('budget'), secteur: 'Tourisme', suivi: true, consentement: true, website: v('website') };
+    if (pos < 3) { demander(pos + 1); return; }
+    if (REGLES[0].ch() || REGLES[0].st()) { aller(0); verifier(0); return; }
+    if (!verifier(3)) return;
+    var hotel = { st: st(), ch: v('ch'), pers: v('pers'), lits: v('lits'), niv: v('niv'), restaurant: a('restaurant'), bar: a('bar'), banquet: a('banquet'), piscine: a('piscine'), spa: a('spa'), sport: a('sport'), kids: a('kids'), blanchisserie: a('blanchisserie'), suites: lireSuites(), surf: mini('surf'), cap: mini('cap'), budget: v('budget'), mode: v('mode'), exo: v('exo') === 'oui', pose: $('pose').checked };
+    var corps = { nom: v('nom'), email: v('email'), telephone: v('telephone'), societe: v('societe'), objet: OBJET, message: message(), montant: v('budget') ? nb(v('budget')) + ' MAD' : '', secteur: 'Tourisme', suivi: true, consentement: true, website: v('website'), hotel: hotel };
     btn.disabled = true; btn.textContent = 'Envoi en cours…';
     fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) {
         if (r.s === 429) { msg.className = 'msg ko'; msg.textContent = 'Plusieurs demandes ont déjà été envoyées. Réessayez dans une heure ou écrivez-nous sur WhatsApp.'; return; }
         if (r.s !== 200 || !r.j.ok) throw new Error('envoi');
+        try { localStorage.removeItem(CLE); } catch (x) {}
         $('zone').innerHTML = '<div class="panel fin"><h2 tabindex="-1">Votre commande est bien reçue</h2><p class="lead" style="margin-top:14px">Un conseiller vous répond sous 48 h ouvrées à ' + esc(corps.email) + ', avec un devis ou ses questions.</p>' +
           (r.j.reference ? '<p>Votre référence : <b>' + esc(r.j.reference) + '</b></p>' : '') + '<p style="margin:0">Si vous avez des plans, envoyez-les en réponse à son message.</p></div>';
-        var t = $('zone').querySelector('h2'); t.focus({ preventScroll: true }); window.scrollTo(0, 0);
+        $('zone').querySelector('h2').focus({ preventScroll: true }); window.scrollTo(0, 0);
       })
       .catch(function () {
-        var S = window.SISite || {};
-        msg.className = 'msg ko';
+        var S = window.SISite || {}; msg.className = 'msg ko';
         msg.innerHTML = 'L’envoi n’a pas fonctionné. Vos réponses sont prêtes : <a href="' + esc('mailto:' + S.email + '?subject=' + encodeURIComponent(OBJET) + '&body=' + encodeURIComponent('Nom : ' + corps.nom + '\nTéléphone : ' + corps.telephone + '\n\n' + corps.message)) + '">envoyez-les par e-mail</a> ou <a href="' + esc(S.lienWhatsapp) + '" target="_blank" rel="noopener">écrivez-nous sur WhatsApp</a>.';
       })
       .then(function () { btn.disabled = false; btn.textContent = 'Commander mon étude'; });

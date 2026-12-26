@@ -17,6 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const nodemailer = require('nodemailer')
+const { scenarioHotel } = require('./_lib/etudeHotel')
 
 // Repli sur les variables déjà utilisées par /api/send-fiche (GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO) :
 // un seul jeu d'identifiants à maintenir sur Vercel.
@@ -79,6 +80,9 @@ module.exports = async function handler(req, res) {
     projet: clean(b.objet, 120),
   }
 
+  // Commande d'une étude hôtelière : scénario à charger dans le simulateur de l'équipe, joint à l'e-mail
+  const scenario = scenarioHotel(b.hotel, f.societe || f.nom)
+
   const errors = []
   if (f.nom.length < 2) errors.push('nom')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) errors.push('email')
@@ -97,7 +101,7 @@ module.exports = async function handler(req, res) {
     try {
       const { getPool } = require('./_lib/memory')
       const { insertDemande } = require('./_lib/demandes')
-      const row = await insertDemande(getPool(), { ...f, ...demande, consentement: true })
+      const row = await insertDemande(getPool(), { ...f, ...demande, fiche: scenario ? { type: 'etude-hotel', scenario } : null, consentement: true })
       reference = row.reference
     } catch (err) {
       console.error('[contact] enregistrement de la demande impossible :', err && err.message)
@@ -141,6 +145,7 @@ module.exports = async function handler(req, res) {
       replyTo: `"${f.nom.replace(/"/g, '')}" <${f.email}>`,
       subject: `[${reference || 'Contact Smart-Invest'}] ${f.objet} — ${f.nom}`,
       text, html,
+      ...(scenario ? { attachments: [{ filename: `etude-hotel-${reference || 'commande'}.json`, content: JSON.stringify(scenario, null, 1), contentType: 'application/json' }] } : {}),
     })
     return res.status(200).json(reference ? { ok: true, reference } : { ok: true })
   } catch (err) {

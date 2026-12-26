@@ -26,6 +26,10 @@ const base = { nom: 'Test Recette', email: 'a@b.co', objet: 'Demande de prestati
   // 3) contact simple (sans pack) : pas d'enregistrement, réponse inchangée {ok:true}
   inserts.length = 0; r = rs(); await handler(mk({ ...base, pack: '', diagnostic: null }, '4.4.4.4'), r);
   assert.strictEqual(r.code, 200); assert.deepStrictEqual(r.out, { ok: true }); assert.ok(!inserts.some(i => /insert into/.test(i.sql)));
+  // 3 bis) commande d'étude hôtelière : scénario joint à l'e-mail et enregistré, rien de joint sinon
+  assert.ok(!sent[sent.length - 1].m.attachments); inserts.length = 0; r = rs(); await handler(mk({ ...base, pack: '', diagnostic: null, suivi: true, hotel: { ch: 80, st: '5', piscine: true } }, '4.4.4.5'), r);
+  assert.strictEqual(r.code, 200); const pj = sent[sent.length - 1].m.attachments; assert.strictEqual(pj.length, 1); assert.ok(/^etude-hotel-SI-.*\.json$/.test(pj[0].filename)); assert.strictEqual(JSON.parse(pj[0].content)[0].v.ch, '80');
+  assert.strictEqual(JSON.parse(inserts.find(i => /insert into/.test(i.sql)).p[13]).type, 'etude-hotel');
   // 4) base en panne : l'e-mail part quand même
   Module._load = function (req, ...a) { if (req === 'nodemailer') return { createTransport: () => ({ sendMail: async (m) => { sent.push({ m }); } }) }; if (req === './_lib/memory') return { getPool: () => ({ query: async () => { throw new Error('db down'); } }) }; return orig.call(this, req, ...a); };
   delete require.cache[require.resolve('../api/contact.js')]; const h2 = require('../api/contact.js');
