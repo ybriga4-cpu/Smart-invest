@@ -4,6 +4,8 @@
 #        Réponse attendue = réponse correcte de référence
 #        Critère de succès: LLM produit chiffres identiques + source citée
 
+# ATTENTION : les scénarios fiscaux (IS, IR, TVA) attendent encore les taux du CGI 2024. Les bons résultats se calculent avec lib/fiscal-ma.js.
+
 ---
 
 ## MODE D'EMPLOI

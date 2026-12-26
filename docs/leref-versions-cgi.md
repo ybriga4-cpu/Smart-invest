@@ -49,3 +49,11 @@ Retour arrière : remettre `statut` à `en_vigueur` sur l'édition 2026 (et
 ```sql
 update llm.documents set metadata = metadata || '{"statut":"abroge"}' where id = '<id du document>';
 ```
+
+## Loi de finances 2027 (décembre 2026)
+
+En attendant l'édition 2027 du CGI, la loi n° 60-26 (Bulletin officiel n° 7568 bis du 11 décembre 2026)
+est préparée pour la base Smart-Invest, pas pour LeRef : `data/lf2027_supabase.json`, importé par
+`scripts/import-loi-finances.mjs`. L'assistant lui donne priorité sur le CGI 2026 pour 2027 et après
+(règle « LOI DE FINANCES 2027 » de `api/assistant.js`). Quand le CGI 2027 sera dans LeRef, passer la
+source « Loi de finances n° 60-26 » en `historique` et retirer cette règle.

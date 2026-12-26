@@ -206,8 +206,8 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 <header class="hdr">
   <div class="hdr-l">
     <div class="logo">Smart-<span>Invest</span>·agency</div>
-    <span class="badge">Simulateur Fiscal CGI 2026</span>
-    <span class="badge warn">⚠ Barèmes 2026 et 2027 (LF n°60-26)</span>
+    <span class="badge">Simulateur fiscal</span>
+    <span class="badge warn">⚠ Barèmes 2026 à 2031 (LF n°60-26)</span>
   </div>
   <div class="disc">⚖ Outil indicatif — non opposable à l'administration fiscale</div>
 </header>
@@ -232,7 +232,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     <div class="sec-icon gold">🏢</div>
     <div>
       <div class="sec-title">Impôt sur les Sociétés (IS)</div>
-      <div class="sec-sub">CGI Art.19 · LF n°50-22/2023 — Taux 20% flat · Cotisation minimale 0,25%</div>
+      <div class="sec-sub">CGI Art.19 · Loi de finances 2027 — 20%, 35% ou 40% selon le bénéfice et le secteur · Cotisation minimale 0,25%</div>
     </div>
   </div>
 
@@ -248,6 +248,8 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
             <option value="normal">Taux normal 20% (SARL/SA/SAS — bénéfice &lt; 100M MAD)</option>
             <option value="mega">Taux 35% — Grandes sociétés (bénéfice ≥ 100M MAD)</option>
             <option value="banque">Banques, Assurances — 40%</option>
+            <option value="ciment">Ciment, importation ou fabrication — 40% (exercices 2027)</option>
+            <option value="hydrocarbures">Hydrocarbures, importation ou distribution — 40% dès 100M MAD (exercices 2027)</option>
             <option value="export_exo">Export/Hôtellerie/Mines — Exo 5 ans puis 20%</option>
             <option value="zai">ZAI / Zone Franche — Exo 5 ans puis 20%</option>
             <option value="cfc">CFC — Casablanca Finance City (20%)</option>
@@ -328,7 +330,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     <div class="sec-icon blue">👤</div>
     <div>
       <div class="sec-title">Impôt sur le Revenu (IR)</div>
-      <div class="sec-sub">CGI Art.73 · Barèmes 2026 et 2027 (loi de finances n° 60-26) · Taux maximal 37 %</div>
+      <div class="sec-sub">CGI Art.73 et 247 · Barèmes 2026 à 2031 (loi de finances n° 60-26) · Taux maximal 37 % en 2026, 30 % en 2031</div>
     </div>
   </div>
 
@@ -340,7 +342,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
         <div class="fg">
           <label>Année d'imposition des revenus</label>
-          <select class="sel-annee" oninput="choisirAnnee(this.value)"><option value="2026">2026</option><option value="2027">2027 (nouveau barème)</option></select>
+          <select class="sel-annee" oninput="choisirAnnee(this.value)"><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031 et après</option></select>
         </div>
 
         <div class="fg">
@@ -520,7 +522,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
         <div class="fg">
           <label>Année d'imposition des revenus</label>
-          <select class="sel-annee" oninput="choisirAnnee(this.value)"><option value="2026">2026</option><option value="2027">2027 (nouveau barème)</option></select>
+          <select class="sel-annee" oninput="choisirAnnee(this.value)"><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031 et après</option></select>
         </div>
 
         <div class="fg">
@@ -577,7 +579,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
         <div class="fg">
           <label>Année d'imposition des revenus</label>
-          <select class="sel-annee" oninput="choisirAnnee(this.value)"><option value="2026">2026</option><option value="2027">2027 (nouveau barème)</option></select>
+          <select class="sel-annee" oninput="choisirAnnee(this.value)"><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031 et après</option></select>
         </div>
 
         <div class="fg">
@@ -809,7 +811,9 @@ function calcIS() {
   const hints = {
     normal:    '→ CGI Art.19-I-A : taux unique 20% · applicable si bénéfice net < 100 000 000 MAD',
     mega:      '→ CGI Art.19-I-B : taux 35% · sociétés dont bénéfice ≥ 100 000 000 MAD',
-    banque:    '→ CGI Art.19-II : taux 40% · établissements de crédit, banques, assurances',
+    banque:    '→ CGI Art.19-I-C : taux 40% · établissements de crédit, banques, assurances',
+    ciment:    '→ CGI Art.19-I-C, loi de finances 2027 : taux 40% · importateurs et fabricants de ciment, centres de broyage compris · exercices ouverts dès le 1er janvier 2027',
+    hydrocarbures:'→ CGI Art.19-I-C, loi de finances 2027 : taux 40% si le bénéfice net atteint 100 000 000 MAD, 20% en dessous · exercices ouverts dès le 1er janvier 2027',
     export_exo:'→ CGI Art.6-II-B : exonération 5 ans, taux 20% années 6-10',
     zai:       '→ CGI Art.6-II-B-8° : ZAI — exonération 5 ans, taux 20% années 6-10',
     cfc:       '→ CGI Art.19-I-A (CFC) : taux 20%, même au-delà de 100 000 000 MAD · exonération 5 ans du CA export (Art.6)',
@@ -836,6 +840,11 @@ function calcIS() {
     tauxApplique = 40;
     isCalcule = beneficeImpo * 0.40;
     tranches = [{label:'Bénéfice net',taux:40,montant:beneficeImpo,is:isCalcule}];
+  } else if(regime === 'ciment' || regime === 'hydrocarbures') {
+    tauxApplique = Math.round(FiscalMA.tauxIS(beneficeImpo, regime) * 100);
+    label = (regime === 'ciment' ? 'Ciment' : 'Hydrocarbures') + ' ' + tauxApplique + '% (exercices 2027)';
+    isCalcule = FiscalMA.is(beneficeImpo, regime);
+    tranches = [{label:'Bénéfice net',taux:tauxApplique,montant:beneficeImpo,is:isCalcule}];
   } else if(regime === 'export_exo' || regime === 'zai') {
     if(annee <= 5) {
       label = `Exonération totale (année ${annee}/5)`;
@@ -905,7 +914,7 @@ function calcIS() {
   }
 
   // Source
-  set('is_src', 'Source : CGI 2026 Art.19 (LF n°50-22/2023) · Art.144 Cotisation minimale');
+  set('is_src', 'Source : CGI Art.19, modifié par la loi de finances 2027 (n° 60-26) · Art.144 Cotisation minimale');
 
   // Comparateur multi-régimes
   const regimes = [
@@ -1351,7 +1360,9 @@ function calcAE() {
       </div>
     </div>
 
-    <div class="src">CGI Art.42 bis · LF n°60-24/2025 · Plafonds : Commerce 500K / Services 200K MAD</div>
+    ${type === 'service' ? `<div class="alert info">ℹ Un même client : au-delà de 100 000 MAD de services par an (80 000 en 2026), il retient 20% du surplus à la source (30% en 2026). Loi de finances 2027, art. 42 bis et 73-II-F-17° du CGI.</div>` : ''}
+    <div class="alert info">ℹ De 2027 à 2031 : abattement de 50% sur la part du chiffre d'affaires encaissée par paiement électronique (art. 247-XXXXIX du CGI). Il n'est pas compté dans ce calcul.</div>
+    <div class="src">CGI Art.42 bis et 247 · Loi de finances 2027 (n° 60-26) · Plafonds : Commerce 500K / Services 200K MAD</div>
   `;
 }
 

@@ -25,7 +25,7 @@
   'use strict';
 
   /* ─────────────────────────────────────────────────────────────────
-   *  1. RÉFÉRENTIEL DES TAUX — CGI 2026 (UNIQUE SOURCE)
+   *  1. RÉFÉRENTIEL DES TAUX — CGI 2026 modifié par la loi de finances 2027 n° 60-26
    * ───────────────────────────────────────────────────────────────── */
 
   const TAUX = {
@@ -40,6 +40,8 @@
         { max: Infinity,  taux: 0.35, label: '≥ 100 000 000 MAD' },
       ],
       etablissementCredit: 0.40,    // Art. 19-I-C : banques, BAM, CDG, assurances
+      ciment: 0.40,                 // Art. 19-I-C (LF 2027) : importation ou fabrication, exercices ouverts dès le 1er janvier 2027
+      hydrocarbures: 0.40,          // Art. 19-I-C (LF 2027) : importation ou distribution, bénéfice net ≥ 100 M MAD
       cotisationMinimale: {
         taux:                  0.0025,  // 0,25% du CA — Art. 144-I-D
         tauxPetrolier:         0.0015,  // 0,15% — pétrole, gaz, eau — Art. 144-I-D
@@ -64,7 +66,7 @@
         ],
         echeance2028: true,            // Prorogée LF 2026 jusqu'en 2028
       },
-      ref: 'Art. 19-I, 144, 170, 247-XXXVII-A, 267-273 CGI 2026',
+      ref: 'Art. 19-I (LF 2027), 144, 170, 267-273 CGI',
     },
 
     /* ── TVA — Art. 99 CGI 2026 — Architecture 2 taux finalisée ── */
@@ -113,6 +115,11 @@
       salaires:             null,   // Barème IR progressif
       dividendes2026:       0.10,   // [C4] 10% — taux CIBLE atteint (4ème palier 2023-2026)
       dividendes2027plus:   0.10,   // Maintenu définitivement
+      horsPersonnelPermanent: { 2026: 0.30, 2027: 0.28, 2028: 0.26, 2029: 0.24, 2030: 0.22, 2031: 0.20 }, // Art. 73-II et 247-XXXXVIII (LF 2027)
+      seuilLoyers:          { 2026: 40000, 2027: 60000 },    // Art. 160 bis : pas de retenue en dessous, par propriétaire et par an
+      seuilClientAE:        { 2026: 80000, 2027: 100000 },   // Art. 42 bis et 45 bis-II : services à un même client
+      surplusClientAE:      { 2026: 0.30, 2027: 0.20 },      // Art. 73-II-F-17° (LF 2027)
+      avanceImportation:    0.03,   // Art. 170-I-B et 173-IV (LF 2027) : importations dès le 1er juillet 2027
       honoraires:           0.10,   // Art. 73-II-B-2°
       loyersProfessionnels: 0.05,   // [C5] Art. 19-IV-A + Art. 73-II-A — 5% (RAS par entités ≥200M CA)
       nonResidents:         0.10,   // Art. 15 CGI
@@ -185,7 +192,7 @@
       cat: 'IS', freq: 'Annuel', impact: 3,
       profiles: ['pme','transit','invest'],
       due: { month: 2, day: 31 },
-      desc: 'Déclaration du résultat fiscal et paiement du solde IS dans les 3 mois suivant la clôture. Exercice civil → 31 mars. Téléprocédure SIMPL-IS obligatoire. Taux 2026 : 20% (≤100M MAD) ou 35% (≥100M MAD).',
+      desc: 'Déclaration du résultat fiscal et paiement du solde IS dans les 3 mois suivant la clôture. Exercice civil → 31 mars. Téléprocédure SIMPL-IS obligatoire. Taux : 20%, ou 35% dès 100 M MAD de bénéfice net. Exercices ouverts en 2027 : 40% pour le ciment, et pour les hydrocarbures dès 100 M MAD.',
       ref: 'Art. 20 CGI',
       penCode: 'retardPaiement + defautDeclaration',
     },
@@ -194,18 +201,18 @@
       name: 'RAS annuelles — déclarations',
       cat: 'IR', freq: 'Annuel', impact: 3,
       profiles: ['pme','transit','invest'],
-      due: { month: 2, day: 2 },
+      due: { month: 1, day: 31 },
       desc: 'Déclarations annuelles retenues à la source (salaires, dividendes, honoraires) au titre de l\'année N-1. SIMPL-IR obligatoire.',
       ref: 'Art. 152 CGI',
       penCode: 'defautDeclaration',
     },
     {
       id: 3, code: 'IR-ANN',
-      name: 'IR annuel global — personnes physiques',
+      name: 'IR annuel — revenus professionnels',
       cat: 'IR', freq: 'Annuel', impact: 2,
       profiles: ['pme','ae'],
-      due: { month: 3, day: 1 },
-      desc: 'Déclaration annuelle IR (revenus professionnels, fonciers, capitaux mobiliers). SIMPL-IR. Seuil exonération 2026 : 40 000 MAD (relevé LF 2025). Taux max : 37%.',
+      due: { month: 3, day: 30 },
+      desc: 'Déclaration annuelle avant le 1er mai pour les revenus professionnels (résultat net réel ou simplifié), et avant le 1er mars pour les autres revenus, fonciers compris. Procédé électronique. Revenus 2026 : exonérés jusqu’à 40 000 MAD ; revenus 2027 : jusqu’à 60 000 MAD.',
       ref: 'Art. 82 CGI',
       penCode: 'retardPaiement + defautDeclaration',
     },
@@ -221,21 +228,21 @@
     },
     {
       id: 5, code: 'TVA-M04',
-      name: 'TVA mensuelle — avril',
+      name: 'TVA mensuelle',
       cat: 'TVA', freq: 'Mensuel', impact: 3,
       profiles: ['pme','transit','invest'],
-      due: { month: 4, day: 31 },
-      desc: 'Télédéclaration + télépaiement TVA du mois d\'avril avant le 31 mai. Régime mensuel — SIMPL-TVA. Taux 2026 : 20% (normal) et 10% (réduit). Taux 14% et 7% ABROGÉS.',
+      due: { chaque: 'mois' },
+      desc: 'Télédéclaration et télépaiement de la TVA du mois précédent avant la fin du mois. Régime mensuel, SIMPL-TVA. Taux : 20% (normal) et 10% (réduit).',
       ref: 'Art. 110 CGI',
       penCode: 'retardPaiement',
     },
     {
       id: 6, code: 'RAS-SAL-04',
-      name: 'IR RAS — salaires et honoraires avril',
+      name: 'IR retenu à la source — salaires et honoraires',
       cat: 'IR', freq: 'Mensuel', impact: 2,
       profiles: ['pme','transit','invest'],
-      due: { month: 4, day: 31 },
-      desc: 'Versement RAS IR sur salaires, rentes viagères, honoraires et dividendes versés en avril. SIMPL-IR.',
+      due: { chaque: 'mois' },
+      desc: 'Versement RAS IR sur salaires, rentes viagères, honoraires et dividendes versés le mois précédent. SIMPL-IR.',
       ref: 'Art. 174 CGI',
       penCode: 'retardPaiement',
     },
@@ -244,7 +251,7 @@
       name: 'Autoliquidation TVA — achats hors champ',
       cat: 'TVA', freq: 'Mensuel', impact: 1,
       profiles: ['pme','invest'],
-      due: { month: 4, day: 31 },
+      due: { chaque: 'mois' },
       desc: 'Déclaration TVA autoliquidée sur achats auprès de fournisseurs hors champ ou exonérés sans droit à déduction. Régime optionnel LF 2024.',
       ref: 'Art. 125 quinquies CGI',  // [C6] corrigé (était Art. 88 CGI — territorialité)
       penCode: 'retardPaiement',
@@ -254,7 +261,7 @@
       name: 'RAS — prestataires non-résidents',
       cat: 'IR', freq: 'Mensuel', impact: 2,
       profiles: ['invest','transit'],
-      due: { month: 4, day: 31 },
+      due: { chaque: 'mois' },
       desc: 'Retenue à la source sur rémunérations versées à des personnes physiques ou morales non-résidentes (Art. 15 CGI). Taux : 10% honoraires, 10% non-résidents.',
       ref: 'Art. 160 CGI',
       penCode: 'retardPaiement',
@@ -264,7 +271,7 @@
       name: 'TVA services numériques — non-résidents',
       cat: 'TVA', freq: 'Mensuel', impact: 1,
       profiles: ['pme','invest'],
-      due: { month: 4, day: 31 },
+      due: { chaque: 'mois' },
       desc: 'TVA sur services dématérialisés fournis à distance par des non-résidents sans établissement au Maroc. Déclaration mensuelle plateforme DGI.',
       ref: 'Art. 115 bis CGI',  // [C6] corrigé (était Art. 88-2 inexistant)
       penCode: 'retardPaiement',
@@ -275,27 +282,27 @@
       cat: 'IS', freq: 'Trimestriel', impact: 3,
       profiles: ['pme','transit','invest'],
       due: { month: 5, day: 30 },
-      desc: '2ème acompte IS (25% IS exercice de référence). Calculé sur taux 2026 définitifs (20% ou 35%). Télépaiement SIMPL-IS.',
+      desc: '2ème acompte IS (25% IS exercice de référence). Télépaiement SIMPL-IS.',
       ref: 'Art. 170-I CGI',
       penCode: 'acomptes',
     },
     {
-      id: 11, code: 'TVA-M05',
-      name: 'TVA mensuelle — mai',
-      cat: 'TVA', freq: 'Mensuel', impact: 2,
+      id: 11, code: 'IS-AP1',
+      name: 'Acompte IS — 1er versement',
+      cat: 'IS', freq: 'Trimestriel', impact: 3,
       profiles: ['pme','transit','invest'],
-      due: { month: 5, day: 30 },
-      desc: 'Télédéclaration TVA du mois de mai avant fin juin. SIMPL-TVA.',
-      ref: 'Art. 110 CGI',
-      penCode: 'retardPaiement',
+      due: { month: 2, day: 31 },
+      desc: '1er acompte IS (25% de l’IS de l’exercice de référence). Ciment et hydrocarbures : acomptes des exercices 2027 calculés au taux de 40%.',
+      ref: 'Art. 170-I CGI · art. 7-IV-3 LF 2027',
+      penCode: 'acomptes',
     },
     {
       id: 12, code: 'TVA-T2',
-      name: 'TVA trimestrielle — T2',
+      name: 'TVA trimestrielle',
       cat: 'TVA', freq: 'Trimestriel', impact: 3,
       profiles: ['pme','ae'],
-      due: { month: 6, day: 31 },
-      desc: 'Déclaration et paiement TVA du 2ème trimestre avant fin juillet. Régime trimestriel.',
+      due: { chaque: 'trimestre' },
+      desc: 'Déclaration et paiement de la TVA du trimestre précédent avant la fin du premier mois du trimestre. Régime trimestriel.',
       ref: 'Art. 110 CGI',
       penCode: 'retardPaiement',
     },
@@ -311,7 +318,7 @@
     },
     {
       id: 14, code: 'TP',
-      name: 'Taxe professionnelle 2026',
+      name: 'Taxe professionnelle',
       cat: 'TP', freq: 'Annuel', impact: 1,
       profiles: ['pme','transit','ae'],
       due: { month: 9, day: 31 },
@@ -351,13 +358,13 @@
     },
     {
       id: 18, code: 'PRIX-TRANSFERT',
-      name: 'Déclaration prix de transfert',
+      name: 'Déclaration annuelle des prix de transfert',
       cat: 'IS', freq: 'Annuel', impact: 2,
       profiles: ['invest'],
-      due: { month: 2, day: 31 },
-      desc: 'Documentation et déclaration des prix de transfert (Art. 214-III). Concomitant à la déclaration de résultat. Amende 500 000 MAD pour défaut (Art. 199 bis).',
-      ref: 'Art. 154 ter et 214-III CGI',
-      penCode: 'defautDeclaration',
+      due: { month: 2, day: 31, des: 2028 },
+      desc: 'Nouveau (loi de finances 2027) : déclaration électronique des transactions avec les entreprises liées hors du Maroc, déposée avec la déclaration du résultat fiscal, à partir des exercices ouverts en 2027. Défaut : amende de 50 000 MAD ; 500 MAD par omission ou inexactitude.',
+      ref: 'Art. 154 quinquies et 197 CGI',
+      penCode: null,
     },
     {
       id: 19, code: 'RAS-DIV',
@@ -365,9 +372,49 @@
       cat: 'IR', freq: 'Ponctuel', impact: 2,
       profiles: ['pme','invest'],
       due: null,
-      desc: 'RAS sur dividendes : 10% en 2026 (taux cible définitif — 4ème et dernier palier 2023-2026). Applicable dès le paiement des dividendes.',  // [C8] corrigé
-      ref: 'Art. 158 CGI · Art. 19 LF 2026',
+      desc: 'Retenue de 10% depuis 2026, inchangée par la loi de finances 2027. Applicable dès le paiement des dividendes.',
+      ref: 'Art. 158 CGI',
       penCode: 'retardPaiement',
+    },
+    {
+      id: 20, code: 'AVANCE-IMPORT',
+      name: 'Avance d’impôt de 3% à l’importation',
+      cat: 'IS', freq: 'Ponctuel', impact: 3,
+      profiles: ['pme','transit','invest'],
+      due: { date: '2027-07-01' },
+      desc: 'Nouveau (loi de finances 2027) : pour les importations du 1er juillet 2027 et après, les importateurs de marchandises revendues en l’état versent en douane 3% de la valeur en douane, pendant 24 mois à compter de leur première importation. Dispense dès 50 M MAD de chiffre d’affaires avec attestation fiscale de moins de 90 jours. Imputable, avec droit à restitution.',
+      ref: 'Art. 170-I-B et 173-IV CGI',
+      penCode: null,
+    },
+    {
+      id: 21, code: 'CESSION-TITRES',
+      name: 'Cession de titres non inscrits en compte',
+      cat: 'IR', freq: 'Ponctuel', impact: 2,
+      profiles: ['pme','invest'],
+      due: null,
+      desc: 'Pour chaque cession faite dès le 1er janvier 2027 : déclaration électronique et paiement de l’impôt dans le mois qui suit celui de la cession (loi de finances 2027).',
+      ref: 'Art. 84-I et 173-I CGI',
+      penCode: 'retardPaiement + defautDeclaration',
+    },
+    {
+      id: 22, code: 'CHEQUES-2027',
+      name: 'Chèques impayés : contribution libératoire de 1,5%',
+      cat: 'Autre', freq: 'Ponctuel', impact: 1,
+      profiles: ['pme','transit','invest','ae'],
+      due: { date: '2027-12-31', fin: true },
+      desc: 'Chèques présentés au paiement jusqu’au 31 décembre 2026 : une contribution de 1,5% payée en 2027 libère des amendes d’incident de paiement. Plafond : 10 000 MAD pour une personne physique, 50 000 MAD pour une société.',
+      ref: 'Art. 7 ter LF 2027',
+      penCode: null,
+    },
+    {
+      id: 23, code: 'VIGNETTE-2027',
+      name: 'Vignette : véhicules de plus de 10 ans',
+      cat: 'Autre', freq: 'Ponctuel', impact: 1,
+      profiles: ['pme','transit','ae'],
+      due: { date: '2027-12-31', fin: true },
+      desc: 'Payer en 2027 la dernière année exigible dispense de la taxe des années antérieures à 2026, sans majoration ni pénalité.',
+      ref: 'Art. 247-XXXIX CGI',
+      penCode: null,
     },
   ];
 
@@ -378,13 +425,49 @@
 
   const VEILLE_DATA = [
     {
-      id: 'v1', statut: 'nouveau',
+      id: 'lf27-ir', statut: 'nouveau',
+      titre: 'Loi de finances 2027 : impôt sur le revenu allégé jusqu’en 2031',
+      texte: 'Revenus exonérés jusqu’à 60 000 MAD par an dès 2027 (40 000 avant). Frais professionnels des salariés : 45%, au plus 35 000 MAD. Charges de famille : 700 MAD par personne, au plus 4 200 MAD. Le taux maximal reste à 37% en 2027 et 2028, puis baisse à 35% en 2029 et 30% en 2030.',
+      source: 'Art. 59, 73-I, 74 et 247-XXXXVII CGI · LF n°60-26', date: '1er janvier 2027',
+    },
+    {
+      id: 'lf27-is', statut: 'nouveau',
+      titre: 'Loi de finances 2027 : impôt sur les sociétés à 40% pour le ciment et les hydrocarbures',
+      texte: 'Ciment : importateurs et fabricants, centres de broyage compris. Hydrocarbures : importateurs et distributeurs dont le bénéfice net atteint 100 M MAD. Les taux de 20% et 35% ne changent pas pour les autres sociétés.',
+      source: 'Art. 19-I-C CGI · LF n°60-26', date: 'Exercices ouverts dès le 1er janvier 2027',
+    },
+    {
+      id: 'lf27-import', statut: 'nouveau',
+      titre: 'Importateurs : avance d’impôt de 3% en douane',
+      texte: 'Pour les marchandises revendues en l’état, pendant 24 mois à compter de la première importation. Biens d’investissement et régimes économiques en douane exclus. Dispense dès 50 M MAD de chiffre d’affaires, avec attestation fiscale de moins de 90 jours.',
+      source: 'Art. 170-I-B et 173-IV CGI · LF n°60-26', date: '1er juillet 2027',
+    },
+    {
+      id: 'lf27-ras', statut: 'nouveau',
+      titre: 'Retenues à la source : ce qui change en 2027',
+      texte: 'Rémunérations hors personnel permanent, cachets, placements à revenu fixe : 28% en 2027 (30% avant), puis 26%, 24%, 22%, et 20% dès 2031. Loyers : pas de retenue jusqu’à 60 000 MAD par an et par propriétaire. Auto-entrepreneurs : 20% au-delà de 100 000 MAD de services par an avec un même client.',
+      source: 'Art. 42 bis, 73-II, 160 bis et 247-XXXXVIII CGI · LF n°60-26', date: '1er janvier 2027',
+    },
+    {
+      id: 'lf27-tva', statut: 'nouveau',
+      titre: 'TVA : attestation fiscale de moins de 90 jours',
+      texte: 'Les fournisseurs de biens d’équipement et de travaux présentent une attestation de moins de 90 jours (6 mois avant) pour éviter la retenue à la source. L’excédent de TVA retenue est restitué sur demande sous 30 jours. Marchands de biens : option pour la TVA sur la marge dès le 1er juillet 2027. Taux inchangés : 20% et 10%.',
+      source: 'Art. 90, 117-IV, 125 sexies et 240 CGI · LF n°60-26', date: '1er janvier 2027',
+    },
+    {
+      id: 'lf27-fact', statut: 'info',
+      titre: 'Facturation électronique : passage progressif',
+      texte: 'Elle s’appliquera aux entreprises dont le chiffre d’affaires dépasse un montant qui sera fixé par texte réglementaire. Le calendrier n’est pas encore dans la loi.',
+      source: 'Art. 145-IX CGI · LF n°60-26', date: 'Texte réglementaire attendu',
+    },
+    {
+      id: 'v1', statut: 'actif',
       titre: 'LF 2026 · Finalisation IS/TVA/IR — taux définitifs',
       texte: 'IS : taux 20% (≤100M MAD) et 35% (≥100M MAD) désormais permanents. TVA : architecture 20%/10% finalisée — taux 7% et 14% abrogés. RAS loyers professionnels : 5% (Art. 73-II-A), par entités ≥200M MAD CA, État et organismes publics.',  // [C5] corrigé
       source: 'NC n°737 · LF n°50-25', date: 'Fév. 2026',
     },
     {
-      id: 'v2', statut: 'nouveau',
+      id: 'v2', statut: 'actif',
       titre: 'CSS reconduite jusqu\'en 2028 · Seuil entrée 1M MAD',
       texte: 'La contribution sociale de solidarité (Art. 267-273) est prolongée jusqu\'en 2028 (LF 2026). Rappel : seuil d\'assujettissement = 1M MAD de bénéfice net. Taux maximal 5% à partir de 40M MAD. Non déductible de l\'IS.',
       source: 'Art. 267-273 CGI · NC n°737', date: 'En vigueur 2026',
@@ -392,7 +475,7 @@
     {
       id: 'v3', statut: 'actif',
       titre: 'RAS dividendes 2026 : 10% — taux cible atteint',
-      texte: 'La retenue à la source sur dividendes atteint son taux cible de 10% en 2026, après 4 paliers progressifs : 13,75% (2023) → 12,50% (2024) → 11,25% (2025) → 10% (2026). Taux définitif à compter de 2026.',  // [C4]
+      texte: 'La retenue à la source sur dividendes atteint son taux cible de 10% en 2026, après 4 paliers progressifs : 13,75% (2023) → 12,50% (2024) → 11,25% (2025) → 10% (2026). La loi de finances 2027 ne le change pas.',  // [C4]
       source: 'Art. 158 CGI · LF n°50-25', date: 'En vigueur 2026',
     },
     {
@@ -408,7 +491,7 @@
       source: 'Loi 69-21', date: '2025–2026',
     },
     {
-      id: 'v6', statut: 'nouveau',
+      id: 'v6', statut: 'actif',
       titre: 'Exonération retraites CIMR secteur privé (LF 2026)',
       texte: 'Les pensions versées par la CIMR aux retraités du secteur privé dans le cadre de contrats d\'assurance retraite complémentaire de groupe sont désormais exonérées de l\'IR (Art. 57-27° CGI modifié LF 2026).',
       source: 'Art. 57-27° CGI · NC n°737', date: 'En vigueur 2026',
@@ -432,9 +515,175 @@
       { id: 'NC733', num: 733, annee: '2023', lf: 'LF 2023', lfNum: 'n°50-22', lf_dahir: 'Dahir n°1-22-120 du 14 décembre 2022', date: '23 février 2023', impotPhare: 'IS', pages: 84 },
       { id: 'NC735', num: 735, annee: '2024', lf: 'LF 2024', lfNum: 'n°55-23', lf_dahir: 'Dahir n°1-23-91 du 14 décembre 2023', date: '9 février 2024', impotPhare: 'TVA', pages: 62 },
       { id: 'NC736', num: 736, annee: '2025', lf: 'LF 2025', lfNum: 'n°60-24', lf_dahir: 'Dahir n°1-24-65 du 13 décembre 2024', date: '7 mars 2025', impotPhare: 'IR', pages: 91 },
+      { id: 'LF2027', num: null, annee: '2027', lf: 'LF 2027', lfNum: 'n°60-26', lf_dahir: 'Dahir n°1-26-95 du 10 décembre 2026', date: '11 décembre 2026', impotPhare: 'IR', pages: 100 },
       { id: 'NC737', num: 737, annee: '2026', lf: 'LF 2026', lfNum: 'n°50-25', lf_dahir: 'Dahir n°1-25-67 du 10 décembre 2025', date: '27 février 2026', impotPhare: 'Multi', pages: 74 },
     ],
     mesures: [
+      // ── Loi de finances 2027 · texte du Bulletin officiel n° 7568 bis ──
+      {
+        id: 'LF2027-IR-01', nc: 'LF2027', annee: '2027', theme: 'IR', criticite: 'HIGH',
+        titre: 'Barème de l’impôt sur le revenu : baisse étalée de 2027 à 2031',
+        articles: ['Art. 73-I CGI', 'Art. 247-XXXXVII CGI'],
+        impact: ['Salariés', 'PME'],
+        entreeVigueur: '1er janvier 2027',
+        taux: { avant: 'Exonération jusqu’à 40 000 MAD · taux maximal 37%', apres: '2027 : exonération jusqu’à 60 000 MAD · 2031 : taux maximal 30% au-delà de 500 000 MAD' },
+        resume: 'Un barème différent chaque année jusqu’en 2030, puis le barème définitif à partir de 2031.',
+        detail: `2027 : 0% jusqu’à 60 000 MAD · 10% jusqu’à 80 000 · 20% jusqu’à 100 000 · 34% jusqu’à 180 000 · 37% au-delà
+2028 : 0% jusqu’à 60 000 · 10% jusqu’à 100 000 · 25% jusqu’à 200 000 · 37% au-delà
+2029 : 0% jusqu’à 60 000 · 10% jusqu’à 130 000 · 20% jusqu’à 200 000 · 35% au-delà
+2030 : 0% jusqu’à 60 000 · 10% jusqu’à 150 000 · 20% jusqu’à 200 000 · 30% au-delà
+2031 et après : 0% jusqu’à 60 000 · 10% jusqu’à 150 000 · 20% jusqu’à 500 000 · 30% au-delà`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-IR-02', nc: 'LF2027', annee: '2027', theme: 'IR', criticite: 'HIGH',
+        titre: 'Salariés : frais professionnels à 45% et charges de famille à 700 MAD',
+        articles: ['Art. 59 CGI', 'Art. 74 CGI'],
+        impact: ['Salariés'],
+        entreeVigueur: '1er janvier 2027',
+        taux: { avant: 'Frais : 35% ou 25% selon le salaire · Famille : 600 MAD par personne', apres: 'Frais : 45%, au plus 35 000 MAD par an · Famille : 700 MAD, au plus 4 200 MAD' },
+        resume: 'Un seul taux de frais professionnels pour tous les salariés, et une réduction d’impôt plus forte par personne à charge.',
+        detail: `Le plafond de 35 000 MAD est atteint à partir d’un brut imposable de 77 778 MAD par an.
+Les taux propres à certaines professions (journalistes, artistes, agents de placement…) sont supprimés. Le personnel navigant de la marine marchande et de la pêche garde son régime.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-IR-03', nc: 'LF2027', annee: '2027', theme: 'IR', criticite: 'MEDIUM',
+        titre: 'Retenue de 30% : baisse progressive jusqu’à 20%',
+        articles: ['Art. 73-II CGI', 'Art. 247-XXXXVIII CGI'],
+        impact: ['PME', 'GE'],
+        entreeVigueur: '1er janvier 2027',
+        taux: { avant: '30%', apres: '28% en 2027 · 26% en 2028 · 24% en 2029 · 22% en 2030 · 20% dès 2031' },
+        resume: 'Rémunérations de personnes hors personnel permanent, cachets d’artistes, placements à revenu fixe, vacations de médecins et d’enseignants.',
+        detail: `La retenue libère de l’impôt sur le revenu, sauf pour les rémunérations de personnes hors personnel permanent de l’employeur, qui restent à déclarer.
+Exception : le surplus des auto-entrepreneurs et de la contribution professionnelle unique est à 20% dès 2027, sans palier.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-IR-04', nc: 'LF2027', annee: '2027', theme: 'IR', criticite: 'MEDIUM',
+        titre: 'Auto-entrepreneurs : seuil par client et paiement électronique',
+        articles: ['Art. 42 bis CGI', 'Art. 247-XXXXIX CGI'],
+        impact: ['PME'],
+        entreeVigueur: '1er janvier 2027',
+        taux: { avant: '80 000 MAD par client · surplus retenu à 30%', apres: '100 000 MAD par client · surplus retenu à 20%' },
+        resume: 'Seuil relevé pour les services rendus à un même client, et abattement de 50% sur le chiffre d’affaires encaissé par paiement électronique.',
+        detail: `L’abattement de 50% s’applique au chiffre d’affaires réalisé du 1er janvier 2027 au 31 décembre 2031, pour le résultat net simplifié, la contribution professionnelle unique et les auto-entrepreneurs.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-IR-05', nc: 'LF2027', annee: '2027', theme: 'IR', criticite: 'MEDIUM',
+        titre: 'Immobilier : seuils relevés pour les loyers et les petites ventes',
+        articles: ['Art. 160 bis CGI', 'Art. 63 CGI'],
+        impact: ['Investisseurs'],
+        entreeVigueur: '1er janvier 2027',
+        taux: { avant: 'Loyers : 40 000 MAD · Ventes : 140 000 MAD', apres: 'Loyers : 60 000 MAD · Ventes : 200 000 MAD' },
+        resume: 'Pas de retenue à la source sur les loyers jusqu’à 60 000 MAD par an et par propriétaire. Profit foncier exonéré si les ventes de l’année ne dépassent pas 200 000 MAD.',
+        detail: `Le seuil de 60 000 MAD concerne le montant annuel brut imposable versé à un même propriétaire par une entreprise locataire.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-IS-01', nc: 'LF2027', annee: '2027', theme: 'IS', criticite: 'HIGH',
+        titre: 'Ciment et hydrocarbures : impôt sur les sociétés à 40%',
+        articles: ['Art. 19-I-C CGI'],
+        impact: ['GE', 'Investisseurs'],
+        entreeVigueur: 'Exercices ouverts dès le 1er janvier 2027',
+        taux: { avant: '20%, ou 35% dès 100 M MAD de bénéfice', apres: '40%' },
+        resume: 'Importateurs et fabricants de ciment, et sociétés d’hydrocarbures dont le bénéfice net atteint 100 M MAD.',
+        detail: `Ciment : importation ou fabrication, centres de broyage compris, quel que soit le bénéfice.
+Hydrocarbures : importation ou distribution, bénéfice net d’au moins 100 M MAD.
+Les acomptes des exercices ouverts en 2027 sont calculés au taux de 40%.
+Droit commun inchangé : 20%, ou 35% dès 100 M MAD de bénéfice net.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-IS-02', nc: 'LF2027', annee: '2027', theme: 'IS', criticite: 'HIGH',
+        titre: 'Importateurs : avance d’impôt de 3% en douane',
+        articles: ['Art. 170-I-B CGI', 'Art. 173-IV CGI'],
+        impact: ['Importateurs', 'PME'],
+        entreeVigueur: '1er juillet 2027',
+        taux: { avant: 'Pas d’avance', apres: '3% de la valeur en douane, pendant 24 mois' },
+        resume: 'Sociétés et commerçants qui importent des marchandises pour les revendre en l’état.',
+        detail: `Durée : 24 mois à compter de la première importation.
+Dispense : chiffre d’affaires d’au moins 50 M MAD hors taxe et attestation de régularité fiscale de moins de 90 jours.
+Après 24 mois : l’avance ne vise que les importateurs qui ne présentent pas l’attestation.
+Exclus : régimes économiques en douane et biens d’investissement.
+Imputation : acomptes et solde de l’impôt sur les sociétés, ou cotisation minimale puis impôt sur le revenu, avec droit à restitution.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-IS-03', nc: 'LF2027', annee: '2027', theme: 'IS', criticite: 'MEDIUM',
+        titre: 'Prix de transfert : déclaration annuelle obligatoire',
+        articles: ['Art. 154 quinquies CGI', 'Art. 197 CGI'],
+        impact: ['GE', 'Investisseurs'],
+        entreeVigueur: 'Exercices ouverts dès le 1er janvier 2027',
+        taux: { avant: 'Documentation à communiquer à l’administration', apres: 'Déclaration annuelle électronique · amende de 50 000 MAD' },
+        resume: 'Toute entreprise qui a réalisé des transactions avec des entreprises liées hors du Maroc.',
+        detail: `Dépôt en même temps que la déclaration du résultat fiscal.
+Le détail des opérations est demandé à partir de 1 M MAD hors TVA par an et par entreprise liée.
+L’administration invite d’abord à régulariser sous 30 jours.
+Sanction : 50 000 MAD pour défaut ; 500 MAD par omission ou inexactitude, au plus 50 000 MAD.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-IS-04', nc: 'LF2027', annee: '2027', theme: 'IS', criticite: 'MEDIUM',
+        titre: 'Subventions d’investissement : étalement élargi',
+        articles: ['Art. 9-II CGI'],
+        impact: ['Investisseurs', 'PME'],
+        entreeVigueur: 'Subventions perçues dès le 1er janvier 2027',
+        taux: { avant: 'Étalement sur 10 exercices pour l’achat de terrains', apres: 'Étalement aussi pour les autres immobilisations non amortissables' },
+        resume: 'Utile pour les primes de la Charte de l’investissement : l’impôt sur la subvention est étalé.',
+        detail: `La subvention peut être répartie sur la durée d’amortissement des biens financés, ou sur 10 exercices lorsqu’elle finance des terrains ou d’autres immobilisations non amortissables.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-TVA-01', nc: 'LF2027', annee: '2027', theme: 'TVA', criticite: 'HIGH',
+        titre: 'TVA : attestation fiscale de moins de 90 jours et restitution de l’excédent retenu',
+        articles: ['Art. 117-IV CGI', 'Art. 240 CGI'],
+        impact: ['PME', 'GE'],
+        entreeVigueur: '1er janvier 2027',
+        taux: { avant: 'Attestation de moins de 6 mois', apres: 'Attestation de moins de 90 jours · restitution sous 30 jours' },
+        resume: 'Fournisseurs de biens d’équipement et de travaux : attestation plus récente pour éviter la retenue à la source de TVA.',
+        detail: `L’excédent de TVA retenue à la source qui ne peut pas être imputé est restitué sur demande, déposée dans l’année qui suit le mois ou le trimestre concerné. Délai de restitution : 30 jours.
+Taux de TVA inchangés : 20% et 10%.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-TVA-02', nc: 'LF2027', annee: '2027', theme: 'TVA', criticite: 'MEDIUM',
+        titre: 'Marchands de biens : TVA sur la marge, sur option',
+        articles: ['Art. 90-5° CGI', 'Art. 125 sexies CGI'],
+        impact: ['Investisseurs', 'PME'],
+        entreeVigueur: '1er juillet 2027',
+        taux: { avant: 'Pas de régime propre', apres: 'Option pour la TVA sur la marge' },
+        resume: 'Pour ceux qui achètent des immeubles bâtis pour les revendre, en l’état ou après rénovation.',
+        detail: `Base : prix de vente moins prix d’achat augmenté des frais d’acquisition, TVA comprise.
+La TVA des travaux de rénovation est déductible ; celle de l’achat de l’immeuble ne l’est pas.
+La facture porte la mention « Imposition selon le régime de la marge ».`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-COM-01', nc: 'LF2027', annee: '2027', theme: 'Commun', criticite: 'MEDIUM',
+        titre: 'Facturation électronique : passage progressif',
+        articles: ['Art. 145-IX CGI'],
+        impact: ['PME', 'GE'],
+        entreeVigueur: 'Calendrier à fixer par texte réglementaire',
+        taux: { avant: 'Système informatique de facturation', apres: 'Factures électroniques au-delà d’un chiffre d’affaires à fixer' },
+        resume: 'Le montant du chiffre d’affaires et le calendrier seront fixés par voie réglementaire.',
+        detail: `Ce critère de chiffre d’affaires ne s’applique pas aux fournisseurs de l’État, des collectivités et des établissements publics soumis aux marchés publics.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
+      {
+        id: 'LF2027-COM-02', nc: 'LF2027', annee: '2027', theme: 'Commun', criticite: 'MEDIUM',
+        titre: 'Régularisations ouvertes en 2027 : chèques, vignette, secteur informel',
+        articles: ['Art. 7 ter LF 2027', 'Art. 247-XXXIX CGI', 'Art. 247-XVIII CGI'],
+        impact: ['PME'],
+        entreeVigueur: '1er janvier 2027',
+        taux: { avant: 'Amendes et arriérés dus', apres: 'Contribution de 1,5% · dispense de vignette · dépôt d’espèces à 5%' },
+        resume: 'Trois mesures temporaires pour régulariser des situations anciennes.',
+        detail: `Chèques impayés présentés jusqu’au 31 décembre 2026 : contribution de 1,5% payée en 2027, au plus 10 000 MAD (personne physique) ou 50 000 MAD (société).
+Véhicules de plus de 10 ans : payer en 2027 la dernière année exigible dispense des années antérieures à 2026.
+Inscription à la taxe professionnelle en 2027 ou 2028 : imposition à partir de cette date seulement ; les espèces issues de l’activité antérieure peuvent être déposées en banque avec un prélèvement libératoire de 5%.`,
+        ref: 'Loi de finances n° 60-26 pour 2027, BO n° 7568 bis du 11 décembre 2026',
+      },
       // ── NC 733 · LF 2023 · IS ─────────────────────────────────
       {
         id: 'NC733-IS-01', nc: 'NC733', annee: '2023', theme: 'IS', criticite: 'HIGH',
@@ -862,18 +1111,9 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
   /** Calcule l'IS selon le barème 2026 — Art. 19-I CGI */
   function calculerIS(beneficeFiscal) {
     if (beneficeFiscal <= 0) return { isCalcule: 0, tauxEffectif: 0, trancheApplicable: 0, cotisationMinimale: TAUX.IS.cotisationMinimale.plancher };
-    let is = 0;
-    let prev = 0;
-    let trancheApplicable = TAUX.IS.tranches[TAUX.IS.tranches.length - 1].taux;
-    for (const t of TAUX.IS.tranches) {
-      if (beneficeFiscal <= t.max) {
-        is += (beneficeFiscal - prev) * t.taux;
-        trancheApplicable = t.taux;
-        break;
-      }
-      is += (t.max - prev) * t.taux;
-      prev = t.max;
-    }
+    // Le taux s'applique à tout le bénéfice : 20 %, ou 35 % dès 100 M MAD (art. 19-I)
+    const trancheApplicable = beneficeFiscal >= 100000000 ? 0.35 : 0.20;
+    const is = beneficeFiscal * trancheApplicable;
     return {
       isCalcule:          Math.round(is),
       tauxEffectif:       parseFloat(((is / beneficeFiscal) * 100).toFixed(2)),
@@ -998,13 +1238,29 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
 
   function resoudreDateEcheance(spec, annee) {
     if (!spec) return null;
+    if (spec.date) { const d = spec.date.split('-').map(Number); return new Date(d[0], d[1] - 1, d[2]); }
     if (spec.day === 31) return new Date(annee, spec.month + 1, 0);
     return new Date(annee, spec.month, spec.day);
   }
 
+  /** Prochaine date d'une échéance à partir d'aujourd'hui : fin du mois, fin du 1er mois de trimestre, ou prochaine année */
+  function prochaineDate(spec, annee, today) {
+    const jour = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    // Date fixe : avant, un compte à rebours ; après, une règle permanente
+    if (!spec || spec.date) { const d = resoudreDateEcheance(spec); return d && d < jour ? null : d; }
+    if (spec.chaque) {
+      let m = today.getMonth();
+      if (spec.chaque === 'trimestre') while (m % 3) m++;
+      return new Date(today.getFullYear(), m + 1, 0);
+    }
+    let a = Math.max(annee, spec.des || 0), d = resoudreDateEcheance(spec, a);
+    while (d < jour) d = resoudreDateEcheance(spec, ++a);
+    return d;
+  }
+
   function joursRestants(dateEcheance, today) {
     if (!dateEcheance) return null;
-    return Math.round((dateEcheance - today) / 86400000);
+    return Math.round((dateEcheance - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
   }
 
   function niveauUrgence(j) {
@@ -1023,12 +1279,14 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
       'acomptes': `+${p.acomptes.penaliteInsuffisance * 100}% si écart > ${p.acomptes.toleranceSansPenalite * 100}%`,
       'retardPaiement + defautDeclaration': '+5% J+1 · +0,5%/mois · +15% défaut déclaration',
     };
-    return MAP[penCode] || 'Voir Art. 208 CGI';
+    return MAP[penCode] || 'Voir le texte de référence';
   }
 
   function hydaterEcheances(annee, today) {
-    return ECHEANCES_DATA.map(function(e) {
-      const due    = resoudreDateEcheance(e.due, annee);
+    const jour = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    // Une mesure à durée limitée (« fin ») disparaît après sa date
+    return ECHEANCES_DATA.filter(e => !(e.due && e.due.fin && resoudreDateEcheance(e.due) < jour)).map(function(e) {
+      const due    = prochaineDate(e.due, annee, today);
       const j      = joursRestants(due, today);
       const urgence = niveauUrgence(j);
       return Object.assign({}, e, { dueDate: due, joursRestants: j, urgence, penaliteLabel: labelPenalite(e.penCode), annee });
@@ -1061,13 +1319,15 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
     const T = TAUX;
     return {
       IS: {
-        description: 'Impôt sur les Sociétés — Taux 2026 (Art. 19)',
+        description: 'Impôt sur les Sociétés — taux en vigueur (Art. 19)',
         tranches: T.IS.tranches.map(t => ({ tranche: t.label, taux: (t.taux * 100) + '%' })),
         tauxSpeciaux: [
           { categorie: 'Exportateurs (5 premières années)', taux: '0% (exonération)' },
           { categorie: 'Exportateurs, hôtels, agriculture (après exonération)', taux: '20%, ou 35% dès 100M MAD' },
           { categorie: 'ZAI et anciennes zones franches', taux: '0% pendant 5 ans puis 20%' },
-          { categorie: 'Établissements de crédit', taux: '40%' },
+          { categorie: 'Établissements de crédit, assurances', taux: '40%' },
+          { categorie: 'Ciment (exercices ouverts dès 2027)', taux: '40%' },
+          { categorie: 'Hydrocarbures dès 100M MAD de bénéfice (exercices ouverts dès 2027)', taux: '40%' },
           { categorie: 'CFC / ZAI (toute taille)', taux: '20%' },
         ],
       },
@@ -1099,7 +1359,7 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
 
   global.FiscalEngine = {
     version: '2.0.0',
-    cgi:     'CGI 2026 — LF n°50-25',
+    cgi:     'CGI 2026 modifié par la LF 2027 n°60-26',
 
     /* Données */
     TAUX,

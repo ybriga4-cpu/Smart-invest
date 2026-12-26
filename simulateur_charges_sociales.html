@@ -582,7 +582,7 @@ function exportBulletin() { window.print(); }
 document.addEventListener('DOMContentLoaded', () => {
   // Mois proposés : les années dont le barème est connu ; le mois en cours est choisi
   const MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'], auj = new Date();
-  document.getElementById('sal_mois').innerHTML = FiscalMA.ANNEES.map(a => MOIS.map((m, i) => `<option${a === auj.getFullYear() && i === auj.getMonth() ? ' selected' : ''}>${m} ${a}</option>`).join('')).join('');
+  document.getElementById('sal_mois').innerHTML = [2026, 2027].map(a => MOIS.map((m, i) => `<option${a === auj.getFullYear() && i === auj.getMonth() ? ' selected' : ''}>${m} ${a}</option>`).join('')).join('');
   genBulletin();
   renderMasseSalaries();
 });

@@ -530,6 +530,15 @@ mark {
   align-items: center;
 }
 .modal-breadcrumb span { color: var(--or-xfg); }
+.lf27 { font-family:Inter,system-ui,sans-serif; white-space:normal; background:#EDF1FF; border:1px solid #C9D5FB; border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+.lf27 h4 { font-size:1rem; margin:0 0 8px; color:#1E45BF; }
+.lf27 p { margin:0 0 8px; }
+.lf27 .lf27-a { font-weight:700; margin-top:12px; }
+.lf27 .lf27-e { font-size:0.82rem; color:#566075; }
+.lf27 summary { cursor:pointer; font-weight:600; color:#1E45BF; }
+.lf27-x { white-space:pre-line; margin:10px 0; font-size:0.86rem; }
+@media (max-width: 700px) { .header .header-inner { flex-wrap:wrap; height:auto; } .header .logo-block { flex-shrink:1; } .header .logo-block .sub { letter-spacing:0; white-space:normal; } .header .btn-llm { flex:1 1 100%; justify-content:center; } .header .search-wrapper { flex-wrap:wrap; margin:0; flex:1 1 100%; width:100%; min-width:0; } .header .search-input-wrap { flex:1 1 220px; min-width:0; } }
+.lf27-avant { font-size:0.95rem; margin:0 0 8px; white-space:normal; }
 .modal-content {
   font-size: 0.9rem;
   line-height: 1.8;
@@ -1177,7 +1186,7 @@ mark {
       <h1>📜 CGI Search</h1>
       <div class="sub">Code Général des Impôts · Recherche intelligente</div>
     </div>
-    <div class="badge">LF 2026 · 303 Articles</div>
+    <div class="badge">CGI 2026 et loi de finances 2027</div>
     <div class="tab-nav">
       <button class="tab-btn tab-btn-code active" id="btnTabCode" onclick="switchTab('code')">📜 Code</button>
       <button class="tab-btn tab-btn-circ" id="btnTabCirc" onclick="switchTab('circ')">📋 Circulaires</button>
@@ -1203,11 +1212,11 @@ mark {
       <h3>📊 Base de données</h3>
       <div class="stats-row">
         <div class="stat-item">
-          <div class="stat-num" id="statTotal">379</div>
+          <div class="stat-num" id="statTotal">384</div>
           <div class="stat-lbl">Articles</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num" id="statFiltered">379</div>
+          <div class="stat-num" id="statFiltered">384</div>
           <div class="stat-lbl">Trouvés</div>
         </div>
       </div>
@@ -1250,7 +1259,7 @@ mark {
 
     <!-- Taux rapides -->
     <div class="filter-card">
-      <h3>📐 Taux clés 2026</h3>
+      <h3>📐 Taux clés</h3>
       <div id="tauxQuick"></div>
     </div>
 
@@ -1261,7 +1270,7 @@ mark {
   <main class="results-panel">
     <!-- Taux panel (shown on IS/TVA/IR searches) -->
     <div class="taux-panel" id="tauxPanel">
-      <div class="taux-panel-header">📐 Taux en vigueur — LF 2026</div>
+      <div class="taux-panel-header">📐 Taux en vigueur</div>
       <div class="taux-panel-body" id="tauxPanelBody"></div>
     </div>
 
@@ -1281,7 +1290,7 @@ mark {
 
     <div class="results-header">
       <div class="results-count">
-        <span id="countDisplay">379</span> article(s) trouvé(s)
+        <span id="countDisplay">384</span> article(s) trouvé(s)
       </div>
       <select class="sort-select" id="sortSelect" onchange="applyFilters()">
         <option value="relevance">Pertinence</option>
@@ -1321,6 +1330,9 @@ mark {
         </button>
         <button class="circ-year-btn" onclick="circFilterYear('2026')" id="cyBtn2026">
           LF 2026 · NC 737 <span class="num">Multi</span>
+        </button>
+        <button class="circ-year-btn" onclick="circFilterYear('2027')" id="cyBtn2027">
+          LF 2027 · loi 60-26 <span class="num">Nouveau</span>
         </button>
       </div>
 
@@ -1380,20 +1392,25 @@ mark {
           <div class="circ-tl-lf">LF 2026</div>
           <div class="circ-tl-badge Multi">Consolidation</div>
         </div>
+        <div class="circ-tl-item" onclick="circFilterYear('2027'); highlightTL(this)">
+          <div class="circ-tl-nc">Loi n° 60-26</div>
+          <div class="circ-tl-lf">LF 2027</div>
+          <div class="circ-tl-badge IR">Nouveau</div>
+        </div>
       </div>
 
       <!-- LLM Box Circulaires -->
       <div class="circ-llm-box" id="circLlmBox">
         <div class="llm-header">
           <div class="icon-ai">✦</div>
-          <h4>Analyse IA — Notes Circulaires DGI 2023–2026</h4>
+          <h4>Analyse IA — Notes circulaires 2023–2026 et loi de finances 2027</h4>
         </div>
         <div class="llm-content" id="circLlmContent" style="font-size:0.87rem; line-height:1.7; color:var(--encre-xfg); white-space:pre-wrap;"></div>
       </div>
 
       <!-- Header bar -->
       <div class="circ-header-bar">
-        <div class="circ-count"><span id="circCount">28</span> mesure(s) — Notes Circulaires DGI 2023–2026</div>
+        <div class="circ-count"><span id="circCount">28</span> mesure(s) — Notes circulaires 2023–2026 et loi de finances 2027</div>
         <button class="btn-circ-ai" onclick="launchCircAI()">
           <span>✦</span> Analyser avec IA
         </button>
@@ -1463,6 +1480,7 @@ mark {
 <!-- FISCAL ENGINE v2 — chargé en premier pour garantir FiscalEngine disponible -->
 <script src="lib/fiscal-ma.js"></script>
 <script src="fiscal-engine.js"></script>
+<script src="lib/lf2027.js"></script>
 <script>
 // ═══════════════════════════════════════
 // DATABASE INJECTION
@@ -1473,6 +1491,30 @@ const CGI_DB = {"metadata": {"titre": "Code Général des Impôts — Maroc 2026
 // STATE
 // ═══════════════════════════════════════
 let allArticles = CGI_DB.articles;
+
+// Loi de finances 2027 : articles modifiés, ajoutés ou abrogés (lib/lf2027.js, tiré du Bulletin officiel n° 7568 bis)
+const LF27 = window.LF2027 || { nouveaux: [], abroges: [], articles: {} };
+(function () {
+  const TAG = 'LF 2027', vus = new Set();
+  allArticles.forEach(a => {
+    if (LF27.articles[a.n] || LF27.abroges.includes(a.n)) { vus.add(a.n); a.tags = [TAG, ...(a.tags || [])]; }
+  });
+  LF27.nouveaux.filter(n => !vus.has(n)).forEach(n => {
+    const f = LF27.articles[n]; if (!f) return;
+    const avant = parseInt(n), i = allArticles.findIndex(a => parseInt(a.n) > avant);
+    const neuf = { n, t: f[0].t, i: 'Loi de finances 2027', l: avant < 210 ? 'I' : avant < 249 ? 'II' : 'III', s: 'Article ajouté', p: f[0].p, tags: [TAG], c: f[0].o, neuf: true };
+    allArticles.splice(i < 0 ? allArticles.length : i, 0, neuf);
+  });
+  if (vus.size) CGI_DB.tags.push(TAG);
+})();
+const ech = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function blocLF2027(n) {
+  if (LF27.abroges.includes(n)) return '<section class="lf27"><h4>Abrogé le 1er janvier 2027</h4><p>Loi de finances n° 60-26, article 7-III.</p></section>';
+  const f = LF27.articles[n]; if (!f) return '';
+  return '<section class="lf27"><h4>' + (LF27.nouveaux.includes(n) ? 'Article ajouté' : 'Modifié') + ' par la loi de finances 2027</h4>' + f.map(x =>
+    (f.length > 1 ? '<p class="lf27-a">' + ech(x.a) + ' : ' + ech(x.t) + '</p>' : '') + '<p>' + ech(x.o) + '</p><p class="lf27-e">Date d’effet : ' + ech(x.e) + '.</p>' +
+    '<details><summary>Texte officiel (Bulletin officiel n° 7568 bis, page ' + x.p + ')</summary><div class="lf27-x">' + ech(x.x) + '</div><p class="lf27-e">« … » remplace un passage que la loi ne change pas.</p></details>').join('') + '</section>';
+}
 let filteredArticles = [...allArticles];
 let currentPage = 1;
 const PAGE_SIZE = 20;
@@ -1633,7 +1675,7 @@ function applyFilters() {
     
     // Text search
     if (q) {
-      const text = (a.n + ' ' + a.t + ' ' + a.c + ' ' + a.i + ' ' + (a.tags||[]).join(' ')).toLowerCase();
+      const text = (a.n + ' ' + a.t + ' ' + a.c + ' ' + a.i + ' ' + (a.tags||[]).join(' ') + ' ' + (LF27.articles[a.n] || []).map(x => x.t + ' ' + x.o).join(' ')).toLowerCase();
       const terms = q.split(' ').filter(Boolean);
       if (!terms.every(term => text.includes(term))) return false;
     }
@@ -1772,12 +1814,13 @@ function openModal(artNum) {
     a.s
   ].filter(Boolean).map((x, i) => i === 0 ? x : `<span>›</span> ${x}`).join(' ');
   
-  document.getElementById('modalContent').textContent = a.c || '(Contenu non disponible)';
+  const bloc = blocLF2027(a.n);
+  document.getElementById('modalContent').innerHTML = bloc + (a.neuf ? '' : (bloc ? '<h4 class="lf27-avant">Texte du CGI 2026 (extrait), avant la loi de finances 2027</h4>' : '') + ech(a.c || '(Contenu non disponible)'));
   
   const tagsEl = document.getElementById('modalTags');
   tagsEl.innerHTML = (a.tags || []).map(t => `<span class="chip chip-tag">${t}</span>`).join('');
   
-  document.getElementById('modalRef').innerHTML = `📄 Page ${a.p} du CGI 2026 — ${a.i || 'Code Général des Impôts'}`;
+  document.getElementById('modalRef').innerHTML = a.neuf ? `📄 Page ${a.p} du Bulletin officiel n° 7568 bis du 11 décembre 2026` : `📄 Page ${a.p} du CGI 2026 — ${a.i || 'Code Général des Impôts'}`;
   
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1818,7 +1861,7 @@ async function launchLLM() {
   const box = document.getElementById('llmBox');
   const content = document.getElementById('llmContent');
   box.classList.add('visible');
-  content.innerHTML = `<div class="llm-loading"><div class="dot-pulse"><span></span><span></span><span></span></div> Analyse du CGI 2026 en cours…</div>`;
+  content.innerHTML = `<div class="llm-loading"><div class="dot-pulse"><span></span><span></span><span></span></div> Analyse en cours…</div>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   
   // Find relevant articles for context (top 8 by text match)
@@ -1842,7 +1885,7 @@ async function launchLLM() {
   
   const tauxContext = JSON.stringify(window.FiscalEngine ? window.FiscalEngine.getTauxUI() : CGI_DB.taux_cles, null, 1).substring(0, 1500);
   
-  const systemPrompt = `Tu es un expert fiscal marocain spécialisé dans le Code Général des Impôts (CGI) 2026. 
+  const systemPrompt = `Tu es un expert fiscal marocain spécialisé dans le Code Général des Impôts (CGI) 2026 et la loi de finances 2027.
 Tu réponds en français, de manière précise, structurée et opérationnelle.
 Cite toujours les articles exacts (ex: "Art. 19 CGI"), les taux précis, et les conditions d'application.
 Format: réponse structurée avec titres courts, bullet points si nécessaire, et références d'articles.
@@ -1853,7 +1896,10 @@ Base-toi UNIQUEMENT sur les articles et taux fournis ci-dessous.`;
 Articles CGI 2026 les plus pertinents:
 ${context}
 
-Taux clés en vigueur (LF 2026):
+Loi de finances 2027 (n° 60-26). Elle prévaut sur le texte 2026 ci-dessus à partir des dates d'effet indiquées :
+${scored.flatMap(a => (LF27.articles[a.n] || []).map(x => `- ${x.a} : ${x.o} Date d'effet : ${x.e}.`)).join('\n').slice(0, 3000) || '(aucun de ces articles n\'est modifié)'}
+
+Taux clés en vigueur :
 ${tauxContext}
 
 Fournis une analyse précise et complète en citant les articles concernés.`;
@@ -1983,8 +2029,8 @@ function renderMesureCard(m) {
   return `<div class="mesure-card" onclick="openMesureModal('${m.id}')">
     <div class="mesure-card-head">
       <div class="mesure-nc-block ${themeClass}">
-        <div class="mesure-nc-label">NC</div>
-        <div class="mesure-nc-num">${m.nc.replace('NC','')}</div>
+        <div class="mesure-nc-label">${m.nc === 'LF2027' ? 'Loi' : 'NC'}</div>
+        <div class="mesure-nc-num">${m.nc === 'LF2027' ? '60-26' : m.nc.replace('NC','')}</div>
         <div class="mesure-nc-year">${nc ? nc.lf : ''}</div>
         <div class="mesure-criticite ${m.criticite}"></div>
       </div>
@@ -2014,7 +2060,7 @@ function openMesureModal(id) {
   if (!m) return;
   const nc = CIRC_DB.circulaires.find(c => c.id === m.nc);
 
-  document.getElementById('mModalNc').textContent = `${m.nc.replace('NC','NC n°')} · ${nc ? nc.lf : ''} · ${m.theme}`;
+  document.getElementById('mModalNc').textContent = `${m.nc === 'LF2027' ? 'Loi n° 60-26' : m.nc.replace('NC','NC n°')} · ${nc ? nc.lf : ''} · ${m.theme}`;
   document.getElementById('mModalTitre').textContent = m.titre;
 
   const metaEl = document.getElementById('mModalMeta');
@@ -2075,9 +2121,9 @@ async function launchCircAI() {
     `[${m.nc} · ${m.theme}] ${m.titre} — ${m.resume}`
   ).join('\n');
 
-  const systemPrompt = `Tu es un expert fiscal marocain spécialisé dans les Notes Circulaires de la Direction Générale des Impôts. Tu analyses les mesures fiscales des circulaires NC 733 (LF 2023), NC 735 (LF 2024), NC 736 (LF 2025) et NC 737 (LF 2026). Réponds en français professionnel, de façon structurée, en citant les numéros d'articles et les taux précis. Identifie les tendances de fond, les mesures les plus impactantes et les implications pratiques pour les entreprises.`;
+  const systemPrompt = `Tu es un expert fiscal marocain spécialisé dans les Notes Circulaires de la Direction Générale des Impôts. Tu analyses les mesures fiscales des circulaires NC 733 (LF 2023), NC 735 (LF 2024), NC 736 (LF 2025) et NC 737 (LF 2026), ainsi que la loi de finances 2027 n° 60-26. Réponds en français professionnel, de façon structurée, en citant les numéros d'articles et les taux précis. Identifie les tendances de fond, les mesures les plus impactantes et les implications pratiques pour les entreprises.`;
 
-  const userMsg = `${yearsFilter}${themesFilter}\n\nMesures filtrées :\n${context}\n\nFournis une synthèse stratégique des principales évolutions fiscales visibles dans les mesures ci-dessus, avec une lecture transversale des 4 circulaires.`;
+  const userMsg = `${yearsFilter}${themesFilter}\n\nMesures filtrées :\n${context}\n\nFournis une synthèse stratégique des principales évolutions fiscales visibles dans les mesures ci-dessus, avec une lecture transversale des textes cités.`;
 
   try {
     const token = await AuthService.getAccessToken();
@@ -2101,7 +2147,7 @@ async function launchCircAI() {
       content.textContent = `⚠️ Erreur API: ${data.error}`;
     }
   } catch (err) {
-    content.textContent = `⚠️ Impossible de joindre l'API Claude. Résumé automatique :\n\nLes ${circFiltered.length} mesures filtrées couvrent les réformes IS (2023-2026), TVA (2024-2026), IR (2025) et les mesures de consolidation de la LF 2026. Points clés : convergence IS vers 20%/35%, TVA binaire 20%/10%, allègement IR salariés, lutte anti-fraude renforcée.`;
+    content.textContent = `⚠️ Impossible de joindre l'API Claude. Résumé automatique :\n\nLes ${circFiltered.length} mesures filtrées couvrent les réformes IS (2023-2026), TVA (2024-2026), IR (2025) et les mesures de consolidation de la LF 2026. Points clés : convergence IS vers 20%/35%, TVA binaire 20%/10%, allègement IR salariés, lutte anti-fraude renforcée. Loi de finances 2027 : IR exonéré jusqu'à 60 000 MAD, IS à 40% pour le ciment et les hydrocarbures, avance de 3% à l'importation.`;
   }
 }
 

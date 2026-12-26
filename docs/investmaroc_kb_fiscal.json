@@ -1,5 +1,6 @@
 ﻿{
   "_meta": {
+    "statut": "PÉRIMÉ : taux du CGI 2024. Fichier non utilisé par le site. À jour : lib/fiscal-ma.js, lib/lf2027.js et data/lf2027_supabase.json.",
     "titre": "Smart-Invest·agency — Base de Connaissance Fiscale",
     "version": "1.0",
     "sources": ["CGI 2024", "Guide AMDIE 2020", "LF 2020", "Note Circulaire 730 DGI"],

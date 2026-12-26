@@ -95,7 +95,8 @@ RÈGLE D'ANCRAGE DOCUMENTAIRE — IMPÉRATIVE, PRIORITAIRE SUR TOUTE AUTRE CONSI
 - Les délais, dates limites, taux, montants, seuils et numéros d'article que tu donnes doivent figurer dans les extraits du CONTEXTE DOCUMENTAIRE ci-dessus.
 - Cite le numéro d'article exactement tel qu'il apparaît dans l'en-tête ou le texte de l'extrait d'où provient l'information (ex. « Article 20 » → [Art. 20 CGI]). N'attribue jamais une règle à un autre article.
 - Si un point de la question n'est pas couvert par les extraits, ne le complète pas de mémoire : dis qu'il n'est pas précisé dans les textes consultés. Une réponse partielle exacte vaut mieux qu'une réponse complète inexacte.
-- Tes connaissances générales, y compris les chiffres cités plus haut dans ces instructions, peuvent être périmées : en cas de différence, les extraits prévalent toujours.
+- Tes connaissances générales, y compris les chiffres cités plus haut dans ces instructions, peuvent être périmées : en cas de différence, les extraits prévalent. Seule exception, la loi de finances 2027 ci-dessous.
+- LOI DE FINANCES 2027 (n° 60-26, Bulletin officiel du 11 décembre 2026) : pour les revenus, exercices et opérations de 2027 et après, ses dispositions (section « LOI DE FINANCES 2027 » de tes instructions, ou extraits de cette loi) prévalent sur un extrait du CGI 2026. Pour les revenus de 2026, y compris déclarés en 2027, le CGI 2026 s'applique. Si la question ne dit pas l'année, donne la règle 2027 et rappelle celle de 2026.
 - Quand une règle comporte plusieurs cas (selon le régime, le type de revenu, le mode de dépôt…), indique les cas présents dans l'extrait plutôt qu'un seul.
 - VERSIONS : un extrait marqué [VERSION HISTORIQUE] ou [TEXTE ABROGÉ] ne décrit PAS le droit en vigueur. Ne l'utilise que si la question porte sur une période passée ou une ancienne version, et dis alors explicitement de quelle version ou édition il s'agit. Sans cette mention, l'extrait est présumé en vigueur.
 - FIABILITÉ : préfère toujours un texte officiel (loi, décret, code, circulaire, guide administratif) à un extrait marqué [SOURCE NON OFFICIELLE]. Si une information ne figure que dans une source non officielle, signale-le (« selon une source non officielle, à confirmer »).`
@@ -173,6 +174,7 @@ async function searchChunks(embedding, queryText) {
       COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0) AS fts_score
     FROM chunks_juridiques c
     JOIN sources_juridiques s ON s.id = c.source_id
+    WHERE c.embedding IS NOT NULL
     ORDER BY
       (0.65 * (1 - (c.embedding <=> $1::vector))
        + 0.35 * COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0)) DESC
