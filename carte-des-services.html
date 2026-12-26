@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte des services : du terrain vide au site en activité | Smart-Invest·agency</title>
+<meta name="description" content="Recherche immobilière, société, autorisations, dossiers, importations, douane et logistique : six services pour installer votre projet au Maroc.">
+<meta name="theme-color" content="#FAFAFC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lib/carte-services.css">
+<style>
+.large{width:min(100% - 40px,1380px);margin-inline:auto}
+.intro{padding:28px 0 20px}.intro h1{font-size:clamp(2.1rem,3.9vw,3.1rem)}.intro .lead{margin:10px 0 0;max-width:none;font-size:1.1rem}
+.parcours{display:grid;grid-template-columns:372px minmax(0,1fr);background:#DCE7FD;border-radius:20px;overflow:hidden}
+.scene{position:relative;min-width:0;display:flex;align-items:center}.scene svg{display:block;width:100%;height:auto}
+.fiche{order:-1;background:#fff;border-right:1px solid var(--line2);padding:24px 26px 22px;display:flex;flex-direction:column;min-height:650px}
+.pas{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 22px}.pas button{min-height:44px;border:0;border-radius:8px;background:var(--bg2);color:var(--muted);font:600 1rem var(--sans);cursor:pointer}.pas button.fait{background:#C9D8FD;color:var(--accent-d)}.pas button[aria-current]{background:var(--accent);color:#fff}
+.fiche h2{font-size:1.55rem;outline:none}.fiche .q{color:var(--muted);margin:8px 0 14px;font-size:1.05rem;line-height:1.45}.fiche .tick{margin:0 0 14px;line-height:1.42}.fiche .tick li{margin:0 0 8px}
+.recu{margin:0 0 16px;padding:12px 14px;background:var(--tint);border-radius:10px;font-size:.98rem;line-height:1.45}.recu b{display:block}
+.bas{margin-top:auto}.pick{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600;cursor:pointer}.pick input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
+.va{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:8px}
+.lecture{position:absolute;left:20px;top:18px;display:flex;gap:10px;z-index:2}.lecture .btn{background:#fff;color:var(--text);border-color:var(--line2);min-height:44px;padding:9px 16px}.lecture .btn:hover{border-color:var(--accent)}
+.etat{position:absolute;left:20px;bottom:16px;margin:0;font-weight:600;font-size:1.02rem;line-height:1.35;max-width:300px}.etat span{display:block;font-weight:400;font-size:.92rem;color:#3D475C}
+/* choix */
+.choix-s{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line2)}.choix-s li{margin:0;border-bottom:1px solid var(--line2)}
+.choix-s label{display:grid;grid-template-columns:26px minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:6px 24px;align-items:start;padding:18px 4px;cursor:pointer}.choix-s input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent)}.choix-s b{font-size:1.1rem;line-height:1.3}.choix-s span{color:var(--muted);line-height:1.45}.choix-s label:hover b{color:var(--accent-d)}.choix-s label:has(:checked){background:var(--tint)}
+.tetes{display:grid;grid-template-columns:26px minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:24px;padding:0 4px;margin-top:34px;font-weight:600;font-size:.95rem}.tetes+.choix-s{margin-top:10px}
+.split2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,72px)}
+@media(max-width:1080px){.parcours{grid-template-columns:minmax(0,1fr)}.fiche{order:0;border-right:0;border-top:1px solid var(--line2);min-height:0}}
+@media(max-width:900px){.split2{grid-template-columns:1fr}.tetes{display:none}.choix-s label{grid-template-columns:26px minmax(0,1fr)}.choix-s span{grid-column:2}}
+@media(max-width:620px){.large{width:100%}.intro{padding-inline:20px}.parcours{border-radius:0}.fiche{padding:20px}.scene{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-bottom:12px}.scene svg{grid-column:1/-1}.etat,.lecture{position:static}.etat{padding-left:20px;font-size:.98rem}.lecture{grid-column:2;grid-row:2;padding-right:14px;flex-direction:column;gap:6px}.lecture .btn{padding:8px 12px;font-size:.92rem}}
+#terrain{display:none}@media(max-width:620px){#terrain.vu{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){.parcours *{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="siteHead"></header>
+<main id="contenu">
+<div class="large">
+  <div class="intro"><h1>Du terrain vide au site en activité</h1><p class="lead">Six services se suivent sur la même route, et votre terrain change à chaque étape. Vous pouvez commencer à n’importe laquelle.</p></div>
+  <div class="parcours" id="parcours">
+    <div class="scene"><div class="lecture"><button type="button" class="btn" id="lire">Parcourir la carte</button><button type="button" class="btn" id="terrain">Voir mon terrain</button></div>
+      <svg id="carte" viewBox="0 20 1270 700" role="group" aria-label="Carte des six services, du terrain au site en activité"></svg>
+      <p class="etat" id="etat" aria-live="polite"></p></div>
+    <div class="fiche"><div class="pas" id="pas" role="group" aria-label="Étapes"></div><div id="fiche"></div>
+      <div class="bas"><label class="pick"><input type="checkbox" id="pick"><span>Ajouter ce service à ma demande</span></label>
+      <div class="va"><button type="button" class="btn alt" id="avant">Retour</button><button type="button" class="btn" id="apres"></button></div></div></div>
+  </div>
+</div>
+<section class="sec"><div class="wrap"><h2>Un seul service, ou toute la route</h2><p class="lead">Chaque étape prépare la suivante. Cochez ce dont vous avez besoin : votre demande se remplit plus bas.</p>
+  <div class="tetes" aria-hidden="true"><i></i><span>Service</span><span>Ce que vous recevez</span><span>Ce que cela ouvre ensuite</span></div>
+  <ul class="choix-s" id="choix"></ul>
+  <p class="small" style="margin:18px 0 0">Les actes et les déclarations réservés à une profession sont confiés à un partenaire habilité : notaire, architecte, expert-comptable ou transitaire agréé.</p></div></section>
+<section class="sec alt" id="demande"><div class="wrap split2"><div><h2 id="dT">Demander un devis</h2><p class="lead" style="margin-top:14px" id="dL">Un conseiller vous répond sous 48 h ouvrées pour préciser le besoin. Vous ne payez rien avant d’avoir accepté le devis.</p></div><div class="panel" data-demande data-objet="Carte des services" data-bouton="Envoyer ma demande" data-invite="Votre projet et les services souhaités"></div></div></section>
+</main>
+<footer id="siteFoot"></footer>
+<script src="lib/site-shell.js"></script>
+<script src="lib/demande-form.js"></script>
+<script src="lib/carte-services.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ETAPES = SICarte.ETAPES;
+  var $ = function (i) { return document.getElementById(i); }, svg = $('carte'), choisis = {}, pos = 1, minuterie = null, surTerrain = false;
+  var carte = SICarte(svg, { surChoix: function (n) { arreter(); aller(n); } });
+
+  // ================= affichage
+  $('pas').innerHTML = ETAPES.map(function (e, i) { return '<button type="button" data-n="' + (i + 1) + '" aria-label="Étape ' + (i + 1) + ' : ' + e.t + '">' + (i + 1) + '</button>'; }).join('');
+  $('choix').innerHTML = ETAPES.map(function (e, i) { return '<li><label><input type="checkbox" data-c="' + (i + 1) + '"><b>' + (i + 1) + '. ' + e.t + '</b><span>' + e.r + '</span><span>' + e.s + '.</span></label></li>'; }).join('');
+  function tous(s) { return [].slice.call(document.querySelectorAll(s)); }
+  function aller(n, net) {
+    pos = n; surTerrain = false; $('terrain').textContent = 'Voir mon terrain'; $('terrain').classList.toggle('vu', n > 1 && n < 6); var e = ETAPES[n - 1];
+    carte.aller(n, net);
+    tous('#pas button').forEach(function (b) { var k = +b.dataset.n; b.classList.toggle('fait', k < n); if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    $('fiche').innerHTML = '<h2 tabindex="-1">' + e.t + '</h2><p class="q">' + e.q + '</p><ul class="tick">' + e.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="recu"><b>Vous recevez</b>' + e.r + '</p>';
+    $('etat').innerHTML = e.e[0] + '<span>' + e.e[1] + '</span>'; $('pick').checked = !!choisis[n];
+    $('avant').disabled = n === 1; $('apres').textContent = n < 6 ? 'Suivant : ' + ['', 'société', 'autorisations', 'dossiers', 'importations', 'douane'][n] : 'Demander un devis';
+  }
+  function arreter() { if (minuterie) { clearInterval(minuterie); minuterie = null; } $('lire').textContent = 'Parcourir la carte'; }
+  function choisir(n, v) {
+    if (v) choisis[n] = 1; else delete choisis[n];
+    tous('[data-c]').forEach(function (c) { c.checked = !!choisis[c.dataset.c]; }); $('pick').checked = !!choisis[pos];
+    var k = Object.keys(choisis), noms = k.map(function (i) { return ETAPES[i - 1].t; }), z = document.querySelector('[data-demande]'), t = z.querySelector('textarea');
+    $('dT').textContent = k.length === 6 ? 'Demander un devis pour toute la route' : k.length ? 'Demander un devis pour ' + k.length + ' service' + (k.length > 1 ? 's' : '') : 'Demander un devis';
+    z.dataset.objet = k.length ? 'Carte des services : ' + (k.length === 6 ? 'toute la route' : 'étape' + (k.length > 1 ? 's ' : ' ') + k.join(', ')) : 'Carte des services';
+    if (t) { var libre = t.value.replace(/^Services souhaités : .*\n?/, ''); t.value = (noms.length ? 'Services souhaités : ' + noms.join(', ') + '.\n' : '') + libre; }
+  }
+  $('pas').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { arreter(); aller(+b.dataset.n); } });
+  $('avant').addEventListener('click', function () { arreter(); if (pos > 1) aller(pos - 1); });
+  $('apres').addEventListener('click', function () { arreter(); if (pos < 6) aller(pos + 1); else $('demande').scrollIntoView(); });
+  $('lire').addEventListener('click', function () { if (minuterie) { arreter(); return; } aller(pos === 6 ? 1 : pos + 1); $('lire').textContent = 'Arrêter'; minuterie = setInterval(function () { if (pos < 6) aller(pos + 1); if (pos === 6) arreter(); }, 2600); });
+  $('terrain').addEventListener('click', function () { arreter(); surTerrain = !surTerrain; this.textContent = surTerrain ? 'Revenir à l’étape' : 'Voir mon terrain'; carte.cadrer(surTerrain ? 1 : pos); });
+  $('pick').addEventListener('change', function () { choisir(pos, this.checked); }); $('choix').addEventListener('change', function (e) { choisir(+e.target.dataset.c, e.target.checked); });
+  var largeur = innerWidth; addEventListener('resize', function () { if (innerWidth !== largeur) { largeur = innerWidth; carte.cadrer(surTerrain ? 1 : pos, true); } });
+  var voulue = +new URLSearchParams(location.search).get('etape'); aller(voulue >= 1 && voulue <= 6 ? Math.floor(voulue) : 1, true);
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

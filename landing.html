@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#FAFAFC">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="lib/carte-services.css">
 <style>
 :root{
   color-scheme:light;
@@ -27,7 +28,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
-#hero,#features,#profils,#zones,#etudes-marche,#investScanner{scroll-margin-top:110px}
+#hero,#features,#profils,#zones,#etudes-marche,#diagnostic,#investScanner{scroll-margin-top:110px}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:96px;line-height:1.55}
 a{text-decoration:none;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -62,34 +63,42 @@ a{text-decoration:none;color:inherit}
 .btn-cta-header:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .user-chip{font-size:13.5px;font-weight:600;padding:9px 14px;background:var(--tint);border:1px solid var(--line2);border-radius:8px;white-space:nowrap}
 
-/* HERO */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:64px;padding:84px 64px 96px;position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+/* HERO : la carte des six services */
+.hero{display:grid;grid-template-columns:minmax(0,clamp(372px,30vw,470px)) minmax(0,1fr);grid-template-areas:"texte carte" "liste carte";grid-template-rows:auto 1fr;gap:26px 28px;padding:52px 32px 44px 64px;position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
 .hero::before,.cta-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   background-image:radial-gradient(640px 320px at 18% 0%,var(--tint),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:auto,56px 56px,56px 56px;
   -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}
 .hero-deco{display:none}
-.hero-content{display:flex;flex-direction:column;min-width:0}
-.hero-visual{display:flex;justify-content:center;min-width:0}
-.hero-badge{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--font-mono);letter-spacing:.06em;color:var(--muted);background:var(--surface);border:1px solid var(--line2);padding:7px 14px;border-radius:999px;width:fit-content;margin-bottom:26px;animation:fadeUp .6s var(--ease) both}
-.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--c-free);box-shadow:0 0 0 0 color-mix(in srgb,var(--c-free) 60%,transparent);animation:pulse 2.2s infinite}
+.hero-content{grid-area:texte;min-width:0}
+.hero-carte{grid-area:carte;min-width:0;align-self:center}.hero-carte svg{display:block;width:100%;height:auto}
+.hero-carte .nom{font-size:25px!important;stroke-width:7px!important}
+.hero-pied{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin:0 12px 0 24px;min-height:64px;color:#fff}
+.hero-etat{font-size:17px;line-height:1.4;font-weight:600}.hero-etat span{display:block;font-weight:400;color:rgba(255,255,255,.82)}.hero-etat a{color:#8FAEFF;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.hero-lire{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:600 15px var(--font-body);cursor:pointer}.hero-lire:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.hero-liste{grid-area:liste;list-style:none;align-self:start;margin:0;padding:0}
+.hero-liste button{display:flex;align-items:center;gap:13px;width:100%;min-height:46px;padding:6px 12px 6px 8px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.82);font:500 17px/1.3 var(--font-body);text-align:left;cursor:pointer;transition:background .3s,color .3s}
+.hero-liste b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #8FAEFF;font-weight:600;font-size:15px;color:#C9D8FD;transition:background .3s,color .3s}
+.hero-liste .fait b{background:#fff;border-color:#fff;color:#0B1020}
+.hero-liste button:hover{background:rgba(255,255,255,.08);color:#fff}.hero-liste [aria-current]{background:rgba(143,174,255,.18);color:#fff;font-weight:600}.hero-liste [aria-current] b{background:var(--accent);border-color:#fff;color:#fff}
+.hero :focus-visible{outline-color:#8FAEFF}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c-free) 55%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.hero-title{font:600 clamp(34px,4.8vw,62px)/1.04 var(--font-title);letter-spacing:-.04em;color:var(--text);animation:fadeUp .6s var(--ease) .06s both}
-.hero-title .gold{color:var(--accent)}
-.hero-sub{font-size:17px;color:var(--muted);max-width:560px;line-height:1.7;margin-top:22px;animation:fadeUp .6s var(--ease) .12s both}
-.hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;animation:fadeUp .6s var(--ease) .18s both}
+.hero-title{font:600 clamp(34px,3.35vw,50px)/1.08 var(--font-title);letter-spacing:-.04em;color:var(--text);animation:fadeUp .6s var(--ease) .06s both}
+.hero-sub{font-size:17px;color:var(--muted);max-width:560px;line-height:1.6;margin-top:16px;animation:fadeUp .6s var(--ease) .12s both}
+.hero-ctas{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;animation:fadeUp .6s var(--ease) .18s both}
 .btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--font-body);padding:13px 24px;border-radius:10px;cursor:pointer;min-height:48px;transition:transform .2s var(--ease),filter .2s,border-color .2s,background .2s}
 .btn-primary{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);box-shadow:0 8px 28px -8px var(--accent)}
 .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .btn-primary svg{transition:transform .2s}.btn-primary:hover svg{transform:translateX(4px)}
 .btn-secondary{background:transparent;color:var(--text);border:1px solid var(--line2)}
 .btn-secondary:hover{border-color:var(--accent);background:var(--tint);transform:translateY(-2px)}
-.hero-stats{display:flex;gap:0;margin-top:52px;border:1px solid var(--line);border-radius:12px;background:var(--surface);width:fit-content;max-width:100%;flex-wrap:wrap;animation:fadeUp .6s var(--ease) .24s both}
-.stat-item{display:flex;flex-direction:column;gap:6px;padding:16px 24px;border-right:1px solid var(--line)}
-.stat-item:last-child{border-right:none}
-.stat-num{font:600 30px/1 var(--font-title);color:var(--text);letter-spacing:-.03em}
-.stat-num b{color:var(--accent);font-weight:600}
-.stat-label{font:400 12px var(--font-mono);color:var(--muted);max-width:130px;line-height:1.45}
+
+/* DIAGNOSTIC */
+.diag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:64px;padding:88px 64px;background:var(--bg);border-bottom:1px solid var(--line)}
+.diag .section-sub{margin-top:18px}.diag .hero-ctas{margin-top:28px;animation:none}
+.diag-scan{display:flex;justify-content:center;min-width:0}
+.diag-stats{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line2);max-width:560px}
+.stat-num{font:600 30px/1 var(--font-title);color:var(--text);letter-spacing:-.03em}.stat-label{font-size:15px;color:var(--muted);max-width:150px;line-height:1.4;margin-top:6px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 
 /* SCANNER */
@@ -97,7 +106,7 @@ a{text-decoration:none;color:inherit}
 .invest-scanner::before,.invest-scanner::after{content:'';position:absolute;width:16px;height:16px;border:2px solid var(--accent);pointer-events:none}
 .invest-scanner::before{top:-1px;left:-1px;border-right:none;border-bottom:none;border-top-left-radius:14px}
 .invest-scanner::after{bottom:-1px;right:-1px;border-left:none;border-top:none;border-bottom-right-radius:14px}
-.scanner-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.scanner-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .scanner-title{font:500 11px var(--font-mono);color:var(--muted);letter-spacing:.1em;line-height:1.4}
 .scanner-score{font:600 26px var(--font-mono);color:var(--accent);white-space:nowrap}
 .scanner-score.is-ready{color:var(--c-free)}.scanner-score.is-risk{color:var(--c-alerte)}
@@ -237,8 +246,9 @@ a{text-decoration:none;color:inherit}
 @media (max-width:1280px){.hr-link span{display:none}.hr-link{padding:9px}}
 @media (max-width:1100px){
   .nav{display:none}
-  .hero{grid-template-columns:1fr;padding:56px 32px 72px}
-  .hero-visual{justify-content:flex-start}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"texte" "carte" "liste";grid-template-rows:none;padding:44px 32px 48px}
+  .hero-carte{align-self:auto}.hero-pied{margin:0}.hero-liste{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;width:100%}
+  .diag{grid-template-columns:minmax(0,1fr);gap:40px;padding:72px 32px}.diag-scan{justify-content:flex-start}
   .features-grid{grid-template-columns:minmax(0,1fr);gap:36px}
   .profiles-grid{grid-template-columns:1fr 1fr}
   .stats-inner{grid-template-columns:1fr 1fr}
@@ -250,9 +260,8 @@ a{text-decoration:none;color:inherit}
   .header{padding:0 16px}
   .hr-link{display:none}
   .btn-ghost,.btn-cta-header{padding:9px 12px}
-  .hero{padding:40px 20px 56px}
-  .hero-stats{width:100%}
-  .stat-item{padding:14px 16px;flex:1}
+  .hero{padding:32px 20px 36px;gap:22px}.hero .hero-ctas>a{flex:1 1 auto;justify-content:center}
+  .diag{padding:64px 20px}
   .section,.features-section,.zones-section,.cta-section,.stats-section,.footer{padding:64px 20px}
   .profiles-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr;gap:30px}
@@ -260,6 +269,7 @@ a{text-decoration:none;color:inherit}
   .footer-source{text-align:center}
   .invest-scanner{padding:18px}
 }
+@media (max-width:620px){.hero-carte{margin:0 -20px}.hero-pied{padding:12px 20px 0;align-items:flex-start}.hero-liste{grid-template-columns:1fr}.hero .hero-ctas{gap:10px}.hero .hero-ctas>a{padding:13px 12px}.hero-carte svg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 95%,transparent);mask-image:linear-gradient(180deg,transparent,#000 7%,#000 95%,transparent)}.hero-carte .nom{font-size:21px!important}}
 @media (max-width:440px){.btn-ghost:not(#nav-logout-btn){display:none}.stats-inner{grid-template-columns:1fr}.kpi-item{border-right:none!important;border-bottom:1px solid var(--line)}.kpi-item:last-child{border-bottom:none}}
 
 .profile-card,.zone-card,.kpi-item,.feature-item{opacity:0}
@@ -280,16 +290,10 @@ a{text-decoration:none;color:inherit}
 
 /* 2 · Hero : fond sombre, titre et texte en blanc */
 .hero{background:#0B1020!important;background-image:radial-gradient(900px 420px at 18% 0%,rgba(36,85,244,.28),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)!important;background-size:auto,56px 56px,56px 56px!important;border-bottom:0!important}
-.hero-title,.hero-title *:not(.gold){color:var(--on-dark)!important}
-.hero-title .gold{color:var(--accent-on-dark)!important}
+.hero-title{color:var(--on-dark)!important}
 .hero-sub{color:var(--on-dark)!important;opacity:.9}
-.hero-badge{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.24)!important;color:var(--on-dark)!important}
 .hero .btn-secondary{color:var(--on-dark)!important;border-color:rgba(255,255,255,.45)!important}
 .hero .btn-secondary:hover{background:rgba(255,255,255,.1)!important;border-color:#fff!important}
-.hero-stats{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important}
-.stat-item{border-color:rgba(255,255,255,.18)!important}
-.stat-num{color:var(--on-dark)!important}.stat-num b{color:var(--accent-on-dark)!important}
-.stat-label{color:rgba(255,255,255,.75)!important}
 
 /* 3 · Bandeau d'appel : fond clair, texte foncé */
 .cta-section{background:#EDF1FE!important}
@@ -339,7 +343,7 @@ a{text-decoration:none;color:inherit}
   </div>
 
   <nav class="nav" id="menuPrincipal" aria-label="Menu principal">
-    <a href="#hero" class="nav-item">Diagnostic</a>
+    <a href="#diagnostic" class="nav-item">Diagnostic</a>
     <a href="#features" class="nav-item">Assistant de recherche</a>
     <a href="business_analyse_projet.html" class="nav-item">Business analyse</a>
     <a href="dossier.html" class="nav-item">Simulateurs de projets</a>
@@ -367,34 +371,62 @@ a{text-decoration:none;color:inherit}
 <!-- ══════════════════════════════════════════
      HERO
 ══════════════════════════════════════════ -->
-<section class="hero" id="hero">
-
-  <!-- Étoile de chérifat SVG décorative -->
-  <svg class="hero-deco" width="600" height="600" viewBox="0 0 600 600" fill="none">
-    <polygon points="300,40 350,220 520,140 400,280 560,320 380,340 440,520 300,400 160,520 220,340 40,320 200,280 80,140 250,220" stroke="rgba(36,85,244,0.25)" stroke-width="2" fill="none"/>
-    <circle cx="300" cy="300" r="200" stroke="rgba(36,85,244,0.18)" stroke-width="1.5" fill="none"/>
-    <circle cx="300" cy="300" r="120" stroke="rgba(36,85,244,0.12)" stroke-width="1" fill="none"/>
-  </svg>
-
-  <!-- Colonne gauche : texte -->
+<section class="hero" id="hero" aria-labelledby="heroT">
   <div class="hero-content">
-    <div class="hero-badge"><div class="badge-dot"></div>DIAGNOSTIC GRATUIT · 2 MINUTES</div>
-    <h1 class="hero-title">Choisissez le bon régime fiscal <span class="gold">avant d'investir.</span></h1>
-    <p class="hero-sub">De l'idée à l'exploitation, Smart-Invest·agency vous accompagne en trois pôles : explorer, structurer, piloter. 28 modules et un assistant de recherche spécialisé en droit des affaires marocain, pour décider avant d'engager le moindre capital.</p>
+    <h1 class="hero-title" id="heroT">Du terrain vide au site en activité</h1>
+    <p class="hero-sub">Six services se suivent pour installer votre projet au Maroc. Vous en prenez un seul, ou toute la route.</p>
     <div class="hero-ctas">
-      <a class="btn-primary" href="#investScanner">Calculer mon score en 2 minutes <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn-secondary" href="dossier.html">Simulateurs de projets →</a>
+      <a class="btn-primary" href="carte-des-services.html#demande">Demander un devis</a>
+      <a class="btn-secondary" href="carte-des-services.html">Voir les services</a>
     </div>
-    <p style="margin:22px 0 0;font-size:16px;line-height:1.5;color:rgba(255,255,255,.9)">Vous ouvrez ou rénovez un hôtel ? <a href="etude-equipement-hotelier.html" style="color:#8FAEFF;font-weight:600;text-underline-offset:3px">Commander l’étude d’équipement</a></p>
-    <div class="hero-stats">
-      <div class="stat-item"><div class="stat-num">15<b>+</b></div><div class="stat-label">programmes d'aides identifiés</div></div>
-      <div class="stat-item"><div class="stat-num">296</div><div class="stat-label">articles du CGI 2026 indexés</div></div>
-      <div class="stat-item"><div class="stat-num">32</div><div class="stat-label">zones économiques cartographiées</div></div>
-    </div>
-  </div><!-- /.hero-content -->
+  </div>
+  <div class="hero-carte" id="heroCarte">
+    <svg id="carteAccueil" viewBox="0 20 1270 700" role="group" aria-label="Carte des six services, du terrain au site en activité"></svg>
+    <div class="hero-pied"><p class="hero-etat" id="heroEtat"></p><button type="button" class="hero-lire" id="heroLire">Pause</button></div>
+  </div>
+  <ol class="hero-liste" id="heroListe" aria-label="Les six services">
+    <li><button type="button" data-n="1"><b>1</b>Recherche immobilière</button></li>
+    <li><button type="button" data-n="2"><b>2</b>Constitution de la société</button></li>
+    <li><button type="button" data-n="3"><b>3</b>Autorisations</button></li>
+    <li><button type="button" data-n="4"><b>4</b>Constitution des dossiers</button></li>
+    <li><button type="button" data-n="5"><b>5</b>Gestion des importations</button></li>
+    <li><button type="button" data-n="6"><b>6</b>Comptes en douane et logistique</button></li>
+  </ol>
+</section>
+<!-- ÉTUDES SUR COMMANDE : hôtel, puis unité industrielle, juste sous le hero -->
+<style>
+.bande-hotel{background:#fff;border-bottom:1px solid var(--line);padding:36px 60px}
+.bande-hotel>div{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;background:#EDF1FE;border:1px solid #C9D5FB;border-radius:16px;padding:28px 32px}
+.bande-hotel>div+div{margin-top:16px}
+.bande-hotel h2{font:600 clamp(24px,2.6vw,32px)/1.15 var(--font-title);letter-spacing:-.03em;color:#0B1020;margin:0 0 8px}
+.bande-hotel p{margin:0;color:#4C566B;font-size:17px;line-height:1.5;max-width:62ch}.bande-hotel .txt{flex:1 1 420px;min-width:0}
+.bande-hotel a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:228px;min-height:52px;padding:14px 24px;border-radius:10px;background:#2455F4;color:#fff;font-weight:600;font-size:16px;text-decoration:none}.bande-hotel a:hover{background:#1B41C4}
+@media(max-width:900px){.bande-hotel{padding:24px 20px}.bande-hotel>div{padding:24px 22px}.bande-hotel .txt{flex-basis:100%}.bande-hotel a{width:100%;justify-content:center;text-align:center}}
+</style>
+<section class="bande-hotel" aria-label="Études sur commande"><div id="etude-hotel">
+  <div class="txt"><h2>Vous ouvrez ou rénovez un hôtel ?</h2><p>Commandez l’étude de son équipement : mobilier, cuisine, linge et installations techniques. Vous décrivez le projet, un conseiller prépare l’étude.</p></div>
+  <a href="etude-equipement-hotelier.html">Commander mon étude</a>
+</div><div id="etude-industrie">
+  <div class="txt"><h2>Vous installez une unité industrielle ?</h2><p>Décrivez votre projet et demandez une étude : terrain, bâtiment, machines, énergie et autorisations. Un conseiller la prépare pour vous.</p></div>
+  <a href="etude-unite-industrielle.html">Demander une étude</a>
+</div></section>
 
-  <!-- Colonne droite : Scanner de Maturité d'Investissement -->
-  <div class="hero-visual">
+<!-- DIAGNOSTIC : scanner de maturité d'investissement -->
+<section class="diag" id="diagnostic" aria-labelledby="diagT">
+  <div>
+    <h2 class="section-title" id="diagT">Choisissez le bon régime fiscal avant d’investir</h2>
+    <p class="section-sub">De l'idée à l'exploitation, Smart-Invest·agency vous accompagne en trois pôles : explorer, structurer, piloter. 28 modules et un assistant de recherche spécialisé en droit des affaires marocain, pour décider avant d'engager le moindre capital.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#investScanner">Calculer mon score en 2 minutes</a>
+      <a class="btn-secondary" href="dossier.html">Simulateurs de projets</a>
+    </div>
+    <div class="diag-stats">
+      <div><div class="stat-num">15+</div><div class="stat-label">programmes d'aides identifiés</div></div>
+      <div><div class="stat-num">296</div><div class="stat-label">articles du CGI 2026 indexés</div></div>
+      <div><div class="stat-num">32</div><div class="stat-label">zones économiques cartographiées</div></div>
+    </div>
+  </div>
+  <div class="diag-scan">
     <div class="invest-scanner" id="investScanner">
       <div class="scanner-head">
         <div class="scanner-title">SCANNER DE MATURITÉ D'INVESTISSEMENT</div>
@@ -459,21 +491,7 @@ a{text-decoration:none;color:inherit}
       </div>
     </div>
   </div>
-
 </section>
-<!-- ÉTUDE HÔTELIÈRE : bandeau d'appel, juste sous le hero -->
-<style>
-.bande-hotel{background:#fff;border-bottom:1px solid var(--line);padding:36px 60px}
-.bande-hotel>div{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;background:#EDF1FE;border:1px solid #C9D5FB;border-radius:16px;padding:28px 32px}
-.bande-hotel h2{font:600 clamp(24px,2.6vw,32px)/1.15 var(--font-title);letter-spacing:-.03em;color:#0B1020;margin:0 0 8px}
-.bande-hotel p{margin:0;color:#4C566B;font-size:17px;line-height:1.5;max-width:62ch}.bande-hotel .txt{flex:1 1 420px;min-width:0}
-.bande-hotel a{flex:none;display:inline-flex;align-items:center;min-height:52px;padding:14px 24px;border-radius:10px;background:#2455F4;color:#fff;font-weight:600;font-size:16px;text-decoration:none}.bande-hotel a:hover{background:#1B41C4}
-@media(max-width:900px){.bande-hotel{padding:24px 20px}.bande-hotel>div{padding:24px 22px}.bande-hotel .txt{flex-basis:100%}.bande-hotel a{width:100%;justify-content:center;text-align:center}}
-</style>
-<section class="bande-hotel" id="etude-hotel" aria-labelledby="bhT"><div>
-  <div class="txt"><h2 id="bhT">Vous ouvrez ou rénovez un hôtel ?</h2><p>Commandez l’étude de son équipement : mobilier, cuisine, linge et installations techniques. Vous décrivez le projet, un conseiller prépare l’étude.</p></div>
-  <a href="etude-equipement-hotelier.html">Commander mon étude</a>
-</div></section>
 
 <!-- FEATURES / DIFFÉRENCIATEURS -->
 <section class="features-section" id="features">
@@ -1258,6 +1276,31 @@ console.log('[Smart-Invest·agency] ✓ Scénario 3 : PME marocaine → voir Imt
   document.querySelectorAll('.scanner-opt').forEach(function (b) { b.addEventListener('click', syncBar); });
   var _reset = window.resetScanner;
   window.resetScanner = function () { _reset(); syncBar(); };
+})();
+</script>
+<script src="lib/carte-services.js"></script>
+<script>
+(function () {
+  // Carte du hero : l'animation part seule quand la carte est visible, joue une fois, puis s'arrête sur le site en activité.
+  var zone = document.getElementById('heroCarte'), etat = document.getElementById('heroEtat'), lire = document.getElementById('heroLire'), boutons = [].slice.call(document.querySelectorAll('#heroListe button'));
+  var DUREE = 3400, pos = 1, minuterie = 0, joue = true, visible = false;
+  var carte = SICarte(document.getElementById('carteAccueil'), { nuit: true, seuil: 480, interligne: 25, surChoix: choisir });
+  function aller(n, net) {
+    pos = n; carte.aller(n, net); var e = SICarte.ETAPES[n - 1];
+    boutons.forEach(function (b, i) { b.classList.toggle('fait', i + 1 < n); if (i + 1 === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    etat.innerHTML = e.e[0] + '<span>' + e.e[1] + ' <a href="carte-des-services.html?etape=' + n + '" aria-label="Voir le service : ' + e.t + '">Voir ce service</a></span>';
+  }
+  function libelle() { lire.textContent = joue ? 'Pause' : pos === 6 ? 'Revoir' : 'Lire la suite'; }
+  function programmer() { clearTimeout(minuterie); if (joue && visible && !document.hidden) minuterie = setTimeout(suite, DUREE); }
+  function suite() { if (etat.contains(document.activeElement)) { programmer(); return; } aller(pos + 1); if (pos === 6) joue = false; libelle(); programmer(); }
+  function choisir(n) { joue = false; clearTimeout(minuterie); etat.setAttribute('aria-live', 'polite'); aller(n); libelle(); }
+  boutons.forEach(function (b) { b.addEventListener('click', function () { choisir(+b.dataset.n); }); });
+  lire.addEventListener('click', function () { joue = !joue; if (joue) { etat.removeAttribute('aria-live'); aller(pos === 6 ? 1 : pos + 1); if (pos === 6) joue = false; } libelle(); programmer(); });
+  document.addEventListener('visibilitychange', programmer);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { visible = v[v.length - 1].isIntersecting; programmer(); }, { threshold: .35 }).observe(zone); else visible = true;
+  var largeur = innerWidth; addEventListener('resize', function () { if (innerWidth !== largeur) { largeur = innerWidth; carte.cadrer(pos, true); } });
+  if (carte.calme) { joue = false; aller(6, true); } else aller(1, true);
+  libelle(); programmer();
 })();
 </script>
 <script src="lib/menu.js"></script>
