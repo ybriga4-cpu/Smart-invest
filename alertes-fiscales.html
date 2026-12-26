@@ -10,6 +10,7 @@
      BACKEND ENGINE — toute la logique métier est ici.
      Cette page ne contient aucune formule de calcul.
      ═══════════════════════════════════════════════════════ -->
+<script src="lib/fiscal-ma.js"></script>
 <script src="fiscal-engine.js"></script>
 
 <style>
@@ -503,14 +504,15 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
   <!-- IR -->
   <div class="bareme-panel" id="bp-ir">
     <table class="bareme-table">
-      <thead><tr><th>Tranche de revenu annuel (MAD)</th><th>Taux IR</th><th>Référence</th></tr></thead>
+      <thead><tr><th>Tranche de revenu annuel (MAD)</th><th>Taux 2026</th><th>Taux 2027</th></tr></thead>
       <tbody>
-        <tr class="highlight"><td>Jusqu'à 40 000</td><td class="rate">0% — Exonéré</td><td>Art. 73-I</td></tr>
-        <tr><td>40 001 — 60 000</td><td class="rate">10%</td><td>Art. 73-I</td></tr>
-        <tr><td>60 001 — 80 000</td><td class="rate">20%</td><td>Art. 73-I</td></tr>
-        <tr><td>80 001 — 100 000</td><td class="rate">30%</td><td>Art. 73-I</td></tr>
-        <tr><td>100 001 — 180 000</td><td class="rate">34%</td><td>Art. 73-I</td></tr>
-        <tr class="highlight"><td>Supérieur à 180 000</td><td class="rate">37%</td><td>Art. 73-I</td></tr>
+        <tr class="highlight"><td>Jusqu'à 40 000</td><td class="rate">0%</td><td class="rate">0%</td></tr>
+        <tr><td>40 001 — 60 000</td><td class="rate">10%</td><td class="rate">0%</td></tr>
+        <tr><td>60 001 — 80 000</td><td class="rate">20%</td><td class="rate">10%</td></tr>
+        <tr><td>80 001 — 100 000</td><td class="rate">30%</td><td class="rate">20%</td></tr>
+        <tr><td>100 001 — 180 000</td><td class="rate">34%</td><td class="rate">34%</td></tr>
+        <tr class="highlight"><td>Supérieur à 180 000</td><td class="rate">37%</td><td class="rate">37%</td></tr>
+        <tr><td colspan="3" style="font-size:12px">2026 : art. 73-I du CGI. 2027 : loi de finances n° 60-26, art. 247-XXXXVII du CGI.</td></tr>
       </tbody>
     </table>
     <div style="margin-top:14px">
@@ -676,6 +678,10 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
             </div>
             <input type="range" min="1" max="24" value="3" step="1"
               id="sim-mois" oninput="onSimChange()">
+          </div>
+          <div class="sim-result-row">
+            <span class="sim-key">Pénalité de base (10 %)</span>
+            <span class="sim-val" id="sim-base">—</span>
           </div>
           <div class="sim-result-row">
             <span class="sim-key">Majoration initiale (5 %)</span>
@@ -943,8 +949,9 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
     const r = FiscalEngine.calculerPenaliteRetard(montant, mois);
     document.getElementById('sim-montant-lbl').textContent = montant.toLocaleString('fr-FR') + ' DH';
     document.getElementById('sim-mois-lbl').textContent    = mois + ' mois';
+    document.getElementById('sim-base').textContent  = fmtDH(r.penaliteBase);
     document.getElementById('sim-maj').textContent   = fmtDH(r.majorationInitiale);
-    document.getElementById('sim-pen').textContent   = fmtDH(r.penaliteMensuelle);
+    document.getElementById('sim-pen').textContent   = fmtDH(r.majorationsMensuelles);
     document.getElementById('sim-total').textContent = fmtDH(r.totalDu);
     document.getElementById('sim-pct').textContent   = '+' + r.surCoutPct.toFixed(1) + ' %';
   }
@@ -979,12 +986,11 @@ input[type=range]{width:100%;accent-color:var(--ink-xfg)}
   function buildBareme() {
     const t = FiscalEngine.TAUX;
     const rows = [
-      { imp: 'IS', desc: 'Bénéfice &lt; 300 000 DH', taux: '10 %' },
-      { imp: 'IS', desc: '300 001 – 1 000 000 DH', taux: '20 %' },
-      { imp: 'IS', desc: '&gt; 1 000 000 DH', taux: '35 %' },
+      { imp: 'IS', desc: 'Bénéfice &lt; 100 millions DH', taux: '20 %' },
+      { imp: 'IS', desc: 'Bénéfice ≥ 100 millions DH', taux: '35 %' },
       { imp: 'TVA', desc: 'Taux normal', taux: (t.TVA.normal * 100) + ' %' },
-      { imp: 'TVA', desc: 'Hôtellerie, restauration', taux: (t.TVA.hotellerie * 100) + ' %' },
-      { imp: 'IR', desc: 'Exonération (seuil LF 2025)', taux: '≤ ' + t.IR.seuilExoneration.toLocaleString('fr-FR') + ' DH' },
+      { imp: 'TVA', desc: 'Hôtellerie, restauration', taux: (t.TVA.reduit * 100) + ' %' },
+      { imp: 'IR', desc: 'Exonération ' + t.IR.annee, taux: '≤ ' + t.IR.seuilExoneration.toLocaleString('fr-FR') + ' DH' },
       { imp: 'RAS', desc: 'Dividendes distribués 2026', taux: (t.RAS.dividendes2026 * 100) + ' %' },
       { imp: 'CM', desc: 'Cotisation minimale IS', taux: t.IS.cotisationMinimale.plancher.toLocaleString('fr-FR') + ' DH min.' },
     ];

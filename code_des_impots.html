@@ -1461,6 +1461,7 @@ mark {
 </div>
 
 <!-- FISCAL ENGINE v2 — chargé en premier pour garantir FiscalEngine disponible -->
+<script src="lib/fiscal-ma.js"></script>
 <script src="fiscal-engine.js"></script>
 <script>
 // ═══════════════════════════════════════
@@ -1537,8 +1538,7 @@ function buildTauxQuick() {
   const T = FE ? FE.TAUX : null;
   
   const items = T ? [
-    { name: 'IS ≤ 300K MAD',   val: (T.IS.tranches[0].taux * 100) + '%' },
-    { name: 'IS 300K–100M',    val: (T.IS.tranches[2].taux * 100) + '%' },
+    { name: 'IS < 100M MAD',   val: (T.IS.tranches[2].taux * 100) + '%' },
     { name: 'IS ≥ 100M MAD',   val: (T.IS.tranches[3].taux * 100) + '%' },
     { name: 'TVA Normal',      val: (T.TVA.normal * 100) + '%' },
     { name: 'TVA Réduit',      val: (T.TVA.reduit * 100) + '%' },
@@ -1546,8 +1546,7 @@ function buildTauxQuick() {
     { name: 'DE Immeubles',    val: '5%' },
     { name: 'RAS Dividendes',  val: (T.RAS.dividendes2026 * 100) + '%' },
   ] : [
-    { name: 'IS ≤ 300K MAD',  val: '20%' },
-    { name: 'IS 300K–100M',   val: '20%' },
+    { name: 'IS < 100M MAD',  val: '20%' },
     { name: 'IS ≥ 100M MAD',  val: '35%' },
     { name: 'TVA Normal',     val: '20%' },
     { name: 'TVA Réduit',     val: '10%' },

@@ -166,6 +166,14 @@
   };
 
 
+  /* Barème de l'IR : lib/fiscal-ma.js donne l'année en cours (2026, puis 2027 dès le 1er janvier).
+     Sans ce fichier, le barème 2026 ci-dessus reste utilisé. */
+  TAUX.IR.annee = 2026;
+  if (global.FiscalMA) {
+    const F = global.FiscalMA, a = F.anneeValide(), r = F.IR[a], t = F.tranches(a);
+    Object.assign(TAUX.IR, { annee: a, tranches: t.map(x => ({ max: x.max, taux: x.taux / 100, label: x.lbl })), seuilExoneration: t[0].max, reductionChargeFamille: r.famille, plafondChargeFamille: r.plafondFamille, ref: r.ref });
+  }
+
   /* ─────────────────────────────────────────────────────────────────
    *  2. RÉFÉRENTIEL DES ÉCHÉANCES — données corrigées
    * ───────────────────────────────────────────────────────────────── */
@@ -1053,26 +1061,25 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
     const T = TAUX;
     return {
       IS: {
-        description: 'Impôt sur les Sociétés — Barème progressif 2026 (Art. 19)',
+        description: 'Impôt sur les Sociétés — Taux 2026 (Art. 19)',
         tranches: T.IS.tranches.map(t => ({ tranche: t.label, taux: (t.taux * 100) + '%' })),
         tauxSpeciaux: [
           { categorie: 'Exportateurs (5 premières années)', taux: '0% (exonération)' },
-          { categorie: 'Exportateurs (années 6-10)', taux: '17,5%' },
-          { categorie: 'Zones franches / ZAI', taux: '0% puis 8,75%' },
-          { categorie: 'Agricole', taux: '17,5%' },
+          { categorie: 'Exportateurs, hôtels, agriculture (après exonération)', taux: '20%, ou 35% dès 100M MAD' },
+          { categorie: 'ZAI et anciennes zones franches', taux: '0% pendant 5 ans puis 20%' },
           { categorie: 'Établissements de crédit', taux: '40%' },
           { categorie: 'CFC / ZAI (toute taille)', taux: '20%' },
         ],
       },
       IR: {
-        description: 'Impôt sur le Revenu — Barème progressif 2026 (Art. 73)',
+        description: 'Impôt sur le Revenu — Barème ' + T.IR.annee + ' (Art. 73)',
         tranches: T.IR.tranches.map(t => ({ tranche: t.label, taux: (t.taux * 100) + '%' })),
       },
       TVA: {
         taux_normal: (T.TVA.normal * 100) + '%',
         taux_reduits: [
           { taux: (T.TVA.reduit * 100) + '%', produits: 'Hôtellerie, restauration, huiles alimentaires, banques, photovoltaïque' },
-          { taux: '0%', produits: 'Médicaments, farine, sucre, eau domestique, électricité (exonérations Art. 91-92)' },
+          { taux: '0%', produits: 'Médicaments, farine, eau domestique (exonérations Art. 91-92)' },
         ],
       },
       DE: { taux: T.DE.taux },
