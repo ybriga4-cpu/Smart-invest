@@ -27,7 +27,7 @@ for (const c of chunks) {
 if (process.argv.includes('--sql')) {
   const lignes = chunks.map((c) => JSON.stringify({ c: c.chapitre, r: c.sous_rubrique, p: c.page_pdf, g: c.tags, h: c.hash_contenu, t: c.contenu })).join(',\n')
   if (lignes.includes('$lf$')) throw new Error('Délimiteur présent dans le texte.')
-  process.stdout.write(`-- ${source.titre} : ${chunks.length} extraits pour Supabase.
+  const texte = (`-- ${source.titre} : ${chunks.length} extraits pour Supabase.
 -- Supabase > SQL Editor > New query : coller TOUT ce fichier, puis Run. Le relancer ne crée pas de doublon.
 with donnees as materialized (select $lf$[
 ${lignes}
@@ -49,6 +49,7 @@ ajout as (
   returning 1)
 select case when (select ok from controle) then 'Import réussi' else 'RIEN IMPORTÉ : texte incomplet ou accents abîmés pendant le collage' end as resultat, (select count(*) from ajout) as extraits_ajoutes;
 `)
+  await new Promise((fin) => process.stdout.write(texte, fin))
   process.exit(0)
 }
 console.log(`${source.titre} : ${chunks.length} extraits, contrôle réussi.`)
