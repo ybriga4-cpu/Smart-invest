@@ -30,6 +30,8 @@
 .smart{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}.smart div{padding:14px 16px}.smart div+div{border-left:1px solid var(--line)}.smart dt{font-weight:650}.smart dd{margin:4px 0 0;font-size:.93rem;line-height:1.4;color:var(--muted)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}.deux .note{margin:0;padding:14px 18px;font-size:.97rem;line-height:1.5}.deux h3{font-size:1.05rem}.deux p{margin:4px 0 0}
 @media(max-width:1000px){.pack{grid-template-columns:1fr;gap:14px}.pk .lead,.pk .small{max-width:none}.smart{grid-template-columns:1fr}.smart div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 16px}.smart div+div{border-left:0;border-top:1px solid var(--line)}.smart dd{margin:0}}
+.hotel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;margin:0 0 32px;padding:22px 26px;background:var(--tint);border-color:#C9D5FB;box-shadow:none}.hotel>div{flex:1 1 420px;min-width:0}.hotel h2{font-size:1.45rem}.hotel .lead{margin:6px 0 0;font-size:1.02rem}
+@media(max-width:680px){.hotel>div{flex-basis:100%}.hotel .btn{width:100%}}
 @media(max-width:820px){.split{grid-template-columns:1fr}}@media(max-width:680px){.etapes,.une .tick,.deux{grid-template-columns:1fr}.etape{padding:16px 18px 6px}.pied{gap:0 8px}.pied summary,.pied>a{font-size:.9rem}}
 </style>
 </head>
@@ -38,6 +40,7 @@
 <header id="siteHead"></header>
 <main id="contenu">
 <div class="page-head"><div class="wrap"><h1>Prestations</h1><p class="lead">Trois packs, selon l’endroit où vous en êtes. Vous pouvez aussi demander une seule étape. Vous gardez tous les documents remis.</p></div></div>
+<div class="wrap"><section class="panel hotel" id="hotel"><div><h2>Étude d’équipement hôtelier</h2><p class="lead">Vous ouvrez ou rénovez un hôtel ? Faites chiffrer le mobilier, la cuisine, le linge et les installations techniques.</p></div><a class="btn" href="etude-equipement-hotelier.html">Commander mon étude</a></section></div>
 <div class="sec alt" id="packs" style="padding-top:12px"><div class="wrap">
 <section class="pack" id="decider"><div class="pk"><h2>Décider</h2><p class="lead">« Est-ce que je me lance ? »</p><p class="small">Éligibilité et faisabilité</p><a class="btn" href="#demande" data-choix="Pack Décider" data-p="faisabilite">Demander une étude</a></div>
 <div class="etapes"><article class="etape" id="eligibilite"><div class="tete"><h3>1. Éligibilité</h3><span class="delai">Sous 48 h ouvrées</span></div><p class="q">Combien puis-je obtenir, et à quelles conditions ?</p>
