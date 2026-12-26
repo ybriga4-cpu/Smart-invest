@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commander l’étude d’équipement de votre hôtel | Smart-Invest·agency</title>
+<meta name="description" content="Hôtel 3, 4 ou 5 étoiles au Maroc : décrivez votre projet et commandez l’étude de son équipement. Vous recevez d’abord un devis, sans engagement.">
+<link rel="canonical" href="https://smart-invest.ma/etude-equipement-hotelier.html">
+<meta property="og:title" content="Commander l’étude d’équipement de votre hôtel | Smart-Invest·agency">
+<meta property="og:description" content="Décrivez votre projet d’hôtel et commandez l’étude de son équipement. Vous recevez d’abord un devis, sans engagement.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_MA">
+<meta name="theme-color" content="#FAFAFC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.page-head{padding:40px 0 24px}.page-head h1{font-size:clamp(2rem,4.4vw,3rem);max-width:20ch}.page-head .lead{margin-top:14px}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:80px}
+.cmd fieldset{border:0;padding:0;margin:0 0 34px;min-width:0}.cmd legend{font-size:1.25rem;font-weight:650;letter-spacing:-.015em;padding:0;margin-bottom:16px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cases label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;background:#fff;border:1px solid #8B95A9;border-radius:9px;font-weight:400;font-size:1rem;line-height:1.3;margin:0;cursor:pointer}
+.cases input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}.cases label:has(input:checked){border-color:var(--accent);background:var(--tint)}
+.etoiles{grid-template-columns:repeat(4,1fr)}.cmd .aide{margin:-8px 0 14px;color:var(--muted)}
+.cote{position:sticky;top:92px}.cote h2{font-size:1.15rem;letter-spacing:-.015em}.cote ol{margin:14px 0 0}.cote li{margin:0 0 12px;color:var(--muted)}.cote li b{color:var(--text)}
+.fin{max-width:640px}.fin h2{outline:none}
+@media(max-width:940px){.cmd{grid-template-columns:minmax(0,1fr)}.cote{position:static;order:2}}
+@media(max-width:620px){.cases{grid-template-columns:1fr}.etoiles{grid-template-columns:1fr 1fr}.cmd .panel .btn{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="siteHead"></header>
+<main id="contenu">
+<div class="page-head"><div class="wrap"><h1>Commandez l’étude d’équipement de votre hôtel</h1><p class="lead">Décrivez votre projet. Un conseiller chiffre le mobilier, la cuisine, le linge et les installations techniques, puis vous remet l’étude.</p></div></div>
+<div class="wrap cmd" id="zone">
+<form class="panel" id="cmd" novalidate>
+  <fieldset><legend>1. Votre hôtel</legend><div class="form">
+    <div class="f"><label for="type">Type de projet</label><select id="type"><option value="">Choisissez</option><option>Construction d’un nouvel hôtel</option><option>Rénovation d’un hôtel existant</option><option>Extension d’un hôtel existant</option><option>Transformation d’un autre bâtiment en hôtel</option></select></div>
+    <div class="f"><label for="ville">Ville ou province</label><input type="text" id="ville" autocomplete="address-level2"></div>
+    <div class="f" data-f="chambres"><label for="chambres">Nombre de chambres</label><input type="number" id="chambres" min="1" max="3000" step="1" inputmode="numeric"><p class="err">Indiquez le nombre de chambres, même approximatif.</p></div>
+    <div class="f"><label for="suites">Dont suites <span class="opt">(facultatif)</span></label><input type="number" id="suites" min="0" max="3000" step="1" inputmode="numeric"></div>
+    <div class="f full" data-f="etoiles" role="radiogroup" aria-labelledby="lEt"><span class="lbl" id="lEt">Classement visé</span><div class="cases etoiles"><label><input type="radio" name="etoiles" value="3 étoiles">3 étoiles</label><label><input type="radio" name="etoiles" value="4 étoiles">4 étoiles</label><label><input type="radio" name="etoiles" value="5 étoiles">5 étoiles</label><label><input type="radio" name="etoiles" value="À définir">À définir</label></div><p class="err">Choisissez un classement ou « À définir ».</p></div>
+    <div class="f"><label for="etages">Nombre d’étages <span class="opt">(facultatif)</span></label><input type="number" id="etages" min="0" max="60" step="1" inputmode="numeric"></div>
+    <div class="f"><label for="surface">Surface construite en m² <span class="opt">(facultatif)</span></label><input type="number" id="surface" min="0" step="1" inputmode="numeric"></div>
+    <div class="f"><label for="etat">Où en est le projet ?</label><select id="etat"><option value="">Choisissez</option><option>Idée ou recherche de terrain</option><option>Terrain ou bâtiment trouvé</option><option>Plans en cours</option><option>Permis obtenu</option><option>Travaux en cours</option><option>Hôtel déjà ouvert</option></select></div>
+    <div class="f"><label for="ouverture">Ouverture prévue <span class="opt">(facultatif)</span></label><input type="text" id="ouverture" placeholder="Exemple : été 2028"></div>
+  </div></fieldset>
+  <fieldset><legend>2. Les espaces prévus</legend><p class="aide">Cochez tout ce que l’hôtel proposera.</p><div class="cases" id="espaces">
+    <label><input type="checkbox" value="Restaurant">Restaurant</label><label><input type="checkbox" value="Bar ou salon">Bar ou salon</label><label><input type="checkbox" value="Salles de réunion ou de banquet">Salles de réunion ou de banquet</label><label><input type="checkbox" value="Piscine">Piscine</label><label><input type="checkbox" value="Spa ou hammam">Spa ou hammam</label><label><input type="checkbox" value="Salle de sport">Salle de sport</label><label><input type="checkbox" value="Espace enfants">Espace enfants</label><label><input type="checkbox" value="Blanchisserie dans l’hôtel">Blanchisserie dans l’hôtel</label></div></fieldset>
+  <fieldset><legend>3. Ce que l’étude doit couvrir</legend><p class="aide">Décochez ce dont vous n’avez pas besoin.</p><div class="cases" id="lots">
+    <label><input type="checkbox" checked value="Mobilier et décoration">Mobilier et décoration</label><label><input type="checkbox" checked value="Linge, vaisselle et petit matériel">Linge, vaisselle et petit matériel</label><label><input type="checkbox" checked value="Cuisine et équipements professionnels">Cuisine et équipements professionnels</label><label><input type="checkbox" checked value="Sols, cloisons, portes et peinture">Sols, cloisons, portes et peinture</label><label><input type="checkbox" checked value="Installations techniques et ascenseurs">Installations techniques et ascenseurs</label></div>
+    <div class="form" style="margin-top:18px">
+    <div class="f"><label for="budget">Budget prévu pour l’équipement <span class="opt">(facultatif)</span></label><select id="budget"><option value="">Je ne sais pas encore</option><option>Moins de 5 millions MAD</option><option>5 à 20 millions MAD</option><option>20 à 50 millions MAD</option><option>50 à 100 millions MAD</option><option>Plus de 100 millions MAD</option></select></div>
+    <div class="f"><label for="plans">Avez-vous des plans ?</label><select id="plans"><option value="">Choisissez</option><option>Oui, je peux les envoyer</option><option>En cours de réalisation</option><option>Non</option></select></div>
+    <div class="f full"><label for="precisions">Précisions <span class="opt">(facultatif)</span></label><textarea id="precisions" maxlength="2500" placeholder="Style souhaité, clientèle, équipements à garder, date à respecter…"></textarea></div></div></fieldset>
+  <fieldset style="margin-bottom:22px"><legend>4. Vos coordonnées</legend><div class="form">
+    <div class="f" data-f="nom"><label for="nom">Votre nom</label><input type="text" id="nom" autocomplete="name"><p class="err">Indiquez votre nom.</p></div>
+    <div class="f"><label for="societe">Société <span class="opt">(facultatif)</span></label><input type="text" id="societe" autocomplete="organization"></div>
+    <div class="f" data-f="email"><label for="email">Votre e-mail</label><input type="email" id="email" autocomplete="email"><p class="err">Cet e-mail semble incomplet.</p></div>
+    <div class="f"><label for="telephone">Téléphone ou WhatsApp <span class="opt">(facultatif)</span></label><input type="tel" id="telephone" autocomplete="tel"></div>
+    <div class="hp" aria-hidden="true"><label>Site web<input type="text" tabindex="-1" autocomplete="off" id="website"></label></div>
+    <div class="f full" data-f="consentement"><label class="consent"><input type="checkbox" id="consentement"><span>J’accepte que mes informations servent à répondre à ma demande, selon la <a href="conditions-generales.html#confidentialite">politique de confidentialité</a>.</span></label><p class="err">Votre accord est nécessaire pour vous répondre.</p></div>
+  </div></fieldset>
+  <button class="btn" type="submit">Commander mon étude</button><p class="small" style="margin:12px 0 0">Vous ne payez rien maintenant : vous recevez d’abord un devis.</p>
+  <div class="msg" role="status" aria-live="polite"></div>
+</form>
+<aside class="cote"><h2>Après votre commande</h2><ol><li><b>Un conseiller vous répond</b> sous 48 h ouvrées pour préciser le besoin.</li><li><b>Vous recevez un devis.</b> Rien n’est dû avant votre accord.</li><li><b>Nous préparons l’étude</b> et vous la remettons.</li></ol></aside>
+</div>
+</main>
+<footer id="siteFoot"></footer>
+<script src="lib/site-shell.js"></script>
+<script>
+// Formulaire de commande : aucun calcul ni résultat ici, les réponses partent à l'équipe par /api/contact.
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, v = function (i) { return $(i).value.trim(); };
+  var form = $('cmd'), btn = form.querySelector('button[type=submit]'), msg = form.querySelector('.msg'), OBJET = 'Commande : étude d’équipement hôtelier';
+  var coches = function (id) { return [].map.call($(id).querySelectorAll('input:checked'), function (c) { return c.value; }).join(', '); };
+  var etoiles = function () { var r = form.querySelector('[name=etoiles]:checked'); return r ? r.value : ''; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  form.addEventListener('input', function (e) { var f = e.target.closest('.f'); if (f) f.classList.remove('bad'); });
+  function message() {
+    return [['Type de projet', v('type')], ['Ville ou province', v('ville')], ['Chambres', v('chambres')], ['Dont suites', v('suites')], ['Classement visé', etoiles()], ['Étages', v('etages')],
+      ['Surface construite', v('surface') && v('surface') + ' m²'], ['Avancement', v('etat')], ['Ouverture prévue', v('ouverture')], ['Espaces prévus', coches('espaces')], ['À étudier', coches('lots')],
+      ['Budget équipement', v('budget')], ['Plans', v('plans')], ['Précisions', v('precisions')]].map(function (x) { return x[0] + ' : ' + (x[1] || 'non précisé'); }).join('\n');
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); msg.className = 'msg'; msg.textContent = '';
+    var ko = { chambres: !(+v('chambres') >= 1), etoiles: !etoiles(), nom: v('nom').length < 2, email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')), consentement: !$('consentement').checked }, premier = null;
+    Object.keys(ko).forEach(function (n) { var f = form.querySelector('[data-f="' + n + '"]'); f.classList.toggle('bad', ko[n]); if (ko[n] && !premier) premier = f.querySelector('input'); });
+    if (premier) { premier.focus(); return; }
+    var corps = { nom: v('nom'), email: v('email'), telephone: v('telephone'), societe: v('societe'), objet: OBJET, message: message(), montant: v('budget'), secteur: 'Tourisme', suivi: true, consentement: true, website: v('website') };
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (r) {
+        if (r.s === 429) { msg.className = 'msg ko'; msg.textContent = 'Plusieurs demandes ont déjà été envoyées. Réessayez dans une heure ou écrivez-nous sur WhatsApp.'; return; }
+        if (r.s !== 200 || !r.j.ok) throw new Error('envoi');
+        $('zone').innerHTML = '<div class="panel fin"><h2 tabindex="-1">Votre commande est bien reçue</h2><p class="lead" style="margin-top:14px">Un conseiller vous répond sous 48 h ouvrées à ' + esc(corps.email) + ', avec un devis ou ses questions.</p>' +
+          (r.j.reference ? '<p>Votre référence : <b>' + esc(r.j.reference) + '</b></p>' : '') + '<p style="margin:0">Si vous avez des plans, envoyez-les en réponse à son message.</p></div>';
+        var t = $('zone').querySelector('h2'); t.focus({ preventScroll: true }); window.scrollTo(0, 0);
+      })
+      .catch(function () {
+        var S = window.SISite || {};
+        msg.className = 'msg ko';
+        msg.innerHTML = 'L’envoi n’a pas fonctionné. Vos réponses sont prêtes : <a href="' + esc('mailto:' + S.email + '?subject=' + encodeURIComponent(OBJET) + '&body=' + encodeURIComponent('Nom : ' + corps.nom + '\nTéléphone : ' + corps.telephone + '\n\n' + corps.message)) + '">envoyez-les par e-mail</a> ou <a href="' + esc(S.lienWhatsapp) + '" target="_blank" rel="noopener">écrivez-nous sur WhatsApp</a>.';
+      })
+      .then(function () { btn.disabled = false; btn.textContent = 'Commander mon étude'; });
+  });
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
