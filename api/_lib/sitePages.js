@@ -30,7 +30,7 @@ const SITE_PAGES = [
   { slug: 'stopgo', path: '/stopgo.html', minPlan: 'gratuit', title: 'Stop/Go — éligibilité Charte', description: 'Vérifier si son projet est éligible aux primes de la Charte de l\'investissement' },
   { slug: 'primes_et_financements', path: '/primes_et_financements.html', minPlan: 'gratuit', title: 'Primes & financements', description: 'Subventions, aides, Tamwilcom/CCG, Maroc PME, fonds Hassan II, MDM Invest, financement bancaire' },
   { slug: 'zones_economiques', path: '/zones_economiques.html', minPlan: 'gratuit', title: 'Zones économiques', description: 'Zones d\'accélération industrielle, zones franches, CFC, Tanger Med, avantages par zone' },
-  { slug: 'simulateur_fiscal', path: '/simulateur_fiscal.html', minPlan: 'gratuit', title: 'Simulateur fiscal CGI 2026', description: 'Calcul de l\'IS, de l\'IR, impôt sur les bénéfices, fiscalité de l\'entreprise' },
+  { slug: 'simulateur_fiscal', path: '/simulateur_fiscal.html', minPlan: 'gratuit', title: 'Simulateur fiscal 2027', description: 'Calcul de l\'IS, de l\'IR, impôt sur les bénéfices, fiscalité de l\'entreprise' },
   { slug: 'simulateur_tva_avance', path: '/simulateur_tva_avance.html', minPlan: 'gratuit', title: 'Simulateur TVA', description: 'Calcul de la TVA, taux, déductions, exonérations, crédit de TVA' },
   { slug: 'simulateur_charges_sociales', path: '/simulateur_charges_sociales.html', minPlan: 'gratuit', title: 'Simulateur CNSS & paie', description: 'Charges sociales, cotisations CNSS, AMO, salaire net / brut, coût employeur' },
   { slug: 'simulateur_tnb', path: '/simulateur_tnb.html', minPlan: 'pro', title: 'Simulateur TNB / taxe foncière', description: 'Taxe sur les terrains non bâtis, taxe d\'habitation, taxe de services communaux' },
