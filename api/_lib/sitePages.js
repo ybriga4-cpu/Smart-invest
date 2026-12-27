@@ -33,7 +33,7 @@ const SITE_PAGES = [
   { slug: 'simulateur_fiscal', path: '/simulateur_fiscal.html', minPlan: 'gratuit', title: 'Simulateur fiscal 2027', description: 'Calcul de l\'IS, de l\'IR, impôt sur les bénéfices, fiscalité de l\'entreprise' },
   { slug: 'simulateur_tva_avance', path: '/simulateur_tva_avance.html', minPlan: 'gratuit', title: 'Simulateur TVA', description: 'Calcul de la TVA, taux, déductions, exonérations, crédit de TVA' },
   { slug: 'simulateur_charges_sociales', path: '/simulateur_charges_sociales.html', minPlan: 'gratuit', title: 'Simulateur CNSS & paie', description: 'Charges sociales, cotisations CNSS, AMO, salaire net / brut, coût employeur' },
-  { slug: 'simulateur_tnb', path: '/simulateur_tnb.html', minPlan: 'pro', title: 'Simulateur TNB / taxe foncière', description: 'Taxe sur les terrains non bâtis, taxe d\'habitation, taxe de services communaux' },
+  { slug: 'simulateur_tnb', path: '/simulateur_tnb.html', minPlan: 'pro', title: 'Simulateur TNB', description: 'Taxe sur les terrains urbains non bâtis, en dirhams par m² : tarifs, exonérations, délais' },
   { slug: 'code_des_impots', path: '/code_des_impots.html', minPlan: 'gratuit', title: 'Code général des impôts (recherche)', description: 'Rechercher un article du CGI, texte de loi fiscale, circulaires DGI' },
   { slug: 'alertes-fiscales', path: '/alertes-fiscales.html', minPlan: 'gratuit', title: 'Alertes fiscales', description: 'Échéances fiscales, déclarations à faire, nouveautés de la loi de finances' },
   { slug: 'couts_installation', path: '/couts_installation.html', minPlan: 'gratuit', title: 'Coûts d\'installation', description: 'Estimer le budget de démarrage, coûts de création, loyers, frais d\'installation' },
