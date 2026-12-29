@@ -50,7 +50,7 @@ const { extractMemoryFromMessage, generateMemoryKey } = require('./_lib/memoryTr
 const { RESPOND_TOOL_NAME, buildRespondTool, buildChatRules } = require('./_lib/chatRules')
 const { limitsForPlan, enforceLength } = require('./_lib/responseLength')
 const { pagesForPlan, findPage, contactAction, linkAction } = require('./_lib/sitePages')
-const { searchLeRef } = require('./_lib/leref')
+const { searchLeRef, detectImpots, isHistoricalQuestion } = require('./_lib/leref')
 
 // ~200 mots FR ≈ 300 tokens ; marge pour le JSON de l'outil et le plafond
 // de 300 mots, afin de ne jamais couper la sortie structurée.
@@ -61,7 +61,7 @@ const MEMORY_MATCH_COUNT = 3
 
 const MODEL = 'claude-sonnet-4-6'
 const MAX_TOKENS_CEILING = 1800
-const MATCH_COUNT = 6
+const MATCH_COUNT = 10
 // Base partagée LeRef (principale) + chunks_juridiques (renfort) : chaque
 // base fournit ses meilleurs extraits, puis on garde les MAX_CONTEXT_CHUNKS
 // meilleurs au total (même modèle d'embedding → scores comparables).
@@ -95,8 +95,8 @@ RÈGLE D'ANCRAGE DOCUMENTAIRE — IMPÉRATIVE, PRIORITAIRE SUR TOUTE AUTRE CONSI
 - Les délais, dates limites, taux, montants, seuils et numéros d'article que tu donnes doivent figurer dans les extraits du CONTEXTE DOCUMENTAIRE ci-dessus.
 - Cite le numéro d'article exactement tel qu'il apparaît dans l'en-tête ou le texte de l'extrait d'où provient l'information (ex. « Article 20 » → [Art. 20 CGI]). N'attribue jamais une règle à un autre article.
 - Si un point de la question n'est pas couvert par les extraits, ne le complète pas de mémoire : dis qu'il n'est pas précisé dans les textes consultés. Une réponse partielle exacte vaut mieux qu'une réponse complète inexacte.
-- Tes connaissances générales, y compris les chiffres cités plus haut dans ces instructions, peuvent être périmées : en cas de différence, les extraits prévalent. Seule exception, la loi de finances 2027 ci-dessous.
-- LOI DE FINANCES 2027 (n° 60-26, Bulletin officiel du 11 décembre 2026) : pour les revenus, exercices et opérations de 2027 et après, ses dispositions (section « LOI DE FINANCES 2027 » de tes instructions, ou extraits de cette loi) prévalent sur un extrait du CGI 2026. Pour les revenus de 2026, y compris déclarés en 2027, le CGI 2026 s'applique. Si la question ne dit pas l'année, donne la règle 2027 et rappelle celle de 2026.
+- Tes connaissances générales, y compris les chiffres cités plus haut dans ces instructions, peuvent être périmées : en cas de différence, les extraits en vigueur prévalent.
+- ÉDITION DU CGI : pour les revenus, exercices et opérations de 2027 et après, seul le Code général des impôts 2027 (loi de finances n° 60-26 comprise) s'applique. Un extrait du CGI marqué [VERSION HISTORIQUE — édition 2026] ne vaut que pour 2026 et avant, y compris les revenus de 2026 déclarés en 2027. Si la question ne dit pas l'année, donne la règle de 2027 et, si elle a changé, rappelle celle de 2026. Barème de l'IR : de 2027 à 2030, il se lit à l'article 247-XXXXVII ; celui de l'article 73-I ne s'applique qu'à partir de 2031.
 - Quand une règle comporte plusieurs cas (selon le régime, le type de revenu, le mode de dépôt…), indique les cas présents dans l'extrait plutôt qu'un seul.
 - VERSIONS : un extrait marqué [VERSION HISTORIQUE] ou [TEXTE ABROGÉ] ne décrit PAS le droit en vigueur. Ne l'utilise que si la question porte sur une période passée ou une ancienne version, et dis alors explicitement de quelle version ou édition il s'agit. Sans cette mention, l'extrait est présumé en vigueur.
 - FIABILITÉ : préfère toujours un texte officiel (loi, décret, code, circulaire, guide administratif) à un extrait marqué [SOURCE NON OFFICIELLE]. Si une information ne figure que dans une source non officielle, signale-le (« selon une source non officielle, à confirmer »).`
@@ -160,7 +160,8 @@ async function embedQuery(text) {
   return json.data[0].embedding
 }
 
-async function searchChunks(embedding, queryText) {
+// `impot` (IS, IR, TVA, DE, TSAV) limite la recherche aux articles du CGI 2027 de cet impôt
+async function searchChunks(embedding, queryText, { count = MATCH_COUNT, impot = null } = {}) {
   const vectorLiteral = `[${embedding.join(',')}]`
   const sql = `
     SELECT
@@ -170,17 +171,19 @@ async function searchChunks(embedding, queryText) {
       s.titre AS source_titre,
       s.type_document,
       s.url_source,
+      s.metadata->>'edition' AS edition,
       1 - (c.embedding <=> $1::vector) AS vec_score,
       COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0) AS fts_score
     FROM chunks_juridiques c
     JOIN sources_juridiques s ON s.id = c.source_id
     WHERE c.embedding IS NOT NULL
+      AND ($4::text IS NULL OR $4 = ANY(c.tags))
     ORDER BY
       (0.65 * (1 - (c.embedding <=> $1::vector))
        + 0.35 * COALESCE(ts_rank(c.fts, plainto_tsquery('french', $2)), 0)) DESC
     LIMIT $3
   `
-  const { rows } = await getPool().query(sql, [vectorLiteral, queryText, MATCH_COUNT])
+  const { rows } = await getPool().query(sql, [vectorLiteral, queryText, count, impot])
   // Score sur la même échelle que LeRef : 0.7 × similarité + 0.3 × texte
   // (pertinence plein texte normalisée sur les résultats).
   const maxFts = Math.max(0, ...rows.map((r) => Number(r.fts_score) || 0))
@@ -188,23 +191,29 @@ async function searchChunks(embedding, queryText) {
     ...r,
     score: 0.7 * (Number(r.vec_score) || 0) + 0.3 * (maxFts > 0 ? (Number(r.fts_score) || 0) / maxFts : 0),
     origine: 'smart-invest',
+    ...(impot ? { impot } : {}),
   }))
 }
 
 // Recherche dans les deux bases en parallèle. Aucune des deux n'est
 // bloquante : si l'une échoue, l'assistant répond avec l'autre.
 async function searchAllSources(embedding, queryText) {
-  const [localAll, lerefAll] = await Promise.all([
+  const cites = detectImpots(queryText), parImpot = cites.length >= 2 ? cites : []
+  const [localAll, lerefAll, ...cgiParImpot] = await Promise.all([
     searchChunks(embedding, queryText).catch((err) => {
       console.error('Recherche chunks_juridiques échouée (non bloquante):', err.message)
       return []
     }),
     searchLeRef(embedding, queryText, { count: LEREF_MATCH_COUNT }),
+    ...parImpot.map((impot) => searchChunks(embedding, queryText, { count: PER_IMPOT_SLOTS, impot }).catch(() => [])),
   ])
 
   const keepCustoms = CUSTOMS_QUESTION.test(queryText)
   const notCustoms = (c) => keepCustoms || !CUSTOMS_SOURCE.test(String(c.source_titre || ''))
-  const leref = lerefAll.filter(notCustoms)
+  // Dès que le CGI 2027 est dans la base, l'édition 2026 de LeRef ne sert plus qu'aux questions sur 2026 ou avant.
+  const cgi2027 = [...localAll, ...cgiParImpot.flat()].some((c) => c.type_document === 'code' && c.edition === '2027')
+  const garderAncien = !cgi2027 || isHistoricalQuestion(queryText) || /\b2026\b/.test(queryText)
+  const leref = lerefAll.filter((c) => notCustoms(c) && (garderAncien || !c.ancienCgi))
   const local = localAll.filter(notCustoms)
 
   const byScore = (a, b) => Number(b.score || 0) - Number(a.score || 0)
@@ -218,9 +227,11 @@ async function searchAllSources(embedding, queryText) {
 
   // 1) Places garanties pour chaque impôt cité (recherche par partie du CGI).
   const merged = []
-  const impots = [...new Set(leref.filter((c) => c.impot).map((c) => c.impot))]
+  const reserves = [...cgiParImpot.flat(), ...leref.filter((c) => c.impot)]
+  const impots = [...new Set(reserves.map((c) => c.impot))]
   for (const imp of impots) {
-    leref.filter((c) => c.impot === imp).sort(byScore).slice(0, PER_IMPOT_SLOTS)
+    const siens = reserves.filter((c) => c.impot === imp), recents = siens.filter((c) => !c.ancienCgi)
+    ;(recents.length && !garderAncien ? recents : siens).sort(byScore).slice(0, PER_IMPOT_SLOTS)
       .forEach((c) => { if (take(c)) merged.push(c) })
   }
   // 2) Complément par score combiné (sens + mots-clés, même échelle dans

@@ -167,7 +167,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
       <strong>Transparence sur les données affichées :</strong>
       Les <strong>taux de change MAD</strong> sont récupérés en temps réel depuis l'API publique <em>fawazahmed0/currency-api</em> (source ECB + marché), sans clé requise.
       Les <strong>indicateurs macro</strong> (PIB, IDE, IS, SMIG, CNSS) proviennent de publications officielles HCP, BAM, AMDIE, OMPIC et sont des <strong>données de référence statiques</strong>, mises à jour manuellement à chaque publication officielle.
-      Le <strong>foncier ZAI</strong> et le <strong>comparateur régions</strong> sont des données indicatives (AMDIE / CGI 2024) — vérifier auprès des CRI concernés.
+      Le <strong>foncier ZAI</strong> et le <strong>comparateur régions</strong> sont des données indicatives (AMDIE / CGI 2027) — vérifier auprès des CRI concernés.
       Les <strong>actualités</strong> sont des entrées éditoriales à actualiser manuellement.
     </div>
   </div>
@@ -215,7 +215,7 @@ body{font-family:var(--font-body);background:var(--bg-xbg);color:var(--ink-xfg);
 
   <!-- ══ COMPARATEUR RÉGIONS ══ -->
   <div id="tab-comparateur" style="display:none">
-    <div class="section-label label-static">📌 Données indicatives · Sources AMDIE 2020 / CGI 2024 · Vérifier auprès des CRI</div>
+    <div class="section-label label-static">📌 Données indicatives · Sources AMDIE 2020 / CGI 2027 · Vérifier auprès des CRI</div>
     <div style="font-family:var(--font-title);font-size:22px;font-weight:700;margin-bottom:8px">Comparateur inter-régional</div>
     <div style="font-size:14px;color:var(--smoke-xfg);margin-bottom:20px">Sélectionnez jusqu'à 3 régions pour comparer fiscalité, coûts et infrastructure</div>
     <div class="comp-controls">
@@ -323,20 +323,20 @@ const KPI_DATA = [
     date: 'À confirmer 2025'
   },
   {
-    label: 'IS taux normal max',
-    val: '31', unit: '%',
-    change: 'Barème progressif', dir: '',
-    source: 'Art. 19 CGI 2024',
+    label: 'IS dès 100M MAD de bénéfice',
+    val: '35', unit: '%',
+    change: '20% en dessous', dir: '',
+    source: 'Art. 19 CGI 2027',
     color: 'gold',
-    date: 'LF 2024'
+    date: 'En vigueur en 2027'
   },
   {
     label: 'IS Zone ZAI (an. 1–5)',
     val: '0', unit: '%',
-    change: '→ 15% à partir an 6', dir: 'up',
-    source: 'Art. 6 CGI 2024',
+    change: '→ 20% à partir an 6', dir: 'up',
+    source: 'Art. 6 CGI 2027',
     color: 'green',
-    date: 'LF 2024'
+    date: 'En vigueur en 2027'
   },
 ];
 
@@ -481,16 +481,16 @@ function renderIDEChart() {
 
 // ────────────────────────────────────────
 // ── COMPARATEUR RÉGIONS (statique indicatif)
-// Sources : AMDIE 2020, CGI 2024
+// Sources : AMDIE 2020, CGI 2027
 // ────────────────────────────────────────
 const REGIONS_DATA = {
-  'Casa-Settat':    { is_zai:'0%→15%', smig:17.10, energie:0.70, foncier_zai:400, infra:5, cri:'casainvest.ma', zai:'Bouskoura · Nouaceur', port:'Casa (120 km)' },
-  'Tanger-TTH':     { is_zai:'0%→15%', smig:17.10, energie:0.74, foncier_zai:350, infra:5, cri:'investangier.com', zai:'Meloussa · TFZ', port:'Tanger Med (5 km)' },
-  'Rabat-SK':       { is_zai:'0%→15%', smig:17.10, energie:0.65, foncier_zai:380, infra:4, cri:'rabatinvest.ma', zai:'Kénitra (AFZ)', port:'Kénitra (15 km)' },
-  'Fès-Meknès':     { is_zai:'0%→15%', smig:17.10, energie:0.68, foncier_zai:280, infra:3, cri:'fesmeknesinvest.ma', zai:'Ain Chkef', port:'Casa (260 km)' },
+  'Casa-Settat':    { is_zai:'0%→20%', smig:17.10, energie:0.70, foncier_zai:400, infra:5, cri:'casainvest.ma', zai:'Bouskoura · Nouaceur', port:'Casa (120 km)' },
+  'Tanger-TTH':     { is_zai:'0%→20%', smig:17.10, energie:0.74, foncier_zai:350, infra:5, cri:'investangier.com', zai:'Meloussa · TFZ', port:'Tanger Med (5 km)' },
+  'Rabat-SK':       { is_zai:'0%→20%', smig:17.10, energie:0.65, foncier_zai:380, infra:4, cri:'rabatinvest.ma', zai:'Kénitra (AFZ)', port:'Kénitra (15 km)' },
+  'Fès-Meknès':     { is_zai:'0%→20%', smig:17.10, energie:0.68, foncier_zai:280, infra:3, cri:'fesmeknesinvest.ma', zai:'Ain Chkef', port:'Casa (260 km)' },
   'Marrakech-Safi': { is_zai:'Non ZAI', smig:17.10, energie:0.69, foncier_zai:null, infra:3, cri:'crimarrakech.ma', zai:'ZI Sidi Ghanem', port:'Safi (240 km)' },
-  'Souss-Massa':    { is_zai:'0%→15%', smig:17.10, energie:0.71, foncier_zai:290, infra:3, cri:'agadirinvest.com', zai:'Aït Melloul', port:'Agadir (10 km)' },
-  'Oriental':       { is_zai:'0%→15%', smig:17.10, energie:0.66, foncier_zai:220, infra:2, cri:'orientalinvest.ma', zai:'Selouane', port:'Nador (30 km)' },
+  'Souss-Massa':    { is_zai:'0%→20%', smig:17.10, energie:0.71, foncier_zai:290, infra:3, cri:'agadirinvest.com', zai:'Aït Melloul', port:'Agadir (10 km)' },
+  'Oriental':       { is_zai:'0%→20%', smig:17.10, energie:0.66, foncier_zai:220, infra:2, cri:'orientalinvest.ma', zai:'Selouane', port:'Nador (30 km)' },
   'Laâyoune-SH':    { is_zai:'0%*', smig:17.10, energie:0.60, foncier_zai:150, infra:2, cri:'laayouneinvest.ma', zai:'Province Sud', port:'Laâyoune (5 km)' },
 };
 
@@ -553,7 +553,7 @@ function renderComparateur() {
   });
   html += `</div>
   <div style="margin-top:12px;font-size:11px;color:var(--smoke-xfg);font-family:var(--font-mono)">
-    ⚠ Données indicatives · Sources : AMDIE 2020, CGI 2024, estimations sectorielles · SMIG revalorisé sept. 2024 · Vérifier auprès des CRI concernés
+    ⚠ Données indicatives · Sources : AMDIE 2020, CGI 2027, estimations sectorielles · SMIG revalorisé sept. 2024 · Vérifier auprès des CRI concernés
   </div>`;
   document.getElementById('compResult').innerHTML = html;
 }

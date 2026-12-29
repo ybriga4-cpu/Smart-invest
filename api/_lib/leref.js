@@ -105,6 +105,13 @@ function impotFromChemin(chemin) {
 }
 
 const isCgiTitle = (t) => /^Code Général des Impôts/i.test(t || '')
+// Édition du CGI en vigueur sur Smart-Invest (chunks_juridiques). Un extrait du CGI d'une édition antérieure,
+// encore présent dans LeRef, est signalé comme version historique : il ne vaut que pour les années passées.
+const CGI_EN_VIGUEUR = '2027'
+function versionCgi(r) {
+  const edition = r.edition || (String(r.titre || '').match(/\b20\d\d\b/) || [])[0] || (isCgiTitle(r.titre) ? '2026' : null)
+  return { edition, ancien: isCgiTitle(r.titre) && String(edition) < CGI_EN_VIGUEUR }
+}
 
 // ── Appel RPC avec délai maximal ; ne lève jamais d'erreur (renvoie []) ─────
 async function callRpc(db, fn, args, timeoutMs = DEFAULT_TIMEOUT_MS) {
@@ -178,9 +185,10 @@ function toChunk(r, extra = {}) {
     url_source: null,
     vec_score: typeof r.similarity === 'number' ? r.similarity : null,
     score: typeof r.score === 'number' ? r.score : (typeof r.similarity === 'number' ? r.similarity : 0),
-    statut: r.statut || 'en_vigueur',
+    statut: versionCgi(r).ancien ? 'historique' : (r.statut || 'en_vigueur'),
+    ancienCgi: versionCgi(r).ancien,
     officiel: r.officiel !== false,
-    edition: r.edition || null,
+    edition: versionCgi(r).edition,
     origine: 'leref',
     ...extra,
   }
@@ -247,10 +255,11 @@ function toArticle(r) {
     taux_et_seuils: [],
     references_croisees: { sortantes: [] },
     source_url: null,
-    source_statut: r.statut && r.statut !== 'en_vigueur' ? r.statut : (r.officiel === false ? 'non_officiel' : null),
-    statut: r.statut || 'en_vigueur',
+    source_statut: versionCgi(r).ancien ? 'historique' : r.statut && r.statut !== 'en_vigueur' ? r.statut : (r.officiel === false ? 'non_officiel' : null),
+    statut: versionCgi(r).ancien ? 'historique' : (r.statut || 'en_vigueur'),
+    ancienCgi: versionCgi(r).ancien,
     officiel: r.officiel !== false,
-    edition: r.edition || null,
+    edition: versionCgi(r).edition,
     origine: 'leref',
   }
 }
@@ -259,7 +268,7 @@ function toArticle(r) {
  * Recherche pour la page « Recherche juridique et fiscale ».
  * - Sans filtre d'impôt : toute la base LeRef (tous domaines).
  * - Avec un filtre IS/IR/TVA/DE/TSAV : uniquement la partie correspondante
- *   du CGI 2026.
+ *   du CGI de LeRef (édition 2026 tant que LeRef n'a pas l'édition 2027).
  */
 async function searchLeRefArticles(embedding, question, opts = {}) {
   const impot = opts.impot && IMPOTS[opts.impot] ? opts.impot : null

@@ -50,10 +50,12 @@ Retour arrière : remettre `statut` à `en_vigueur` sur l'édition 2026 (et
 update llm.documents set metadata = metadata || '{"statut":"abroge"}' where id = '<id du document>';
 ```
 
-## Loi de finances 2027 (décembre 2026)
+## CGI 2027 (décembre 2026)
 
-En attendant l'édition 2027 du CGI, la loi n° 60-26 (Bulletin officiel n° 7568 bis du 11 décembre 2026)
-est préparée pour la base Smart-Invest, pas pour LeRef : `data/lf2027_supabase.json`, importé par
-`scripts/import-loi-finances.mjs`. L'assistant lui donne priorité sur le CGI 2026 pour 2027 et après
-(règle « LOI DE FINANCES 2027 » de `api/assistant.js`). Quand le CGI 2027 sera dans LeRef, passer la
-source « Loi de finances n° 60-26 » en `historique` et retirer cette règle.
+Le CGI 2027 est dans la base Smart-Invest, pas dans LeRef : `data/cgi2027_supabase.json`, importé par la tâche
+quotidienne `api/cron-vecteurs.js`, qui ne fait rien si l'édition est déjà en place. LeRef garde l'édition 2026 ;
+l'assistant et la recherche ne l'utilisent que pour une question sur 2026 ou avant (`api/_lib/leref.js`).
+Si le CGI 2027 entre un jour dans LeRef, il sera reconnu par son titre et ne sera pas traité comme ancien.
+
+Édition suivante : `node scripts/preparer-cgi.mjs <fichier.json>` recrée la page de recherche
+(`lib/cgi2027.js`) et le fichier d'import. La loi n° 60-26 reste dans la base (`data/lf2027_supabase.json`).

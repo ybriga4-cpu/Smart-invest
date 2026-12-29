@@ -353,7 +353,7 @@ table.bench .b-maroc .b-country{color:var(--gold-xfg)}
 
       <div class="note-data">
         <strong>Sources :</strong> ILO (OIT) · World Bank B-READY / Doing Business 2020 · KPMG Tax Summaries 2024 · GlobalPetrolPrices.com (jan. 2025) · ISSA Contribution Rates 2024 · SMIG Maroc : Décret n°2.25.983 (janv. 2026) · Upsilon Consulting · Tax Foundation 2024<br>
-        <strong>Maroc :</strong> SMIG 17,92 MAD/h · 3 429 MAD/mois brut · IS 20 %, ou 35 % dès 100 millions MAD de bénéfice (CGI 2026) · ZAI et CFC : 0 % pendant 5 ans, puis 20 % · Part de l’employeur : 21,09% (CNSS, allocations familiales, AMO, formation) · part du salarié : 6,74% · total 27,83%<br>
+        <strong>Maroc :</strong> SMIG 17,92 MAD/h · 3 429 MAD/mois brut · IS 20 %, ou 35 % dès 100 millions MAD de bénéfice (CGI 2027) · ZAI et CFC : 0 % pendant 5 ans, puis 20 % · Part de l’employeur : 21,09% (CNSS, allocations familiales, AMO, formation) · part du salarié : 6,74% · total 27,83%<br>
         ⚠ Données indicatives à des fins de comparaison. Les taux effectifs peuvent varier selon secteur, statut, accords bilatéraux et conventions collectives. Actualisation annuelle recommandée.
       </div>
     </div>
@@ -497,7 +497,7 @@ const REGIONS_DATA = [
   { nom:'Béni Mellal-Khénifra', cri:'coeurdumaroc.ma', zai:'ZI Béni Mellal', secteurs:'Mines (phosphates), Agriculture, Agroalimentaire', avantages:'OCP phosphates, eau abondante (barrages), position géographique centrale', lien:'http://www.coeurdumaroc.ma' },
   { nom:'Drâa-Tafilalet', cri:'—', zai:'Aucune ZAI', secteurs:'Tourisme saharien, Artisanat, Dattes, Énergie solaire', avantages:'Potentiel solaire (ensoleillement), tourisme désert, authenticité culturelle', lien:'#' },
   { nom:'Guelmim-Oued Noun', cri:'guelmiminvest.ma', zai:'En développement', secteurs:'Pêche, Logistique, Énergie solaire/éolienne', avantages:'Zone de développement prioritaire, avantages fiscaux spécifiques Sud', lien:'#' },
-  { nom:'Laâyoune-Sakia El Hamra', cri:'laayouneinvest.ma', zai:'ZI Laâyoune', secteurs:'Pêche, Phosphates, Ressources naturelles, Énergies', avantages:'IS 0% pour sociétés actives dans la région, exonérations TVA, avantages spécifiques Provinces du Sud', lien:'http://www.laayouneinvest.ma' },
+  { nom:'Laâyoune-Sakia El Hamra', cri:'laayouneinvest.ma', zai:'ZI Laâyoune', secteurs:'Pêche, Phosphates, Ressources naturelles, Énergies', avantages:'Avantages fiscaux des provinces du Sud à faire confirmer par la DGI', lien:'http://www.laayouneinvest.ma' },
   { nom:'Dakhla-Oued Eddahab', cri:'dakhlaconnect.com', zai:'Pôle Atlantique en création', secteurs:'Pêche hauturière, Énergie éolienne, Tourisme haut de gamme', avantages:'Pôle Atlantique émergent, vent 300j/an (éolien), kite-surf mondial, IS 0% Provinces Sud', lien:'http://www.dakhlaconnect.com' },
 ];
 
@@ -526,7 +526,7 @@ const BENCH_DATA = [
     pays:'🇲🇦 Maroc', region:'Afrique du Nord',
     smig:350,       // 3 429 MAD ÷ 9,80 USD/MAD (janv.2026) · Décret n°2.25.983
     charges:21.09,  // part patronale seule : CNSS 8,98% + allocations familiales 6,40% + AMO 4,11% + TFP 1,60%
-    is:'20–35',     // CGI 2026 : 20% sous 100 M MAD de bénéfice, 35% au-delà
+    is:'20–35',     // CGI 2027 : 20% sous 100 M MAD de bénéfice, 35% au-delà
     isNum:20,       // taux normal, pour le tri
     kwh:0.10,       // Tarif HT industrie MT · Lydec/Redal (moy. pondérée HC+HP+Pointe)
     delai:9,        // Délai moyen création SARL via CRI (72h procédure accélérée)
@@ -567,7 +567,7 @@ const BENCH_DATA = [
     pays:"🇨🇮 Côte d'Ivoire", region:"Afrique de l'Ouest",
     smig:125,       // SMIG FCFA 75 000/mois ÷ ~600 CFA/USD
     charges:18.4,   // CNPS employeur (prévoyance + retraite + accidents) ~18,4%
-    is:25,          // IS standard Code Général des Impôts 2024
+    is:25,          // IS standard, code des impôts ivoirien 2024
     isNum:25, kwh:0.12, delai:6, db:'110', dbNum:110,
     note:"1ère économie Afrique de l'Ouest. Croissance ~6–7%/an. CFA arrimé EUR = stabilité change."
   },
