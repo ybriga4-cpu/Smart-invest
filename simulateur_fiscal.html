@@ -248,18 +248,18 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
             <option value="normal">Taux normal 20% (SARL/SA/SAS — bénéfice &lt; 100M MAD)</option>
             <option value="mega">Taux 35% — Grandes sociétés (bénéfice ≥ 100M MAD)</option>
             <option value="banque">Banques, Assurances — 40%</option>
-            <option value="ciment">Ciment, importation ou fabrication — 40% (exercices 2027)</option>
-            <option value="hydrocarbures">Hydrocarbures, importation ou distribution — 40% dès 100M MAD (exercices 2027)</option>
-            <option value="export_exo">Export/Hôtellerie/Mines — Exo 5 ans puis 20%</option>
+            <option value="ciment">Ciment, importation ou fabrication — 40%</option>
+            <option value="hydrocarbures">Hydrocarbures, importation ou distribution — 40% dès 100M MAD</option>
+            <option value="exo5">Industrie listée par décret, externalisation, hôtellerie en devises — Exo 5 ans</option>
             <option value="zai">ZAI / Zone Franche — Exo 5 ans puis 20%</option>
-            <option value="cfc">CFC — Casablanca Finance City (20%)</option>
+            <option value="cfc">CFC, Casablanca Finance City — Exo 5 ans puis 20%</option>
             <option value="agri">Agricole — 20%</option>
           </select>
           <div class="fg-hint" id="is_regime_hint">→ CGI Art.19-I-A : taux unique 20% pour bénéfice net &lt; 100 000 000 MAD</div>
         </div>
 
         <div class="fg" id="is_annee_wrap" style="display:none">
-          <label>Année d'exploitation (exo 5 ans, réduit 6-10)</label>
+          <label>Année d'exploitation (exonération les 5 premières)</label>
           <input type="number" id="is_annee" value="1" min="1" max="20" oninput="calcIS()">
         </div>
 
@@ -453,10 +453,9 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
               <option value="0-export">0% — Exportations (Art.92) — droit à déduction</option>
               <option value="0-invest">0% — Biens d'investissement 36 mois (Art.92-I-6°)</option>
               <option value="0-zai">0% — ZAI / Zone Franche d'exportation</option>
-              <option value="0-etat">0% — Marchés état (Art.92-I-2°)</option>
               <option value="exo-agri">Exo. — Agriculture, pêche (Art.91)</option>
               <option value="exo-base">Exo. — Fournitures scolaires, conserves de sardines, lait en poudre, savon de ménage (Art.91)</option>
-              <option value="exo-edu">Exo. — Enseignement, formation pro (Art.91)</option>
+              <option value="exo-edu">Exo. — Cantine, transport et loisirs scolaires (Art.91-V-4°)</option>
               <option value="exo-sante">Exo. — Soins médicaux (Art.91)</option>
             </optgroup>
           </select>
@@ -805,7 +804,7 @@ function calcIS() {
 
   // Afficher/masquer année
   const wrapAnnee = document.getElementById('is_annee_wrap');
-  wrapAnnee.style.display = ['export_exo','zai'].includes(regime) ? 'block' : 'none';
+  wrapAnnee.style.display = ['exo5','zai','cfc'].includes(regime) ? 'block' : 'none';
 
   // Hint régime
   const hints = {
@@ -814,9 +813,9 @@ function calcIS() {
     banque:    '→ CGI Art.19-I-C : taux 40% · établissements de crédit, banques, assurances',
     ciment:    '→ CGI Art.19-I-C, loi de finances 2027 : taux 40% · importateurs et fabricants de ciment, centres de broyage compris · exercices ouverts dès le 1er janvier 2027',
     hydrocarbures:'→ CGI Art.19-I-C, loi de finances 2027 : taux 40% si le bénéfice net atteint 100 000 000 MAD, 20% en dessous · exercices ouverts dès le 1er janvier 2027',
-    export_exo:'→ CGI Art.6-II-B : exonération 5 ans, taux 20% années 6-10',
-    zai:       '→ CGI Art.6-II-B-8° : ZAI — exonération 5 ans, taux 20% années 6-10',
-    cfc:       '→ CGI Art.19-I-A (CFC) : taux 20%, même au-delà de 100 000 000 MAD · exonération 5 ans du CA export (Art.6)',
+    exo5:      '→ CGI Art.6-II-B-4° et 5° : exonération 5 ans, puis 20% ou 35% selon le bénéfice · hôtels : seulement sur le chiffre d\'affaires en devises rapatriées',
+    zai:       '→ CGI Art.6-II-B-8° : ZAI — exonération 5 ans, puis 20% quel que soit le bénéfice',
+    cfc:       '→ CGI Art.6-II-B-6° : CFC — exonération 5 ans, puis 20% quel que soit le bénéfice',
     agri:      '→ CGI Art.19-I : taux de droit commun, 20% sous 100 000 000 MAD de bénéfice',
   };
   document.getElementById('is_regime_hint').textContent = hints[regime] || '';
@@ -842,25 +841,19 @@ function calcIS() {
     tranches = [{label:'Bénéfice net',taux:40,montant:beneficeImpo,is:isCalcule}];
   } else if(regime === 'ciment' || regime === 'hydrocarbures') {
     tauxApplique = Math.round(FiscalMA.tauxIS(beneficeImpo, regime) * 100);
-    label = (regime === 'ciment' ? 'Ciment' : 'Hydrocarbures') + ' ' + tauxApplique + '% (exercices 2027)';
+    label = (regime === 'ciment' ? 'Ciment' : 'Hydrocarbures') + ' ' + tauxApplique + '%';
     isCalcule = FiscalMA.is(beneficeImpo, regime);
     tranches = [{label:'Bénéfice net',taux:tauxApplique,montant:beneficeImpo,is:isCalcule}];
-  } else if(regime === 'export_exo' || regime === 'zai') {
+  } else if(regime === 'exo5' || regime === 'zai' || regime === 'cfc') {
     if(annee <= 5) {
       label = `Exonération totale (année ${annee}/5)`;
       tauxApplique = 0; isCalcule = 0; exonere = true;
-    } else if(annee <= 10) {
-      label = `Taux réduit 20% (année ${annee}/10)`;
-      tauxApplique = 20; isCalcule = beneficeImpo * 0.20;
     } else {
-      label = `Taux normal 20% (après année 10)`;
-      tauxApplique = 20; isCalcule = beneficeImpo * 0.20;
+      tauxApplique = regime !== 'exo5' ? 20 : Math.round(FiscalMA.tauxIS(beneficeImpo) * 100);
+      label = `Taux ${tauxApplique}% (après les 5 ans d'exonération)`;
+      isCalcule = beneficeImpo * tauxApplique / 100;
     }
     tranches = [{label:'Bénéfice net',taux:tauxApplique,montant:beneficeImpo,is:isCalcule}];
-  } else if(regime === 'cfc') {
-    label = 'CFC — Casablanca Finance City 20%';
-    tauxApplique = 20; isCalcule = beneficeImpo * 0.20;
-    tranches = [{label:'Bénéfice net',taux:20,montant:beneficeImpo,is:isCalcule}];
   } else if(regime === 'agri') {
     label = 'IS Agricole 20%';
     tauxApplique = 20; isCalcule = beneficeImpo * 0.20;
@@ -921,8 +914,8 @@ function calcIS() {
     {nom:'Taux normal 20%',         taux:20,   is:beneficeImpo*0.20},
     {nom:'Grandes sociétés 35%',    taux:35,   is:beneficeImpo*0.35},
     {nom:'Banques/Assurances 40%',  taux:40,   is:beneficeImpo*0.40},
-    {nom:'Export/ZAI — Exo 5 ans',  taux:0,    is:0},
-    {nom:'CFC 20%',                 taux:20,   is:beneficeImpo*0.20},
+    {nom:'ZAI, CFC — 5 premières années', taux:0, is:0},
+    {nom:'ZAI, CFC — après 5 ans',                 taux:20,   is:beneficeImpo*0.20},
     {nom:'Agricole 20%',            taux:20,   is:beneficeImpo*0.20},
   ];
   const best = regimes.reduce((a,b)=>a.is<=b.is?a:b);
@@ -1091,7 +1084,7 @@ function calcTVA() {
   const tvaMap = {
     '20':20,'20-energie':20,'20-transport':20,
     '10-hotel':10,'10-banque':10,'10-transport':10,'10-eau-ind':10,'10-energie':10,'10-sucre':10,
-    '0-medicament':0,'exo-base':0,'0-export':0,'0-invest':0,'0-zai':0,'0-etat':0,
+    '0-medicament':0,'exo-base':0,'0-export':0,'0-invest':0,'0-zai':0,
     'exo-agri':0,'exo-edu':0,'exo-sante':0,
   };
   const exonere = type.startsWith('exo-');
@@ -1132,7 +1125,7 @@ function calcTVA() {
 
   const articles = {
     '0-medicament':'Art.92-I-19°','exo-base':'Art.91','0-export':'Art.92-I-1°','0-invest':'Art.92-I-6°',
-    '0-zai':'Art.92-I (ZAI)','exo-agri':'Art.91','exo-edu':'Art.91','exo-sante':'Art.91',
+    '0-zai':'Art.92-I-36°','exo-agri':'Art.91','exo-edu':'Art.91','exo-sante':'Art.91',
   };
   set('tva_src', `Base légale : CGI, loi de finances 2027 · ${articles[type]||'Art.99'}`);
 }

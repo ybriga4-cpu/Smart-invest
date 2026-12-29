@@ -303,7 +303,7 @@ renderMemory();
 const AGENT_SYSTEM = `Tu es InvestPilot, un agent IA autonome de la plateforme Smart-Invest·agency. Tu dois ANALYSER le projet de l'investisseur et produire une RÉPONSE STRUCTURÉE complète couvrant automatiquement :
 
 1. PROFIL DÉTECTÉ — Résume les données extraites du projet
-2. SIMULATION FISCALE — Calcule IS/IR selon CGI 2026 avec le bon régime (normal/ZAI/export/CFC...) pour le montant estimé
+2. SIMULATION FISCALE — Calcule IS/IR selon CGI 2027 avec le bon régime (normal/ZAI/export/CFC...) pour le montant estimé
 3. AIDES ÉLIGIBLES — Identifie les 3-5 programmes CCG/MarocPME/FDII pertinents avec scores
 4. ZONE OPTIMALE — Recommande 2 zones d'implantation avec justification fiscale précise
 5. FORME JURIDIQUE — Recommande la forme optimale avec source légale
@@ -314,9 +314,9 @@ FORMAT : Utilise des emojis, des données chiffrées précises (taux IS, plafond
 
 DONNÉES CONTEXTE :
 - IS droit commun : 20%, ou 35% dès 100M MAD de bénéfice (sur tout le bénéfice) | Source : Art. 19 CGI
-- IS dès les exercices ouverts en 2027 : 40% pour le ciment, et pour les hydrocarbures dès 100M MAD de bénéfice | Source : Art. 19-I-C CGI, loi de finances 2027 n° 60-26
+- IS à 40% : banques et assurances, ciment, et pour les hydrocarbures dès 100M MAD de bénéfice | Source : Art. 19-I-C CGI, loi de finances 2027 n° 60-26
 - Importateurs revendeurs : avance d'impôt de 3% de la valeur en douane dès le 1er juillet 2027 | Source : Art. 170-I-B CGI, loi de finances 2027
-- IS ZAI et CFC : 0% pendant 5 ans → 20% | Source : Art. 6 et 19 CGI 2026
+- IS ZAI et CFC : 0% pendant 5 ans → 20% | Source : Art. 6 et 19 CGI 2027
 - IR : exonéré jusqu'à 40 000 MAD en 2026, 60 000 MAD dès 2027, taux maximal 37% (35% en 2029, 30% dès 2030)
 - SMIG industrie : 17.92 MAD/h = ~3 423 MAD/mois | Décret 2.25.983
 - CNSS patronal : 21.09% de la masse salariale
@@ -336,7 +336,7 @@ Réponds UNIQUEMENT en JSON avec ce format :
   "a_surveiller": ["...", "...", "..."]
 }
 
-Génère 2-3 items par catégorie. Données réalistes sur le contexte fiscal marocain 2024-2025.`;
+Génère 2-3 items par catégorie. Données réalistes sur le contexte fiscal marocain 2027.`;
 
 // ── BIZPLAN SYSTEM ──
 const BIZPLAN_SYSTEM = `Tu es un analyste financier spécialisé en business plans au Maroc. Génère un business plan synthétique en HTML structuré pour le projet décrit. Inclus :
@@ -347,7 +347,7 @@ const BIZPLAN_SYSTEM = `Tu es un analyste financier spécialisé en business pla
 <div class="bp-section"><div class="bp-section-title">4. Plan de financement recommandé</div>...
 <div class="bp-section"><div class="bp-section-title">5. KPIs cibles</div>...
 
-Données chiffrées précises. Prend en compte la fiscalité marocaine CGI 2024.`;
+Données chiffrées précises. Prend en compte la fiscalité marocaine CGI 2027.`;
 
 // ── UI HELPERS ──
 function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 100) + 'px'; }
@@ -429,7 +429,7 @@ async function runAgent() {
   setPipeline(2);
   await sleep(500);
 
-  const tc1 = addToolCall('Simulateur Fiscal IS/IR (CGI 2024)', 'running');
+  const tc1 = addToolCall('Simulateur Fiscal IS/IR (CGI 2027)', 'running');
   await sleep(800);
   tc1.querySelector('.tool-call-status').className = 'tool-call-status tcs-done';
   tc1.querySelector('.tool-call-status').textContent = '✓ Terminé';

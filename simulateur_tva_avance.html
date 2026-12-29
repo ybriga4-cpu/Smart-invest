@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur TVA — Smart-Invest·agency · CGI 2026</title>
+<title>Simulateur TVA — Smart-Invest·agency · CGI 2027</title>
 <style>
 :root {
   --gold:#2455F4;--gold-xbg:#2455F4;--gold-xfg:#1E3FBF;--gold-xbd:rgba(36,85,244,0.45); --gl:#2455F4;--gl-xbg:#2455F4;--gl-xfg:#1E3FBF;--gl-xbd:rgba(36,85,244,0.45); --gp:#FFFFFF;--gp-xbg:#FFFFFF;--gp-xfg:#1E3FBF;--gp-xbd:#D9DEE8;
@@ -223,18 +223,18 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
   <div class="hl">
     <a href="landing.html" class="back">← Accueil</a>
     <div class="logo">Smart-<span>Invest</span>·agency</div>
-    <span class="h-badge">TVA Avancée · CGI 2026</span>
+    <span class="h-badge">TVA Avancée · CGI 2027</span>
     <span class="h-new">RÉFORME 2026</span>
   </div>
-  <div class="h-disc">⚖️ Simulation indicative — CGI 2026 · LF n° 50-25</div>
+  <div class="h-disc">⚖️ Simulation indicative — CGI 2027 · LF n° 60-26</div>
 </header>
 
 <div class="page">
   <div class="page-title">Simulateur <span>TVA Avancé</span></div>
-  <p class="page-sub">Calcul TVA collectée, déductible et crédit/complément · CGI 2026 · Prorata, exonérations, auto-liquidation · Réforme LF 2024–2026</p>
+  <p class="page-sub">Calcul TVA collectée, déductible et crédit/complément · CGI 2027 · Prorata, exonérations, auto-liquidation · Deux taux : 20% et 10%</p>
 
   <div class="reform-banner">
-    <strong>⚡ Réforme TVA 2026 :</strong> Le CGI 2026 (LF n° 50-25) ne retient plus que <strong>deux taux</strong> — 20% (normal) et 10% (réduit). Les taux 14% et 7% ont été progressivement supprimés entre 2024 et 2026. L'électricité passe à <strong>20% au 1er janvier 2026</strong>. L'eau de distribution est à <strong>10% depuis 2024</strong>.
+    <strong>⚡ Deux taux de TVA :</strong> Le CGI 2027 (LF n° 60-26) ne retient plus que <strong>deux taux</strong> — 20% (normal) et 10% (réduit). Les taux 14% et 7% ont été progressivement supprimés entre 2024 et 2026. L'électricité du réseau est à <strong>20%</strong>. L'eau à usage domestique est <strong>exonérée</strong>, les autres usages sont à <strong>10%</strong>.
   </div>
 
   <div class="tabs">
@@ -253,7 +253,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
       <!-- INPUTS -->
       <div>
         <div class="card">
-          <div class="card-title">📊 Chiffre d'affaires &amp; Taux <span class="ct-badge">CGI 2026 · Art. 99</span></div>
+          <div class="card-title">📊 Chiffre d'affaires &amp; Taux <span class="ct-badge">CGI 2027 · Art. 99</span></div>
 
           <div class="fg">
             <label>Période de calcul</label>
@@ -265,7 +265,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           </div>
 
           <div class="fg">
-            <label>Taux TVA applicable — CGI 2026</label>
+            <label>Taux TVA applicable — CGI 2027</label>
             <div class="rate-grid">
               <div class="rate-card rc-20 selected" onclick="selectRate(20, this)">
                 <div class="rc-rate">20%</div>
@@ -336,7 +336,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
             <label class="tgl"><input type="checkbox" id="chk_mensuel" checked onchange="calcTVA()"><span class="tgl-bg"></span></label>
           </div>
           <div class="toggle-row">
-            <span>Auto-liquidation (assujettis étrangers — Art. 115 bis)</span>
+            <span>Auto-liquidation (fournisseur étranger sans représentant au Maroc — Art. 115)</span>
             <label class="tgl"><input type="checkbox" id="chk_autoliq" onchange="calcTVA()"><span class="tgl-bg"></span></label>
           </div>
           <div class="toggle-row">
@@ -417,7 +417,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
        ONGLET 2 : PRORATA & DÉDUCTION
   ══════════════════════════════════════════════════════ -->
   <div class="tab-panel" id="tp-prorata">
-    <div class="alert alert-info">ℹ️ <strong>Art. 104 CGI 2026 :</strong> Le prorata est arrondi au % supérieur et déterminé à la fin de chaque année civile. Il s'applique à l'exercice suivant. Les immobilisations bénéficient d'une régularisation sur 5 ans (biens meubles, 60 mois) et 10 ans (biens immeubles).</div>
+    <div class="alert alert-info">ℹ️ <strong>Art. 104 CGI 2027 :</strong> Le prorata est calculé à la fin de chaque année civile et s'applique à l'année suivante. Un bien d'investissement doit être conservé 60 mois (biens meubles) ou 10 ans (immeubles), sinon une partie de la TVA est à reverser. Ici, le résultat est arrondi au % supérieur, par simplification.</div>
     <div class="sim-panel">
       <div>
         <div class="card">
@@ -435,7 +435,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           <div class="fg">
             <label>CA exonéré SANS droit à déduction HT</label>
             <input type="number" id="ca_exo_sans" value="100000" oninput="calcProrata()">
-            <div class="hint">Art. 91 CGI : médicaments, enseignement, soins médicaux…</div>
+            <div class="hint">Art. 91 CGI : pain, lait, produits frais de la pêche, soins médicaux…</div>
           </div>
           <div class="fg">
             <label>CA hors champ TVA HT</label>
@@ -455,7 +455,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
         <div class="result-hero">
           <div class="rh-title">Prorata de déduction — Art. 104 CGI</div>
           <div class="rh-amount" id="p_prorata">—</div>
-          <div class="rh-sub">Arrondi au % supérieur · Révisé en fin d'exercice</div>
+          <div class="rh-sub">Arrondi au % supérieur · À revoir en fin d'année</div>
         </div>
         <div class="card">
           <div class="card-title">📊 Ventilation du CA</div>
@@ -471,7 +471,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
         <div class="card">
           <div class="card-title">⚠️ Régularisation Art. 104-II</div>
           <div style="font-size:12.5px;color:var(--is-xfg);line-height:1.75">
-            <p>Si le prorata d'une année suivante varie de <strong>plus de 5 centièmes</strong> par rapport au prorata initial, une régularisation s'impose sur les immobilisations (1/5 de la différence par an pour les biens meubles, 1/10 pour les immeubles).</p>
+            <p>Si le prorata d'une année suivante varie de <strong>plus de 5 centièmes</strong> par rapport au prorata initial, une régularisation s'impose sur les immobilisations pendant les 5 années qui suivent l'achat (1/5 de la différence par an).</p>
             <p style="margin-top:8px;font-family:var(--fm);font-size:11px;color:var(--sm-xfg)">Régularisation à reporter sur la déclaration de mars (mensuel) ou 1er trimestre (trimestriel).</p>
           </div>
         </div>
@@ -486,20 +486,20 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
 
     <!-- Visuel des deux taux -->
     <div class="card">
-      <div class="card-title">⚡ Structure des taux TVA — CGI 2026 (LF n° 50-25) <span class="ct-badge">2 taux seulement</span></div>
+      <div class="card-title">⚡ Structure des taux TVA — CGI 2027 (LF n° 60-26) <span class="ct-badge">2 taux seulement</span></div>
       <div class="taux-vis">
         <div class="tv-pill tp-20">
           <div class="tv-rate">20%</div>
           <div class="tv-info">
             <span class="tv-name">Taux normal</span>
-            <span class="tv-ref">Art. 99-A CGI 2026</span>
+            <span class="tv-ref">Art. 99-A CGI 2027</span>
           </div>
         </div>
         <div class="tv-pill tp-10">
           <div class="tv-rate">10%</div>
           <div class="tv-info">
             <span class="tv-name">Taux réduit</span>
-            <span class="tv-ref">Art. 99-B CGI 2026</span>
+            <span class="tv-ref">Art. 99-B CGI 2027</span>
           </div>
         </div>
         <div class="tv-pill tp-exo">
@@ -518,16 +518,16 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
         </div>
       </div>
       <div class="alert alert-reform" style="margin-bottom:0">
-        ⚡ <strong>Réforme 2024–2026 :</strong> Les taux 7% et 14% ont été supprimés par étapes conformément aux dispositions transitoires de l'article 247-XXXXI du CGI 2026. Voir tableau ci-dessous.
+        ⚡ <strong>Réforme 2024–2026 :</strong> Les taux 7% et 14% ont été supprimés par étapes conformément aux dispositions transitoires de l'article 247-XXXXI du CGI 2027. Voir tableau ci-dessous.
       </div>
     </div>
 
     <!-- Tableau principal taux -->
     <div class="card">
-      <div class="card-title">📋 Taux TVA applicables — CGI 2026 · Art. 99</div>
+      <div class="card-title">📋 Taux TVA applicables — CGI 2027 · Art. 99</div>
       <table class="reg-table">
         <thead>
-          <tr><th>Taux 2026</th><th>Produits / Opérations</th><th>Régime</th><th>Déclaration</th></tr>
+          <tr><th>Taux</th><th>Produits / Opérations</th><th>Régime</th><th>Déclaration</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -550,7 +550,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           </tr>
           <tr>
             <td><span class="chip chip-10">10%</span></td>
-            <td>Eau — réseaux de distribution publique + assainissement + location compteur<br><small style="color:var(--sm-xfg);font-family:var(--fm);font-size:10px">🆕 Passage de 14% à 10% depuis 01/01/2024 — Art. 247-XXXXI-A</small></td>
+            <td>Eau et assainissement, hors usage domestique (usage domestique : exonéré avec droit à déduction, Art. 92-I-55°)<br><small style="color:var(--sm-xfg);font-family:var(--fm);font-size:10px">🆕 Passage de 14% à 10% depuis 01/01/2024 — Art. 247-XXXXI-A</small></td>
             <td><span class="chip chip-10">Taxable</span></td>
             <td>Mensuel / Trimestriel</td>
           </tr>
@@ -574,7 +574,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           </tr>
           <tr>
             <td><span class="chip chip-10">10%</span></td>
-            <td>Pâtes alimentaires (autres que semoules exonérées) — Art. 99-B, LF 2026 n° 50-25</td>
+            <td>Pâtes alimentaires (sauf pâtes courtes non cuites, exonérées) — Art. 99-B</td>
             <td><span class="chip chip-10">Taxable</span></td>
             <td>Mensuel / Trimestriel</td>
           </tr>
@@ -598,7 +598,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           </tr>
           <tr>
             <td><span class="chip chip-exo">Exo.</span></td>
-            <td>Médicaments, pêche fraîche, lait, pain, soins médicaux, enseignement privé…</td>
+            <td>Pêche fraîche, lait, pain, viande, sucre brut, soins médicaux…</td>
             <td><span class="chip chip-exo">Exo. sans déd.</span></td>
             <td>Hors champ / Art. 91</td>
           </tr>
@@ -700,7 +700,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
           </tr>
           <tr>
             <td><strong>Auto-liquidation</strong></td>
-            <td>Achats auprès d'opérateurs étrangers non résidents (Art. 115 bis)</td>
+            <td>Achats auprès d'un fournisseur étranger sans représentant au Maroc (Art. 115)</td>
             <td>Déclaration spéciale mensuelle</td>
             <td>Simultané à la déduction</td>
           </tr>
@@ -714,15 +714,15 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
       <table class="reg-table">
         <thead><tr><th>Secteur</th><th>Régime TVA 2026</th><th>Particularité</th></tr></thead>
         <tbody>
-          <tr><td>🏭 ZAI / Zones Franches d'Exportation</td><td><span class="chip chip-exo-ok">Exo. + déd.</span></td><td>Exonération totale — Art. 92-I-2°</td></tr>
+          <tr><td>🏭 ZAI / Zones Franches d'Exportation</td><td><span class="chip chip-exo-ok">Exo. + déd.</span></td><td>Exonération totale — Art. 92-I-36°</td></tr>
           <tr><td>🌍 Export direct</td><td><span class="chip chip-exo-ok">0% + déd.</span></td><td>Droit au remboursement crédit TVA — Art. 103</td></tr>
           <tr><td>🏗️ BTP / Travaux immobiliers</td><td><span class="chip chip-20">20%</span></td><td>20% sur main-d'œuvre et matériaux (Art. 89-I-4°)</td></tr>
           <tr><td>🏨 Hôtellerie / Restauration / Cafés</td><td><span class="chip chip-10">10%</span></td><td>Art. 99-B-1° CGI — hébergement + restauration</td></tr>
           <tr><td>⚡ Électricité (distribution)</td><td><span class="chip chip-20">20%</span></td><td>🆕 Passage à 20% au 01/01/2026 (ex-14%)</td></tr>
-          <tr><td>💧 Eau (distribution + assainissement)</td><td><span class="chip chip-10">10%</span></td><td>🆕 Passage à 10% au 01/01/2024 (ex-14%)</td></tr>
-          <tr><td>💊 Pharmacie — Médicaments</td><td><span class="chip chip-exo">Exo.</span></td><td>Exo. sans droit à déduction — Art. 91</td></tr>
-          <tr><td>🎓 Enseignement privé</td><td><span class="chip chip-exo">Exo.</span></td><td>Scolarité exo. Art. 91 — matériel soumis à 20%</td></tr>
-          <tr><td>📦 Services numériques étrangers (e-commerce B2C)</td><td><span class="chip chip-20">20% auto-liq.</span></td><td>Auto-liquidation — Art. 115 bis LF 2024/2025</td></tr>
+          <tr><td>💧 Eau et assainissement</td><td><span class="chip chip-10">10%</span></td><td>Usage domestique : exonéré — Art. 92-I-55°</td></tr>
+          <tr><td>💊 Pharmacie — Médicaments</td><td><span class="chip chip-exo-ok">Exo. + déd.</span></td><td>Exonérés avec droit à déduction — Art. 92-I-19°</td></tr>
+          <tr><td>🎓 Enseignement privé</td><td><span class="chip chip-exo">Exo.</span></td><td>Cantine, transport et loisirs scolaires — Art. 91-V-4°</td></tr>
+          <tr><td>📦 Services numériques étrangers (e-commerce B2C)</td><td><span class="chip chip-20">20%</span></td><td>Le fournisseur s'enregistre et déclare chaque trimestre — Art. 115 bis</td></tr>
           <tr><td>☀️ Énergie renouvelable (producteurs)</td><td><span class="chip chip-10">10%</span></td><td>Depuis 01/01/2025 — Art. 247-XXXXI-D</td></tr>
           <tr><td>🏦 Banques / Crédit / Financement islamique</td><td><span class="chip chip-10">10%</span></td><td>Art. 99-B — Mourabaha, Salam, Istisna'a, Ijara</td></tr>
         </tbody>
@@ -741,12 +741,12 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
       <div class="exo-grid">
         <div class="exo-item"><span class="exo-icon">🌍</span><div><strong>Exportations</strong> de marchandises et services (Art. 92-I-1°)</div></div>
         <div class="exo-item"><span class="exo-icon">✈️</span><div><strong>Transports internationaux</strong> de voyageurs et marchandises</div></div>
-        <div class="exo-item"><span class="exo-icon">🏭</span><div><strong>Ventes en ZAI/ZFE</strong> — Zones d'Accélération Industrielle (Art. 92-I-2°)</div></div>
+        <div class="exo-item"><span class="exo-icon">🏭</span><div><strong>Ventes en ZAI/ZFE</strong> — Zones d'Accélération Industrielle (Art. 92-I-36°)</div></div>
         <div class="exo-item"><span class="exo-icon">🚢</span><div><strong>Avitaillement</strong> des navires et aéronefs internationaux</div></div>
-        <div class="exo-item"><span class="exo-icon">🏗️</span><div><strong>Logements sociaux</strong> — matériaux de construction (conditions requises)</div></div>
+        <div class="exo-item"><span class="exo-icon">🏗️</span><div><strong>Logements sociaux</strong> — vente sous conditions (Art. 92-I-28°)</div></div>
         <div class="exo-item"><span class="exo-icon">🌱</span><div><strong>Agriculture</strong> — engrais, matières fertilisantes, tracteurs, phytosanitaires (Art. 92-I-3°-4°-5°)</div></div>
         <div class="exo-item"><span class="exo-icon">🤝</span><div><strong>ONG agréées</strong> — opérations réalisées par des associations reconnues</div></div>
-        <div class="exo-item"><span class="exo-icon">💊</span><div><strong>Médicaments à l'export</strong> et matières premières pharmaceutiques destinées à l'export</div></div>
+        <div class="exo-item"><span class="exo-icon">💊</span><div><strong>Médicaments</strong> et sang (Art. 92-I-19°)</div></div>
         <div class="exo-item"><span class="exo-icon">📦</span><div><strong>Régimes suspensifs douaniers</strong> — marchandises sous entrepôt, admission temp. (Art. 92-I-2°)</div></div>
         <div class="exo-item"><span class="exo-icon">🔬</span><div><strong>Équipements médicaux</strong> — liste fixée par décret (Art. 92-I-6°)</div></div>
       </div>
@@ -760,18 +760,17 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
         <div class="exo-item"><span class="exo-icon">🥛</span><div><strong>Lait</strong> frais, concentré, laits spéciaux nourrissons · <strong>Beurre</strong> d'origine animale — Art. 91-I-A-2°</div></div>
         <div class="exo-item"><span class="exo-icon">🌾</span><div><strong>Sucre brut</strong> (betterave, canne) — Art. 91-I-A-3° [≠ sucre raffiné à 10%]</div></div>
         <div class="exo-item"><span class="exo-icon">🐟</span><div><strong>Produits de pêche</strong> frais ou congelés — Art. 91-I-A-5°</div></div>
-        <div class="exo-item"><span class="exo-icon">🥩</span><div><strong>Viande fraîche/congelée</strong> assaisonnée ou non — Art. 91-I-A-6° (LF 2025)</div></div>
-        <div class="exo-item"><span class="exo-icon">🫙</span><div><strong>Conserves de sardines</strong> · <strong>Lait en poudre</strong> · <strong>Savon de ménage</strong> — Art. 91-I-A LF 2024</div></div>
+        <div class="exo-item"><span class="exo-icon">🥩</span><div><strong>Viande fraîche/congelée</strong> assaisonnée ou non — Art. 91-I-A-6°</div></div>
+        <div class="exo-item"><span class="exo-icon">🫙</span><div><strong>Conserves de sardines</strong> · <strong>Lait en poudre</strong> · <strong>Savon de ménage</strong> — Art. 91-I-A-8° à 10°</div></div>
         <div class="exo-item"><span class="exo-icon">🫒</span><div><strong>Huile d'olive</strong> et sous-produits d'unités artisanales — Art. 91-I-A-7°</div></div>
         <div class="exo-item"><span class="exo-icon">🗞️</span><div><strong>Presse, journaux, livres</strong>, musique imprimée — Art. 91-I-E</div></div>
-        <div class="exo-item"><span class="exo-icon">🎓</span><div><strong>Enseignement scolaire/universitaire privé</strong> — Art. 91 (scolarité uniquement)</div></div>
+        <div class="exo-item"><span class="exo-icon">🎓</span><div><strong>Cantine, transport et loisirs scolaires</strong> des établissements privés — Art. 91-V-4°</div></div>
         <div class="exo-item"><span class="exo-icon">🏥</span><div><strong>Soins médicaux</strong> et hospitalisation — Art. 91</div></div>
-        <div class="exo-item"><span class="exo-icon">💊</span><div><strong>Médicaments</strong> inscrits sur liste officielle — Art. 91</div></div>
         <div class="exo-item"><span class="exo-icon">🏠</span><div><strong>Locations d'immeubles nus</strong> à usage d'habitation — Art. 91</div></div>
         <div class="exo-item"><span class="exo-icon">🌊</span><div><strong>Pêche maritime</strong> (secteur primaire — produits frais) — Art. 91</div></div>
         <div class="exo-item"><span class="exo-icon">🏺</span><div><strong>Tapis artisanaux</strong> de production locale — Art. 91-I-C-4°</div></div>
-        <div class="exo-item"><span class="exo-icon">♻️</span><div><strong>Métaux de récupération</strong> — Art. 91-I-C-5° (LF 2021/2022/2026)</div></div>
-        <div class="exo-item"><span class="exo-icon">🍝</span><div><strong>Pâtes alimentaires courtes</strong> non cuites et non farcies — Art. 91-I-A-1° LF 2026 n° 50-25</div></div>
+        <div class="exo-item"><span class="exo-icon">♻️</span><div><strong>Métaux de récupération</strong> — Art. 91-I-C-5°</div></div>
+        <div class="exo-item"><span class="exo-icon">🍝</span><div><strong>Pâtes alimentaires courtes</strong> non cuites et non farcies — Art. 91-I-A-1°</div></div>
       </div>
     </div>
 
@@ -798,7 +797,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
             <p style="margin:4px 0">• Titres d'exportation (DAU) pour exportateurs</p>
             <p style="margin:4px 0">• Attestation bancaire de rapatriement en devises</p>
             <div class="score-box" style="margin-top:10px">
-              <strong>Seuil pratique DGI :</strong> Crédit ≥ 5 000 MAD (règle d'usage — non codifiée dans le CGI 2026)
+              <strong>Seuil pratique DGI :</strong> Crédit ≥ 5 000 MAD (règle d'usage — non codifiée dans le CGI 2027)
             </div>
           </div>
         </div>
@@ -822,10 +821,10 @@ function selectRate(taux, el) {
   el.classList.add('selected');
 
   const hints = {
-    20: '20% — Taux normal · Tous produits/services non listés (Art. 99-A CGI 2026)',
-    10: '10% — Taux réduit · Hôtellerie, eau, transport, banque, énergie (Art. 99-B CGI 2026)',
+    20: '20% — Taux normal · Tous produits/services non listés (Art. 99-A CGI 2027)',
+    10: '10% — Taux réduit · Hôtellerie, eau, transport, banque, énergie (Art. 99-B CGI 2027)',
     0:  '0% — Exportations avec droit à déduction · Remboursement crédit TVA possible (Art. 92)',
-    [-1]: 'Exonéré sans droit à déduction · Médicaments, enseignement, soins, lait, pain (Art. 91)'
+    [-1]: 'Exonéré sans droit à déduction · Pain, lait, viande, soins médicaux (Art. 91)'
   };
   document.getElementById('rate-hint').textContent = hints[taux] || hints[-1];
   calcTVA();
@@ -908,7 +907,7 @@ function calcTVA() {
     alerts.push({ type: 'ok', msg: '✓ Crédit TVA ≥ 5 000 MAD : demande de remboursement possible à la DGI (Art. 103 CGI). Délai de traitement : 3 mois (exportateurs), 30 jours (investissements — Art. 103 bis).' });
   }
   if (prorata < 1 && prorata > 0) {
-    alerts.push({ type: 'info', msg: `ℹ️ Prorata de ${fmtPct(prorata*100)} appliqué (Art. 104 CGI). Prorata arrondi au % supérieur. À recalculer en fin d'exercice pour le prorata définitif.` });
+    alerts.push({ type: 'info', msg: `ℹ️ Prorata de ${fmtPct(prorata*100)} appliqué (Art. 104 CGI). Prorata arrondi au % supérieur par simplification. À recalculer en fin d'exercice pour le prorata définitif.` });
   }
   if (tauxTVA === -1) {
     alerts.push({ type: 'info', msg: 'ℹ️ Activité exonérée sans droit à déduction (Art. 91) : aucune TVA collectée ni déductible sur les achats liés. Si activité mixte, appliquer le prorata de l\'onglet dédié.' });
@@ -917,7 +916,7 @@ function calcTVA() {
     alerts.push({ type: 'ok', msg: '✓ Export/suspension (Art. 92-94) : TVA collectée nulle. Vous conservez le droit à déduction et au remboursement du crédit TVA (Art. 103 CGI).' });
   }
   if (autoLiq) {
-    alerts.push({ type: 'info', msg: 'ℹ️ Auto-liquidation activée (Art. 115 bis CGI) : applicable aux achats auprès de prestataires étrangers non résidents n\'ayant pas d\'établissement au Maroc. Déclaration spéciale mensuelle requise.' });
+    alerts.push({ type: 'info', msg: 'ℹ️ Auto-liquidation activée (Art. 115 CGI) : le fournisseur étranger n\'a pas de représentant fiscal au Maroc. Vous déclarez la TVA sur votre propre déclaration et la déduisez en même temps.' });
   }
 
   if (alerts.length > 0) {
@@ -981,7 +980,7 @@ function calcProrata() {
   const num   = taxable + exo_avec;
   const total = taxable + exo_avec + exo_sans + hors;
   const rawPct = total > 0 ? (num / total) * 100 : 0;
-  const prorata = Math.ceil(rawPct); // arrondi au % supérieur (Art. 104)
+  const prorata = Math.ceil(rawPct); // arrondi au % supérieur, par simplification
 
   document.getElementById('p_total').textContent   = fmt(total);
   document.getElementById('p_num').textContent     = fmt(num);
@@ -996,7 +995,7 @@ function calcProrata() {
     <div style="padding:7px 0;border-bottom:1px solid var(--bd-xbd)">🔹 Sur 100 000 MAD de TVA sur achats : <strong style="color:var(--ok-xfg)">${tva100k_ded.toLocaleString('fr-MA')} MAD déductibles</strong></div>
     <div style="padding:7px 0;border-bottom:1px solid var(--bd-xbd)">🔹 TVA non déductible : <strong style="color:var(--er-xfg)">${tva100k_nd.toLocaleString('fr-MA')} MAD</strong> (charge définitive)</div>
     ${tva_immo > 0 ? `<div style="padding:7px 0;border-bottom:1px solid var(--bd-xbd)">🔹 TVA immobilisations : <strong>${fmt(tva_immo)}</strong> — déductible à 100% hors prorata (Art. 102 CGI)</div>` : ''}
-    <div style="padding:7px 0;font-size:11px;color:var(--sm-xfg);font-family:var(--fm)">Art. 104 CGI : prorata arrondi au % supérieur. Régularisation possible si variation &gt; 5 centièmes (Art. 104-II).</div>`;
+    <div style="padding:7px 0;font-size:11px;color:var(--sm-xfg);font-family:var(--fm)">Prorata arrondi au % supérieur. Régularisation possible si variation &gt; 5 centièmes (Art. 104-II).</div>`;
 }
 
 // Init

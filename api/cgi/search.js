@@ -42,15 +42,15 @@
 
 const { Pool } = require('pg')
 const { requireAuth } = require('../_lib/requireAuth')
-const { searchLeRefArticles } = require('../_lib/leref')
+const { searchLeRefArticles, isHistoricalQuestion } = require('../_lib/leref')
 
 // ── LEREF (novembre 2026) — page « Recherche juridique et fiscale » ────────
 // En plus de chunks_juridiques, la recherche interroge la base partagée
 // LeRef par recherche HYBRIDE (sens + expressions de la question) :
 //   - sans filtre d'impôt : TOUS les textes juridiques et fiscaux de LeRef
-//     (CGI 2026, Charte de l'investissement, sociétés, change, bancaire…) ;
+//     (CGI 2026 pour les questions sur 2026 ou avant, Charte de l'investissement, sociétés, change, bancaire…) ;
 //   - avec un filtre IS/IR/TVA/DE/TSAV : uniquement la partie correspondante
-//     du CGI 2026, découpé par article (numéro, chemin, page, impôt).
+//     du CGI, découpé par article (numéro, chemin, page, impôt).
 // Fusion avec la base locale par score combiné (même échelle), dédoublonnage.
 // Non bloquant : si LeRef est indisponible, seuls les résultats locaux sont
 // renvoyés. (Les notes ci-dessus sur le schéma local restent valables pour
@@ -153,6 +153,7 @@ module.exports = async function handler(req, res) {
         s.date_publication,
         s.statut       AS source_statut,
         s.url_source,
+        s.metadata->>'edition' AS edition,
         1 - (c.embedding <=> $1::vector) AS vec_score,
         ts_rank(c.fts, plainto_tsquery('french', $2)) AS fts_score
       FROM chunks_juridiques c
@@ -202,8 +203,10 @@ module.exports = async function handler(req, res) {
 
     // Fusion : tri par score combiné (sens + mots-clés, même échelle dans les
     // deux bases), dédoublonnage sur le début du texte, `limit` au total.
+    // Dès que le CGI 2027 est dans la base, l'édition 2026 de LeRef ne sert plus qu'aux questions sur 2026 ou avant.
+    const garderAncien = !localRows.some((r) => r.type_document === 'code' && r.edition === '2027') || isHistoricalQuestion(query) || /\b2026\b/.test(query)
     const seen = new Set()
-    const articles = [...lerefArticles, ...localArticles]
+    const articles = [...lerefArticles.filter((a) => garderAncien || !a.ancienCgi), ...localArticles]
       .sort((a, b) => Number(b.score || 0) - Number(a.score || 0))
       .filter((a) => {
         const key = String(a.corps_clean || '').replace(/\s+/g, ' ').trim().slice(0, 200).toLowerCase()

@@ -163,12 +163,12 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
     <div class="logo">Smart-<span>Invest</span>·agency</div>
     <span class="badge">Business Plan · Prévisionnel 5 ans</span>
   </div>
-  <div class="disc">⚖️ CGI 2026 · IS 20 % ou 35 % · Interdépendances actives</div>
+  <div class="disc">⚖️ CGI 2027 · IS 20 % ou 35 % · Interdépendances actives</div>
 </header>
 
 <div class="page">
   <div class="page-title">Business Plan & <span>Bilan Prévisionnel</span></div>
-  <p class="page-sub">Compte de résultat · Financement · Ratios &amp; DSCR · BFR · VAN/TRI · Scénarios · CGI 2026</p>
+  <p class="page-sub">Compte de résultat · Financement · Ratios &amp; DSCR · BFR · VAN/TRI · Scénarios · CGI 2027</p>
 
   <div class="tabs">
     <button class="tab active" onclick="showTab('cdr',this)">📊 Compte de résultat</button>
@@ -202,14 +202,14 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
               </select>
             </div>
             <div class="fg">
-              <label>Régime IS <span id="is_badge_lbl" class="is-badge">CGI 2026</span></label>
+              <label>Régime IS <span id="is_badge_lbl" class="is-badge">CGI 2027</span></label>
               <select id="p_tis" onchange="calcAll()">
                 <option value="progressif" selected>Droit commun 2026 : 20 %, ou 35 % dès 100 millions MAD</option>
                 <option value="0">0 % : zone d'accélération ou CFC, 5 premières années</option>
                 <option value="20">20 % fixe : zone d'accélération ou CFC après 5 ans</option>
                 <option value="40">40 % : banques et assurances</option>
               </select>
-              <div class="hint">Le taux s’applique à tout le bénéfice (CGI 2026, art. 19). Depuis 2026, il n’y a plus de tranche à 10 %.</div>
+              <div class="hint">Le taux s’applique à tout le bénéfice (CGI 2027, art. 19). Il n’y a plus de tranche à 10 %.</div>
             </div>
           </div>
           <div class="fg-row">
@@ -334,7 +334,7 @@ body{font-family:var(--fb);background:var(--bg-xbg);color:var(--ink-xfg);min-hei
         </div>
 
         <div id="is_detail_card" class="card" style="display:none">
-          <div class="card-title">🧮 Détail du calcul de l’IS (CGI 2026)</div>
+          <div class="card-title">🧮 Détail du calcul de l’IS (CGI 2027)</div>
           <div id="is_detail_content"></div>
         </div>
 
@@ -515,7 +515,7 @@ function pct(n, dec=1) {
 function v(id) { return parseFloat(document.getElementById(id)?.value) || 0; }
 
 // ═══════════════════════════════════════════════════════
-//  IMPÔT SUR LES SOCIÉTÉS — CGI 2026, art. 19 (lib/fiscal-ma.js)
+//  IMPÔT SUR LES SOCIÉTÉS — CGI 2027, art. 19 (lib/fiscal-ma.js)
 // ═══════════════════════════════════════════════════════
 function calcIS(benefice, mode) {
   if (benefice <= 0) return 0;
@@ -701,7 +701,7 @@ function calcPrev() {
     { key:'ebit',     label:'EBIT', bold:true },
     { key:'c_fin',    label:'Charges financières', neg:true },
     { key:'ebt',      label:'Résultat avant IS' },
-    { key:'impot',    label:'IS (CGI 2026)', neg:true },
+    { key:'impot',    label:'IS (CGI 2027)', neg:true },
     { key:'rn',       label:'Résultat Net', bold:true, color:true },
     { key:'cashflow', label:'FCF (incl. BFR + capital)', bold:true },
     { key:'cashflowSimple', label:'↳ Cash-flow opérationnel', sub:true },

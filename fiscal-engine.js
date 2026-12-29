@@ -1,6 +1,6 @@
 /**
  * ════════════════════════════════════════════════════════════════════
- *  FISCAL ENGINE v2 — Douane.ia · CGI 2026
+ *  FISCAL ENGINE v2 — Douane.ia · CGI 2027
  *  Single Source of Truth : taux, échéances, circulaires, calculs
  *
  *  Architecture "Engine-First" :
@@ -10,7 +10,7 @@
  *
  *  ── CORRECTIONS v2 ────────────────────────────────────────────────
  *  [C1] IS ≤300K → 20% en 2026 (fin convergence Art. 247-XXXVII-A)
- *  [C2] TVA 7% retiré : Art. 100 ABROGÉ dans CGI 2026
+ *  [C2] TVA 7% retiré : Art. 100 ABROGÉ dans le CGI 2027
  *  [C3] IR tranche finale : 37% ✓ (Art. 73-I)
  *  [C4] dividendes2026 : 10% (taux cible atteint — 4ème palier)
  *  [C5] RAS loyers : 5% (Art. 73-II-A) — VEILLE_DATA v1 corrigé
@@ -25,7 +25,7 @@
   'use strict';
 
   /* ─────────────────────────────────────────────────────────────────
-   *  1. RÉFÉRENTIEL DES TAUX — CGI 2026 modifié par la loi de finances 2027 n° 60-26
+   *  1. RÉFÉRENTIEL DES TAUX — Code général des impôts 2027 (loi de finances n° 60-26 comprise)
    * ───────────────────────────────────────────────────────────────── */
 
   const TAUX = {
@@ -69,22 +69,21 @@
       ref: 'Art. 19-I (LF 2027), 144, 170, 267-273 CGI',
     },
 
-    /* ── TVA — Art. 99 CGI 2026 — Architecture 2 taux finalisée ── */
+    /* ── TVA — Art. 99 CGI 2027 — Architecture 2 taux finalisée ── */
     TVA: {
       normal:   0.20,   // Art. 99-A : taux normal (large spectre)
       reduit:   0.10,   // Art. 99-B : hôtellerie, restauration, huiles alimentaires,
                         //             banques, photovoltaïque, chauffe-eau solaires,
                         //             gaz butane, opérations Mourabaha/Ijara, valeurs mob.
-      // [C2] Taux 7% ABROGÉ (Art. 100 abrogé CGI 2026)
-      // [C2] Taux 14% ABROGÉ (Art. 100 abrogé CGI 2026)
-      peche:    0.07,   // Taux RAS spécifique pêche maritime (armateur/adjudicataire)
-      exoneres: 0.00,   // Art. 91-92 : farine, sucre, eau, électricité, médicaments (exon. totale)
+      // [C2] Taux 7% ABROGÉ (Art. 100 abrogé)
+      // [C2] Taux 14% ABROGÉ (Art. 100 abrogé)
+      exoneres: 0.00,   // Art. 91-92 : farine, sucre brut, eau à usage domestique, médicaments. L'électricité est à 20 %
       tauxDisplayUI: [
         { taux: '20%', label: 'Taux normal — Art. 99-A' },
         { taux: '10%', label: 'Taux réduit — Art. 99-B' },
         { taux: '0%',  label: 'Exonérations — Art. 91-92' },
       ],
-      ref: 'Art. 99, 91, 92 CGI 2026 — Art. 100 ABROGÉ',
+      ref: 'Art. 91, 92, 99 et 247-XXXXI CGI 2027',
     },
 
     /* ── IR — Barème progressif 2026 — Art. 73-I ── */
@@ -107,7 +106,7 @@
       tauxDividendes: 0.10,             // Art. 73-II-B-7°
       tauxProduitsBrutsNonResidents: 0.10,
       tauxLocationPP: 0.05,             // [C5] Art. 73-II-A (5%, non 15%)
-      ref: 'Art. 73 CGI 2026 — modifié LF n°60-24 (2025) et LF n°50-25 (2026)',
+      ref: 'Art. 73 CGI, revenus de 2026',
     },
 
     /* ── Retenues à la source ── */
@@ -120,14 +119,16 @@
       seuilClientAE:        { 2026: 80000, 2027: 100000 },   // Art. 42 bis et 45 bis-II : services à un même client
       surplusClientAE:      { 2026: 0.30, 2027: 0.20 },      // Art. 73-II-F-17° (LF 2027)
       avanceImportation:    0.03,   // Art. 170-I-B et 173-IV (LF 2027) : importations dès le 1er juillet 2027
-      honoraires:           0.10,   // Art. 73-II-B-2°
-      loyersProfessionnels: 0.05,   // [C5] Art. 19-IV-A + Art. 73-II-A — 5% (RAS par entités ≥200M CA)
+      honoraires:           0.10,   // Art. 73-II-B-8° : personnes physiques, régime net réel ou simplifié
+      honorairesSocietes:   0.05,   // Art. 19-IV-A : sociétés
+      loyersProfessionnels: 0.05,   // Art. 19-IV-A et 73-II-A
+      seuilCA:              { 2026: 500000000, 2027: 350000000, 2028: 200000000 },   // Art. 247-XXXXVI : chiffre d'affaires des entreprises qui doivent retenir (500 M dès le 1er juillet 2026)
       nonResidents:         0.10,   // Art. 15 CGI
       loyers_PP:            0.05,   // Art. 73-II-A : RAS 5% loyers PP régime RNR/RNS
-      ref: 'Art. 152–160 CGI · LF 2025–2026',
+      ref: 'Art. 19-IV, 73-II, 157 et 247-XXXXVI CGI 2027',
     },
 
-    /* ── Pénalités — Art. 208 CGI 2026 ── */
+    /* ── Pénalités — Art. 184, 186 et 208 CGI 2027 ── */
     PENALITES: {
       retardPaiement: {
         penaliteBase:        0.10,    // IS/IR/Enreg : 10%
@@ -138,29 +139,33 @@
         minimumEnreg:        100,     // 100 MAD minimum — droits d'enregistrement
       },
       defautDeclaration: {
-        premiereInfraction:     0.15,
-        recidive:               0.25,
-        taxationOffice:         1.00,
-        insuffisance:           0.15,
-        manoeuvresFrauduleuses: 1.00,
+        retard30j:              0.05,   // Art. 184 : dépôt avec 30 jours de retard au plus
+        premiereInfraction:     0.15,   // Art. 184 : dépôt après 30 jours
+        taxationOffice:         0.20,   // Art. 184 : imposition d'office
+        insuffisance:           0.20,   // Art. 186-A : rectification (30 % pour la TVA et les retenues à la source)
+        insuffisanceTVA:        0.30,
+        manoeuvresFrauduleuses: 1.00,   // Art. 186-B
       },
       acomptes: {
         toleranceSansPenalite: 0.10,  // 10% tolérance
         penaliteInsuffisance:  0.10,
       },
-      ref: 'Art. 184–210 CGI 2026',
+      ref: 'Art. 184 à 208 bis CGI 2027',
     },
 
-    /* ── Droits d'enregistrement ── Art. 133 CGI 2026 ── */
+    /* ── Droits d'enregistrement ── Art. 133 CGI 2027 ── */
     DE: {
       taux: [
-        { taux: '6%',   label: 'Fonds de commerce, clientèle' },
-        { taux: '5%',   label: 'Mutations immeubles bâtis' },
-        { taux: '3%',   label: 'Constitutions/augmentations capital' },
-        { taux: '1.5%', label: 'Adjudications, partage indivision' },
-        { taux: '1%',   label: 'Cessions fonds commerce' },
+        { taux: '6%',   label: 'Fonds de commerce, droit au bail' },
+        { taux: '5%',   label: 'Terrains, parts de sociétés immobilières' },
+        { taux: '4%',   label: 'Locaux construits' },
+        { taux: '3%',   label: 'Logement social (1re vente), biens meubles' },
+        { taux: '1,5%', label: 'Donations en famille, partages, obligations de sommes' },
+        { taux: '1%',   label: 'Cautionnements, prorogations de délai' },
+        { taux: '0,5%', label: 'Création de société, augmentation de capital' },
+        { taux: '0,1%', label: 'Marchés publics' },
       ],
-      ref: 'Art. 133 CGI 2026',
+      ref: 'Art. 133 CGI 2027',
     },
 
     /* ── Cotisations sociales CNSS ── indicatif ── */
@@ -463,7 +468,7 @@
     {
       id: 'v1', statut: 'actif',
       titre: 'LF 2026 · Finalisation IS/TVA/IR — taux définitifs',
-      texte: 'IS : taux 20% (≤100M MAD) et 35% (≥100M MAD) désormais permanents. TVA : architecture 20%/10% finalisée — taux 7% et 14% abrogés. RAS loyers professionnels : 5% (Art. 73-II-A), par entités ≥200M MAD CA, État et organismes publics.',  // [C5] corrigé
+      texte: 'IS : taux 20% (≤100M MAD) et 35% (≥100M MAD) désormais permanents. TVA : architecture 20%/10% finalisée — taux 7% et 14% abrogés. Retenue de 5% sur les loyers professionnels : par l’État, les organismes publics, les banques et les entreprises d’au moins 350M MAD de CA en 2027 (200M dès 2028, art. 247-XXXXVI).',  // [C5] corrigé
       source: 'NC n°737 · LF n°50-25', date: 'Fév. 2026',
     },
     {
@@ -1216,10 +1221,10 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
     };
   }
 
-  /** Calcule la pénalité de défaut de déclaration — Art. 186-196 CGI */
+  /** Calcule la pénalité de défaut de déclaration — Art. 184 et 186 CGI */
   function calculerPenaliteDefaut(montant, typeDefaut) {
     const def = TAUX.PENALITES.defautDeclaration;
-    const map = { premier: def.premiereInfraction, recidive: def.recidive, office: def.taxationOffice, insuffisance: def.insuffisance, fraude: def.manoeuvresFrauduleuses };
+    const map = { premier: def.premiereInfraction, retard30j: def.retard30j, office: def.taxationOffice, insuffisance: def.insuffisance, fraude: def.manoeuvresFrauduleuses };
     const taux = map[typeDefaut] || def.premiereInfraction;
     const penalite = Math.round(montant * taux);
     return {
@@ -1274,10 +1279,10 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
   function labelPenalite(penCode) {
     const p = TAUX.PENALITES;
     const MAP = {
-      'retardPaiement': `+${p.retardPaiement.majorationInitiale * 100}% dès J+1 · +${p.retardPaiement.majorationMensuelle * 100}%/mois`,
-      'defautDeclaration': `+${p.defautDeclaration.premiereInfraction * 100}% défaut · +${p.defautDeclaration.recidive * 100}% récidive`,
+      'retardPaiement': `+${p.retardPaiement.penaliteBase * 100}% (${p.retardPaiement.penaliteBaseCourte * 100}% jusqu’à 30 jours) · +${p.retardPaiement.majorationInitiale * 100}% le 1er mois · +${String(p.retardPaiement.majorationMensuelle * 100).replace('.', ',')}% par mois suivant`,
+      'defautDeclaration': `+${p.defautDeclaration.retard30j * 100}% jusqu’à 30 jours · +${p.defautDeclaration.premiereInfraction * 100}% au-delà`,
       'acomptes': `+${p.acomptes.penaliteInsuffisance * 100}% si écart > ${p.acomptes.toleranceSansPenalite * 100}%`,
-      'retardPaiement + defautDeclaration': '+5% J+1 · +0,5%/mois · +15% défaut déclaration',
+      'retardPaiement + defautDeclaration': 'Paiement : 10% + 5% le 1er mois, puis 0,5%/mois · Déclaration : 5% jusqu’à 30 jours, puis 15%',
     };
     return MAP[penCode] || 'Voir le texte de référence';
   }
@@ -1322,13 +1327,14 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
         description: 'Impôt sur les Sociétés — taux en vigueur (Art. 19)',
         tranches: T.IS.tranches.map(t => ({ tranche: t.label, taux: (t.taux * 100) + '%' })),
         tauxSpeciaux: [
-          { categorie: 'Exportateurs (5 premières années)', taux: '0% (exonération)' },
-          { categorie: 'Exportateurs, hôtels, agriculture (après exonération)', taux: '20%, ou 35% dès 100M MAD' },
+          { categorie: 'Industries listées par décret, externalisation de services', taux: '0% pendant 5 ans' },
+          { categorie: 'Hôtels, sur le chiffre d’affaires en devises rapatriées', taux: '0% pendant 5 ans' },
+          { categorie: 'Exportateurs, agriculture', taux: '20%, ou 35% dès 100M MAD' },
           { categorie: 'ZAI et anciennes zones franches', taux: '0% pendant 5 ans puis 20%' },
           { categorie: 'Établissements de crédit, assurances', taux: '40%' },
           { categorie: 'Ciment (exercices ouverts dès 2027)', taux: '40%' },
           { categorie: 'Hydrocarbures dès 100M MAD de bénéfice (exercices ouverts dès 2027)', taux: '40%' },
-          { categorie: 'CFC / ZAI (toute taille)', taux: '20%' },
+          { categorie: 'CFC et ZAI après 5 ans (toute taille)', taux: '20%' },
         ],
       },
       IR: {
@@ -1339,14 +1345,14 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
         taux_normal: (T.TVA.normal * 100) + '%',
         taux_reduits: [
           { taux: (T.TVA.reduit * 100) + '%', produits: 'Hôtellerie, restauration, huiles alimentaires, banques, photovoltaïque' },
-          { taux: '0%', produits: 'Médicaments, farine, eau domestique (exonérations Art. 91-92)' },
+          { taux: '0%', produits: 'Exportations, médicaments, farine, eau domestique (Art. 91-92)' },
         ],
       },
       DE: { taux: T.DE.taux },
       RAS: {
         dividendes2026:  (T.RAS.dividendes2026 * 100) + '%',
         loyers:          (T.RAS.loyersProfessionnels * 100) + '%',
-        honoraires:      (T.RAS.honoraires * 100) + '%',
+        honoraires:      (T.RAS.honoraires * 100) + '% (personnes physiques), ' + (T.RAS.honorairesSocietes * 100) + '% (sociétés)',
         nonResidents:    (T.RAS.nonResidents * 100) + '%',
       },
     };
@@ -1359,7 +1365,7 @@ COHÉSION SOCIALE : exonérations logements sociaux maintenus, avantages ZAI con
 
   global.FiscalEngine = {
     version: '2.0.0',
-    cgi:     'CGI 2026 modifié par la LF 2027 n°60-26',
+    cgi:     'CGI 2027 (LF n°60-26)',
 
     /* Données */
     TAUX,
